@@ -20,3 +20,40 @@ OLED - top de linha usado para movimento
 
 Resolução - quantidade de pixels
 
+<h1 allign="center"> Elétrica Básica
+
+<img width="1422" height="698" alt="Aula 05 09 2025" src="https://github.com/user-attachments/assets/8bd91797-e22e-4366-8ead-94bc44633ae9" />
+<img width="858" height="524" alt="eletronica" src="https://github.com/user-attachments/assets/6f2a765f-35cc-4c3e-a38f-c58e0350b2c8" />
+
+tensão continua é a que tem lado positivo e negativo
+
+negativo é sempre em baixo
+
+<h1 allign="center"> Eletrônica Básica Arduino
+
+GND - Negativo 
+
+Arduino é linguagem C
+
+começa com /** e fecha com */ - documentação de cabeçalho 
+
+// comentário em linha
+
+linguagem C termina a linha sempre com ;
+
+pinMode - configurar o pino 13 como saida
+
+digitalWrite - acender o LED(HIGH= SV ou 1 binário )
+
+LOW - desliga
+
+HIGH - liga
+
+delay - esperar 1000(1 segundo)
+
+
+
+
+
+
+
