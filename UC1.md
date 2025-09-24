@@ -1,5 +1,4 @@
 <h1 allign="center"> Teoria De Hardware
-<h3 allign="center"> 
 PWM - alimentar fans (ventoinhas)
 
 DEBUG LED - sinalizar os erros
