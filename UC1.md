@@ -41,7 +41,7 @@ começa com /** e fecha com */ - documentação de cabeçalho
 
 linguagem C termina a linha sempre com ;
 
-pinMode - configurar o pino 13 como saida
+pinMode - configurar o pino como saida
 
 digitalWrite - acender o LED(HIGH= SV ou 1 binário )
 
