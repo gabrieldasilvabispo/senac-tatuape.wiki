@@ -29,8 +29,6 @@ DLSS - processa em uma resolução mais baixa, e mostra em uma resolução mais 
 Frame Generation - cria frames com Ia
 
 
-
-
 <h1 allign="center"> Elétrica Básica
 
 <img width="1422" height="698" alt="Aula 05 09 2025" src="https://github.com/user-attachments/assets/8bd91797-e22e-4366-8ead-94bc44633ae9" />
