@@ -7,7 +7,8 @@ Na primeira aula começamos testando as pilhas com o multímetro para ver se fun
 
 ### Aula 2 
 
-Começamos a segunda aula arrumando os fios para soldar no robô e na chave liga e desliga, primeiro começamos soldando os fios na chave liga e desliga, depois de estarem ligados a chave liga e desliga e na bateria testamos para ver se ligava, e funciono corretamente 
+Começamos a segunda aula arrumando os fios para soldar no robô e na chave liga e desliga, primeiro começamos soldando os fios na chave liga e desliga, depois de estarem ligados a chave liga e desliga e na bateria testamos para ver se ligava, e funciono corretamente
+
  
 
    
