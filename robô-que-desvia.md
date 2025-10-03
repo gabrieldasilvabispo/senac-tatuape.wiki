@@ -10,7 +10,7 @@ Começamos a segunda aula arrumando os fios para soldar na chave liga e desliga,
 
 ### Aula 3
 
-Depois da ultima aula começamos essa trocando os fios dos sensores mas não deu certo, então voltamos ao que estava anteriormente, fomos então trocar o positivo e negativo de uma das baterias para testar e funcionou, então fizemos o mesmo na outra bateria colocamos no chão e funcionou, só tivemos que fazer ajustes nas antenas, aumentando e ajustando a posições delas.
+Depois da ultima aula começamos essa trocando os fios dos sensores mas não deu certo, então voltamos ao que estava anteriormente, fomos então trocar o positivo e negativo de uma das baterias para testar e funcionou, então fizemos o mesmo na outra bateria colocamos no chão e funcionou, só tivemos que fazer ajustes nas antenas, aumentando e ajustando a posições delas .
 
 
  
