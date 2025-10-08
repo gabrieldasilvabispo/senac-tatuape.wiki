@@ -28,6 +28,11 @@ DLSS - processa em uma resolução mais baixa, e mostra em uma resolução mais 
 
 Frame Generation - cria frames com Ia
 
+TBW - vida útil do armazenamento 
+
+MTBF -  é uma métrica de confiabilidade que mede o tempo médio que um sistema ou equipamento reparável opera antes de apresentar uma falha
+ 
+
 
 <h1 allign="center"> Elétrica Básica
 
