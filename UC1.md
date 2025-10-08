@@ -31,7 +31,10 @@ Frame Generation - cria frames com Ia
 TBW - vida útil do armazenamento 
 
 MTBF -  é uma métrica de confiabilidade que mede o tempo médio que um sistema ou equipamento reparável opera antes de apresentar uma falha
- 
+
+80 Plus bronze - selo de aprovação mais básico 
+
+Cybenetics - selo de aprovação mais rigoroso
 
 
 <h1 allign="center"> Elétrica Básica
