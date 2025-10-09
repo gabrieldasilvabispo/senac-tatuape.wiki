@@ -46,6 +46,14 @@ tensão continua é a que tem lado positivo e negativo
 
 negativo é sempre em baixo
 
+
+
+
+<img width="725" height="453" alt="image" src="https://github.com/user-attachments/assets/df543713-dfec-473b-b5f0-58db34afa0b5" />
+
+https://www.tinkercad.com/things/lH7OSV6fnbL-terrific-robo-gogo
+
+
 <h1 allign="center"> Eletrônica Básica Arduino
 
 GND - Negativo 
