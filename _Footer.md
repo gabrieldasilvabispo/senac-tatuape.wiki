@@ -57,3 +57,23 @@ https://www.tinkercad.com/things/lH7OSV6fnbL-terrific-robo-gogo
 
 ### Eletrônica Básica Arduino
 
+GND - Negativo
+
+Arduino é linguagem C
+
+começa com /** e fecha com */ - documentação de cabeçalho
+
+// comentário em linha
+
+linguagem C termina a linha sempre com ;
+
+pinMode - configurar o pino como saida
+
+digitalWrite - acender o LED(HIGH= SV ou 1 binário )
+
+LOW - desliga
+
+HIGH - liga
+
+delay - esperar 1000(1 segundo)
+
