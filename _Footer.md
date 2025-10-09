@@ -1,3 +1,8 @@
+# UC1
+
+### Teoria de hardware
+
+
 PWM - alimentar fans (ventoinhas)
 
 DEBUG LED - sinalizar os erros
