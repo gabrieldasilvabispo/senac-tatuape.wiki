@@ -38,3 +38,22 @@ MTBF - é uma métrica de confiabilidade que mede o tempo médio que um sistema 
 80 Plus - selo de aprovação mais básico
 
 Cybenetics - selo de aprovação mais rigoroso
+
+### Elétrica Básica
+
+<img width="1422" height="698" alt="image" src="https://github.com/user-attachments/assets/601a28b7-3a6d-4f9d-b04b-5445f01f6539" />
+
+<img width="858" height="524" alt="image" src="https://github.com/user-attachments/assets/2f6beece-add8-47b5-a3ef-e51119082367" />
+
+tensão continua é a que tem lado positivo e negativo
+
+negativo é sempre em baixo
+
+
+<img width="849" height="599" alt="493565273-6ebaaaf4-2fcb-467a-afca-9fdf569105e6" src="https://github.com/user-attachments/assets/9fafc8a7-a01c-4151-b89c-e6bd1e8fb682" />
+
+
+https://www.tinkercad.com/things/lH7OSV6fnbL-terrific-robo-gogo
+
+### Eletrônica Básica Arduino
+
