@@ -1,1 +1,1 @@
-Anotações feitas durante o curso técnico de informática 
+ANOTAÇÕES FEITAS DURANTE O CURSO TÉCNICO DE INFORMÁTICA 
