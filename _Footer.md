@@ -2,6 +2,9 @@
 
 ### Teoria de hardware
 
+Cache L2 - Fica entre o núcleo do processador (CPU) e a memória L3 (se houver). Cada núcleo de um processador pode ter seu próprio cache L2 dedicado. Em alguns processadores, o cache L2 pode ser compartilhado entre múltiplos núcleos, mas é mais comum que seja dedicado a um único núcleo
+
+Cache L3 - Normalmente é compartilhado entre todos os núcleos do processador. Ou seja, todos os núcleos podem acessar o cache L3, o que ajuda a reduzir a latência de acesso à memória entre os núcleos
 
 PWM - alimentar fans (ventoinhas)
 
