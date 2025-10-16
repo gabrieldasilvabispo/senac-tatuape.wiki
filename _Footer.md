@@ -43,6 +43,7 @@ Cooler box(que vem junto com o processador) não é recomendável, preferível c
 
 Cooler que tem tubos são os melhores
 
+
 ### Elétrica Básica
 
 <img width="1422" height="698" alt="image" src="https://github.com/user-attachments/assets/601a28b7-3a6d-4f9d-b04b-5445f01f6539" />
