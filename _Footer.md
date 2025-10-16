@@ -77,3 +77,5 @@ HIGH - liga
 
 delay - esperar 1000(1 segundo)
 
+### Cabeamento de Rede
+
