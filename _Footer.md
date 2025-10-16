@@ -39,6 +39,10 @@ MTBF - é uma métrica de confiabilidade que mede o tempo médio que um sistema 
 
 Cybenetics - selo de aprovação mais rigoroso
 
+Cooler box(que vem junto com o processador) não é recomendável, preferível comprar separado
+
+Cooler que tem tubos são os melhores
+
 ### Elétrica Básica
 
 <img width="1422" height="698" alt="image" src="https://github.com/user-attachments/assets/601a28b7-3a6d-4f9d-b04b-5445f01f6539" />
