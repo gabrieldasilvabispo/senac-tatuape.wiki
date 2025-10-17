@@ -26,7 +26,7 @@ HK - Alta performance + overclock
 
 U - Para notebooks finos, boa duração de bateria 
 
-G - Com gráficos integrados 
+Todos os processadores intel possuem vídeo integrado, menos os que tem a letra 'F' no final
 
 AMD
 
