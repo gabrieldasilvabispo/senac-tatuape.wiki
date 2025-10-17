@@ -8,6 +8,39 @@ Cache L3 - Normalmente é compartilhado entre todos os núcleos do processador. 
 
 GHz - Os GHz (gigaherzes) nas especificações de um processador indicam a frequência de clock, ou seja, a quantidade de ciclos que o processador pode realizar por segundo. Um gigahertz (1 GHz) equivale a 1 bilhão de ciclos por segundo, Quanto maior a frequência de clock, teoricamente, mais rápido o processador pode realizar tarefas, já que ele pode executar mais instruções por segundo
 
+Significado das letras no final dos processadores:
+
+INTEL 
+
+K - Desbloqueado para overclock 
+
+KF - Desbloqueado para overclock, e sem GPU integrada
+
+F - Sem GPU integrada 
+
+T - Baixo consumo, focado em eficiência energética, geralmente  com menor desempunho 
+
+H - Usados em notenooks
+
+HK - Alta performance + overclock  
+
+U - Para notebooks finos, boa duração de bateria 
+
+G - Com gráficos integrados 
+
+AMD
+
+X - Modelos com clocks mais altos e melhor performance
+
+G - Com gráficos integrados  
+
+X3D - Cache extra
+
+
+
+
+
+
 PWM - alimentar fans (ventoinhas)
 
 DEBUG LED - sinalizar os erros
