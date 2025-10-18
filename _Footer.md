@@ -122,6 +122,40 @@ delay - esperar 1000(1 segundo)
 
 ### Cabeamento de Rede
 
+LAN: A palavra "LAN" é uma sigla que significa "Local Area Network", ou em português, Rede de Área Local
+
+Uma LAN é um tipo de rede de computadores que conecta dispositivos em uma área geográfica limitada, como:
+
+Uma casa
+
+Um escritório
+
+Uma escola
+
+Um laboratório
+
+Características principais:
+
+Curta distância (geralmente dentro de um mesmo prédio)
+
+Alta velocidade de conexão
+
+Geralmente controlada por uma única organização ou pessoa
+
+Usa cabos Ethernet ou conexões sem fio (Wi-Fi)
+
+MAN (Metropolitan Area Network) – Rede metropolitana
+
+Onde? Em uma cidade ou bairro.
+
+Exemplo: Uma empresa com vários prédios em uma cidade, todos conectados entre si.
+
+WAN (Wide Area Network) – Rede de longa distância
+
+Onde? Em lugares MUITO distantes (cidades, países, até o mundo todo).
+
+Exemplo: A internet é uma WAN — ela conecta computadores do mundo inteiro.
+
 Cabos de Rede (CAT)
 
 “CAT” significa *Categoria*. Cada tipo define velocidade máxima e qualidade de transmissão
