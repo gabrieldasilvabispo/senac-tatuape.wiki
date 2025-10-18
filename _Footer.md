@@ -122,3 +122,63 @@ delay - esperar 1000(1 segundo)
 
 ### Cabeamento de Rede
 
+Cabos de Rede (CAT)
+
+“CAT” significa *Categoria*. Cada tipo define velocidade máxima e qualidade de transmissão
+
+CAT5e
+- Tipo: cabo mais antigo, porém eficiente.  
+- Significado de “e” : versão aprimorada do CAT5.  
+- Distância máxima: 100 metros.  
+- Velocidade máxima: 1000 Mb/s (1 Gb/s).  
+- Preço médio: R$ 1,00 por metro.  
+- Características:
+  - Fino e maleável.  
+  - 4 pares de fios (8 fios no total).  
+  - Fácil de passar em conduítes.
+
+CAT6
+- Tipo: mais moderno e rápido.  
+- *Distância máxima: 100 metros.  
+- *Velocidade máxima: até 10.000 Mb/s (10 Gb/s).  
+- *Preço médio: R$ 3,00 por metro.  
+- *Características:
+  - Cabo mais grosso, com separador plástico interno.  
+  - Mais difícil de passar em tubulação.
+
+- Para cabos acima de 100 metros, é necessário usar um repetidor de sinal
+
+Conectores RJ45
+
+Use o conector compatível com o tipo de cabo:
+- CAT5e → RJ45 CAT5e  
+- CAT6 → RJ45 CAT6
+
+Pinos e Funções (da esquerda para a direita)
+| Pino | Função | Descrição |
+|------|---------|-----------|
+
+| 1 e 2 | TX | Transmissor |
+
+| 3 e 6 | RX | Receptor |
+
+| 4 e 5 | Fone / GND | Telefonia ou aterramento |
+
+| 7 e 8 | GND | Aterramento |
+
+Resumo
+- 1 MB/s = 8 Mb/s  
+- Upload alto é essencial para jogos e lives.  
+- Fibra óptica é a melhor opção de conexão.  
+- Cabos CAT5e e CAT6 têm funções parecidas, mas o CAT6 é mais rápido e resistente.  
+- Use conectores RJ45 corretos para evitar perda de sinal.
+
+Norma 568a - Definição internacional para cores e pinagem dos cabos de rede.
+
+
+<img width="1163" height="642" alt="image" src="https://github.com/user-attachments/assets/16bed64b-e09b-4abe-a98d-ec6c78be5e25" />
+
+
+
+
+
