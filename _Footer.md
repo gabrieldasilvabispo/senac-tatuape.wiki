@@ -299,7 +299,7 @@ No *cabo crossover, os fios de **TX e RX* são invertidos entre as pontas, possi
 
 
 
-<img width="1163" height="642" alt="image" src="https://github.com/user-attachments/assets/16bed64b-e09b-4abe-a98d-ec6c78be5e25" />
+![padrões](https://github.com/user-attachments/assets/a8c4967a-0a2c-4edd-a08b-0937ffae3e1d)
 
 
 
