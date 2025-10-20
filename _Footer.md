@@ -177,19 +177,23 @@ Geralmente controlada por uma única organização ou pessoa
 
 Usa cabos Ethernet ou conexões sem fio (Wi-Fi)
 
-MAN (Metropolitan Area Network) – Rede metropolitana
+### MAN: 
+
+(Metropolitan Area Network) – Rede metropolitana
 
 Onde? Em uma cidade ou bairro.
 
 Exemplo: Uma empresa com vários prédios em uma cidade, todos conectados entre si.
 
-WAN (Wide Area Network) – Rede de longa distância
+### WAN: 
+
+(Wide Area Network) – Rede de longa distância
 
 Onde? Em lugares MUITO distantes (cidades, países, até o mundo todo).
 
 Exemplo: A internet é uma WAN — ela conecta computadores do mundo inteiro.
 
-Cabos de Rede (CAT)
+### Cabos de Rede (CAT)
 
 “CAT” significa *Categoria*. Cada tipo define velocidade máxima e qualidade de transmissão
 
@@ -215,7 +219,7 @@ CAT6
 
 - Para cabos acima de 100 metros, é necessário usar um repetidor de sinal
 
-Conectores RJ45
+### Conectores RJ45
 
 Use o conector compatível com o tipo de cabo:
 - CAT5e → RJ45 CAT5e  
