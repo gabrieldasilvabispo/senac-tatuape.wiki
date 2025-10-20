@@ -36,8 +36,26 @@ G - Com gráficos integrados
 
 X3D - Cache extra
 
+Placa mãe:
 
+Intel 
 
+H - básico 
+
+B - intermediário
+
+Z - entusiasta, suporte a overclock 
+
+Q - corporativo 
+
+AMD 
+
+A - básico
+
+B - intermediário, suporte a overclock
+
+X - top de linha, mais recursos, overclock  
+  
 
 
 
