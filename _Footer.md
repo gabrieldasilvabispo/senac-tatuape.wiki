@@ -238,7 +238,59 @@ Resumo
 - Cabos CAT5e e CAT6 têm funções parecidas, mas o CAT6 é mais rápido e resistente.  
 - Use conectores RJ45 corretos para evitar perda de sinal.
 
-Norma 568a - Definição internacional para cores e pinagem dos cabos de rede.
+## Normas de Cabeamento de Rede – T568A, T568B e Crossover
+
+As normas *T568A* e *T568B* definem a *ordem dos fios* dentro de um conector *RJ45, garantindo **padrão e compatibilidade* na montagem de cabos de rede Ethernet.
+
+## O que são as normas T568A e T568B?
+
+Essas normas padronizam a *disposição dos pares de fios* (de cores diferentes) em cabos de rede *CAT5e, **CAT6* e superiores.
+
+## Norma T568A
+- É a mais comum em *instalações residenciais*.
+- Utilizada por padrão em *cabos CAT5e*.
+
+## Norma T568B
+- É a mais usada em *instalações comerciais e profissionais*.
+- É *obrigatória* para cabos *CAT6* e superiores.
+
+## Importante
+
+- *Mantenha o mesmo padrão em todo o projeto.*  
+  Se o projeto começou com a *norma T568A, continue **tudo em T568A*.  
+  Se começou com *T568B, mantenha **tudo em T568B*.  
+- *Nunca misture as duas normas* no mesmo sistema, pois isso pode causar falhas na comunicação de rede.
+
+# Norma Crossover
+
+A *Norma Crossover* é usada para *conectar dois dispositivos do mesmo tipo diretamente*, sem a necessidade de um switch ou roteador (por exemplo, PC ↔ PC ou switch ↔ switch).
+
+Ela serve como *ferramenta de teste ou ligação direta* entre equipamentos.
+
+## Configuração do Cabo Crossover
+
+- *Em uma ponta:* Norma *T568A*  
+- *Na outra ponta:* Norma *T568B*
+
+Isso faz com que os pares de *transmissão (TX)* e *recepção (RX)* se cruzem, permitindo a comunicação direta.
+
+## Pinagem
+
+| Função | Pinos | Norma 568A | Norma 568B |
+|:--------|:------|:------------|:------------|
+| *Transmissão (TX)* | 1, 2 | Branco/Verde – Verde | Branco/Laranja – Laranja |
+| *Recepção (RX)* | 3, 6 | Branco/Laranja – Laranja | Branco/Verde – Verde |
+
+No *cabo crossover, os fios de **TX e RX* são invertidos entre as pontas, possibilitando a troca direta de dados entre dois dispositivos sem intermediários.
+
+## Dica Final
+
+- Use *T568B* em cabos *CAT6* e projetos novos.  
+- Mantenha *um único padrão* em todo o cabeamento.  
+- Utilize o *crossover* apenas para *testes ou conexões diretas* entre equipamentos.
+
+
+
 
 
 <img width="1163" height="642" alt="image" src="https://github.com/user-attachments/assets/16bed64b-e09b-4abe-a98d-ec6c78be5e25" />
