@@ -1,6 +1,9 @@
 # UC1
 
-### Teoria de hardware
+## Teoria de hardware
+
+
+### CPU 
 
 Cache L2 - Fica entre o núcleo do processador (CPU) e a memória L3 (se houver). Cada núcleo de um processador pode ter seu próprio cache L2 dedicado. Em alguns processadores, o cache L2 pode ser compartilhado entre múltiplos núcleos, mas é mais comum que seja dedicado a um único núcleo
 
@@ -36,7 +39,7 @@ G - Com gráficos integrados
 
 X3D - Cache extra
 
-Placa mãe:
+### Placa mãe:
 
 Intel 
 
@@ -54,16 +57,16 @@ A - básico
 
 B - intermediário, suporte a overclock
 
-X - top de linha, mais recursos, overclock  
-  
-
-
+X - top de linha, mais recursos, overclock   
 
 PWM - alimentar fans (ventoinhas)
 
 DEBUG LED - sinalizar os erros
 
 VRM - para filtrar energia
+
+
+### Monitor
 
 RGB 12V 4 pinos
 
@@ -79,6 +82,9 @@ OLED - top de linha usado para movimento
 
 Resolução - quantidade de pixels
 
+
+### Placa de Vídeo
+ 
 Gargalo - quando algo esta limitando o desempenho
 
 Ray Trancing - traçado de raios( luz, sombras)
@@ -87,20 +93,27 @@ DLSS - processa em uma resolução mais baixa, e mostra em uma resolução mais 
 
 Frame Generation - cria frames com Ia
 
+### Armazenamento 
+
 TBW - vida útil do armazenamento
 
 MTBF - é uma métrica de confiabilidade que mede o tempo médio que um sistema ou equipamento reparável opera antes de apresentar uma falha
 
+
+### Fonte
+
 80 Plus - selo de aprovação mais básico
 
 Cybenetics - selo de aprovação mais rigoroso
+
+### Cooler 
 
 Cooler box(que vem junto com o processador) não é recomendável, preferível comprar separado
 
 Cooler que tem tubos são os melhores
 
 
-### Elétrica Básica
+## Elétrica Básica
 
 <img width="1422" height="698" alt="image" src="https://github.com/user-attachments/assets/601a28b7-3a6d-4f9d-b04b-5445f01f6539" />
 
@@ -116,7 +129,7 @@ negativo é sempre em baixo
 
 https://www.tinkercad.com/things/lH7OSV6fnbL-terrific-robo-gogo
 
-### Eletrônica Básica Arduino
+## Eletrônica Básica Arduino
 
 GND - Negativo
 
@@ -138,7 +151,7 @@ HIGH - liga
 
 delay - esperar 1000(1 segundo)
 
-### Cabeamento de Rede
+## Cabeamento de Rede
 
 LAN: A palavra "LAN" é uma sigla que significa "Local Area Network", ou em português, Rede de Área Local
 
