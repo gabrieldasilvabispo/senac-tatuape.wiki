@@ -153,7 +153,9 @@ delay - esperar 1000(1 segundo)
 
 ## Cabeamento de Rede
 
-LAN: A palavra "LAN" é uma sigla que significa "Local Area Network", ou em português, Rede de Área Local
+### LAN: 
+
+A palavra "LAN" é uma sigla que significa "Local Area Network", ou em português, Rede de Área Local
 
 Uma LAN é um tipo de rede de computadores que conecta dispositivos em uma área geográfica limitada, como:
 
