@@ -303,5 +303,45 @@ No *cabo crossover, os fios de **TX e RX* são invertidos entre as pontas, possi
 
 
 
+# Cabo Rollover (Console)
 
+O *cabo Rollover* é um tipo especial de cabo de rede usado, principalmente, para *conexões de console* em roteadores, switches e outros equipamentos de rede.  
+Ele é diferente do cabo padrão, pois suas conexões são *invertidas (em espelho)*.
 
+---
+
+## Estrutura do Cabo
+
+- *Norma:* Utiliza a *mesma norma 568B* em ambos os lados.  
+- *Diferença:* Em um dos conectores, os fios seguem a *ordem espelhada* da norma 568B.
+
+Ou seja, os pinos são invertidos de ponta a ponta — o *pino 1* de um lado se conecta ao *pino 8* do outro, e assim por diante.
+
+---
+
+## Conectores
+
+O cabo pode utilizar:
+
+- *RJ45 Passante:*  
+  Facilita a montagem do conector, permitindo verificar a posição dos fios antes de crimpá-los.
+
+- *M8V, Jack ou Keystone:*  
+  Usados em painéis de rede ou tomadas modulares, garantindo melhor acabamento e organização.
+
+---
+
+## Dica Técnica
+
+- O *Rollover* é *diferente do Crossover*:  
+  - Rollover → fios completamente invertidos (espelhados).  
+  - Crossover → apenas alguns fios trocam de posição (1↔3 e 2↔6).  
+- É muito utilizado para *configurações diretas* de equipamentos de rede via *porta console*.
+
+# Resumo
+
+| Tipo de Cabo | Norma | Conexão | Uso Comum |
+|:--------------|:--------|:------------|:-------------|
+| Rollover | 568B (espelhado) | Invertido (1↔8, 2↔7...) | Console de switches e roteadores |
+| Crossover | 568A ↔ 568B | Parcialmente cruzado | Conexão direta entre PCs ou roteadores |
+| Direto (Padrão) | 568B ↔ 568B | Igual nas duas pontas | Conexão PC → Switch/Router |
