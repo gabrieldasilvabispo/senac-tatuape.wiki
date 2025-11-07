@@ -1,1 +1,1 @@
-Welcome to the senac-tatuape wiki!
+ANOTOÇÕES FEITAS DURANTE AS AULAS NO CURSO TÉCNICO DE INFORMÁTICA
