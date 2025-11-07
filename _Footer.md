@@ -356,10 +356,10 @@ O cabo pode utilizar:
 
 ### Comandos 
 
-sudo - 
+sudo - usado para executar comandos com privilégios de administrador (root).
 
-apt - aplcativo
+apt - é o que o Linux usa para baixar e instalar programas de forma segura, diretamente dos repositórios oficiais.
 
-install - comando para instalar 
+install - diz ao apt para instalar algo.
 
 
