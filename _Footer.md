@@ -352,6 +352,14 @@ O cabo pode utilizar:
 | Direto (Padrão) | 568B ↔ 568B | Igual nas duas pontas | Conexão PC → Switch/Router |
 
 
-### Linux
+## Linux 
+
+### Comandos 
+
+sudo - 
+
+apt - aplcativo
+
+install - comando para instalar 
 
 
