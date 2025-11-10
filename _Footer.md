@@ -432,6 +432,5 @@ Ctrl + Alt + Backspace - finalizar ambiente grafico
 
 Ctrl + L: clear
 
-
 Ctrl + Alt + L: Bloquear a Tela
 
