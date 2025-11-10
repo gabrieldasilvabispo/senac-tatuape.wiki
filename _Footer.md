@@ -384,7 +384,7 @@ Amazon (AWS) roda principalmente em Linux.
 
 Meta e Microsoft também utilizam Linux em seus datacenters e serviços em nuvem.
 
-
+Case Sensitive - o sistema diferencia letras maiúsculas e minúsculas.
 
 
 
