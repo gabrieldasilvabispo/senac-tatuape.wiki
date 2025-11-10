@@ -389,10 +389,11 @@ Meta e Microsoft também utilizam Linux em seus datacenters e serviços em nuvem
 
 
 
+### Comandos(terminal)
 
+sites:https://guiafoca.org/guiaonline/inicianteintermediario/
+      https://ss64.com/bash/
 
-
-### Comandos 
 
 sudo - usado para executar comandos com privilégios de administrador (root).
 
@@ -400,4 +401,39 @@ apt - é o que o Linux usa para baixar e instalar programas de forma segura, dir
 
 install - diz ao apt para instalar algo.
 
+reboot - reiniciar sistema 
+
+poweroff - desliga sistema
+
+sudo apt update - Atualizar as listas do Sources.list
+
+sudo apt upgrade - Atualizar todos os softwares
+
+sudo apt full-upgrade - Atualizar todos os softwares Forçado
+
+sudo apt dist-upgrade - Atualizar todo o Sistema Operacional (Kernel - Núcleo)
+
+sudo apt autoremove - Limpar aplicativos desnecessários
+
+sudo apt autoclean - Limpar o sistema operacional
+
+
+
+### Atalhos
+
+Ctrl + Alt + t - terminal
+
+Ctrl + D - comando exit
+
+Ctrl + Alt + Backspace - finalizar ambiente grafico 
+
+Ctrl + L: clear
+
+Ctrl + Alt + F? (F1 até F7): Bash/Shell (puro)
+F1 até F6: Terminal
+F7: Ambiente Gráfico 
+
+TAB (tabulador): Auto-Complemento
+
+Ctrl + Alt + L: Bloquear a Tela
 
