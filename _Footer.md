@@ -443,18 +443,39 @@ Ctrl + Alt + L: Bloquear a Tela
 
 ### Configuração do Git Local(no terminal)
 
-git clone - clonar o repositório
+git clone - clonar um repositório 
 
-git pull - atualizar repositório
+git pull - O comando git pull serve para atualizar o seu repositório local com as alterações mais recentes do repositório remoto(por exemplo, do github)
 
 git add . - atualizar tudo
 
-git commit -m - "Atualizacao", da commit
+git commit -m - O comando git commit -m é usado para salvar suas alterações no repositório local, criando um novo ponto na linha do tempo do projeto (um commit).
 
-git push - enviar arquivos para Github
+A opção -m serve para adicionar uma mensagem ao commit — uma descrição curta e clara do que foi alterado.
 
-git config --global user.name - configurar nome
+git push - enviar suas alterações locais para o repositório remoto(por exemplo, github)
 
-git config --global user.email - configurar email
+Os comandos git config --global user.name e git config --global user.email servem para configurar sua identidade no Git, ou seja, quem é o autor dos commits que você faz:
 
-git --list 
+git config --global user.name - define o nome do autor dos commits
+
+git config --global user.email - define o e-mail que aparecerá junto do nome no histórico de commits
+
+git --list - O comando git config --list (note que o correto é com config) é usado para mostrar todas as configurações atuais do Git no seu ambiente
+
+O -- (dois hifens) no Git (e em muitos outros comandos de terminal) serve para indicar o início de uma opção ou parâmetro nomeado.
+
+Em resumo:
+
+Tudo que vem depois de -- é uma opção do comando, e não um argumento comum.
+
+Em alguns comandos, -- sozinho (sem nada depois) tem outro papel: ele separa opções de nomes de arquivos.
+
+-- → marca o início de uma opção longa (ex: --global, --list).
+
+- → marca uma opção curta (ex: -m).
+
+-- (sozinho) → separa opções de nomes de arquivos ou branches.
+
+
+
