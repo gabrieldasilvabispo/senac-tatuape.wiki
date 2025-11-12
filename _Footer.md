@@ -471,11 +471,11 @@ Tudo que vem depois de -- é uma opção do comando, e não um argumento comum.
 
 Em alguns comandos, -- sozinho (sem nada depois) tem outro papel: ele separa opções de nomes de arquivos.
 
--- → marca o início de uma opção longa (ex: --global, --list).
+-- → marca o início de uma opção longa (ex: --global, --list)
 
-- → marca uma opção curta (ex: -m).
+- → marca uma opção curta (ex: -m)
 
--- (sozinho) → separa opções de nomes de arquivos ou branches.
+-- (sozinho) → separa opções de nomes de arquivos ou branches
 
 
 
