@@ -449,7 +449,7 @@ git pull - atualizar repositório
 
 git add . - atualizar tudo
 
-git commit -m - "Atualizacao"
+git commit -m - "Atualizacao", da commit
 
 git push - enviar arquivos para Github
 
