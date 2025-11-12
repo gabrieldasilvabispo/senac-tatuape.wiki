@@ -453,3 +453,8 @@ git commit -m - "Atualizacao", da commit
 
 git push - enviar arquivos para Github
 
+git config --global user.name - configurar nome
+
+git config --global user.email - configurar email
+
+git --list 
