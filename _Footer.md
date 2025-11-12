@@ -427,6 +427,8 @@ Ctrl + Alt + F? (F1 até F7): Bash/Shell (puro)
 F1 até F6: Terminal
 F7: Ambiente Gráfico 
 
+history - mostrar historico
+
 ### Atalhos(Linux)
 
 Ctrl + Alt + t - terminal
@@ -439,7 +441,7 @@ Ctrl + L: clear
 
 Ctrl + Alt + L: Bloquear a Tela
 
-### Configuração do Git Local
+### Configuração do Git Local(no terminal)
 
 git clone - clonar o repositório
 
