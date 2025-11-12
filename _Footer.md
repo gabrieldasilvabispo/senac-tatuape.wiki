@@ -427,7 +427,7 @@ Ctrl + Alt + F? (F1 até F7): Bash/Shell (puro)
 F1 até F6: Terminal
 F7: Ambiente Gráfico 
 
-### Atalhos
+### Atalhos(Linux)
 
 Ctrl + Alt + t - terminal
 
@@ -438,4 +438,16 @@ Ctrl + Alt + Backspace - finalizar ambiente grafico
 Ctrl + L: clear
 
 Ctrl + Alt + L: Bloquear a Tela
+
+### Configuração do Git Local
+
+git clone - clonar o repositório
+
+git pull - atualizar repositório
+
+git add . - atualizar tudo
+
+git commit -m - "Atualizacao"
+
+git push - enviar arquivos para Github
 
