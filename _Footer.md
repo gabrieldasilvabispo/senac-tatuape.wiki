@@ -461,7 +461,7 @@ git config --global user.name - define o nome do autor dos commits
 
 git config --global user.email - define o e-mail que aparecerá junto do nome no histórico de commits
 
-git --list - O comando git config --list (note que o correto é com config) é usado para mostrar todas as configurações atuais do Git no seu ambiente
+git --list - O comando git config --list - é usado para mostrar todas as configurações atuais do Git no seu ambiente
 
 O -- (dois hifens) no Git (e em muitos outros comandos de terminal) serve para indicar o início de uma opção ou parâmetro nomeado.
 
