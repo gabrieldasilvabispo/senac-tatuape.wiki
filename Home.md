@@ -1,1 +1,1 @@
-Welcome to the senac-tatuape wiki!
+anotações feitas durante o curso técnico de informática no Senac Tatuapé 
