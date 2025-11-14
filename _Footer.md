@@ -478,4 +478,4 @@ Em alguns comandos, -- sozinho (sem nada depois) tem outro papel: ele separa op�
 -- (sozinho) → separa opções de nomes de arquivos ou branches
 
 
-
+[Projeto Distrosea.com ](https://distrosea.com/pt/)- site para testa distribuições linux
