@@ -449,7 +449,7 @@ git pull - O comando git pull serve para atualizar o seu repositório local com 
 
 git add . - atualizar tudo
 
-git commit -m - O comando git commit -m é usado para salvar suas alterações no repositório local, criando um novo ponto na linha do tempo do projeto (um commit).
+git commit -m "atualização" - O comando git commit -m é usado para salvar suas alterações no repositório local, criando um novo ponto na linha do tempo do projeto (um commit).
 
 A opção -m serve para adicionar uma mensagem ao commit — uma descrição curta e clara do que foi alterado.
 
