@@ -1,1 +1,0 @@
-anotações feitas durante o curso técnico de informática no Senac Tatuapé 
