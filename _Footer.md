@@ -140,6 +140,10 @@ Aida64 - para ter uma visão geral do pc
 
 Cpubenchmark - teste de desempenho
 
+### Sites úteis:
+
+https://pc-builds.com/ - teste de fonte,compatibilidade,etc
+
 
 
 ## Elétrica Básica
