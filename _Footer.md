@@ -112,7 +112,7 @@ Cooler box(que vem junto com o processador) não é recomendável, preferível c
 
 Cooler que tem tubos são os melhores
 
-### Ferramentas de testes:
+### Ferramentas de testes pc :
 
 Tm5 - testa para ver se não tem erro nas memória
 
@@ -143,6 +143,10 @@ Cpubenchmark - teste de desempenho
 ### Sites úteis:
 
 https://pc-builds.com/ - teste de fonte,compatibilidade,etc
+
+https://www.buildcores.com/ - montagem de pc 3D
+
+
 
 
 
