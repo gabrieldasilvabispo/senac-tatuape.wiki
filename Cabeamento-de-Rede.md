@@ -197,37 +197,3 @@ O cabo pode utilizar:
 | Crossover | 568A ↔ 568B | Parcialmente cruzado | Conexão direta entre PCs ou roteadores |
 | Direto (Padrão) | 568B ↔ 568B | Igual nas duas pontas | Conexão PC → Switch/Router |
 
-
-## Linux 
-
-Sim, as principais big techs (como Google, Amazon, Meta, Microsoft e Apple) utilizam sistemas operacionais open source, principalmente baseados em Linux.
- Motivos principais:
-
-
-- Estabilidade e desempenho — o Linux é rápido, confiável e suporta grandes servidores e datacenters.
-
-
-- Segurança — o código aberto permite que especialistas do mundo todo encontrem e corrijam falhas rapidamente.
-
-
-- Custo — por ser gratuito e livre de licenças caras.
-
-
-- Personalização — cada empresa pode adaptar o sistema conforme suas necessidades (como o Android, baseado em Linux).
-
-
-- Comunidade e inovação — o software livre evolui rápido graças à colaboração global.
-
-
-### Exemplo:
-
-
-Google usa Linux em seus servidores e o Android é baseado nele.
-
-
-Amazon (AWS) roda principalmente em Linux.
-
-
-Meta e Microsoft também utilizam Linux em seus datacenters e serviços em nuvem.
-
-Case Sensitive - o sistema diferencia letras maiúsculas e minúsculas.
