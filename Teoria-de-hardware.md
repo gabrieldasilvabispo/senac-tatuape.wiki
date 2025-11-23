@@ -1,5 +1,3 @@
-## Teoria de hardware
-
 
 ### CPU 
 
