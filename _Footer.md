@@ -112,6 +112,35 @@ Cooler box(que vem junto com o processador) não é recomendável, preferível c
 
 Cooler que tem tubos são os melhores
 
+### Ferramentas de testes:
+
+Tm5 - testa para ver se não tem erro nas memória
+
+Crystaldiskinfo - armazenamento
+
+Crystaldiskmark - testa se as memória estão com a frequência certa
+
+Hwmonitor - verificar a temperatura do hardware
+
+Cpu-z
+
+CinebenchR23 - testa a cpu
+
+Unigineheaven - teste de gpu
+
+Uniginesuperposition - teste gpu
+
+Uniginevalley - teste gpu
+
+Funmark - teste mais rigoroso da gpu
+
+DriverBooster - baixar drivers
+
+Aida64 - para ter uma visão geral do pc
+
+Cpubenchmark - teste de desempenho
+
+
 
 ## Elétrica Básica
 
