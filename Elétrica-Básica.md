@@ -1,0 +1,37 @@
+## Elétrica Básica
+
+<img width="1422" height="698" alt="image" src="https://github.com/user-attachments/assets/601a28b7-3a6d-4f9d-b04b-5445f01f6539" />
+
+<img width="858" height="524" alt="image" src="https://github.com/user-attachments/assets/2f6beece-add8-47b5-a3ef-e51119082367" />
+
+tensão continua é a que tem lado positivo e negativo
+
+negativo é sempre em baixo
+
+
+<img width="849" height="599" alt="493565273-6ebaaaf4-2fcb-467a-afca-9fdf569105e6" src="https://github.com/user-attachments/assets/9fafc8a7-a01c-4151-b89c-e6bd1e8fb682" />
+
+
+https://www.tinkercad.com/things/lH7OSV6fnbL-terrific-robo-gogo
+
+## Eletrônica Básica Arduino
+
+GND - Negativo
+
+Arduino é linguagem C
+
+começa com /** e fecha com */ - documentação de cabeçalho
+
+// comentário em linha
+
+linguagem C termina a linha sempre com ;
+
+pinMode - configurar o pino como saida
+
+digitalWrite - acender o LED(HIGH= SV ou 1 binário )
+
+LOW - desliga
+
+HIGH - liga
+
+delay - esperar 1000(1 segundo)
