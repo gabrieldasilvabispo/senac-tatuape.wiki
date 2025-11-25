@@ -1,4 +1,11 @@
 ### instalação do Windows 11 em pcs não compatíveis 
+Pré-requisitos:
+- 8Gb RAM
+- CPU com 4 núcleos
+- (Se possível HD SSD)
+
+Baixar o criador de mídia de instalação do Windows 11
+https://www.microsoft.com/pt-br/software-download/windows11
 
 Instalação personalizado do Windows 11 para PCs que não tem os recursos obrigatórios:
 Após a escolha da versão do Windows, se aparecer a mensagem que não é possível instalar, voltar para a tela de escolha da versão e pressionar <shift> <F10> para abrir o prompt de comando.
@@ -28,7 +35,6 @@ Instalação do Windows sem internet
 
 <shift><F10>
 digitar: oobe\bypassnro
-
 
 
 
