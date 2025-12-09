@@ -38,8 +38,10 @@ Case Sensitive - o sistema diferencia letras maiúsculas e minúsculas.
 
 ### Comandos(terminal)
 
-sites:https://guiafoca.org/guiaonline/inicianteintermediario/
-      https://ss64.com/bash/
+sites:
+- https://guiafoca.org/guiaonline/inicianteintermediario/
+- https://ss64.com/bash/
+- https://distrosea.com/pt/
 
 
 sudo - usado para executar comandos com privilégios de administrador (root).
