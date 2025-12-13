@@ -19,6 +19,35 @@ As principais big techs (como Google, Amazon, Meta, Microsoft e Apple) utilizam 
 - Comunidade e inovação — o software livre evolui rápido graças à colaboração global.
 
 
+
+
+## Estabilidade
+
+O Linux pode ficar anos ligado sem travar ou precisar reiniciar.
+
+Isso é essencial para bancos, governos, servidores e sistemas críticos, onde parar não é opção.
+
+Atualizações podem ser feitas sem derrubar todo o sistema.
+
+### Arquitetura do kernel
+
+Linux: kernel mais modular e robusto. Drivers podem ser carregados/atualizados sem reiniciar.
+
+### Atualizações
+
+Linux: a maioria das atualizações não exige reboot (só em casos raros, como troca do kernel).
+
+
+### Gerenciamento de memória
+
+Linux: libera memória de forma mais eficiente, evitando vazamentos a longo prazo.
+
+Menos software “acoplado”
+
+Linux instala apenas o necessário.
+
+
+
 ### Exemplo:
 
 
