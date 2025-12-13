@@ -1,6 +1,6 @@
 ## Linux 
 
-Sim, as principais big techs (como Google, Amazon, Meta, Microsoft e Apple) utilizam sistemas operacionais open source, principalmente baseados em Linux.
+As principais big techs (como Google, Amazon, Meta, Microsoft e Apple) utilizam sistemas operacionais open source, principalmente baseados em Linux.
  Motivos principais:
 
 
