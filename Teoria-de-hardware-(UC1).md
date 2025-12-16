@@ -136,7 +136,7 @@ DriverBooster - baixar drivers
 
 Aida64 - para ter uma visão geral do pc
 
-Cpubenchmark - teste de desempenho
+Cpubenchmark - é um programa de benchmark geral do computador.
 
 ### Sites úteis:
 
