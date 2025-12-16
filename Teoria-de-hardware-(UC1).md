@@ -122,7 +122,7 @@ Hwmonitor - verificar a temperatura do hardware
 
 Cpu-z
 
-CinebenchR23 - testa a cpu
+CinebenchR23 - teste de desempenho da cpu
 
 Unigineheaven - teste de gpu
 
