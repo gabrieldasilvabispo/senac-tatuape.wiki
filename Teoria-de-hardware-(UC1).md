@@ -114,9 +114,9 @@ Cooler que tem tubos são os melhores
 
 Tm5 - testa para ver se não tem erro nas memória
 
-Crystaldiskinfo - armazenamento
+Crystaldiskinfo - ver a saúde e se tem erros no armazenamento
 
-Crystaldiskmark - testa se as memória estão com a frequência certa
+Crystaldiskmark - testa se o armazenamento estão com leitura/gravação certas 
 
 Hwmonitor - verificar a temperatura do hardware
 
