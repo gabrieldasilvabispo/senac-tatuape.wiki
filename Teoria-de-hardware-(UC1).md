@@ -1,6 +1,8 @@
 ## Teoria de hardware
 
 
+
+
 ### CPU 
 
 Cache L2 - Fica entre o núcleo do processador (CPU) e a memória L3 (se houver). Cada núcleo de um processador pode ter seu próprio cache L2 dedicado. Em alguns processadores, o cache L2 pode ser compartilhado entre múltiplos núcleos, mas é mais comum que seja dedicado a um único núcleo
@@ -143,5 +145,12 @@ Cpubenchmark - é um programa de benchmark geral do computador.
 https://pc-builds.com/ - teste de fonte,compatibilidade,etc
 
 https://www.buildcores.com/ - montagem de pc 3D
+
+
+
+
+
+<img width="1536" height="1024" alt="placa mãe" src="https://github.com/user-attachments/assets/43fa4bf7-0e52-4f14-8cfb-b39c16a008c6" />
+
 
 
