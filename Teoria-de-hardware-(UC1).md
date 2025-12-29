@@ -1,9 +1,9 @@
-## Teoria de hardware
+# Teoria de hardware
 
 
 
 
-### CPU 
+## CPU 
 
 Cache L2 - Fica entre o núcleo do processador (CPU) e a memória L3 (se houver). Cada núcleo de um processador pode ter seu próprio cache L2 dedicado. Em alguns processadores, o cache L2 pode ser compartilhado entre múltiplos núcleos, mas é mais comum que seja dedicado a um único núcleo
 
@@ -66,7 +66,7 @@ DEBUG LED - sinalizar os erros
 VRM - para filtrar energia
 
 
-### Monitor
+## Monitor
 
 RGB 12V 4 pinos
 
@@ -83,7 +83,7 @@ OLED - top de linha usado para movimento
 Resolução - quantidade de pixels
 
 
-### Placa de Vídeo
+## Placa de Vídeo
  
 Gargalo - quando algo esta limitando o desempenho
 
@@ -93,12 +93,73 @@ DLSS - processa em uma resolução mais baixa, e mostra em uma resolução mais 
 
 Frame Generation - cria frames com Ia
 
-### Armazenamento 
+## Armazenamento 
 
 TBW - vida útil do armazenamento
 
 MTBF - é uma métrica de confiabilidade que mede o tempo médio que um sistema ou equipamento reparável opera antes de apresentar uma falha
 
+### HDs:
+
+WD Blue — Uso geral
+
+Indicação: PCs domésticos e notebooks
+
+Perfil: equilíbrio entre desempenho, consumo e preço
+
+Uso típico: Windows, Linux, programas e arquivos pessoais
+
+“HD padrão” para a maioria das pessoas
+
+
+WD Black — Alto desempenho
+
+Indicação: usuários exigentes, gamers, edição de vídeo
+
+Perfil: mais rápido, maior cache, mais caro
+
+Uso típico: jogos pesados, softwares profissionais
+
+foco em performance
+
+WD Red — NAS / servidores
+
+Indicação: servidores domésticos e NAS
+
+Perfil: funciona 24/7, tolerante a vibração
+
+Uso típico: armazenamento em rede
+
+feito para ligado o tempo todo
+
+WD Purple — CFTV / vigilância
+
+Indicação: câmeras de segurança
+
+Perfil: gravação contínua de vídeo
+
+Uso típico: DVR / NVR
+
+otimizado para gravação constante
+
+WD Gold — Corporativo / Data center
+
+Indicação: empresas e servidores críticos
+
+Perfil: máxima durabilidade e confiabilidade
+
+Uso típico: data centers
+
+caro, robusto, profissional
+
+
+Outras marcas (Seagate, Toshiba, etc.)
+
+Seagate BarraCuda: uso geral (equivale ao WD Blue)
+
+Seagate IronWolf: NAS (equivale ao WD Red)
+
+Seagate SkyHawk: vigilância (equivale ao WD Purple)
 
 ### Fonte
 
