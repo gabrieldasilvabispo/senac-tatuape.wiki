@@ -99,7 +99,7 @@ TBW - vida útil do armazenamento
 
 MTBF - é uma métrica de confiabilidade que mede o tempo médio que um sistema ou equipamento reparável opera antes de apresentar uma falha
 
-### HDs:
+HDs:
 
 WD Blue — Uso geral
 
@@ -161,19 +161,19 @@ Seagate IronWolf: NAS (equivale ao WD Red)
 
 Seagate SkyHawk: vigilância (equivale ao WD Purple)
 
-### Fonte
+## Fonte
 
 80 Plus - selo de aprovação mais básico
 
 Cybenetics - selo de aprovação mais rigoroso
 
-### Cooler 
+## Cooler 
 
 Cooler box(que vem junto com o processador) não é recomendável, preferível comprar separado
 
 Cooler que tem tubos são os melhores
 
-### Ferramentas de testes pc :
+## Ferramentas de testes pc :
 
 Tm5 - testa para ver se não tem erro nas memória
 
@@ -201,7 +201,7 @@ Aida64 - para ter uma visão geral do pc
 
 Cpubenchmark - é um programa de benchmark geral do computador.
 
-### Sites úteis:
+## Sites úteis:
 
 https://pc-builds.com/ - teste de fonte,compatibilidade,etc
 
