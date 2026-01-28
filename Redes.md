@@ -22,6 +22,21 @@ TFT ---> protocolo de transferência de arquivo
 
 NTP ---> sincroniza horário das maquinas (computador)
 
+MAC ---> guia até o destino 
+
+
+## PORTAS
+
+HTTP/HTTPS --- porta 80 TCP 
+
+SMTP/IMAP/POP3 ---143- TCP
+
+TFP 69 TCP 
+
+DNS 53 --- UDP/TCP
+
+SSH 22 TCP
+
 
 
 
