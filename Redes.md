@@ -38,7 +38,21 @@ DNS 53 --- UDP/TCP
 SSH 22 TCP
 
 
+camada osi 
 
+1 - fisica(cabo,wifi)
+
+2 - enface(Ethernet)
+
+3 - rede(IP,ICMP-ping)
+
+4 - transporte(TCP/UDP)
+
+5 - sessão - login 
+
+6 - apresentação - imagens-texto
+
+7 - aplicação(HTTPS,DNS,SMTP)
 
 
 
