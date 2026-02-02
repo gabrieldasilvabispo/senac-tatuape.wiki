@@ -22,7 +22,7 @@ TFT ---> protocolo de transferência de arquivo
 
 NTP ---> sincroniza horário das maquinas (computador)
 
-MAC ---> guia até o destino 
+MAC ---> é o endereço fisico do equipamento
 
 
 ## PORTAS
