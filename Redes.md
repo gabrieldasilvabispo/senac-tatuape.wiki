@@ -54,7 +54,7 @@ camada osi
 
 7 - aplicação(HTTPS,DNS,SMTP)
 
-
+### Comandos
 
 ping -t mais 192.168.0.1 faz o ping ficar repetindo 
 
