@@ -14,7 +14,7 @@ SMTO --> protocolo que enviar e-mails
 
 IMAP --> protocolo que recebe e-mails
 
-DHCP --> ele entrega IP para maquinas (computador)
+DHCP --> ele entrega IP automaticamente para maquinas (computador)
 
 DNS ---> ele converte IP para nome ou inverso
 
