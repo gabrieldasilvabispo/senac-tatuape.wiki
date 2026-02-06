@@ -73,4 +73,5 @@ ipconfig - exibir informações sobre o ip
 
 ping + numero do ip - testar a rede
 
+cls - limpa atela no cmd
 
