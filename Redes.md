@@ -24,6 +24,7 @@ NTP ---> sincroniza horário das maquinas (computador)
 
 MAC ---> é o endereço fisico do equipamento
 
+Gateway padrão - quem fornece internet
 
 ## PORTAS
 
@@ -62,4 +63,14 @@ cisco packet tracer - App
 
 enable - para entrar no modo root
 
-ipconfig /all - descobrir o endereço da maquina  
+ipconfig /all - exbir informações avançadas   
+
+ipconfig /release - zerar o ip
+
+ipconfig /renew - renovar o ip
+
+ipconfig - exibir informações sobre o ip
+
+ping + numero do ip - testar a rede
+
+
