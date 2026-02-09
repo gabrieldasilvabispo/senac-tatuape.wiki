@@ -75,3 +75,13 @@ ping + numero do ip - testar a rede
 
 cls - limpa tela no cmd
 
+
+192.168.0.0 - rede
+
+196.168.0.1 - Gateway
+
+192.168.0.255 - Broadcast
+
+Os hosts (pc,notebook,SmartTV,etc) configurados para receber automaticamente um IP
+
+
