@@ -150,4 +150,7 @@ Em uma inter-rede ou em uma rede com vários segmentos, a taxa de transferência
 
 Existem muitos testes de velocidade on-line que podem revelar a taxa de transferência de uma conexão com a Internet.
 
+<img width="960" height="242" alt="image" src="https://github.com/user-attachments/assets/054e9902-7583-4751-a3d0-94820ff9f742" />
+
+
 
