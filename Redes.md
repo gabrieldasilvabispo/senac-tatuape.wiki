@@ -177,3 +177,22 @@ Um aplicação P2P permite que um dispositivo atue como cliente e servidor na me
 Algumas aplicações P2P utilizam um sistema híbrido no qual o compartilhamento de recursos é descentralizado, mas os índices que apontam para as localizações de recursos são armazenados em um diretório centralizado. Em um sistema híbrido, cada peer acessa um servidor de índice para obter a localização de um recurso armazenado em outro peer.
 
 <img width="1041" height="755" alt="image" src="https://github.com/user-attachments/assets/24aec105-6d19-490b-af8e-a211e3747e07" />
+
+
+## Múltiplas Funções na Rede
+Um computador com software de servidor pode fornecer serviços simultaneamente a um ou vários clientes, como mostrado na figura.
+
+Além disso, um único computador pode executar vários tipos de software de servidor. Em casa ou em uma empresa pequena, pode ser necessário que um computador atue como um servidor de arquivos, um servidor Web e um servidor de e-mail.
+
+Um único computador pode também executar vários tipos de software cliente. Deve haver um software cliente para cada serviço necessário. Com vários softwares cliente instalados, um cliente pode se conectar a vários servidores ao mesmo tempo. Por exemplo, um usuário pode verificar e-mails e exibir uma página Web enquanto envia mensagens instantâneas e ouve rádio pela Internet.
+
+## Infraestrutura de Rede
+O caminho que uma mensagem percorre da sua origem ao destino pode ser tão simples quanto um único cabo conectando um computador a outro ou tão complexo quanto uma rede que literalmente atravessa o globo. A infraestrutura de rede é a plataforma que suporta a rede. Ela fornece o canal estável e confiável sobre o qual nossas comunicações podem ocorrer.
+
+A infraestrutura de rede contém três categorias de componentes de rede, como mostrada na figura:
+
+Dispositivos finais
+Dispositivos intermediários
+Meios físicos de rede
+
+<img width="1054" height="751" alt="image" src="https://github.com/user-attachments/assets/35cd8acf-be49-449c-a77a-ea1b6ee0e24b" />
