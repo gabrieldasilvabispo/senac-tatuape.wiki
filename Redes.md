@@ -152,5 +152,11 @@ Existem muitos testes de velocidade on-line que podem revelar a taxa de transfer
 
 <img width="960" height="242" alt="image" src="https://github.com/user-attachments/assets/054e9902-7583-4751-a3d0-94820ff9f742" />
 
+## Funções de Clientes e Servidores
+Todos os computadores conectados a uma rede que participam diretamente na comunicação de rede são classificados como hosts. Os hosts podem enviar e receber mensagens na rede. Nas redes modernas, um host pode atuar como cliente, servidor ou ambos. O software instalado no computador determina qual função o computador desempenha.
+
+<img width="1041" height="536" alt="image" src="https://github.com/user-attachments/assets/98e8a87b-98ae-453a-96f0-38a4f1377407" />
+
+
 
 
