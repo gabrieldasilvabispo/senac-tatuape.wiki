@@ -135,7 +135,7 @@ Na maioria das residências e das pequenas empresas, os sinais de rede são tran
 
 
 ## Taxa de transferência
-
+A taxa de transferencia é a quantidade de dados enviados e recebidos em uma conexão, incluindo quaisquer atrasos que possam ocorrer.
 
 Assim como a largura de banda, taxa de transferência é a medida da transferência de bits através do meio físico durante um determinado período. Entretanto, devido a vários fatores, geralmente a taxa de transferência não corresponde à largura de banda especificada. Diversos fatores influenciam o taxa de transferência:
 
