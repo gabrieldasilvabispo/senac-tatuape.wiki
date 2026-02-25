@@ -157,6 +157,23 @@ Todos os computadores conectados a uma rede que participam diretamente na comuni
 
 <img width="1041" height="536" alt="image" src="https://github.com/user-attachments/assets/98e8a87b-98ae-453a-96f0-38a4f1377407" />
 
+##  Redes Ponto-a-Ponto
+Os softwares de cliente e de servidor geralmente são executados em computadores separados, mas também é possível que um computador execute as duas funções ao mesmo tempo. Em pequenas empresas e em casas, muitos computadores funcionam como servidores e clientes na rede. Esse tipo de rede é chamado de rede ponto a ponto(P2P).
 
+A rede ponto-a-ponto mais simples consiste em dois computadores diretamente conectados por uma conexão com ou sem fio. Ambos os computadores podem usar essa rede simples para trocar dados e serviços entre si, atuando como cliente ou servidor conforme necessário.
 
+Vários PCs também podem ser conectados para criar uma rede ponto-a-ponto maior, mas isso exige um dispositivo de rede (como um switch) para interconectar os computadores.
 
+A principal desvantagem de um ambiente ponto-a-ponto é que o desempenho de um host pode ser reduzido se ele estiver atuando como cliente e servidor ao mesmo tempo. A figura lista algumas das vantagens e desvantagens das redes ponto-a-ponto.
+Em empresas de grande porte, devido ao potencial para quantidades altas de tráfego de rede, geralmente é necessário ter servidores dedicados para suportar o número de solicitações de serviço.
+
+As vantagens e desvantagens das redes P2P são resumidas na figura.
+
+<img width="1040" height="638" alt="image" src="https://github.com/user-attachments/assets/e622cee3-0375-490b-920a-5a9b41ee89d0" />
+
+## Aplicações Ponto-a-ponto
+Um aplicação P2P permite que um dispositivo atue como cliente e servidor na mesma comunicação, como mostra a figura. Nesse modelo, todo cliente é um servidor e todo servidor é um cliente. Aplicações P2P exigem que cada dispositivo final forneça uma interface de usuário e execute um serviço em segundo plano.
+
+Algumas aplicações P2P utilizam um sistema híbrido no qual o compartilhamento de recursos é descentralizado, mas os índices que apontam para as localizações de recursos são armazenados em um diretório centralizado. Em um sistema híbrido, cada peer acessa um servidor de índice para obter a localização de um recurso armazenado em outro peer.
+
+<img width="1041" height="755" alt="image" src="https://github.com/user-attachments/assets/24aec105-6d19-490b-af8e-a211e3747e07" />
