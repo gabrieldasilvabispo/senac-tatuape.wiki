@@ -196,3 +196,16 @@ Dispositivos intermediários
 Meios físicos de rede
 
 <img width="1054" height="751" alt="image" src="https://github.com/user-attachments/assets/35cd8acf-be49-449c-a77a-ea1b6ee0e24b" />
+
+
+## Dispositivos Finais
+Os dispositivos de rede com os quais as pessoas são mais familiarizadas são chamados de dispositivos finais. Estes dispositivos formam a interface entre usuários e a rede de comunicação subjacente
+
+Alguns exemplos de dispositivos finais são:
+
+Computadores (estações de trabalho, laptops, servidores de arquivo, servidores Web);
+Impressoras de rede;
+Telefones e equipamento de teleconferência
+Câmeras de segurança;
+Dispositivos móveis (como smartphones, tablets, PDAs, leitores de cartão de débito/crédito sem fio e scanners de código de barras)
+Um dispositivo final (ou host) é a origem ou o destino de uma mensagem transmitida pela rede, como mostrado na animação. Para identificar hosts de forma exclusiva, endereços são usados. Quando um host inicia a comunicação, ele usa o endereço do host de destino para especificar onde a mensagem deve ser enviada.
