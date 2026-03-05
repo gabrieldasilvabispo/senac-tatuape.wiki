@@ -238,3 +238,6 @@ DSL - Linha digital do Assinante fornece uma conexão com a internet sempre ativ
 
 <img width="999" height="426" alt="image" src="https://github.com/user-attachments/assets/e4f8043f-f7ab-4298-b2e9-a95b8318ab73" />
 
+<img width="1050" height="764" alt="image" src="https://github.com/user-attachments/assets/191cb134-79a3-4ceb-8575-0cea174fbf43" />
+
+
