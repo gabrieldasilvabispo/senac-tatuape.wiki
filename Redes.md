@@ -240,4 +240,30 @@ DSL - Linha digital do Assinante fornece uma conexão com a internet sempre ativ
 
 <img width="1050" height="764" alt="image" src="https://github.com/user-attachments/assets/191cb134-79a3-4ceb-8575-0cea174fbf43" />
 
+## A Internet e os Padrões
+Com o número cada vez maior de novos dispositivos e tecnologias on-line, como é possível gerenciar todas as mudanças e continuar oferecendo serviços como e-mail de maneira confiável? A resposta está nos padrões da Internet.
+
+Um padrão é um conjunto de regras que determina como algo deve ser feito. Os padrões de rede e de Internet asseguram que todos os dispositivos conectados à rede implementem o mesmo conjunto de regras ou protocolos da mesma forma. O uso de padrões permite que diferentes tipos de dispositivos enviem informações entre si pela Internet. Por exemplo, o modo como um e-mail é formatado, encaminhado e recebido por todos os dispositivos segue um padrão. Se uma pessoa enviar um e-mail através de um computador pessoal, outra pessoa poderá usar um celular para receber e ler o e-mail, desde que o telefone celular utilize os mesmos padrões do computador pessoal.
+
+## Organizações de padronização de rede
+Um padrão da Internet é o resultado final de um ciclo completo de discussão, solução de problemas e testes. Esses diferentes padrões são desenvolvidos, publicados e mantidos por diversas organizações, conforme mostrado na figura. Quando um novo padrão é proposto, cada etapa do processo de desenvolvimento e aprovação é registrada em um documento numerado de Solicitação de Comentários (Request for Comments - RFC), para que a evolução do padrão seja monitorada. As RFCs sobre padrões da Internet são publicadas e gerenciadas pelo IETF (Internet Engineering Task Force).
+
+<img width="1039" height="315" alt="image" src="https://github.com/user-attachments/assets/75c4321c-a0d7-4971-b111-6f0db7e6d288" />
+
+<img width="1032" height="660" alt="image" src="https://github.com/user-attachments/assets/e2dbf750-7124-47b0-9280-fc52ffd6f63f" />
+
+## Três tipos de Mídia
+Os dados são transmitidos através de uma rede na mídia. A mídia fornece o canal pelo qual a mensagem viaja da origem ao destino.
+
+As redes modernas usam principalmente três tipos de mídia para interconectar dispositivos, como mostrado na figura:
+
+Fios de metal dentro de cabos- Os dados são codificados em impulsos elétricos.
+Fibras de vidro ou plástico nos cabos (cabo de fibra óptica)- Os dados são codificados em pulsos de luz.
+Transmissão sem fio- Os dados são codificados através da modulação de frequências específicas de ondas eletromagnéticas.
+
+<img width="974" height="321" alt="image" src="https://github.com/user-attachments/assets/24a3ab1f-ff87-4ffa-a5f9-2ca1b59784c9" />
+
+<img width="986" height="555" alt="image" src="https://github.com/user-attachments/assets/7e4ea422-4e8c-40a1-9025-7c45e91f7275" />
+
+
 
