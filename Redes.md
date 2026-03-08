@@ -393,4 +393,6 @@ Observação: Há também um bloco multicast Classe D consistindo de 224.0.0.0 a
 
 Na época, com um número limitado de computadores usando a internet, o endereçamento clássico era um meio eficaz para alocar endereços. Como mostrado na figura, as redes de classe A e B têm um número muito grande de endereços de host e Classe C tem muito poucos. As redes de classe A representaram 50% das redes IPv4. Isso fez com que a maioria dos endereços IPv4 disponíveis não fossem utilizados.
 
+<img width="993" height="578" alt="image" src="https://github.com/user-attachments/assets/1bb8719f-8aa2-41ac-a71e-cbdc64a5ef4c" />
+
 
