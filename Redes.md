@@ -395,4 +395,12 @@ Na época, com um número limitado de computadores usando a internet, o endereç
 
 <img width="993" height="578" alt="image" src="https://github.com/user-attachments/assets/1bb8719f-8aa2-41ac-a71e-cbdc64a5ef4c" />
 
+<img width="1017" height="734" alt="image" src="https://github.com/user-attachments/assets/546dadbd-b10b-4df5-922d-a9593b5e75ba" />
+
+<img width="1058" height="743" alt="image" src="https://github.com/user-attachments/assets/d7caf825-6a56-4623-935a-ba82d0989fc9" />
+
+<img width="1042" height="536" alt="image" src="https://github.com/user-attachments/assets/400eb2b0-9e78-40d7-9fce-bdaf766c7cc6" />
+
+
+
 
