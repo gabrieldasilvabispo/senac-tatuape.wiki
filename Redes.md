@@ -76,49 +76,32 @@ ping + numero do ip - testar a rede
 cls - limpa tela no cmd
 
 
-Comados da Aula:
-
+## Comados da Aula:
 
 SW> enable: entra no modo adm
-SW#
-....
 
 SW#conf t
 SW(config)#hostname: mudar o nome do switch 
-SWFELIZ(config)#
-
-....
-
-…
 
 SW# conf t
 SW(config)# vlan 2 : mudar o nome da VLan
 SW(config-vlan)#name NOMEdaVLAN
 
-…
-
 SW(config-vlan)#end: voltar tudo
 SW#
-...
 
 SW(config-vlan)# “CTRL+Z”: voltar tudo
 SW#
 
-...
-
 SW(config-vlan)# exit: voltar um 
 SW(config)#
 
-…
-
 SW# Show Vlan Brief: mostra as vlans configuradas
 
-…
-
 SW(config)#interface f0/1: configura as portas 
+SW(config)#interface range: configurar mais de uma porta por vez
 SW(config-if)#switchport access vlan 2: indica a vlan atribuida
-^
-…
+
 
 SW# Show RUN: mostra tudo que esta rodando no momento
 ..
@@ -126,10 +109,6 @@ SW#WR: salvar
 ...
 
 SW# copy run star: salvar
-
-....
-
-
 
 SW(config)#interface range fast 0/1-10
 SW(config-if-range)#switchport access vlan 35
