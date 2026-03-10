@@ -385,4 +385,5 @@ Cada host na rede recebe o quadro de broadcast e compara o endereço IPv4 na men
 O host emissor recebe a mensagem e armazena informações do endereço IPv4 e do endereço MAC em uma tabela chamada de tabela ARP.
 Quando o host emissor tem o endereço MAC do host de destino em sua tabela ARP, ele pode enviar quadros diretamente ao destino sem fazer uma solicitação ARP. Como as mensagens ARP dependem de quadros de broadcast para entregar as solicitações, todos os hosts na rede IPv4 local devem estar no mesmo domínio de broadcast.
 
+<img width="923" height="741" alt="image" src="https://github.com/user-attachments/assets/f7aec73d-7a5a-4ef3-a312-02c366d9b113" />
 
