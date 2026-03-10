@@ -79,13 +79,12 @@ cls - limpa tela no cmd
 Comados da Aula:
 
 
-
-SW> enable
+SW> enable: entra no modo adm
 SW#
 ....
 
 SW#conf t
-SW(config)#hostname SWFELIZ
+SW(config)#hostname: mudar o nome do switch 
 SWFELIZ(config)#
 
 ....
@@ -93,40 +92,40 @@ SWFELIZ(config)#
 …
 
 SW# conf t
-SW(config)# vlan 2
+SW(config)# vlan 2 : mudar o nome da VLan
 SW(config-vlan)#name NOMEdaVLAN
 
 …
 
-SW(config-vlan)#end
+SW(config-vlan)#end: voltar tudo
 SW#
 ...
 
-SW(config-vlan)# “CTRL+Z” 
+SW(config-vlan)# “CTRL+Z”: voltar tudo
 SW#
 
 ...
 
-SW(config-vlan)# exit
+SW(config-vlan)# exit: voltar um 
 SW(config)#
 
 …
 
-SW# Show Vlan Brief
+SW# Show Vlan Brief: mostra as vlans configuradas
 
 …
 
-SW(config)#interface f0/1
-SW(config-if)#switchport access vlan 2
+SW(config)#interface f0/1: configura as portas 
+SW(config-if)#switchport access vlan 2: indica a vlan atribuida
 ^
 …
 
-SW# Show RUN
+SW# Show RUN: mostra tudo que esta rodando no momento
 ..
-SW#WR
+SW#WR: salvar 
 ...
 
-SW# copy run star
+SW# copy run star: salvar
 
 ....
 
