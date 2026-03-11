@@ -392,3 +392,14 @@ Todos os dias usamos os serviços disponíveis nas redes e na Internet para nos 
 
 O termo servidor refere-se a um host que executa um aplicativo que disponibiliza informações ou serviços para outros hosts conectados à rede. Um exemplo bem conhecido de aplicativo é um servidor Web. Há milhões de servidores conectados à Internet oferecendo serviços como sites, e-mails, transações financeiras, downloads de música, etc. Um fator que é essencial para possibilitar o funcionamento dessas interações complexas é o uso conjunto de padrões e protocolos.
 
+
+## Serviços comuns de Rede para Aplicativos
+
+<img width="986" height="653" alt="image" src="https://github.com/user-attachments/assets/311a9ab1-2851-4f44-bb05-bcff30d268f4" />
+
+
+## HTTP e HTML
+Quando um cliente Web recebe o endereço IP de um servidor Web, o navegador do cliente usa esse endereço IP e a porta 80 para solicitar serviços da Web. Essa solicitação é enviada para o servidor com o Hypertext Transfer Protocol (HTTP).
+
+Quando um cliente Web recebe o endereço IP de um servidor Web, o navegador do cliente usa esse endereço IP e a porta 80 para solicitar serviços da Web. O conteúdo de informações de uma página Web é codificado por meio de linguagens de marcação especializadas. A codificação HyperText Markup Language (HTML) informa ao navegador o modo de formatação da página Web, além de gráficos e fontes a serem usados. HTML é a linguagem mais usada.
+
