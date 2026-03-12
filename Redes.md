@@ -429,3 +429,19 @@ Apropriadamente, uma conexão usando Telnet é chamada de sessão ou conexão de
 Na figura, o cliente se conectou remotamente ao servidor via Telnet. Agora o cliente pode executar comandos como se estivesse conectado localmente ao servidor.
 
 Observação: o Telnet não é considerado um protocolo seguro. O SSH deve ser usado na maioria dos ambientes, no lugar do Telnet. O Telnet é utilizado em vários exemplos neste curso pela simplicidade de sua configuração.
+
+## Clientes e Servidores de e-mail
+O e-mail é um dos mais populares aplicativos cliente/servidor na Internet. Os servidores de e-mail executam um software de servidor que permite interagir com clientes e outros servidores de e-mail pela rede.
+
+Cada servidor de e-mail recebe e armazena e-mails de usuários que têm caixas de correio configuradas no servidor de e-mail. Cada usuário com uma caixa de correio deve usar um cliente de e-mail para acessar o servidor de e-mail e ler essas mensagens. Muitos sistemas de mensagens da Internet usam um cliente baseado na Web para acessar e-mails. Alguns exemplos desse tipo de cliente são Microsoft 365, Yahoo e Gmail.
+
+As caixas de correio são identificadas pelo formato: usuário@empresa.domínio
+
+Vários protocolos de aplicativos usados no processamento de e-mail incluem SMTP, POP3 e IMAP4.
+
+## Protocolos de e-mail
+Protocolo SMTP
+
+O SMTP é usado por um cliente de e-mail para enviar mensagens para o servidor de e-mail local. O servidor local então decide se a mensagem é destinada a uma caixa de correio local ou se é endereçada a uma caixa de correio em outro servidor.
+
+Se o servidor tiver que enviar a mensagem para um servidor diferente, o SMTP também será usado entre esses dois servidores. As solicitações SMTP são enviadas para a porta 25.
