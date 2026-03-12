@@ -455,3 +455,14 @@ Protocolo IMAP4
 Um servidor compatível com clientes IMAP também recebe e armazena as mensagens endereçadas a seus usuários. Entretanto, ao contrário do POP, o IMAP mantém as mensagens nas caixas de correio no servidor, a menos que elas sejam excluídas pelo usuário. A versão mais recente de IMAP é o IMAP4, que ouve solicitações do cliente na porta 143.
 
 Existem muitos servidores de e-mail diferentes para as diversas plataformas de sistema operacional de rede.
+
+## Visão geral dos comandos de solução de problemas
+Existem programas utilitários de software disponíveis que podem ajudar a identificar problemas de rede. A maioria desses utilitários é provida pelo sistema operacional, como comandos de interface da linha de comando (CLI). A sintaxe dos comandos pode variar de acordo com os sistemas operacionais.
+
+Estes são alguns dos utilitários disponíveis:
+
+ipconfig - Exibe informações da configuração IP.
+ping - Testa conexões com outros hosts IP.
+netstat - Exibe as conexões de rede.
+tracert - Exibe a rota percorrida até o destino.
+nslookup - consulta diretamente o servidor de nomes para obter informações sobre um domínio de destino.
