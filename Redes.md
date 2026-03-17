@@ -119,7 +119,11 @@ SW(config)#interface g0/1
 SW(config-if)#switchport mode trunk 
 
 
-SW# erase star - SW# reaload: limpar as configurações
+limpar as configurações:
+
+SW# erase star
+SW# reaload
+
 
 Comando para colocar na mesmas Vlans:
 
