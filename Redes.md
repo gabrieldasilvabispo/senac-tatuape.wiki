@@ -119,6 +119,34 @@ SW(config-if)#switchport mode trunk (trafego entre várias VLAns)
 
 SW# erase star - SW# reaload: limpar as configurações
 
+Comando para colocar na mesmas Vlans:
+
+(trafego entre várias VLAns)
+
+SW(config)#interface g0/1
+
+SW(config-if)#switchport mode trunk 
+
+
+
+
+
+
+
+
+
+
+
+Comando para colocar senha:
+
+
+Switch(config)#line con 0
+
+Switch(config-line)#password 654321
+
+Switch(config-line)#login
+
+
 
 
 192.168.0.0 - rede
