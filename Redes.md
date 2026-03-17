@@ -84,7 +84,7 @@ SW#conf t
 SW(config)#hostname: mudar o nome do switch 
 
 SW# conf t
-SW(config)# vlan 2 : mudar o nome da VLan
+SW(config)# vlan 2 : configurar a Vlan
 SW(config-vlan)#name NOMEdaVLAN
 
 SW(config-vlan)#end: voltar tudo
