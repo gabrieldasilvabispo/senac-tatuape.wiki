@@ -114,8 +114,10 @@ SW(config)#interface range fast 0/1-10
 SW(config-if-range)#switchport access vlan 35
 
 
+Trafego entre várias VLAns:
 SW(config)#interface g0/1
-SW(config-if)#switchport mode trunk (trafego entre várias VLAns)
+SW(config-if)#switchport mode trunk 
+
 
 SW# erase star - SW# reaload: limpar as configurações
 
