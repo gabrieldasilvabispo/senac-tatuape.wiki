@@ -133,12 +133,6 @@ SW(config-if)#switchport mode trunk
 
 
 
-
-
-
-
-
-
 Comando para colocar senha:
 
 
@@ -147,6 +141,23 @@ Switch(config)#line con 0
 Switch(config-line)#password 654321
 
 Switch(config-line)#login
+
+Configuração da etherchannel:
+
+SW-A(config)#int range gigabitEthernet 0/1-2
+
+SW-A(config-if-range)#channel-group 1 mode active
+
+
+
+SW-B(config)#int range gigabitEthernet 0/1-2
+
+SW-B(config-if-range)#channel-group 1 mode passive
+....
+
+show etherchannel
+
+show interfaces etherchannel
 
 
 
