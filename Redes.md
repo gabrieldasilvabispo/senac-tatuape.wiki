@@ -163,6 +163,61 @@ show etherchannel
 
 show interfaces etherchannel
 
+Router>ena
+
+Router#conf t
+
+Router(config)#hostname SP
+
+SP(config)#int f0/0
+
+SP(config-if)#desc Porta LAn de SP
+
+SP(config-if)#ip add 192.168.0.1 255.255.255.0
+
+SP(config-if)#no shut
+
+SP(config-if)#exit
+
+SP(config)#int s0/0
+
+SP(config-if)#desc PORTA WAN que LIGA SP ao RJ
+
+SP(config-if)#ip add 100.100.10.1 255.0.0.0
+
+SP(config-if)#no shut
+
+SP(config-if)#clock rate 256000
+
+SP(config-if)#band 256
+
+SP(config-if)#exit
+
+SP(config)#router rip
+
+SP(config-router)#net 192.168.0.0
+
+
+SP(config-router)#net 100.100.10.0
+
+SP(config-router)# "Ctrl+Z" ou end
+
+SP#sh run
+
+SP#copy run sta
+r
+SP#
+
+SP#reload
+
+
+
+
+SP(config)#line con 0
+SP(config-line)#password erica1
+SP(config-line)#login
+
+SP(config)#enable secret senac1
 
 
 
