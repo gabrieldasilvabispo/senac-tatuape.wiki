@@ -7,3 +7,6 @@ exit: logoff
 #: root
 
 pdw: exibir o diretorio 
+
+$: usuario
+
