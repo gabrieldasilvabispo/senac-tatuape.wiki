@@ -29,6 +29,13 @@ lost+found: lixeira
 
 history: mostrar os ultimos 1000 comandos digitados
 
+etc: diretório de configuração
+
+
+
+
+
+
 
 
 
