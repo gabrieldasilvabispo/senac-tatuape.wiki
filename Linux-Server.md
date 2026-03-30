@@ -1,3 +1,6 @@
+## Comandos 
+
+
 shutdown -h now: desligar 
 
 exit: logoff
@@ -6,7 +9,10 @@ exit: logoff
 
 #: root
 
-pdw: exibir o diretorio 
+pdw: exibir o diretorio atual
 
 $: usuario
 
+reboot: reinicia o pc
+
+root: entrar no modo administrador
