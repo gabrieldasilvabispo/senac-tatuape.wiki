@@ -221,6 +221,74 @@ SP(config)#enable secret senac1
 
 
 
+
+## Explicação de cada comando:
+
+### Configurando F0/0 (Rede Local)
+```
+int f0/0
+```
+Entra na interface FastEthernet0/0
+
+```
+desc Porta LAN de SP
+```
+Adiciona uma **descrição** à interface, só para documentação, não afeta o funcionamento
+
+```
+ip add 192.168.0.1 255.255.255.0
+```
+Define o **endereço IP** e a **máscara de sub-rede** da interface
+
+```
+no shut
+```
+**Liga** a interface (por padrão vem desligada)
+
+---
+
+### Configurando S0/0 (Link WAN)
+```
+int s0/0
+```
+Entra na interface Serial0/0
+
+```
+ip add 100.100.10.1 255.0.0.0
+```
+Define o IP do link serial
+
+```
+clock rate 256000
+```
+Define a **velocidade do clock** — só no lado **DCE** do cabo serial
+
+```
+band 256
+```
+Define a **largura de banda** em kbps — apenas informativo para o IOS calcular métricas de roteamento, não limita o tráfego de verdade
+
+---
+
+### Configurando RIP
+```
+router rip
+```
+Ativa o protocolo RIP
+
+```
+net 192.168.0.0
+net 100.100.10.0
+```
+Anuncia essas redes para os **vizinhos RIP** — diz "eu conheço essas redes!"
+
+```
+end
+```
+Sai do modo de configuração
+
+
+
 192.168.0.0 - rede
 
 196.168.0.1 - Gateway
