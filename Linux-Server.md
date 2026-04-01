@@ -51,7 +51,7 @@ ssh: acesso remoto seguro ao servidor
 
 cliente ssh recomendado: putty
 
-
+su
 
 
 
