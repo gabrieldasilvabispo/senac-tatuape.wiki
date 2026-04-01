@@ -26,6 +26,17 @@ MAC ---> é o endereço fisico do equipamento
 
 Gateway padrão - quem fornece internet
 
+
+
+192.168.0.0 - rede
+
+196.168.0.1 - Gateway
+
+192.168.0.255 - Broadcast
+
+Os hosts (pc,notebook,SmartTV,etc) configurados para receber automaticamente um IP
+
+
 ## PORTAS
 
 HTTP/HTTPS --- porta 80 TCP 
@@ -146,7 +157,7 @@ Switch(config-line)#password 654321
 
 Switch(config-line)#login
 
-Configuração da etherchannel:
+## Configuração da etherchannel:
 
 SW-A(config)#int range gigabitEthernet 0/1-2
 
@@ -288,14 +299,6 @@ end
 Sai do modo de configuração
 
 
-
-192.168.0.0 - rede
-
-196.168.0.1 - Gateway
-
-192.168.0.255 - Broadcast
-
-Os hosts (pc,notebook,SmartTV,etc) configurados para receber automaticamente um IP
 
 
 
