@@ -35,6 +35,18 @@ ip a: informaões de rede
 
 link/ether: MAC
 
+hostnamectl: informações do sistema
+
+systemctl: gerenciador de serviços
+
+systemctl status: verifica o status do serviço
+
+system stop: parar o serviço
+
+system start: inicia o serviço
+
+system restart: verifica o serviço
+
 
 
 
