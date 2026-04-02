@@ -44,9 +44,9 @@ enable
 
 conf t
 
-vlan 10                          # Cria a VLAN ID 10
+vlan 10                           Cria a VLAN ID 10
 
-name FINANCEIRO                  # Define o nome da VLAN
+name FINANCEIRO                   Define o nome da VLAN
 
 exit
 
@@ -55,9 +55,9 @@ exit
 
 interface f0/1
 
-switchport mode access:          # Define o modo de acesso
+switchport mode access:           Define o modo de acesso
 
-switchport access vlan 10:       # Associa à VLAN 10
+switchport access vlan 10:        Associa à VLAN 10
 
 exit
 
@@ -67,7 +67,7 @@ interface range f0/2-24
 
 switchport mode access
 
-switchport access vlan 20:       # Associa as portas 2 a 24 à VLAN 20
+switchport access vlan 20:        Associa as portas 2 a 24 à VLAN 20
 
 exit
 
@@ -75,30 +75,30 @@ exit
 # Configuração de Trunk (Tronco)
 Essencial para passar o tráfego de várias VLANs entre Switches ou para o Roteador
 
-interface g0/1:                   # Geralmente usado em portas Gigabit
+interface g0/1:                    Geralmente usado em portas Gigabit
 
-switchport mode trunk:           # Habilita o modo Trunk
+switchport mode trunk:            Habilita o modo Trunk
 
-description LINK_TRUNK_UPLINK:   # Identificação opcional
+description LINK_TRUNK_UPLINK:    Identificação opcional
 
 
 
 # Comandos de Verificação e Diagnóstico
 
-show vlan brief:                  # Lista VLANs ativas e suas portas
+show vlan brief:                   Lista VLANs ativas e suas portas
 
-show interfaces trunk:            # Verifica quais portas estão em modo Trunk
+show interfaces trunk:             Verifica quais portas estão em modo Trunk
 
-show run interface f0/1:          # Mostra a configuração específica de uma porta
+show run interface f0/1:           Mostra a configuração específica de uma porta
 
 
 # Limpeza de Configurações
 
 interface f0/1
 
-no switchport access vlan:       # Remove a porta da VLAN específica
+no switchport access vlan:        Remove a porta da VLAN específica
 
-default interface f0/1:          # Reseta a porta para o padrão de fábrica
+default interface f0/1:           Reseta a porta para o padrão de fábrica
 
 
 
@@ -114,13 +114,13 @@ conf t
 
 hostname SP
 
-interface f0/0:                   # Entra na interface FastEthernet
+interface f0/0:                    Entra na interface FastEthernet
 
-description Porta LAN de SP     # Descrição informativa
+description Porta LAN de SP      Descrição informativa
 
 ip address 192.168.0.1 255.255.255.0
 
-no shutdown:                     # LIGA a interface
+no shutdown:                      LIGA a interface
 
 exit
 
@@ -128,16 +128,16 @@ exit
 
 # Configuração de Interface WAN (Link Serial)
 
-interface s0/0:                   # Entra na interface Serial
+interface s0/0:                    Entra na interface Serial
 description LINK_WAN_SP_PARA_RJ
 
 ip address 100.100.10.1 255.0.0.0
 
-clock rate 256000:               # Define velocidade (apenas no lado DCE)
+clock rate 256000:                Define velocidade (apenas no lado DCE)
 
-bandwidth 256:                   # Largura de banda para métricas de rota
+bandwidth 256:                    Largura de banda para métricas de rota
 
-no shutdown:                     # LIGA a interface
+no shutdown:                      LIGA a interface
 
 exit
 
