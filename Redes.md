@@ -1,300 +1,98 @@
-## PROTOCOLOS
-
-ICMP - PING ----> TESTE A REDE
-
-HTTP - protocolo de internet não seguro
-
-HTTPS - protocolo de internet seguro
-
-TCP ---> protocolo que vai e vem - se encarrega de entregar o pacote, garante que o site vai abrir por completo
-
-UDP ---> pacotes que acontece em tempo real, entrega de forma rápida
-
-SMTO --> protocolo que enviar e-mails
-
-IMAP --> protocolo que recebe e-mails
-
-DHCP --> ele entrega IP automaticamente para maquinas (computador)
-
-DNS ---> ele converte IP para nome ou inverso
-
-TFT ---> protocolo de transferência de arquivo
-
-NTP ---> sincroniza horário das maquinas (computador)
-
-MAC ---> é o endereço fisico do equipamento
-
-Gateway padrão - quem fornece internet
-
-
-
-192.168.0.0 - rede
-
-196.168.0.1 - Gateway
-
-192.168.0.255 - Broadcast
-
-Os hosts (pc,notebook,SmartTV,etc) configurados para receber automaticamente um IP
-
-
-## PORTAS
-
-HTTP/HTTPS --- porta 80 TCP 
-
-SMTP/IMAP/POP3 ---143- TCP
-
-TFP 69 TCP 
-
-DNS 53 --- UDP/TCP
-
-SSH 22 TCP
-
-
-camada osi 
-
-1 - fisica(cabo,wifi)
-
-2 - enface(Ethernet)
-
-3 - rede(IP,ICMP-ping)
-
-4 - transporte(TCP/UDP)
-
-5 - sessão - login 
-
-6 - apresentação - imagens-texto
-
-7 - aplicação(HTTPS,DNS,SMTP)
-
-### Comandos
-
-ping -t mais 192.168.0.1 faz o ping ficar repetindo 
-
-cisco packet tracer - App
-
-enable - para entrar no modo root
-
-ipconfig /all - exbir informações avançadas   
-
-ipconfig /release - zerar o ip
-
-ipconfig /renew - renovar o ip
-
-ipconfig - exibir informações sobre o ip
-
-ping + numero do ip - testar a rede
-
-cls - limpa tela no cmd
-
-
-## Comados da Aula:
-
-Enable: entra no modo adm
-
-conf t: entra no modo configuração 
-
-(Config) Hostname: mudar o nome do switch 
-
-(Config) vlan(numero da vlan): configurar a Vlan
-
-(config-vlan)#Name NOMEdaVLAN
-
-SW(config-vlan)#end: voltar tudo
-
-SW(config-vlan)# “CTRL+Z”: voltar tudo
-
-SW(config-vlan)# exit: voltar um 
-
-SW# Show Vlan Brief: mostra as vlans configuradas
-
-SW(config)#interface f0/1: entrar nas as portas 
-SW(config)#interface range: configurar mais de uma porta por vez
-SW(config-if)#switchport access vlan 2: indica a vlan atribuida
-
-SW# Show RUN: mostra tudo que esta rodando no momento
-..
-SW# WR: salvar 
-...
-
-SW# copy run star: salvar
-
-SW(config)#interface range fast 0/1-10
-SW(config-if-range)#switchport access vlan 35
-
-
-Trafego entre várias VLAns:
-SW(config)#interface g0/1
-SW(config-if)#switchport mode trunk 
-
-
-limpar as configurações:
-
-SW# erase star
-SW# reaload
-
-
-Comando para colocar na mesmas Vlans:
-
-(trafego entre várias VLAns)
-
-SW(config)#interface g0/1
-
-SW(config-if)#switchport mode trunk 
-
-
-
-
-
-Comando para colocar senha:
-
-
-Switch(config)#line con 0
-
-Switch(config-line)#password 654321
-
-Switch(config-line)#login
-
-## Configuração da etherchannel:
-
-SW-A(config)#int range gigabitEthernet 0/1-2
-
-SW-A(config-if-range)#channel-group 1 mode active
-
-
-
-SW-B(config)#int range gigabitEthernet 0/1-2
-
-SW-B(config-if-range)#channel-group 1 mode passive
-....
-
-show etherchannel
-
-show interfaces etherchannel
-
-Router>ena
-
-Router#conf t
-
-Router(config)#hostname SP
-
-SP(config)#int f0/0
-
-SP(config-if)#desc Porta LAn de SP
-
-SP(config-if)#ip add 192.168.0.1 255.255.255.0
-
-SP(config-if)#no shut
-
-SP(config-if)#exit
-
-SP(config)#int s0/0
-
-SP(config-if)#desc PORTA WAN que LIGA SP ao RJ
-
-SP(config-if)#ip add 100.100.10.1 255.0.0.0
-
-SP(config-if)#no shut
-
-SP(config-if)#clock rate 256000
-
-SP(config-if)#band 256
-
-SP(config-if)#exit
-
-SP(config)#router rip
-
-SP(config-router)#net 192.168.0.0
-
-
-SP(config-router)#net 100.100.10.0
-
-SP(config-router)# "Ctrl+Z" ou end
-
-SP#sh run
-
-SP#copy run sta
-r
-SP#
-
-SP#reload
-
-
-
-
-SP(config)#line con 0
-SP(config-line)#password erica1
-SP(config-line)#login
-
-SP(config)#enable secret senac1
-
-
-
-
-## Explicação de cada comando:
-
-### Configurando F0/0 (Rede Local)
-```
-int f0/0
-```
-Entra na interface FastEthernet0/0
-
-```
-desc Porta LAN de SP
-```
-Adiciona uma **descrição** à interface, só para documentação, não afeta o funcionamento
-
-```
-ip add 192.168.0.1 255.255.255.0
-```
-Define o **endereço IP** e a **máscara de sub-rede** da interface
-
-```
-no shut
-```
-**Liga** a interface (por padrão vem desligada)
+# 📑 Resumo de Redes e Comandos Cisco
+
+## 🌐 Protocolos e Portas
+| Protocolo | Descrição | Porta/Tipo |
+| :--- | :--- | :--- |
+| **ICMP** | Teste de rede (Ping) | - |
+| **HTTP** | Web (Não seguro) | 80 TCP |
+| **HTTPS** | Web (Seguro) | 443 TCP |
+| **DNS** | Nome <-> IP | 53 UDP/TCP |
+| **SMTP** | Envio de E-mail | 25/587 TCP |
+| **IMAP** | Recebimento de E-mail | 143 TCP |
+| **DHCP** | IP Automático | 67/68 UDP |
+| **TFTP** | Transf. Arquivos | 69 UDP |
+| **SSH** | Acesso Remoto Seguro | 22 TCP |
 
 ---
 
-### Configurando S0/0 (Link WAN)
-```
-int s0/0
-```
-Entra na interface Serial0/0
-
-```
-ip add 100.100.10.1 255.0.0.0
-```
-Define o IP do link serial
-
-```
-clock rate 256000
-```
-Define a **velocidade do clock** — só no lado **DCE** do cabo serial
-
-```
-band 256
-```
-Define a **largura de banda** em kbps — apenas informativo para o IOS calcular métricas de roteamento, não limita o tráfego de verdade
+## 🏗️ Modelo OSI
+1. **Física:** Cabos e Sinais (WiFi)
+2. **Enlace:** MAC Address, Ethernet, Switches
+3. **Rede:** IP, Roteamento, ICMP
+4. **Transporte:** TCP (Garante entrega) / UDP (Rápido)
+5. **Sessão:** Comunicação entre aplicações
+6. **Apresentação:** Formatação e Criptografia
+7. **Aplicação:** Interface final (HTTPS, DNS)
 
 ---
 
-### Configurando RIP
-```
-router rip
-```
-Ativa o protocolo RIP
+## 💻 Comandos Windows (CMD)
+* `ipconfig` : Info básica
+* `ipconfig /all` : Info completa (MAC/DNS)
+* `ipconfig /release` : Zera o IP
+* `ipconfig /renew` : Renova o IP
+* `ping -t [IP]` : Teste contínuo
+* `cls` : Limpa tela
 
-```
-net 192.168.0.0
-net 100.100.10.0
-```
-Anuncia essas redes para os **vizinhos RIP** — diz "eu conheço essas redes!"
 
-```
-end
-```
-Sai do modo de configuração
+### 📂 Configuração de VLANs e Portas (Switch)
 
+#### 1. Criação e Nomeação
+
+
+enable
+
+conf t
+
+vlan 10                          # Cria a VLAN ID 10
+
+name FINANCEIRO                  # Define o nome da VLAN
+
+exit
+
+
+# Configurar uma única porta
+
+interface f0/1
+
+switchport mode access          # Define o modo de acesso
+
+switchport access vlan 10       # Associa à VLAN 10
+
+exit
+
+# Configurar um intervalo de portas (Range)
+
+interface range f0/2-24
+
+switchport mode access
+
+switchport access vlan 20       # Associa as portas 2 a 24 à VLAN 20
+
+exit
+
+
+# Configuração de Trunk (Tronco)
+Essencial para passar o tráfego de várias VLANs entre Switches ou para o Roteador
+
+interface g0/1                   # Geralmente usado em portas Gigabit
+
+switchport mode trunk           # Habilita o modo Trunk
+
+description LINK_TRUNK_UPLINK   # Identificação opcional
+
+
+
+# Comandos de Verificação e Diagnóstico
+
+show vlan brief                  # Lista VLANs ativas e suas portas
+
+show interfaces trunk            # Verifica quais portas estão em modo Trunk
+
+show run interface f0/1          # Mostra a configuração específica de uma porta
+
+
+# Limpeza de Configurações
 
 
 
