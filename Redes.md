@@ -89,34 +89,31 @@ cls - limpa tela no cmd
 
 ## Comados da Aula:
 
-SW> enable: entra no modo adm
+Enable: entra no modo adm
 
-SW#conf t
-SW(config)#hostname: mudar o nome do switch 
+conf t: entra no modo configuração 
 
-SW# conf t
-SW(config)# vlan 2 : configurar a Vlan
-SW(config-vlan)#name NOMEdaVLAN
+(Config) Hostname: mudar o nome do switch 
+
+(Config) vlan(numero da vlan): configurar a Vlan
+
+(config-vlan)#Name NOMEdaVLAN
 
 SW(config-vlan)#end: voltar tudo
-SW#
 
 SW(config-vlan)# “CTRL+Z”: voltar tudo
-SW#
 
 SW(config-vlan)# exit: voltar um 
-SW(config)#
 
 SW# Show Vlan Brief: mostra as vlans configuradas
 
-SW(config)#interface f0/1: configura as portas 
+SW(config)#interface f0/1: entrar nas as portas 
 SW(config)#interface range: configurar mais de uma porta por vez
 SW(config-if)#switchport access vlan 2: indica a vlan atribuida
 
-
 SW# Show RUN: mostra tudo que esta rodando no momento
 ..
-SW#WR: salvar 
+SW# WR: salvar 
 ...
 
 SW# copy run star: salvar
