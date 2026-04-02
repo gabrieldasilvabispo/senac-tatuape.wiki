@@ -155,7 +155,7 @@ end:                              Sai para o modo privilegiado
 
 # Segurança e Senhas (Router/Switch)
 
-# Senha de Console (Cabo físico)
+### Senha de Console (Cabo físico)
 
 `line con 0`
 
