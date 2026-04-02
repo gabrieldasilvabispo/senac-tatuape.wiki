@@ -1,6 +1,6 @@
 # 📑 Resumo de Redes e Comandos Cisco
 
-## 🌐 Protocolos e Portas
+##  Protocolos e Portas
 | Protocolo | Descrição | Porta/Tipo |
 | :--- | :--- | :--- |
 | **ICMP** | Teste de rede (Ping) | - |
@@ -15,7 +15,7 @@
 
 ---
 
-## 🏗️ Modelo OSI
+##  Modelo OSI
 1. **Física:** Cabos e Sinais (WiFi)
 2. **Enlace:** MAC Address, Ethernet, Switches
 3. **Rede:** IP, Roteamento, ICMP
@@ -26,7 +26,7 @@
 
 ---
 
-## 💻 Comandos Windows (CMD)
+##  Comandos Windows (CMD)
 * `ipconfig` : Info básica
 * `ipconfig /all` : Info completa (MAC/DNS)
 * `ipconfig /release` : Zera o IP
@@ -35,7 +35,7 @@
 * `cls` : Limpa tela
 
 
-## 📂 Configuração de VLANs e Portas (Switch)
+## Configuração de VLANs e Portas (Switch)
 
 #### 1. Criação e Nomeação
 
