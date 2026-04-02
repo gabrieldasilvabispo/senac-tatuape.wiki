@@ -104,7 +104,7 @@ interface f0/1
 
 #  Guia Completo de Configuração Cisco
 
-## 🛣️ Configuração de Roteador (Exemplo: SP)
+##  Configuração de Roteador (Exemplo: SP)
 
 ### 1. Configuração de Interface LAN (Rede Local)
 
