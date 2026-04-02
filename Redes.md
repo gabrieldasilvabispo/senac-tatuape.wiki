@@ -35,7 +35,7 @@
 * `cls` : Limpa tela
 
 
-### 📂 Configuração de VLANs e Portas (Switch)
+## 📂 Configuração de VLANs e Portas (Switch)
 
 #### 1. Criação e Nomeação
 
@@ -94,7 +94,11 @@ show run interface f0/1          # Mostra a configuração específica de uma po
 
 # Limpeza de Configurações
 
+interface f0/1
 
+no switchport access vlan       # Remove a porta da VLAN específica
+
+default interface f0/1          # Reseta a porta para o padrão de fábrica
 
 
 
