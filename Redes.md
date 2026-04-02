@@ -141,6 +141,46 @@ no shutdown:                      LIGA a interface
 
 exit
 
+# Roteamento Dinâmico (RIP)
+Faz com que o roteador "avise" os vizinhos sobre as redes que ele conhece.
+
+router rip
+
+network 192.168.0.0:              Anuncia a rede LAN
+
+network 100.100.10.0:             Anuncia a rede WAN
+
+end:                              Sai para o modo privilegiado
+
+
+# Segurança e Senhas (Router/Switch)
+
+# Senha de Console (Cabo físico)
+line con 0
+
+password erica1
+
+login
+
+# Senha do Modo Privilegiado (Modo Enable)
+
+enable secret senac1              # Senha criptografada (mais segura)
+
+
+
+# Comandos de Manutenção e Verificação
+
+show run:                          Verifica as configurações atuais
+
+copy run star:                     Salva as configurações permanentemente
+
+show ip route:                     Mostra a tabela de roteamento
+
+show ip interface brief:           Resumo rápido do status das portas (IP/Status)
+
+reload:                            Reinicia o equipamento
+
+
 ## Redes locais
 
 Existem redes locais de diversos tamanhos. Elas podem variar desde redes simples com apenas dois computadores até redes que conectam milhões de dispositivos. As redes instaladas em pequenos escritórios ou em residências e escritórios domésticos são conhecidas como redes SOHO (Pequeno Escritório Doméstico). Redes SOHO compartilhamento recursos, tais como: impressoras, documentos, fotos e músicas, entre alguns computadores locais.
