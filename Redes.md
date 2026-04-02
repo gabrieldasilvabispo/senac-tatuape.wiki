@@ -1,4 +1,4 @@
-# 📑 Resumo de Redes e Comandos Cisco
+#  Resumo de Redes e Comandos Cisco
 
 ##  Protocolos e Portas
 | Protocolo | Descrição | Porta/Tipo |
