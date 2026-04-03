@@ -4,22 +4,7 @@
 <blockquote>
 <p>Documentação de estudo sobre protocolos de rede, modelo OSI, portas e configuração de equipamentos.</p>
 </blockquote>
-<hr>
-<h2>Índice</h2>
-<ul>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#protocolos">Protocolos</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#endere%C3%A7amento-ip">Endereçamento IP</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#portas">Portas</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#modelo-osi">Modelo OSI</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#comandos-windows--cmd">Comandos Windows / CMD</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#comandos-cisco-ios">Comandos Cisco IOS</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-switch">Configuração de Switch</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-roteador">Configuração de Roteador</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#etherchannel">EtherChannel</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#protocolo-rip">Protocolo RIP</a></li>
-<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-senha">Configuração de Senha</a></li>
-</ul>
-<hr>
+
 <h2>Protocolos</h2>
 
 Protocolo | Descrição
@@ -55,23 +40,11 @@ SP(config-line)# login
 </body>
 </html># Redes e Protocolos
 
-> Documentação de estudo sobre protocolos de rede, modelo OSI, portas e configuração de equipamentos Cisco.
+> Documentação de estudo sobre protocolos de rede, modelo OSI, portas e configuração de equipamentos .
 
 ---
 
-## Índice
 
-- [[Protocolos](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#protocolos)](#protocolos)
-- [[Endereçamento IP](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#endere%C3%A7amento-ip)](#endereçamento-ip)
-- [[Portas](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#portas)](#portas)
-- [[Modelo OSI](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#modelo-osi)](#modelo-osi)
-- [[Comandos Windows / CMD](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#comandos-windows--cmd)](#comandos-windows--cmd)
-- [[Comandos Cisco IOS](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#comandos-cisco-ios)](#comandos-cisco-ios)
-- [[Configuração de Switch](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-switch)](#configuração-de-switch)
-- [[Configuração de Roteador](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-roteador)](#configuração-de-roteador)
-- [[EtherChannel](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#etherchannel)](#etherchannel)
-- [[Protocolo RIP](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#protocolo-rip)](#protocolo-rip)
-- [[Configuração de Senha](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-senha)](#configuração-de-senha)
 
 ---
 
