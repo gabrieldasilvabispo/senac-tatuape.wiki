@@ -4,7 +4,7 @@ Git - é um sistema de controle de versão. Ele é uma ferramenta instalada no s
 
 GitHub - é uma plataforma online. Ele hospeda repositórios Git na nuvem, permitindo compartilhar código, colaborar com outras pessoas e armazenar backups dos seus projetos.
 
-## Comandos 
+## Comandos github
 
 ### Mermaid graph TD````:
 ---
