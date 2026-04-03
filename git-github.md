@@ -14,6 +14,9 @@ graph TD especificamente significa:
 
 graph — declara que é um diagrama de fluxo (flowchart)
 
+
+---: deixa uma linha horizontal em baixo da frase
+
 TD — define a direção: Top → Down (de cima para baixo)
 
 
