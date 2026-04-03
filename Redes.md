@@ -1,187 +1,319 @@
-#  Resumo de Redes e Comandos
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Redes e Protocolos</h1>
+<blockquote>
+<p>Documentação de estudo sobre protocolos de rede, modelo OSI, portas e configuração de equipamentos.</p>
+</blockquote>
+<hr>
+<h2>Índice</h2>
+<ul>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#protocolos">Protocolos</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#endere%C3%A7amento-ip">Endereçamento IP</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#portas">Portas</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#modelo-osi">Modelo OSI</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#comandos-windows--cmd">Comandos Windows / CMD</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#comandos-cisco-ios">Comandos Cisco IOS</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-switch">Configuração de Switch</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-roteador">Configuração de Roteador</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#etherchannel">EtherChannel</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#protocolo-rip">Protocolo RIP</a></li>
+<li><a href="https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-senha">Configuração de Senha</a></li>
+</ul>
+<hr>
+<h2>Protocolos</h2>
 
-##  Protocolos e Portas
-| Protocolo | Descrição | Porta/Tipo |
-| :--- | :--- | :--- |
-| **ICMP** | Teste de rede (Ping) | - |
-| **HTTP** | Web (Não seguro) | 80 TCP |
-| **HTTPS** | Web (Seguro) | 443 TCP |
-| **DNS** | Nome <-> IP | 53 UDP/TCP |
-| **SMTP** | Envio de E-mail | 25/587 TCP |
-| **IMAP** | Recebimento de E-mail | 143 TCP |
-| **DHCP** | IP Automático | 67/68 UDP |
-| **TFTP** | Transf. Arquivos | 69 UDP |
-| **SSH** | Acesso Remoto Seguro | 22 TCP |
+Protocolo | Descrição
+-- | --
+ICMP | Teste de conectividade na rede — usado pelo comando ping
+HTTP | Protocolo de transferência web — não seguro
+HTTPS | Protocolo de transferência web — seguro (criptografado)
+TCP | Entrega garantida de pacotes — garante que o conteúdo chega completo
+UDP | Entrega rápida sem confirmação — usado em transmissões em tempo real
+SMTP | Envio de e-mails
+IMAP / POP3 | Recebimento de e-mails
+DHCP | Distribui endereços IP automaticamente para os dispositivos na rede
+DNS | Converte nomes de domínio em endereços IP (e vice-versa)
+TFTP | Transferência simples de arquivos
+NTP | Sincroniza o horário entre os dispositivos da rede
+MAC Address | Endereço físico único de cada equipamento de rede
+Gateway padrão | Dispositivo que fornece acesso à internet para a rede local
+
+
+<hr>
+<h2>Configuração de Senha</h2>
+<h3>Senha de console</h3>
+<pre><code>SP(config)# line con 0
+SP(config-line)# password sua_senha
+SP(config-line)# login
+</code></pre>
+<h3>Senha de enable (criptografada)</h3>
+<pre><code>SP(config)# enable secret sua_senha
+</code></pre>
+<blockquote>
+<p><strong>Dica:</strong> <code>enable secret</code> é mais seguro que <code>enable password</code> pois armazena a senha criptografada no arquivo de configuração.</p>
+</blockquote></body></html><!--EndFragment-->
+</body>
+</html># Redes e Protocolos
+
+> Documentação de estudo sobre protocolos de rede, modelo OSI, portas e configuração de equipamentos Cisco.
 
 ---
 
-##  Modelo OSI
-1. **Física:** Cabos e Sinais (WiFi)
-2. **Enlace:** MAC Address, Ethernet, Switches
-3. **Rede:** IP, Roteamento, ICMP
-4. **Transporte:** TCP (Garante entrega) / UDP (Rápido)
-5. **Sessão:** Comunicação entre aplicações
-6. **Apresentação:** Formatação e Criptografia
-7. **Aplicação:** Interface final (HTTPS, DNS)
+## Índice
+
+- [[Protocolos](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#protocolos)](#protocolos)
+- [[Endereçamento IP](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#endere%C3%A7amento-ip)](#endereçamento-ip)
+- [[Portas](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#portas)](#portas)
+- [[Modelo OSI](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#modelo-osi)](#modelo-osi)
+- [[Comandos Windows / CMD](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#comandos-windows--cmd)](#comandos-windows--cmd)
+- [[Comandos Cisco IOS](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#comandos-cisco-ios)](#comandos-cisco-ios)
+- [[Configuração de Switch](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-switch)](#configuração-de-switch)
+- [[Configuração de Roteador](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-roteador)](#configuração-de-roteador)
+- [[EtherChannel](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#etherchannel)](#etherchannel)
+- [[Protocolo RIP](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#protocolo-rip)](#protocolo-rip)
+- [[Configuração de Senha](https://claude.ai/chat/901a9b75-80ac-4b68-a296-5c5e4c35e6ec#configura%C3%A7%C3%A3o-de-senha)](#configuração-de-senha)
 
 ---
 
-##  Comandos Windows (CMD)
-* `ipconfig` : Info básica
-* `ipconfig /all` : Info completa (MAC/DNS)
-* `ipconfig /release` : Zera o IP
-* `ipconfig /renew` : Renova o IP
-* `ping -t [IP]` : Teste contínuo
-* `cls` : Limpa tela
+## Protocolos
+
+| Protocolo | Descrição |
+|-----------|-----------|
+| **ICMP** | Teste de conectividade na rede — usado pelo comando `ping` |
+| **HTTP** | Protocolo de transferência web — não seguro |
+| **HTTPS** | Protocolo de transferência web — seguro (criptografado) |
+| **TCP** | Entrega garantida de pacotes — garante que o conteúdo chega completo |
+| **UDP** | Entrega rápida sem confirmação — usado em transmissões em tempo real |
+| **SMTP** | Envio de e-mails |
+| **IMAP / POP3** | Recebimento de e-mails |
+| **DHCP** | Distribui endereços IP automaticamente para os dispositivos na rede |
+| **DNS** | Converte nomes de domínio em endereços IP (e vice-versa) |
+| **TFTP** | Transferência simples de arquivos |
+| **NTP** | Sincroniza o horário entre os dispositivos da rede |
+| **MAC Address** | Endereço físico único de cada equipamento de rede |
+| **Gateway padrão** | Dispositivo que fornece acesso à internet para a rede local |
+
+---
+
+## Endereçamento IP
+
+| Endereço | Tipo | Descrição |
+|----------|------|-----------|
+| `192.168.0.0` | Rede | Identifica a rede |
+| `192.168.0.1` | Gateway | Porta de saída para a internet |
+| `192.168.0.255` | Broadcast | Envia para todos os hosts da rede |
+| `192.168.0.2 – 192.168.0.254` | Hosts | PCs, notebooks, SmartTVs, etc. — configurados via DHCP |
+
+---
+
+## Portas
+
+| Protocolo | Porta | Transporte |
+|-----------|-------|------------|
+| HTTP | 80 | TCP |
+| HTTPS | 443 | TCP |
+| SMTP | 25 | TCP |
+| IMAP | 143 | TCP |
+| POP3 | 110 | TCP |
+| TFTP | 69 | UDP |
+| DNS | 53 | UDP / TCP |
+| SSH | 22 | TCP |
+
+---
+
+## Modelo OSI
+
+| Camada | Nome | Exemplos |
+|--------|------|---------|
+| 7 | Aplicação | HTTPS, DNS, SMTP |
+| 6 | Apresentação | Codificação de dados: imagens, texto, criptografia |
+| 5 | Sessão | Gerencia sessões e autenticação (login) |
+| 4 | Transporte | TCP, UDP |
+| 3 | Rede | IP, ICMP |
+| 2 | Enlace | Ethernet, MAC |
+| 1 | Física | Cabos, Wi-Fi |
+
+---
+
+## Comandos Windows / CMD
+
+| Comando | Descrição |
+|---------|-----------|
+| `ipconfig` | Exibe informações básicas sobre o IP |
+| `ipconfig /all` | Exibe informações avançadas da rede |
+| `ipconfig /release` | Libera (zera) o IP atual |
+| `ipconfig /renew` | Solicita um novo IP ao DHCP |
+| `ping <IP>` | Testa a conectividade com um endereço IP |
+| `ping -t <IP>` | Ping contínuo (repetindo indefinidamente) |
+| `cls` | Limpa o terminal |
+
+---
+
+## Comandos Cisco IOS
+
+| Comando | Descrição |
+|---------|-----------|
+| `enable` | Entra no modo privilegiado (root) |
+| `conf t` | Entra no modo de configuração global |
+| `exit` | Volta um nível no menu de configuração |
+| `end` / `Ctrl+Z` | Volta direto ao modo privilegiado |
+| `show run` | Exibe a configuração atual em execução |
+| `show vlan brief` | Lista as VLANs configuradas |
+| `wr` / `copy run star` | Salva a configuração |
+| `erase star` | Apaga as configurações salvas |
+| `reload` | Reinicia o dispositivo |
+
+---
+
+## Configuração de Switch
+
+### Renomear o switch
+
+```
+SW(config)# hostname NOME
+```
+
+### Criar e nomear uma VLAN
+
+```
+SW(config)# vlan 10
+SW(config-vlan)# name Financeiro
+SW(config-vlan)# end
+```
 
+### Atribuir porta a uma VLAN
 
-## Configuração de VLANs e Portas (Switch)
+```
+SW(config)# interface f0/1
+SW(config-if)# switchport access vlan 10
+```
 
-#### 1. Criação e Nomeação
+### Atribuir múltiplas portas a uma VLAN
 
+```
+SW(config)# interface range fast 0/1-10
+SW(config-if-range)# switchport access vlan 35
+```
 
-enable
+### Configurar trunk (tráfego entre VLANs)
 
-conf t
+```
+SW(config)# interface g0/1
+SW(config-if)# switchport mode trunk
+```
 
-vlan 10                           Cria a VLAN ID 10
+### Limpar configurações
 
-name FINANCEIRO                   Define o nome da VLAN
+```
+SW# erase star
+SW# reload
+```
 
-exit
+---
 
+## Configuração de Roteador
 
-# Configurar uma única porta
+### Interface LAN (F0/0)
 
-`interface f0/1`
+Conecta o roteador à rede local.
 
-`switchport mode access`:           Define o modo de acesso
+```
+SP(config)# int f0/0
+SP(config-if)# desc Porta LAN de SP
+SP(config-if)# ip add 192.168.0.1 255.255.255.0
+SP(config-if)# no shut
+SP(config-if)# exit
+```
 
-`switchport access vlan 10`:        Associa à VLAN 10
+### Interface WAN (S0/0)
 
-exit
+Conecta o roteador a outro roteador via link serial.
 
-# Configurar um intervalo de portas (Range)
+```
+SP(config)# int s0/0
+SP(config-if)# desc PORTA WAN que LIGA SP ao RJ
+SP(config-if)# ip add 100.100.10.1 255.0.0.0
+SP(config-if)# no shut
+SP(config-if)# clock rate 256000   # Apenas no lado DCE do cabo serial
+SP(config-if)# band 256            # Largura de banda informativa (kbps)
+SP(config-if)# exit
+```
 
-`interface range f0/2-24`
+### Explicação dos principais comandos
 
-`switchport mode access`
+| Comando | O que faz |
+|---------|-----------|
+| `desc <texto>` | Adiciona uma descrição à interface (só documentação) |
+| `ip add <IP> <máscara>` | Define o endereço IP e a máscara de sub-rede |
+| `no shut` | Liga a interface (por padrão vem desligada) |
+| `clock rate <valor>` | Define a velocidade do clock — apenas no lado DCE |
+| `band <valor>` | Define a largura de banda em kbps (informativo para o IOS calcular métricas de roteamento) |
 
-`switchport access vlan 20`:        Associa as portas 2 a 24 à VLAN 20
+---
 
-exit
+## EtherChannel
 
+Agrupa múltiplas interfaces físicas em um único link lógico de alta velocidade.
 
-# Configuração de Trunk (Tronco)
-Essencial para passar o tráfego de várias VLANs entre Switches ou para o Roteador
+```
+# Switch A (modo ativo — LACP)
+SW-A(config)# int range gigabitEthernet 0/1-2
+SW-A(config-if-range)# channel-group 1 mode active
 
-`interface g0/1`:                    Geralmente usado em portas Gigabit
+# Switch B (modo passivo — LACP)
+SW-B(config)# int range gigabitEthernet 0/1-2
+SW-B(config-if-range)# channel-group 1 mode passive
+```
 
-`switchport mode trunk`:            Habilita o modo Trunk
+### Verificação
 
-`description LINK_TRUNK_UPLINK`:    Identificação opcional
+```
+show etherchannel
+show interfaces etherchannel
+```
 
+---
 
+## Protocolo RIP
 
-# Comandos de Verificação e Diagnóstico
+Protocolo de roteamento dinâmico — anuncia rotas conhecidas para os vizinhos.
 
-`show vlan brief`:                   Lista VLANs ativas e suas portas
+```
+SP(config)# router rip
+SP(config-router)# net 192.168.0.0    # Rede local
+SP(config-router)# net 100.100.10.0   # Link WAN
+SP(config-router)# end
 
-`show interfaces trunk`:             Verifica quais portas estão em modo Trunk
+SP# copy run star   # Salvar
+```
 
-`show run interface f0/1`:           Mostra a configuração específica de uma porta
+### Explicação
 
+| Comando | O que faz |
+|---------|-----------|
+| `router rip` | Ativa o protocolo RIP |
+| `net <rede>` | Anuncia a rede para os vizinhos RIP |
+| `end` | Sai do modo de configuração |
 
-# Limpeza de Configurações
+---
 
-interface f0/1
+## Configuração de Senha
 
-`no switchport access vlan`:        Remove a porta da VLAN específica
+### Senha de console
 
-`default interface f0/1`:           Reseta a porta para o padrão de fábrica
+```
+SP(config)# line con 0
+SP(config-line)# password sua_senha
+SP(config-line)# login
+```
 
+### Senha de enable (criptografada)
 
+```
+SP(config)# enable secret sua_senha
+```
 
-#  Guia Completo de Configuração Cisco
-
-##  Configuração de Roteador (Exemplo: SP)
-
-### 1. Configuração de Interface LAN (Rede Local)
-
-enable
-
-conf t
-
-hostname SP
-
-`interface f0/0`:                    Entra na interface FastEthernet
-
-`description` Porta LAN de SP      Descrição informativa
-
-ip address 192.168.0.1 255.255.255.0
-
-`no shutdown`:                      LIGA a interface
-
-exit
-
-
-
-# Configuração de Interface WAN (Link Serial)
-
-interface s0/0:                    Entra na interface Serial
-description LINK_WAN_SP_PARA_RJ
-
-ip address 100.100.10.1 255.0.0.0
-
-`clock rate 256000`:                Define velocidade (apenas no lado DCE)
-
-`bandwidth 256`:                    Largura de banda para métricas de rota
-
-`no shutdown`:                      LIGA a interface
-
-exit
-
-# Roteamento Dinâmico (RIP)
-Faz com que o roteador "avise" os vizinhos sobre as redes que ele conhece.
-
-`router rip`
-
-`network 192.168.0.0`:              Anuncia a rede LAN
-
-`network 100.100.10.0`:             Anuncia a rede WAN
-
-end:                              Sai para o modo privilegiado
-
-
-# Segurança e Senhas (Router/Switch)
-
-### Senha de Console (Cabo físico)
-
-`line con 0`
-
-`password` erica1
-
-`login`
-
-# Senha do Modo Privilegiado (Modo Enable)
-
-enable secret senac1              # Senha criptografada (mais segura)
-
-
-
-# Comandos de Manutenção e Verificação
-
-`show run`:                          Verifica as configurações atuais
-
-`copy run star`:                     Salva as configurações permanentemente
-
-`show ip route`:                     Mostra a tabela de roteamento
-
-`show ip interface brief`:           Resumo rápido do status das portas (IP/Status)
-
-`reload`:                            Reinicia o equipamento
-
-
+> **Dica:** `enable secret` é mais seguro que `enable password` pois armazena a senha criptografada no arquivo de configuração.
 ## Redes locais
 
 Existem redes locais de diversos tamanhos. Elas podem variar desde redes simples com apenas dois computadores até redes que conectam milhões de dispositivos. As redes instaladas em pequenos escritórios ou em residências e escritórios domésticos são conhecidas como redes SOHO (Pequeno Escritório Doméstico). Redes SOHO compartilhamento recursos, tais como: impressoras, documentos, fotos e músicas, entre alguns computadores locais.
