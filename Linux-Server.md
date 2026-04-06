@@ -46,6 +46,7 @@ system restart: verifica o serviço
 cliente ssh recomendado: putty
 
 # Nomes importantes e para que eles servem
+---
 
 ssh: acesso remoto seguro ao servidor
 
@@ -58,6 +59,8 @@ ssh: acesso remoto seguro ao servidor
 $: Usuário comum
 
 # Instalação e configuração do linuxlogo
+---
+
 
 ````apt install linuxlogo````
 
