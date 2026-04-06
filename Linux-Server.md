@@ -51,9 +51,16 @@ ssh: acesso remoto seguro ao servidor
 
 cliente ssh recomendado: putty
 
-su
 
+## Instalação e configuração do linuxlogo
 
+````apt install linuxlogo````
+
+````cd /etc````
+
+````ls````
+
+````cat issue.linuxlogo > issue````
 
 
 
