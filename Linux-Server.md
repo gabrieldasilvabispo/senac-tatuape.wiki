@@ -123,7 +123,7 @@ resolved
 
 DNS=8.8.8.8 8.8.8.4
 
-Salvar e reiniciar o serviço
+Salvar e reiniciar o serviço:
 
 ````systemctl restart systemd-resolved````
 
