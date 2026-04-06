@@ -94,11 +94,15 @@ Observações:
 
 - Passo 1:
 
-````cd/etc/network ( diretório onde configuramos a rede)````
+````cd/etc/network ( diretório onde configuramos a rede)
 
-````Editar o arquivo interfaces````
+
+- Passo 2( Editar o arquivo interfaces
+
 
 ````nano interfaces````
+
+
 
 
 
