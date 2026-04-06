@@ -92,12 +92,12 @@ Observações:
  
 ````Gateway 10.26.44.1````
 
-- Passo 1:
+###  Passo 1(Ir para o diretório de configuração de rede):
 
 ````cd/etc/network ( diretório onde configuramos a rede)````
 
 
-- Passo 2( Editar o arquivo interfaces)
+###  Passo 2 ( Editar o arquivo interfaces):
 
 
 ````nano interfaces````
@@ -109,7 +109,27 @@ Observações:
 
 ````Colocar o gateway: 10.26.44.1````
 
+### Passo 3 ( instalar um serviço DNS)
 
+````apt install systemd-resolved````
+
+### configura o DNS:
+
+````cd /etc/systemd````
+
+editar o arquivo resolved.conf
+
+resolved
+
+DNS=8.8.8.8 8.8.8.4
+
+Salvar e reiniciar o serviço
+
+````systemctl restart systemd-resolved````
+
+# Passo 4) Reiniciar o serviço de rede( ou reiniciar o servidor)
+
+````systemctl restart networking ou reboot```` 
 
 
 
