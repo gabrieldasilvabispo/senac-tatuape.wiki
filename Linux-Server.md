@@ -17,6 +17,7 @@
 
 ````cd ..````: volta um nível 
 
+````cp````: cria uma copia 
 
 ````history````: mostrar os ultimos 1000 comandos digitados
 
@@ -94,6 +95,10 @@ Observações:
 - Passo 1:
 
 ````cd/etc/network ( diretório onde configuramos a rede)````
+
+````Editar o arquivo interfaces````
+
+````nano interfaces````
 
 
 
