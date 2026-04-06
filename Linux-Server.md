@@ -115,7 +115,7 @@ Observações:
 
 ### configura o DNS:
 
-````cd /etc/systemd````
+````cd /etc/systemd/````
 
 editar o arquivo resolved.conf
 
@@ -127,7 +127,7 @@ Salvar e reiniciar o serviço
 
 ````systemctl restart systemd-resolved````
 
-# Passo 4) Reiniciar o serviço de rede( ou reiniciar o servidor)
+### Passo 4) Reiniciar o serviço de rede( ou reiniciar o servidor)
 
 ````systemctl restart networking ou reboot```` 
 
