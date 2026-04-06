@@ -65,7 +65,6 @@
 
 ````cd /etc````
 
-````ls````
 
 ````cat issue.linuxlogo > issue````
 
