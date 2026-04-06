@@ -7,16 +7,13 @@
 
 ````pdw````: exibir o diretorio atual
 
+````reboot````: reinicia o pc
 
-reboot: reinicia o pc
+````root````: entrar no modo administrador
 
-root: entrar no modo administrador
+````cd````: muda o diretório
 
-cd: muda o diretório
-
-ls: lista os arquivos e diretório
-
-home: diretório do usuário
+````ls````: lista os arquivos e diretório
 
 cd ..: volta um nível 
 
@@ -56,6 +53,9 @@ ssh: acesso remoto seguro ao servidor
 
 
 $: Usuário comum
+
+````home````: diretório do usuário
+
 
 # Instalação e configuração do linuxlogo
 ---
