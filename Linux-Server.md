@@ -103,6 +103,16 @@ Observações:
 ````nano interfaces````
 
 
+````Editar o arquivo iface enp0s3 inet dhcp para static````
+
+````Colocar o ip: address 10.26.44.X````
+
+````Colocar o gateway: 10.26.44.1````
+
+
+
+
+
 
 
 
