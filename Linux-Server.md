@@ -1,12 +1,11 @@
 # Comandos 
 ---
 
-shutdown -h now: desligar 
+````shutdown -h now````: desligar 
 
-exit: logoff
+````exit````: logoff
 
-pdw: exibir o diretorio atual
-
+````pdw````: exibir o diretorio atual
 
 
 reboot: reinicia o pc
