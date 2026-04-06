@@ -42,7 +42,7 @@
 
 ````rm````: excluir um arquivo
 
-# Nomes e siglas importantes e para que eles servem
+# Nomes e siglas 
 ---
 
 ````ssh````: acesso remoto seguro ao servidor
