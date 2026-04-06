@@ -40,6 +40,7 @@
 
 ````cliente ssh recomendado````: putty
 
+````rm````: excluir um arquivo
 
 # Nomes e siglas importantes e para que eles servem
 ---
