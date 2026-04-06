@@ -15,47 +15,47 @@
 
 ````ls````: lista os arquivos e diretório
 
-cd ..: volta um nível 
+````cd ..````: volta um nível 
 
-lost+found: lixeira
 
-history: mostrar os ultimos 1000 comandos digitados
+````history````: mostrar os ultimos 1000 comandos digitados
 
-etc: diretório de configuração
 
-ip a: informaões de rede
+````ip a````: informaões de rede
 
-link/ether: MAC
+````link/ether````: MAC
 
-hostnamectl: informações do sistema
+````hostnamectl````: informações do sistema
 
-systemctl: gerenciador de serviços
+````systemctl````: gerenciador de serviços
 
-systemctl status: verifica o status do serviço
+````systemctl status````: verifica o status do serviço
 
-system stop: parar o serviço
+````system stop````: parar o serviço
 
-system start: inicia o serviço
+````system start````: inicia o serviço
 
-system restart: verifica o serviço
+````system restart````: verifica o serviço
 
-cliente ssh recomendado: putty
+````cliente ssh recomendado````: putty
 
 # Nomes importantes e para que eles servem
 ---
 
-ssh: acesso remoto seguro ao servidor
+````ssh````: acesso remoto seguro ao servidor
+
+````etc````: diretório de configuração
+
+````~````: diretorio padrão do usuario 
+
+````#````: root
 
 
-~: diretorio padrão do usuario 
-
-#: root
-
-
-$: Usuário comum
+````$````: Usuário comum
 
 ````home````: diretório do usuário
 
+````lost+found````: lixeira
 
 # Instalação e configuração do linuxlogo
 ---
