@@ -1,17 +1,13 @@
-## Comandos 
-
+# Comandos 
+---
 
 shutdown -h now: desligar 
 
 exit: logoff
 
-~: diretorio padrão do usuario 
-
-#: root
-
 pdw: exibir o diretorio atual
 
-$: usuario
+
 
 reboot: reinicia o pc
 
@@ -47,12 +43,21 @@ system start: inicia o serviço
 
 system restart: verifica o serviço
 
-ssh: acesso remoto seguro ao servidor
-
 cliente ssh recomendado: putty
 
+# Nomes importantes e para que eles servem
 
-## Instalação e configuração do linuxlogo
+ssh: acesso remoto seguro ao servidor
+
+
+~: diretorio padrão do usuario 
+
+#: root
+
+
+$: Usuário comum
+
+# Instalação e configuração do linuxlogo
 
 ````apt install linuxlogo````
 
