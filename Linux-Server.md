@@ -39,7 +39,7 @@
 
 ````cliente ssh recomendado````: putty
 
-# Nomes importantes e para que eles servem
+# Nomes e siglas importantes e para que eles servem
 ---
 
 ````ssh````: acesso remoto seguro ao servidor
