@@ -39,6 +39,7 @@
 
 ````cliente ssh recomendado````: putty
 
+
 # Nomes e siglas importantes e para que eles servem
 ---
 
@@ -70,14 +71,29 @@
 
 
 
+# Cofigurando um IP fixo no debian
+
+- Editar um arquivo:
+  
+  ````IP/Máscara````
+  
+  ````Gateway````
+
+- Instalar um serviço DNS
 
 
 
+Observações: 
 
+- Identificar a rede e o Gateway
 
+````10.26.44.valor/24 (mudar para o valor do seu ip)````
+ 
+````Gateway 10.26.44.1````
 
+- Passo 1:
 
-
+````cd/etc/network ( diretório onde configuramos a rede)````
 
 
 
