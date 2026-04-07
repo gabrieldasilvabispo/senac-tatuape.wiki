@@ -93,7 +93,7 @@ Observações:
  
 ````Gateway 10.26.44.1````
 
-###  Passo 1(Ir para o diretório de configuração de rede):
+###  Passo 1 (Ir para o diretório de configuração de rede):
 
 ````cd/etc/network ( diretório onde configuramos a rede)````
 
@@ -122,7 +122,7 @@ editar o arquivo resolved.conf
 
 resolved
 
-DNS=8.8.8.8 8.8.8.4
+````DNS=8.8.8.8  8.8.8.4````
 
 Salvar e reiniciar o serviço:
 
