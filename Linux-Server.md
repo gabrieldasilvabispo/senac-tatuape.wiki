@@ -144,4 +144,22 @@ Passo 3) Verificar se o apache foi instalado, ````systemctl status apache2````
 
 Passo 4) Instalar o banco de dados MariaDB
 
+````apt install mariadb-server````
 
+Vericar o o status: ````systemctl status mariadb````
+
+
+Executar um script de segurança do mariadb
+
+````mariadb-secure-installation````
+
+Criar o banco de dados do wordpress e associar um usuario a este banco 
+
+Entrar no maridb: ````maridb````
+
+
+
+
+Criar o wordpress: ````create database wordpress;````
+
+````show database wordpress;````
