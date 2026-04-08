@@ -44,7 +44,7 @@
 
 ls: ````lista````
 
--l: ````lista as permissões```` 
+ls -l: ````lista as permissões```` 
 
 
 
