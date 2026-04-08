@@ -194,3 +194,28 @@ senha: 123@senac
 
 ````cd /etc/php/8.4/apche2````
 
+````nano php.ini````
+
+````cp php.ini php.ini.bkp````
+
+Passo 6)
+Instalar o wordpress
+
+````cd/var/www/html````(diretório padrão de hospedagem)
+exluir o index.html
+
+rm index.html
+ 
+````cd ..````(voltar um nivel de diretorio)
+
+baixar a ultima versão do wordpress:
+````wget http://word.org/latest.tar.gz````
+
+descompactar o arquivo baixado:
+````tar -xzvf latest.tar.gz````
+
+copiar os arquivos do wordpress, sincronizando permissões para o diretório html:
+````rsync -avP wordpress/ /var/www/html````
+
+Permitir ao apache gerenciar o wordpress:
+````chown -R www-data:www-data /var/www/html````
