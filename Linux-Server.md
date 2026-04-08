@@ -188,3 +188,6 @@ Para administrar o banco de dados:
 No navegador, digitar o ip do servidor/phpmyadmin
 usuario: admin
 senha: 123@senac
+
+````cd /etc/php/8.4/apche2````
+
