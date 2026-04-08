@@ -42,6 +42,12 @@
 
 ````rm````: excluir um arquivo
 
+ls: ````lista````
+
+-l: ````lista as permissões```` 
+
+
+
 # Nomes e siglas 
 ---
 
@@ -209,13 +215,17 @@ rm index.html
 ````cd ..````(voltar um nivel de diretorio)
 
 baixar a ultima versão do wordpress:
+
 ````wget http://word.org/latest.tar.gz````
 
 descompactar o arquivo baixado:
+
 ````tar -xzvf latest.tar.gz````
 
 copiar os arquivos do wordpress, sincronizando permissões para o diretório html:
+
 ````rsync -avP wordpress/ /var/www/html````
 
 Permitir ao apache gerenciar o wordpress:
+
 ````chown -R www-data:www-data /var/www/html````
