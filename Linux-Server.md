@@ -163,3 +163,11 @@ Entrar no maridb: ````maridb````
 Criar o wordpress: ````create database wordpress;````
 
 ````show database wordpress;````
+
+Cria o usuario````create user 'admin'@'localhost' identified by '123@senac';````
+
+Garante privilégios ao wordpress: ````grant all privileges on wordpress.* to 'admin'@'localhost';````
+
+Aplicar a diretivas sem precisar reiniciar:````flush privileges;````
+
+````select User,Db,Host from mysql.db;````
