@@ -134,6 +134,14 @@ Salvar e reiniciar o serviço:
 
 
 
+# Instalação do Wordpress
 
+Passo 1) instalar o Linux (Debian -> Servidor WEB)
+
+Passo 2) Fixar o IP
+
+Passo 3) Verificar se o apache foi instalado, ````systemctl status apache2````
+
+Passo 4) Instalar o banco de dados MariaDB
 
 
