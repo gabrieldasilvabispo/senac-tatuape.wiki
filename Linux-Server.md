@@ -171,3 +171,20 @@ Garante privilégios ao wordpress: ````grant all privileges on wordpress.* to 'a
 Aplicar a diretivas sem precisar reiniciar:````flush privileges;````
 
 ````select User,Db,Host from mysql.db;````
+
+sai do maridb: ````quit````
+Passo) 5
+Instalar o PHP:
+
+````apt install php phpmyadmin````
+
+Importante! apos a instalação do php, reiniciar o apache
+
+````systemctl restart apache2```` 
+
+````php -v````
+
+Para administrar o banco de dados:
+No navegador, digitar o ip do servidor/phpmyadmin
+usuario: admin
+senha: 123@senac
