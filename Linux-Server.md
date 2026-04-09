@@ -311,7 +311,7 @@ Aplicar a diretivas sem precisar reiniciar:````flush privileges;````
 
 ````select User,Db,Host from mysql.db;````
 
-sai do maridb: ````quit````
+Sai do maridb: ````quit````
 
 Passo) 5
 Instalar o PHP:
@@ -342,21 +342,22 @@ Passo 6)
 Instalar o wordpress
 
 ````cd/var/www/html````(diretório padrão de hospedagem)
-exluir o index.html
 
-rm index.html
+Exluir o index.html:
+
+````rm index.html````
  
 ````cd ..````(voltar um nivel de diretorio)
 
-baixar a ultima versão do wordpress:
+Baixar a ultima versão do wordpress:
 
 ````wget http://word.org/latest.tar.gz````
 
-descompactar o arquivo baixado:
+Descompactar o arquivo baixado:
 
 ````tar -xzvf latest.tar.gz````
 
-copiar os arquivos do wordpress, sincronizando permissões para o diretório html:
+Copiar os arquivos do wordpress, sincronizando permissões para o diretório html:
 
 ````rsync -avP wordpress/ /var/www/html````
 
