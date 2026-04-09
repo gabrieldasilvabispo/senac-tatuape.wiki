@@ -167,8 +167,28 @@ Verificar se esta instalado:
 
 
 
+# Instalação Debian Servidor WEB
+
+### Nome de domínio:
+
+Quando aparecer a opção
+
+Digite: 
+
+domain.com.br
 
 
+### Seleção de software
+
+Selecione:
+
+- Servidor Web
+
+- Servidor SSH
+
+- Utilitários de sistema padrão
+ 
+Desmarque o restante.
 
 
 
