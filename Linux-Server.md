@@ -312,6 +312,7 @@ Aplicar a diretivas sem precisar reiniciar:````flush privileges;````
 ````select User,Db,Host from mysql.db;````
 
 sai do maridb: ````quit````
+
 Passo) 5
 Instalar o PHP:
 
