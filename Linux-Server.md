@@ -42,7 +42,7 @@
 
 ````rm````: excluir um arquivo
 
-ls: ````lista````
+ls: ````lista, arquivos e diretórios presentes na pasta atual````
 
 ls -l: ````lista as permissões```` 
 
@@ -120,7 +120,9 @@ Função de cada diretório
 
 ### Passo 6) Gerenciador de Pacotes
 
-Ler mídia de instalação adicional: ````NÃO````
+Ler mídia de instalação adicional, selecione: ````NÃO````
+
+---
 
 
 
@@ -148,7 +150,18 @@ Selecione apenas:
 Desmarque as outras opções se a intenção for manter o servidor mais leve.
 
 
+# Instalação do seviço SSH
 
+
+Instalar:
+````apt install openssh-serverP````
+
+Iniciar o serviço:
+````systemctl start ssh````
+
+Verificar se esta instalado:
+
+````systemctl status ssh````
 
 
 
