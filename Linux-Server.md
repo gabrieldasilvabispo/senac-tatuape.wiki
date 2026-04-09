@@ -66,6 +66,103 @@ ls -l: ````lista as permissões````
 
 ````lost+found````: lixeira
 
+
+# Instalação do Debian 13.3.0 Server
+
+### Passo 1)
+
+Selecione:
+
+````Graphical Install ````
+
+Isso inicia o instalador com interface gráfica.
+
+### Passo 2) 
+
+Selecionar:
+
+- idioma
+
+- região
+
+- teclado
+
+- rede
+
+Na parte de nome de domínio, você pode deixar em branco e configurar depois.
+
+### Passo 3) Senha do administrador
+
+A senha do usuário root
+
+
+### Passo 4) Particionamento de disco
+
+Selecione:
+
+
+````Assistido - usar disco inteiro e configurar LVM````
+
+LVM (Logical Volume Manager) permite gerenciar discos de forma mais flexível.
+
+### Passo 5) Esquema de Partições
+
+Selecione:
+
+````Partições /home, /var e /tmp separadas````
+
+Função de cada diretório
+
+- /home → arquivos dos usuários
+- /var → logs e dados variáveis do sistema
+- /tmp → arquivos temporários
+
+
+### Passo 6) Gerenciador de Pacotes
+
+Ler mídia de instalação adicional: ````NÃO````
+
+
+
+- Repositório Debian:
+
+Selecione um espelho (mirror) do Debian para baixar atualizações.
+
+Normalmente a primeira opção funciona bem.
+
+---
+
+- Proxy HTTP
+Se aparecer a configuração de proxy HTTP, deixe em branco caso não utilize proxy na rede.
+
+---
+
+- Seleção de Software
+
+Selecione apenas:
+
+````Servidor SSH````
+
+````Utilitários de sistema padrão````
+
+Desmarque as outras opções se a intenção for manter o servidor mais leve.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Instalação e configuração do linuxlogo
 ---
 
