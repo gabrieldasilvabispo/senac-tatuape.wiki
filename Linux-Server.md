@@ -254,9 +254,12 @@ Observações:
 
 ````cd /etc/systemd/````
 
+````cp resolved.conf resolved.conf.bkp````
+````nano resolved.conf`````
+
 editar o arquivo resolved.conf
 
-resolved
+resolved:
 
 ````DNS=8.8.8.8  8.8.8.4````
 
