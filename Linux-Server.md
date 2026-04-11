@@ -15,6 +15,8 @@
 
 ````ls````: lista os arquivos e diretório
 
+````ls -l````: lista as permissões
+
 ````cd ..````: volta um nível 
 
 ````cp````: cria uma copia 
@@ -42,9 +44,6 @@
 
 ````rm````: excluir um arquivo
 
-ls: ````lista, arquivos e diretórios presentes na pasta atual````
-
-ls -l: ````lista as permissões```` 
 
 
 
