@@ -351,7 +351,7 @@ Exluir o index.html:
 
 Baixar a ultima versão do wordpress:
 
-````wget http://word.org/latest.tar.gz````
+````wget http://wordpress.org/latest.tar.gz````
 
 Descompactar o arquivo baixado:
 
