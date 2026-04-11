@@ -28,3 +28,21 @@ Data centers
 
 Ambientes com muita virtualização
 
+---
+
+# Instalação do Windows Server
+
+````
+Iniciar a instalação pelo ISO.
+
+Escolher idioma.
+
+Avançar normalmente.
+````
+
+### Escolha da Versão:
+````
+Datacenter (Experiência com área de trabalho)
+````
+Essa opção inclui interface gráfica.
+
