@@ -115,7 +115,7 @@ GPT → suporta discos maiores e é mais moderno
 
 Recomandado: GPT
 
-Criar espelhamento:
+### Criar espelhamento:
 ````
 Clique com botão direito no disco
 
