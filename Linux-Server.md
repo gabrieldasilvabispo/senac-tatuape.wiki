@@ -341,7 +341,7 @@ senha: 123@senac
 Passo 6)
 Instalar o wordpress
 
-````cd/var/www/html````(diretório padrão de hospedagem)
+````cd /var/www/html````(diretório padrão de hospedagem)
 
 Exluir o index.html:
 
