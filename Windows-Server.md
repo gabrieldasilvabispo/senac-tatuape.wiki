@@ -46,3 +46,52 @@ Datacenter (Experiência com área de trabalho)
 ````
 Essa opção inclui interface gráfica.
 
+----
+# Configuração de Rede (NIC Teaming)
+
+O NIC Teaming permite unir várias placas de rede em uma só.
+---
+
+### Criar equipe de rede:
+
+````
+Vá em Servidor Local
+
+Em Agrupamento NIC, clique em: Desabilidado.
+
+Clique em Tarefas → Nova Equipe
+
+Defina um nome NICgabrielbispo (exemplo)
+
+Selecione as placas de rede disponíveis
+````
+
+---
+
+### Configurações recomendadas:
+
+````Modo de agrupamento````: Alternar independente
+
+````Balanceamento de carga````: Dinâmico
+
+````Adaptador em espera````: Nenhum (todos ativos)
+
+````Interface primária````: padrão
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
