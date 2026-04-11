@@ -127,7 +127,7 @@ Adicione o segundo disco
 
 Avance → Formate → Concluir
 ````
-# Se um HD falha
+### Se um HD falha
 ````
 Vá em Gerenciamento de Disco
 
@@ -173,7 +173,7 @@ Avance → Formate → Concluir
 ````
 ---
 
-# Se um HD falhar
+### Se um HD falhar
 
 O sistema continua funcionando.
 
