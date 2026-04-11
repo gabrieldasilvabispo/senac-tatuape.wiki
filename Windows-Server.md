@@ -150,12 +150,51 @@ Confirme
 ````
 --- 
 
+RAID 5 — Paridade
+
+- Usa mínimo 3 discos
+
+- Os dados são distribuídos entre os discos
+
+- Existe uma informação de paridade que permite recuperar dados
 
 
+# Configurar RAID 5
+```´
+Abra Gerenciamento de Disco
 
+Clique com botão direito em um disco
 
+Selecione: Novo volume RAID-5
 
+Adicione pelo menos 3 discos
 
+Avance → Formate → Concluir
+````
+---
+
+# Se um HD falhar
+
+O sistema continua funcionando.
+
+Os dados ainda estão acessíveis.
+
+Mas a segurança diminui.
+
+---
+
+### Reparar RAID 5:
+````
+Vá em Gerenciamento de Disco
+
+Clique no volume RAID
+
+Selecione: Reparar volume
+
+Escolha um novo disco
+
+Confirme
+````
 
 
 
