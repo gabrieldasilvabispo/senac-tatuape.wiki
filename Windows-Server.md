@@ -150,7 +150,7 @@ Confirme
 ````
 --- 
 
-RAID 5 — Paridade
+# RAID 5 — Paridade
 
 - Usa mínimo 3 discos
 
