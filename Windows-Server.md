@@ -78,11 +78,76 @@ Selecione as placas de rede disponíveis
 
 ````Interface primária````: padrão
 
+---
 
 
+# RAID — RAID 1 e RAID 5
 
+RAID é uma tecnologia que usa vários discos (HDs/SSDs) para melhorar:
 
+- Segurança dos dados
 
+- Desempenho
+
+- Disponibilidade
+
+# RAID 1 — Espelhamento
+
+- Usa no mínimo 2 discos
+
+- Um disco é uma cópia exata do outro
+
+Tudo que acontece em um disco → acontece no outro automaticamente.
+
+# Configurar RAID 1
+````
+Clique com botão direito no menu iniciar
+
+Abra o Gerenciamento de Disco
+````
+Inicializar discos:
+
+Escolha entre MBR ou GPT.
+
+MBR → suporta até 2TB
+
+GPT → suporta discos maiores e é mais moderno
+
+Recomandado: GPT
+
+Criar espelhamento:
+````
+Clique com botão direito no disco
+
+Selecione: Novo volume espelhado
+
+Se não aparecer: Converta para Disco Dinâmico
+
+Adicione o segundo disco
+
+Avance → Formate → Concluir
+````
+# Se um HD falha
+````
+Vá em Gerenciamento de Disco
+
+Clique no volume espelhado
+
+Selecione: Remover espelho
+
+Escolha o disco com problema
+````
+
+### Refazer o espelho
+````
+Clique no disco ativo
+
+Selecione: Adicionar espelho
+
+Escolha o novo disco
+
+Confirme
+````
 
 
 
