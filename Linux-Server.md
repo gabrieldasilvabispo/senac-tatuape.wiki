@@ -11,7 +11,9 @@
 
 ````root````: entrar no modo administrador
 
-````cd````: muda o diretório
+````cd````: Voltar a raiz
+
+````cd /````: muda o diretório
 
 ````ls````: lista os arquivos e diretório
 
