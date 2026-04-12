@@ -289,7 +289,7 @@ Passo 1) instalar o Linux (Debian -> Servidor WEB)
 
 Passo 2) Fixar o IP
 
-Passo 3) Verificar se o apache foi instalado, ````systemctl status apache2````
+Passo 3) Verificar se o apache foi instalado, ````systemctl status apache2```` se não ````systemctl start apache2````
 
 Passo 4) Instalar o banco de dados MariaDB
 
@@ -342,11 +342,25 @@ usuario: admin
 
 senha: 123@senac
 
-````cd /etc/php/8.4/apche2````
+---
 
-````nano php.ini````
+### Ajustar Memória do PHP:
 
-````cp php.ini php.ini.bkp````
+````cd /etc/php/8.x/apche2````(No lugar do x colocar a sua versão)
+
+````cp php.ini php.ini.bkp````(Backup)
+
+````nano php.ini````( Procurar por memory_limit = 128M)
+
+
+Padrão → 128M
+
+Uso comum → 256M
+
+E-commerce → 512M
+
+---
+
 
 Passo 6)
 Instalar o wordpress
