@@ -267,7 +267,7 @@ Salvar e  sair:
 
 ````Ctrl + O```` ( Salvar)
 
-````Enter````
+````Enter```` (confirmar)
 
 ````Ctrl + X```` ( Sair)
 
@@ -319,12 +319,11 @@ Garante privilégios ao wordpress: ````grant all privileges on wordpress.* to 'a
 
 Aplicar a diretivas sem precisar reiniciar:````flush privileges;````
 
-````select User,Db,Host from mysql.db;````
+````select User,Db,Host from mysql.db;````( Para ver os usuários configurados)
 
 Sai do maridb: ````quit````
 
-Passo) 5
-Instalar o PHP:
+### Passo) 5 Instalar o PHP:
 
 ````apt install php phpmyadmin````
 
@@ -362,8 +361,7 @@ E-commerce → 512M
 ---
 
 
-Passo 6)
-Instalar o wordpress
+### Passo 6) Instalar o wordpress
 
 ````cd /var/www/html````(diretório padrão de hospedagem)
 
