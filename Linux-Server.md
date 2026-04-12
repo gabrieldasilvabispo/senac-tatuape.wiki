@@ -224,9 +224,9 @@ Observações:
 
 - Identificar a rede e o Gateway
 
-````10.26.44.valor/24 (Mudar para o valor do seu ip)````
+````address 10.26.44.valor/24 (Mudar para o valor do seu ip)````
 
-````255.255.255.0````(Colocar a máscara) 
+````netmask 255.255.255.0````(Colocar a máscara) 
 
 ````Gateway 10.26.44.1````( Colocar o gateway da rede)
 
