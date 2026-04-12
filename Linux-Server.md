@@ -346,7 +346,7 @@ senha: 123@senac
 
 ### Ajustar Memória do PHP:
 
-````cd /etc/php/8.x/apche2````(No lugar do x colocar a sua versão)
+````cd /etc/php/8.x/apache2````(No lugar do x colocar a sua versão)
 
 ````cp php.ini php.ini.bkp````(Backup)
 
