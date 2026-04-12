@@ -256,15 +256,24 @@ Observações:
 ````cd /etc/systemd/````
 
 ````cp resolved.conf resolved.conf.bkp````
+
 ````nano resolved.conf`````
 
-editar o arquivo resolved.conf
-
-resolved:
+Abaixo da linha ````resolved```` colocar:
 
 ````DNS=8.8.8.8  8.8.8.4````
 
-Salvar e reiniciar o serviço:
+Salvar e  sair:
+
+````Ctrl + O```` ( Salvar)
+
+````Enter````
+
+````Ctrl + X```` ( Sair)
+
+
+Reiniciar o serviço:
+ 
 
 ````systemctl restart systemd-resolved````
 
