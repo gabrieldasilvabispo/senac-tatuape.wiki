@@ -430,11 +430,19 @@ Verificar se está instalado:
 ````systemctl status tomcat11``
 
 
+### Passo 4) Criar um admin para gerenciar remotamente o servidor tomcat
 
+````cd /etc/tomcat11````
 
+````cp tomcat-user.xml tomcat-users.xml.bkp````
 
+````nano tomcat-users.xml````
 
+Apagar o comentario:
 
+````<!--```` e colocar entre ````user username=````
+
+Depois editar o ````roles=```` para ````manager gui,admin-gui````
 
 
 
