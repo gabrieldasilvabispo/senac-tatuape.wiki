@@ -444,6 +444,10 @@ Apagar o comentario:
 
 Depois editar o ````roles=```` para ````manager gui,admin-gui````
 
+Reiniciar o tomcat:
+
+````systemctl restart tomcat11````
+
 
 
 
