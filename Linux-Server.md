@@ -388,3 +388,29 @@ Copiar os arquivos do wordpress, sincronizando permissões para o diretório htm
 Permitir ao apache gerenciar o wordpress:
 
 ````chown -R www-data:www-data /var/www/html````
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
