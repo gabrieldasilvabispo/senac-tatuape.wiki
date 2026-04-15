@@ -197,5 +197,27 @@ Confirme
 ````
 
 
+# Rede Cliente-Servidor (Active Directory)
+
+É uma rede centralizada, onde existe um servidor que controla tudo, esse servidor roda o Active Directory (AD) no Windows Server.
+
+### Active Directory (AD): 
+
+Quando você instala o AD, o servidor vira um ````Controlador de Domínio (Domain Controller - DC)````, Ele é o cérebro da rede
+
+
+### Estrutura de Domínio
+
+````gabrielbispo.tec → domínio principal (matriz)````
+
+````sp.gabrielbispo.tec → filial```` 
+
+````sc.gabrielbispo.tec → filial````
+
+
+
+
+
+
 
 
