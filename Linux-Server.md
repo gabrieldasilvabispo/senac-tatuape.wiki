@@ -423,8 +423,11 @@ Verificar se está instalado:
 
 ````javac -version````
 
+### Passo 3) Instalar o Apache Tomcat
 
+````apt install tomcat11 tomcat11-admin tomcat11-examples tomcat11-docs````
 
+````systemctl status tomcat11``
 
 
 
