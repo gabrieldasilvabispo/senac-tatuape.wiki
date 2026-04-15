@@ -394,9 +394,21 @@ Permitir ao apache gerenciar o wordpress:
 
 
 
+# Projeto Tomcat - Servidor de aplicações Java 
 
+### Passo 1) Instalar o linux
 
+- 1 placa de rede
 
+- Instalar apenas sistema básico e SSH ( ATENÇÃO! Não instalar o servidor WEB)
+
+- Linux logo
+
+- Configurar um ip fixo no debian (rede senac), mudar no Virtual Box a rede para o modo bridge
+
+- Teste: ping google.com
+
+PC real -> (ping) Debian
 
 
 
