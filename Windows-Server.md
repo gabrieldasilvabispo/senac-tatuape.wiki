@@ -268,6 +268,63 @@ Avançar até instalar
 ````
 O servidor vai reiniciar automaticamente.
 
+### Instalação do DHCP
+
+````
+Gerenciador do Servidor
+
+Clique em: Gerenciar → Adicionar funções e recursos
+
+Selecionar: Servidor DHCP
+
+Avançar até instalar
+
+Concluir configuração
+````
+
+### Configurar Escopo DHCP
+
+Informações necessárias (exemplo):
+
+````IP inicial: 192.168.17.100 ````
+
+````IP final: 192.168.17.200````
+
+````Duração: 2 horas```` 
+
+````DNS: 192.168.17.10````
+
+````Gateway: 192.168.17.1````
+
+### Criar escopo:
+````
+Abrir: Ferramentas → DHCP
+
+Clique com botão direito em IPv4
+
+Selecione: Novo Escopo
+
+Avançar e configurar:
+
+- Nome e descrição
+
+- Intervalo de IP
+
+- Tempo de concessão
+
+- Gateway
+
+- DNS
+````
+Ignorar WINS (não é necessário).
+
+
+
+
+
+
+
+
 
 
 
