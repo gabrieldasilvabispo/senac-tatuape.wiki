@@ -411,6 +411,19 @@ Permitir ao apache gerenciar o wordpress:
 PC real -> (ping) Debian
 
 
+### Passo 2) Instalar o Java no Linux
+
+Instalar o java: 
+
+````apt install default-jdk````
+
+Verificar se está instalado: 
+
+````java -version```` 
+
+````javac -version````
+
+
 
 
 
