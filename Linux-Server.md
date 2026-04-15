@@ -234,7 +234,7 @@ Observações:
 
 ###  Passo 1 (Ir para o diretório de configuração de rede):
 
-````cd/etc/network ( diretório onde configuramos a rede)````
+````cd /etc/network ( diretório onde configuramos a rede)````
 
 
 ###  Passo 2 ( Editar o arquivo interfaces):
@@ -259,7 +259,7 @@ Observações:
 
 ````cp resolved.conf resolved.conf.bkp````
 
-````nano resolved.conf`````
+````nano resolved.conf````
 
 Abaixo da linha ````resolved```` colocar:
 
