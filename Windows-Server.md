@@ -208,11 +208,84 @@ Quando você instala o AD, o servidor vira um ````Controlador de Domínio (Domai
 
 ### Estrutura de Domínio
 
+Exemplo:
+
 ````gabrielbispo.tec → domínio principal (matriz)````
 
 ````sp.gabrielbispo.tec → filial```` 
 
 ````sc.gabrielbispo.tec → filial````
+
+Isso forma uma estrutura chamada ````árvore de domínio````.
+
+# RODC (Read-Only Domain Controller)
+
+Controlador de domínio somente leitura
+
+Cópia do servidor principal
+
+# Instalação do Active Directory
+
+Para fazer a instalção pe necessario ter antes:
+
+- Nome do servidor definido
+
+- IP fixo configurado
+
+- Espaço em disco disponível
+
+- DNS (instalado automaticamente com o AD)
+
+Passo a passo:
+
+````
+Abrir Gerenciador do Servidor
+
+Clicar em: Gerenciar → Adicionar funções e recursos
+
+Avançar até selecionar o servidor
+
+Marcar: Serviços de Domínio Active Directory
+
+Clicar em Adicionar recursos
+
+Avançar até Instalar 
+````
+
+Após instalar , Clique em:````Promover este servidor a um controlador de domínio````.
+
+### Configuração do Active Directory(AD):
+````
+Escolher: Adicionar uma nova floresta
+
+Definir domínio (ex: gabrielbispo.tec)
+
+Escolher nível funcional (versão do servidor)
+
+Criar senha de recuperação
+
+Avançar até instalar
+````
+O servidor vai reiniciar automaticamente.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
