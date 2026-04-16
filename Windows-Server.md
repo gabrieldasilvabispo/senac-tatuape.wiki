@@ -321,6 +321,37 @@ Ignorar WINS (não é necessário).
 
 
 
+# Criar um usuário e Unidade Organizacional
+
+
+### Criar Unidade Organizacional:
+````
+Ferramentas
+
+Usuários e Computadores do Active Directory
+
+Botão direito no nome: exemplo (gabrielbispo.tec)
+
+Novo
+
+Unidade Organizacional:Exemplo(Aula1-senac)
+````
+
+### Criar Usuarios:
+````
+Clicar em Aula1-senac(Exemplo)
+
+Novo
+
+Usuário 
+````
+
+
+
+
+
+
+
 
 
 
