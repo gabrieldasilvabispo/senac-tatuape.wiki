@@ -446,7 +446,7 @@ Apagar o comentario:
 
 ````<!--```` e colocar entre ````user username=````
 
-Depois editar o ````roles=```` para ````manager gui,admin-gui````
+Depois editar o ````roles=```` para ````manager-gui,admin-gui````
 
 Reiniciar o tomcat:
 
