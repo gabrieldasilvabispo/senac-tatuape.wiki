@@ -353,6 +353,10 @@ Depois colocar:
 
 ````NOME DO LOGON DO USUÁRIO```` 
 
+# Criar uma copia do administrador
+
+Clicar com botão direito
+
 
 
 
