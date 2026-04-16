@@ -396,6 +396,10 @@ Permitir ao apache gerenciar o wordpress:
 
 # Projeto Tomcat - Servidor de aplicações Java 
 
+O Apache Tomcat é um servidor que executa aplicações Java na web.
+
+
+
 ### Passo 1) Instalar o linux
 
 - 1 placa de rede
