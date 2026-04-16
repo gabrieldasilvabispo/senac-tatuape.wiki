@@ -345,8 +345,13 @@ Novo
 
 Usuário 
 ````
+Depois colocar:
 
+````NOME````
 
+````SOBRENOME````
+
+````NOME DO LOGON DO USUÁRIO```` 
 
 
 
