@@ -465,7 +465,9 @@ mysql.com -> downloads -> mysql community
 ````dpkg -i https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb````
 
 
+````apt update````
 
+````apt install ````
 
 
 
