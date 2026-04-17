@@ -453,7 +453,12 @@ Reiniciar o tomcat:
 ````systemctl restart tomcat11````
 
 
+### Passo 5) Instalar o banco de dados MySQL Oracle
 
+
+````apt install gnupg````
+
+Baixar 
 
 
 
