@@ -458,7 +458,13 @@ Reiniciar o tomcat:
 
 ````apt install gnupg````
 
-Baixar 
+Baixar do site oficial da oracle o repositório mysql 
+mysql.com -> downloads -> mysql community
+
+
+````dpkg -i https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb````
+
+
 
 
 
