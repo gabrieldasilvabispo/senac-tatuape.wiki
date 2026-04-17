@@ -354,8 +354,31 @@ Depois colocar:
 ````NOME DO LOGON DO USUÁRIO```` 
 
 # Criar uma copia do administrador
+````
+Users
 
-Clicar com botão direito
+Clique com botão direito em: Administrador
+
+Clique em: Copiar
+
+Crie o novo usuário
+````
+
+MARQUE: A SENHA NUNCA EXPIRA
+
+# Adicionar um computador ao domínio
+````
+Vá em: Configurações → Sistema → Sobre
+
+Clique em: Configurações avançadas do sistema
+
+Aba: Nome do computador → Alterar
+
+Selecione: Domínio
+
+Digite: gabrielbispo.tec
+````
+
 
 
 
