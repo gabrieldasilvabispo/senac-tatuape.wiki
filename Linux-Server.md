@@ -467,7 +467,7 @@ mysql.com -> downloads -> mysql community
 
 ````apt update````
 
-````apt install ````
+````apt install mysql-server````
 
 
 
