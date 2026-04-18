@@ -463,16 +463,11 @@ mysql.com -> downloads -> mysql community
 
 Baixar pacote: ````wget https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb````
 
-
 Instalar pacote: ````dpkg -i mysql-apt-config*.deb````
-
-````apt install mysql-server````
 
 Atualizar repositórios: ````apt update````
 
-
 Instalar MySQL: ````apt install mysql-server````
-
 
 Verificar instalação: ````mysql -V````
 
@@ -480,14 +475,11 @@ Verificar instalação: ````mysql -V````
 
 Acessar o banco: ````mysql -u root -p````
 
-
 Ver bancos existentes: ````SHOW DATABASES;````
-
 
 Criar banco de dados: ````CREATE DATABASE agenda;````
 
 Usar banco: ````USE agenda;````
-
 
 Ver tabelas: ````SHOW TABLES;````
 
@@ -499,10 +491,9 @@ Criar tabela:
   email VARCHAR(30)
 );
 ````
+Descrever tabela: ````DESCRIBE contatos;````
 
-Descrever tabela:````DESCRIBE contatos;````
-
-Sair do MySQL:````Ctrl + D````
+Sair do MySQL: ````Ctrl + D````
 
 
 
