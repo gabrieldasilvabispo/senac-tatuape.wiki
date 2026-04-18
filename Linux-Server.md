@@ -461,13 +461,43 @@ Reiniciar o tomcat:
 Baixar do site oficial da oracle o repositório mysql 
 mysql.com -> downloads -> mysql community
 
+Baixar pacote: ````wget https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb````
 
-````dpkg -i https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb````
 
-
-````apt update````
+Instalar pacote: ````dpkg -i mysql-apt-config*.deb````
 
 ````apt install mysql-server````
 
+Atualizar repositórios: ````apt update````
+
+
+Instalar MySQL: ````apt install mysql-server````
+
+
+Verificar instalação: ````mysql -V````
+
+### Entrando no MySQL:
+
+Acessar o banco: ````mysql -u root -p````
+
+
+Ver bancos existentes: ````SHOW DATABASES;````
+
+
+Criar banco de dados: ````CREATE DATABASE agenda;````
+
+Usar banco: ````USE agenda;````
+
+
+Ver tabelas: ````SHOW TABLES;````
+
+Criar tabela:
+````CREATE TABLE contatos (
+  idcon INT PRIMARY KEY AUTO_INCREMENT,
+  nome VARCHAR(30) NOT NULL,
+  fone VARCHAR(15) NOT NULL,
+  email VARCHAR(30)
+);
+````
 
 
