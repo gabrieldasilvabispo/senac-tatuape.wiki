@@ -11,9 +11,9 @@
 
 ````root````: entrar no modo administrador
 
-````cd````: Voltar a raiz
+````cd````: Voltar para o diretório pessoal
 
-````cd /````: muda o diretório
+````cd /````: Ir para a raiz do sistema
 
 ````ls````: lista os arquivos e diretório
 
@@ -46,6 +46,8 @@
 
 ````rm````: excluir um arquivo
 
+````cat````: Mostra o conteúdo de um arquivo diretamente no terminal.
+
 
 
 
@@ -60,13 +62,11 @@
 
 ````#````: root
 
-
 ````$````: Usuário comum
 
 ````home````: diretório do usuário
 
-````lost+found````: lixeira
-
+````lost+found````: Diretório utilizado pelo sistema para recuperação de arquivos em caso de erros no disco.
 
 # Instalação do Debian 13.3.0 Server
 
