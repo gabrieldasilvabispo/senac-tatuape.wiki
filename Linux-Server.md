@@ -496,5 +496,36 @@ Descrever tabela: ````DESCRIBE contatos;````
 Sair do MySQL: ````Ctrl + D````
 
 
+# Implantar aplicação no Tomcat
+````
+Abra o navegador: http://IP_DO_SERVIDOR:8080
+
+Clique em: Manager App
+
+Faça login com usuário admin
+````
+### Fazer upload do WAR:
+````
+Na seção: WAR file to deploy
+
+Clique em Escolher arquivo
+
+Selecione seu arquivo .war
+
+Clique em: Deploy
+````
+Após o deploy, aparecerá algo como: /agenda
+
+### Acessar aplicação:
+
+No navegador: http://IP_DO_SERVIDOR:8080/agenda
+
+---
+
+Após instalar o MySQL, é recomendado: ````mysql_secure_installation````
+
+Isso melhora a segurança do banco.
+
+
 
 
