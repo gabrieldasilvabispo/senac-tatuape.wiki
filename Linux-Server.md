@@ -526,7 +526,8 @@ Após instalar o MySQL, é recomendado: ````mysql_secure_installation````
 
 Isso melhora a segurança do banco.
 
-# RESUMO
+---
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Resumo dos Programas e Serviços</h1>
