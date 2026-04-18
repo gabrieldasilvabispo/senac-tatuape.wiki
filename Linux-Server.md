@@ -500,4 +500,10 @@ Criar tabela:
 );
 ````
 
+Descrever tabela:````DESCRIBE contatos;````
+
+Sair do MySQL:````Ctrl + D````
+
+
+
 
