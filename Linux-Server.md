@@ -66,7 +66,7 @@
 
 ````home````: diretório do usuário
 
-````lost+found````: Diretório utilizado pelo sistema para recuperação de arquivos em caso de erros no disco.
+````/lost+found````: Diretório utilizado pelo sistema para recuperação de arquivos em caso de erros no disco.
 
 # Instalação do Debian 13.3.0 Server
 
