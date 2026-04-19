@@ -378,36 +378,228 @@ Selecione: Domínio
 
 Digite: gabrielbispo.tec
 ````
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+# RESUMO
+# Resumo Geral — Windows Server
+ 
+---
+ 
+## Versões do Windows Server
+ 
+| Versão | Indicado para | Virtualização |
+|---|---|---|
+| **Standard** | Pequenas e médias empresas | Limitada |
+| **Datacenter** | Grandes empresas, data centers | Ilimitada |
+ 
+---
+ 
+## Instalação
+ 
+1. Iniciar pelo ISO e escolher idioma
+2. Selecionar versão: `Datacenter (Experiência com área de trabalho)` — inclui interface gráfica
+3. Avançar normalmente até concluir
+---
+ 
+## Configuração de Rede — NIC Teaming
+ 
+**O que é:** Une várias placas de rede em uma só, aumentando desempenho e redundância.
+ 
+**Como configurar:**
+```
+Servidor Local → Agrupamento NIC → Desabilitado
+Tarefas → Nova Equipe
+Definir nome (ex: NICgabrielbispo)
+Selecionar as placas disponíveis
+```
+ 
+**Configurações recomendadas:**
+ 
+| Opção | Valor |
+|---|---|
+| Modo de agrupamento | Alternar independente |
+| Balanceamento de carga | Dinâmico |
+| Adaptador em espera | Nenhum (todos ativos) |
+ 
+---
+ 
+## RAID
+ 
+RAID usa vários discos para melhorar segurança, desempenho e disponibilidade dos dados.
+ 
+### RAID 1 — Espelhamento
+ 
+- Mínimo de **2 discos**
+- Um disco é cópia exata do outro
+- Se um falha, o outro continua funcionando
+**Configurar:**
+```
+Botão direito no menu Iniciar → Gerenciamento de Disco
+Inicializar discos (recomendado: GPT)
+Botão direito no disco → Novo volume espelhado
+Adicionar segundo disco → Formatar → Concluir
+```
+ 
+> **MBR** → até 2TB | **GPT** → discos maiores, mais moderno
+ 
+**Se um disco falhar:**
+```
+Gerenciamento de Disco → Volume espelhado
+Remover espelho → escolher disco com problema
+```
+ 
+**Refazer o espelho:**
+```
+Disco ativo → Adicionar espelho → escolher novo disco → Confirmar
+```
+ 
+---
+ 
+### RAID 5 — Paridade
+ 
+- Mínimo de **3 discos**
+- Dados distribuídos entre os discos com paridade
+- Se um disco falhar: sistema continua funcionando, mas a segurança diminui
+**Configurar:**
+```
+Gerenciamento de Disco
+Botão direito no disco → Novo volume RAID-5
+Adicionar pelo menos 3 discos → Formatar → Concluir
+```
+ 
+**Reparar após falha:**
+```
+Gerenciamento de Disco → Volume RAID
+Reparar volume → escolher novo disco → Confirmar
+```
+ 
+---
+ 
+## Active Directory (AD)
+ 
+**O que é:** Serviço que centraliza o controle de usuários, computadores e políticas da rede. Quando instalado, o servidor vira um **Controlador de Domínio (Domain Controller — DC)**.
+ 
+### Estrutura de domínio (exemplo)
+ 
+```
+gabrielbispo.tec          → domínio principal (matriz)
+sp.gabrielbispo.tec       → filial
+sc.gabrielbispo.tec       → filial
+```
+ 
+Essa estrutura é chamada de **árvore de domínio**.
+ 
+### RODC (Read-Only Domain Controller)
+Controlador de domínio somente leitura — cópia do servidor principal, usado em filiais.
+ 
+---
+ 
+### Pré-requisitos para instalar o AD
+ 
+- Nome do servidor definido
+- IP fixo configurado
+- Espaço em disco disponível
+- DNS (instalado automaticamente junto com o AD)
+### Instalar o AD:
+```
+Gerenciador do Servidor
+Gerenciar → Adicionar funções e recursos
+Marcar: Serviços de Domínio Active Directory
+Adicionar recursos → Avançar → Instalar
+```
+ 
+Após instalar, clicar em: **Promover este servidor a um controlador de domínio**
+ 
+### Configurar o AD:
+```
+Adicionar uma nova floresta
+Definir domínio (ex: gabrielbispo.tec)
+Escolher nível funcional (versão do servidor)
+Criar senha de recuperação
+Avançar → Instalar (servidor reinicia automaticamente)
+```
+ 
+---
+ 
+## DHCP
+ 
+**O que é:** Serviço que distribui IPs automaticamente para os computadores da rede.
+ 
+### Instalar:
+```
+Gerenciador do Servidor
+Gerenciar → Adicionar funções e recursos
+Selecionar: Servidor DHCP
+Avançar → Instalar → Concluir configuração
+```
+ 
+### Configurar Escopo (exemplo):
+ 
+| Campo | Valor |
+|---|---|
+| IP inicial | 192.168.17.100 |
+| IP final | 192.168.17.200 |
+| Duração | 2 horas |
+| DNS | 192.168.17.10 |
+| Gateway | 192.168.17.1 |
+ 
+### Criar escopo:
+```
+Ferramentas → DHCP
+Botão direito em IPv4 → Novo Escopo
+Configurar: nome, intervalo de IP, tempo de concessão, gateway, DNS
+(Ignorar WINS — não é necessário)
+```
+ 
+---
+ 
+## Usuários e Unidades Organizacionais
+ 
+### Criar Unidade Organizacional (OU):
+```
+Ferramentas → Usuários e Computadores do Active Directory
+Botão direito no domínio (ex: gabrielbispo.tec)
+Novo → Unidade Organizacional
+Definir nome (ex: Aula1-senac)
+```
+ 
+### Criar usuário:
+```
+Clicar na OU criada → Novo → Usuário
+Preencher: Nome, Sobrenome, Nome de logon
+```
+ 
+### Criar cópia do Administrador:
+```
+Users → botão direito em Administrador → Copiar
+Criar novo usuário
+Marcar: A senha nunca expira
+```
+ 
+---
+ 
+## Adicionar computador ao domínio
+ 
+```
+Configurações → Sistema → Sobre
+Configurações avançadas do sistema
+Aba: Nome do computador → Alterar
+Selecionar: Domínio
+Digitar: gabrielbispo.tec
+```
+ 
+---
+ 
+## Resumo dos componentes
+ 
+| Componente | Função |
+|---|---|
+| Active Directory (AD) | Centraliza usuários, computadores e políticas da rede |
+| Domain Controller (DC) | Servidor que executa o AD e controla o domínio |
+| RODC | Controlador somente leitura (usado em filiais) |
+| DHCP | Distribui IPs automaticamente na rede |
+| NIC Teaming | Une placas de rede para redundância e desempenho |
+| RAID 1 | Espelhamento de disco — foco em segurança |
+| RAID 5 | Distribuição com paridade — equilíbrio entre espaço e segurança |
+| DNS | Resolução de nomes — instalado automaticamente com o AD |
 
 
 
