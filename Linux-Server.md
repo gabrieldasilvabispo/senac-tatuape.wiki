@@ -527,7 +527,7 @@ Após instalar o MySQL, é recomendado: ````mysql_secure_installation````
 Isso melhora a segurança do banco.
 
 
-# omcat - MySQL (Usuários, Workbench e Backup)
+# Tomcat - MySQL (Usuários, Workbench e Backup)
 
 ### Criar usuário administrador no MySQL:
 
