@@ -527,6 +527,87 @@ Após instalar o MySQL, é recomendado: ````mysql_secure_installation````
 Isso melhora a segurança do banco.
 
 
+# omcat - MySQL (Usuários, Workbench e Backup)
+
+### Criar usuário administrador no MySQL:
+
+Acessar o MySQL:
+
+````mysql -u root -p````
+
+Criar usuário:
+
+````CREATE USER 'dba'@'%' IDENTIFIED BY '123@senac';````
+
+% significa que o usuário pode acessar de qualquer IP.
+
+Dar permissões:
+
+````GRANT ALL PRIVILEGES ON *.* TO 'dba'@'%';````
+
+````FLUSH PRIVILEGES;````
+
+# MySQL Workbench
+
+O MySQL Workbench é uma ferramenta gráfica para gerenciar bancos de dados.
+
+### Criar conexão:
+````
+Clique em + (Nova conexão)
+
+Preencha:
+
+Nome da conexão: qualquer (ex: ServidorDB)
+
+Host: IP do servidor
+
+Usuário: dba
+
+Clique em OK
+````
+Conectar clique na conexão criada.
+
+
+# Comandos MySQL Workbench:
+
+````SHOW DATABASES;````
+
+````USE agenda;````
+
+````SELECT * FROM contatos;````
+
+DIFERENTE DO TERMINAL PARA USAR ````Ctrl + Enter```` PARA EXECUTAR COMANDOS.
+
+
+# Backup de Banco de Dados
+````
+Vá em: Administration → Data Export
+
+Selecione o banco (ex: agenda)
+
+Escolha: Dump Structure and Data
+
+Clique em: Start Export
+````
+### Apagar banco de dados:
+
+````DROP DATABASE agenda;`````
+
+
+# Restaurar Backup (Importar)
+
+IMPORTANTE!!: Você precisa criar o banco antes de restaurar.
+
+Criar banco:
+
+````CREATE DATABASE agenda;````
+
+
+
+
+
+
+
 
 
 
