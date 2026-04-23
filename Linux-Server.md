@@ -591,7 +591,7 @@ Clique em: Start Export
 ````
 ### Apagar banco de dados:
 
-````DROP DATABASE agenda;`````
+````DROP DATABASE agenda;````
 
 
 # Restaurar Backup (Importar)
