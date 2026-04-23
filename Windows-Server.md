@@ -378,6 +378,79 @@ Selecione: Domínio
 
 Digite: gabrielbispo.tec
 ````
+
+# Criar usuarios e colocar em grupos
+````
+Botão direito -> Novo -> Grupo
+ 
+Colocar Nome do Grupo
+````
+
+### Escolher escopo do grupo:
+
+Domínio local: Só o seu domínio
+
+Global: Compatilhada com sua árvore 
+
+Universal: Compartilhada com sua floresta
+ 
+### Tipo de grupo:
+
+Segurança:  
+
+Distribuição:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # RESUMO
 # Resumo Geral — Windows Server
  
