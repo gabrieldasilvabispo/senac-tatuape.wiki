@@ -743,147 +743,252 @@ Isso aumenta a segurança.
 
 
 
-
-
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Resumo dos Programas e Serviços</h1>
-<hr>
-<h2>Apache HTTP Server</h2>
-<p><strong>O que é:</strong> Servidor web open source, um dos mais usados no mundo. Responsável por servir páginas e arquivos pela internet (ou rede local).</p>
-<p><strong>Para que serve:</strong> Hospedar sites, aplicações web e servir o WordPress.</p>
-<p><strong>Comandos principais:</strong></p>
-<pre><code class="language-bash">apt install apache2
+# Resumo dos Programas e Serviços
+ 
+---
+ 
+## Apache HTTP Server
+ 
+**O que é:** Servidor web open source, um dos mais usados no mundo. Responsável por servir páginas e arquivos pela internet (ou rede local).
+ 
+**Para que serve:** Hospedar sites, aplicações web e servir o WordPress.
+ 
+**Comandos principais:**
+```bash
+apt install apache2
 systemctl start apache2
 systemctl status apache2
 systemctl restart apache2
-</code></pre>
-<p><strong>Diretório padrão de hospedagem:</strong> <code>/var/www/html</code></p>
-<hr>
-<h2>MariaDB</h2>
-<p><strong>O que é:</strong> Sistema de gerenciamento de banco de dados relacional (SGBD), derivado do MySQL. Armazena e organiza dados em tabelas.</p>
-<p><strong>Para que serve:</strong> Banco de dados do WordPress (e outras aplicações).</p>
-<p><strong>Comandos principais:</strong></p>
-<pre><code class="language-bash">apt install mariadb-server
+```
+ 
+**Diretório padrão de hospedagem:** `/var/www/html`
+ 
+---
+ 
+## MariaDB
+ 
+**O que é:** Sistema de gerenciamento de banco de dados relacional (SGBD), derivado do MySQL. Armazena e organiza dados em tabelas.
+ 
+**Para que serve:** Banco de dados do WordPress (e outras aplicações).
+ 
+**Comandos principais:**
+```bash
+apt install mariadb-server
 systemctl status mariadb
 mariadb-secure-installation   # script de segurança pós-instalação
-
+ 
 mariadb                       # entrar no banco
 CREATE DATABASE nome;
 CREATE USER 'usuario'@'localhost' IDENTIFIED BY 'senha';
 GRANT ALL PRIVILEGES ON banco.* TO 'usuario'@'localhost';
 FLUSH PRIVILEGES;
 QUIT;
-</code></pre>
-<hr>
-<h2>PHP</h2>
-<p><strong>O que é:</strong> Linguagem de programação server-side amplamente usada para desenvolvimento web.</p>
-<p><strong>Para que serve:</strong> O WordPress é escrito em PHP — sem ele, o WordPress não funciona.</p>
-<p><strong>Comandos principais:</strong></p>
-<pre><code class="language-bash">apt install php phpmyadmin
+```
+ 
+---
+ 
+## PHP
+ 
+**O que é:** Linguagem de programação server-side amplamente usada para desenvolvimento web.
+ 
+**Para que serve:** O WordPress é escrito em PHP — sem ele, o WordPress não funciona.
+ 
+**Comandos principais:**
+```bash
+apt install php phpmyadmin
 php -v                        # verificar versão instalada
 systemctl restart apache2     # sempre reiniciar o Apache após instalar o PHP
-</code></pre>
-<p><strong>Ajuste de memória:</strong> editar <code>memory_limit</code> em <code>/etc/php/8.x/apache2/php.ini</code></p>
-<ul>
-<li>128M → padrão</li>
-<li>256M → uso comum</li>
-<li>512M → e-commerce</li>
-</ul>
-<hr>
-<h2>phpMyAdmin</h2>
-<p><strong>O que é:</strong> Interface web para administrar bancos de dados MySQL/MariaDB sem precisar usar o terminal.</p>
-<p><strong>Para que serve:</strong> Criar, visualizar e gerenciar bancos de dados pelo navegador.</p>
-<p><strong>Acesso:</strong> <code>http://&lt;IP_DO_SERVIDOR&gt;/phpmyadmin</code></p>
-<p><strong>Instalação:</strong> incluído no comando <code>apt install php phpmyadmin</code></p>
-<hr>
-<h2>WordPress</h2>
-<p><strong>O que é:</strong> CMS (sistema de gerenciamento de conteúdo) open source, escrito em PHP. Um dos mais populares para criação de sites e blogs.</p>
-<p><strong>Para que serve:</strong> Criar e gerenciar sites sem necessidade de programar.</p>
-<p><strong>Depende de:</strong> Apache + PHP + MariaDB (stack LAMP)</p>
-<p><strong>Instalação resumida:</strong></p>
-<pre><code class="language-bash">wget https://wordpress.org/latest.tar.gz
+```
+ 
+**Ajuste de memória:** editar `memory_limit` em `/etc/php/8.x/apache2/php.ini`
+- 128M → padrão
+- 256M → uso comum
+- 512M → e-commerce
+---
+ 
+## phpMyAdmin
+ 
+**O que é:** Interface web para administrar bancos de dados MySQL/MariaDB sem precisar usar o terminal.
+ 
+**Para que serve:** Criar, visualizar e gerenciar bancos de dados pelo navegador.
+ 
+**Acesso:** `http://<IP_DO_SERVIDOR>/phpmyadmin`
+ 
+**Instalação:** incluído no comando `apt install php phpmyadmin`
+ 
+---
+ 
+## WordPress
+ 
+**O que é:** CMS (sistema de gerenciamento de conteúdo) open source, escrito em PHP. Um dos mais populares para criação de sites e blogs.
+ 
+**Para que serve:** Criar e gerenciar sites sem necessidade de programar.
+ 
+**Depende de:** Apache + PHP + MariaDB (stack LAMP)
+ 
+**Instalação resumida:**
+```bash
+wget https://wordpress.org/latest.tar.gz
 tar -xzvf latest.tar.gz
 rsync -avP wordpress/ /var/www/html
 chown -R www-data:www-data /var/www/html
-</code></pre>
-<hr>
-<h2>OpenSSH Server</h2>
-<p><strong>O que é:</strong> Implementação do protocolo SSH que permite acesso remoto seguro ao servidor via terminal.</p>
-<p><strong>Para que serve:</strong> Acessar e administrar o servidor remotamente sem precisar estar fisicamente na máquina.</p>
-<p><strong>Comandos principais:</strong></p>
-<pre><code class="language-bash">apt install openssh-server
+```
+ 
+---
+ 
+## OpenSSH Server
+ 
+**O que é:** Implementação do protocolo SSH que permite acesso remoto seguro ao servidor via terminal.
+ 
+**Para que serve:** Acessar e administrar o servidor remotamente sem precisar estar fisicamente na máquina.
+ 
+**Comandos principais:**
+```bash
+apt install openssh-server
 systemctl start ssh
 systemctl status ssh
-</code></pre>
-<p><strong>Cliente recomendado:</strong> PuTTY (Windows)</p>
-<hr>
-<h2>Apache Tomcat</h2>
-<p><strong>O que é:</strong> Servidor de aplicações Java. Executa aplicações web desenvolvidas em Java (arquivos <code>.war</code>).</p>
-<p><strong>Para que serve:</strong> Hospedar sistemas Java na web, como sistemas internos, ERPs, aplicações corporativas.</p>
-<p><strong>Comandos principais:</strong></p>
-<pre><code class="language-bash">apt install tomcat11 tomcat11-admin tomcat11-examples tomcat11-docs
+```
+ 
+**Cliente recomendado:** PuTTY (Windows)
+ 
+---
+ 
+## Apache Tomcat
+ 
+**O que é:** Servidor de aplicações Java. Executa aplicações web desenvolvidas em Java (arquivos `.war`).
+ 
+**Para que serve:** Hospedar sistemas Java na web, como sistemas internos, ERPs, aplicações corporativas.
+ 
+**Comandos principais:**
+```bash
+apt install tomcat11 tomcat11-admin tomcat11-examples tomcat11-docs
 systemctl status tomcat11
 systemctl restart tomcat11
-</code></pre>
-<p><strong>Acesso:</strong> <code>http://&lt;IP&gt;:8080</code></p>
-<p><strong>Configuração de admin:</strong> <code>/etc/tomcat11/tomcat-users.xml</code></p>
-<pre><code class="language-xml">&lt;user username="admin" password="SUA_SENHA" roles="manager-gui,admin-gui"/&gt;
-</code></pre>
-<hr>
-<h2>MySQL (Oracle)</h2>
-<p><strong>O que é:</strong> Sistema de gerenciamento de banco de dados relacional da Oracle. Similar ao MariaDB, mas com suporte comercial oficial.</p>
-<p><strong>Para que serve:</strong> Banco de dados do projeto Tomcat (aplicação Java).</p>
-<p><strong>Comandos principais:</strong></p>
-<pre><code class="language-bash">wget https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb
+```
+ 
+**Acesso:** `http://<IP>:8080`
+ 
+**Configuração de admin:** `/etc/tomcat11/tomcat-users.xml`
+```xml
+<user username="admin" password="SUA_SENHA" roles="manager-gui,admin-gui"/>
+```
+ 
+---
+ 
+## MySQL (Oracle)
+ 
+**O que é:** Sistema de gerenciamento de banco de dados relacional da Oracle. Similar ao MariaDB, mas com suporte comercial oficial.
+ 
+**Para que serve:** Banco de dados do projeto Tomcat (aplicação Java).
+ 
+**Comandos principais:**
+```bash
+wget https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb
 dpkg -i mysql-apt-config*.deb
 apt update
 apt install mysql-server
 mysql_secure_installation
-
+ 
 mysql -u root -p             # entrar no banco
 SHOW DATABASES;
 CREATE DATABASE nome;
 USE nome;
 SHOW TABLES;
-</code></pre>
-<hr>
-<h2>systemd-resolved</h2>
-<p><strong>O que é:</strong> Serviço de resolução de nomes (DNS) integrado ao systemd, padrão em distribuições Linux modernas.</p>
-<p><strong>Para que serve:</strong> Permite que o servidor resolva nomes de domínio (ex: transformar <code>google.com</code> em um IP), necessário após configurar IP fixo.</p>
-<p><strong>Comandos principais:</strong></p>
-<pre><code class="language-bash">apt install systemd-resolved
+```
+ 
+**Criar usuário com acesso remoto:**
+```sql
+CREATE USER 'dba'@'%' IDENTIFIED BY '123@senac';
+GRANT ALL PRIVILEGES ON *.* TO 'dba'@'%';
+FLUSH PRIVILEGES;
+```
+ 
+> Em produção, limite o acesso por IP: `'dba'@'192.168.0.%'`
+ 
+---
+ 
+## MySQL Workbench
+ 
+**O que é:** Ferramenta gráfica oficial da Oracle para gerenciar bancos de dados MySQL.
+ 
+**Para que serve:** Administrar bancos, executar queries, fazer backup e restaurar dados — tudo com interface visual, sem precisar do terminal.
+ 
+**Criar conexão:**
+```
+Clique em + → preencher Host (IP do servidor) e usuário
+OK → clicar na conexão para conectar
+```
+ 
+**Comandos úteis:**
+```sql
+SHOW DATABASES;
+USE agenda;
+SELECT * FROM contatos;
+```
+ 
+> Usar `Ctrl + Enter` para executar comandos (diferente do terminal).
+ 
+**Backup:**
+```
+Administration → Data Export → selecionar banco
+Dump Structure and Data → Start Export
+```
+ 
+**Restaurar:**
+```
+Criar o banco antes: CREATE DATABASE agenda;
+Administration → Data Import/Restore → selecionar arquivo → Start Import
+```
+ 
+---
+ 
+## systemd-resolved
+ 
+**O que é:** Serviço de resolução de nomes (DNS) integrado ao systemd, padrão em distribuições Linux modernas.
+ 
+**Para que serve:** Permite que o servidor resolva nomes de domínio (ex: transformar `google.com` em um IP), necessário após configurar IP fixo.
+ 
+**Comandos principais:**
+```bash
+apt install systemd-resolved
 systemctl restart systemd-resolved
-</code></pre>
-<p><strong>Configuração:</strong> <code>/etc/systemd/resolved.conf</code></p>
-<pre><code>DNS=8.8.8.8 8.8.4.4
-</code></pre>
-<hr>
-<h2>linuxlogo</h2>
-<p><strong>O que é:</strong> Utilitário que exibe um logo do Linux com informações do sistema na tela de login do terminal.</p>
-<p><strong>Para que serve:</strong> Personalizar a tela de boas-vindas do servidor.</p>
-<p><strong>Instalação:</strong></p>
-<pre><code class="language-bash">apt install linuxlogo
+```
+ 
+**Configuração:** `/etc/systemd/resolved.conf`
+```
+DNS=8.8.8.8 8.8.4.4
+```
+ 
+---
+ 
+## linuxlogo
+ 
+**O que é:** Utilitário que exibe um logo do Linux com informações do sistema na tela de login do terminal.
+ 
+**Para que serve:** Personalizar a tela de boas-vindas do servidor.
+ 
+**Instalação:**
+```bash
+apt install linuxlogo
 cd /etc
-cat issue.linuxlogo &gt; issue
-</code></pre>
-<hr>
-<h2>Tabela resumo</h2>
-
-Programa | Tipo | Porta padrão | Para que serve
--- | -- | -- | --
-Apache | Servidor web | 80 / 443 | Servir sites e o WordPress
-MariaDB | Banco de dados | 3306 | Banco do WordPress
-MySQL | Banco de dados | 3306 | Banco do projeto Java
-PHP | Linguagem | — | Executar o WordPress
-phpMyAdmin | Interface web | 80 | Gerenciar bancos pelo navegador
-WordPress | CMS | 80 | Gerenciar sites
-OpenSSH | Acesso remoto | 22 | Administrar o servidor remotamente
-Tomcat | Servidor Java | 8080 | Hospedar aplicações Java
-systemd-resolved | DNS | 53 | Resolução de nomes de domínio
-linuxlogo | Utilitário | — | Banner de login no terminal
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-
+cat issue.linuxlogo > issue
+```
+ 
+---
+ 
+## Tabela resumo
+ 
+| Programa | Tipo | Porta padrão | Para que serve |
+|---|---|---|---|
+| Apache | Servidor web | 80 / 443 | Servir sites e o WordPress |
+| MariaDB | Banco de dados | 3306 | Banco do WordPress |
+| MySQL | Banco de dados | 3306 | Banco do projeto Java |
+| MySQL Workbench | Interface gráfica | — | Gerenciar MySQL visualmente, backup e restore |
+| PHP | Linguagem | — | Executar o WordPress |
+| phpMyAdmin | Interface web | 80 | Gerenciar bancos pelo navegador |
+| WordPress | CMS | 80 | Gerenciar sites |
+| OpenSSH | Acesso remoto | 22 | Administrar o servidor remotamente |
+| Tomcat | Servidor Java | 8080 | Hospedar aplicações Java |
+| systemd-resolved | DNS | 53 | Resolução de nomes de domínio |
+| linuxlogo | Utilitário | — | Banner de login no terminal |
+ 
