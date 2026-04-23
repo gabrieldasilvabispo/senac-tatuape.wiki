@@ -602,6 +602,24 @@ Criar banco:
 
 ````CREATE DATABASE agenda;````
 
+# Importar no Workbench (Restaurar Backup)
+````
+Vá em: Administration → Data Import/Restore
+
+Clique nos 3 pontinhos e selecione o backup
+
+Escolha o banco (agenda)
+
+Clique em: Start Import
+````
+INFORMAÇÃO: Permitir acesso com '%' é prático, mas: Em produção, o ideal é limitar por IP:
+
+````'dba'@'192.168.0.%'````
+
+Isso aumenta a segurança.
+
+
+
 
 
 
