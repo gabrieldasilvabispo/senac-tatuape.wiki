@@ -730,6 +730,80 @@ Marcar: A senha nunca expira
  
 ---
  
+## Grupos e Permissões de Pasta
+ 
+### Criar Unidade Organizacional (OU):
+```
+Usuários e Computadores do Active Directory
+Botão direito no domínio → Novo → Unidade Organizacional
+Definir nome (ex: TI, Financeiro, Projetos)
+```
+ 
+### Criar grupo dentro da OU:
+```
+Dentro da OU → Novo → Grupo
+Definir nome do grupo
+```
+ 
+**Tipos de grupo:**
+ 
+| Tipo | Uso |
+|---|---|
+| Segurança | Permissões de acesso a pastas e arquivos |
+| Distribuição | Listas de e-mail |
+ 
+**Escopo do grupo:**
+ 
+| Escopo | Abrangência |
+|---|---|
+| Domínio Local | Somente dentro do domínio específico |
+| Global | Dentro do domínio — recomendado para usuários |
+| Universal | Em toda a floresta de domínios |
+ 
+### Adicionar usuários ao grupo:
+```
+Duplo clique no grupo → Membros → Adicionar
+Digitar nomes dos usuários
+Verificar nomes → OK → Aplicar → OK
+```
+ 
+> Também é possível adicionar grupos dentro de grupos.
+ 
+---
+ 
+## Compartilhamento de Pasta
+ 
+### Compartilhamento simples:
+```
+Botão direito na pasta → Conceder acesso a → Pessoas específicas
+Selecionar: Todos
+Permissão: Leitura/Gravação
+Clique em: Compartilhar
+```
+ 
+### Compartilhamento avançado (controle real):
+ 
+**Aba Compartilhamento:**
+```
+Botão direito na pasta → Propriedades → Compartilhamento → Compartilhamento Avançado
+Marcar: Compartilhar esta pasta
+Permissões → Remover: Todos
+Adicionar: Usuários do domínio → Marcar: Alteração → OK
+```
+ 
+**Aba Segurança:**
+```
+Segurança → Avançadas
+Desabilitar herança → Converter permissões herdadas
+Editar → Remover: Usuários
+Adicionar → escolher usuários ou grupos desejados
+Marcar: Modificar → OK
+```
+ 
+> Use sempre o compartilhamento avançado quando precisar de controle real por grupo ou usuário.
+ 
+---
+ 
 ## Adicionar computador ao domínio
  
 ```
@@ -754,9 +828,6 @@ Digitar: gabrielbispo.tec
 | RAID 1 | Espelhamento de disco — foco em segurança |
 | RAID 5 | Distribuição com paridade — equilíbrio entre espaço e segurança |
 | DNS | Resolução de nomes — instalado automaticamente com o AD |
-
-
-
-
-
-
+| Grupos de Segurança | Controlam permissões de acesso a pastas e recursos |
+| Grupos de Distribuição | Listas de e-mail dentro do domínio |
+| Compartilhamento Avançado | Controle granular de acesso a pastas por usuário/grupo |
