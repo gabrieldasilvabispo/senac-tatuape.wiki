@@ -178,6 +178,13 @@ Digite:
 
 domain.com.br
 
+### Outras Opões: 
+````
+Ler mídia adicional: NÃO
+Proxy: deixe em branco
+Perguntas (Sim/Não): pode seguir com Sim, como na instalação padrão
+````
+
 
 ### Seleção de software
 
@@ -413,6 +420,29 @@ O Apache Tomcat é um servidor que executa aplicações Java na web.
 - Teste: ping google.com
 
 PC real -> (ping) Debian
+
+
+### Instalar Debian
+````
+Escolha Graphic Install
+
+Domínio → pode deixar em branco (configura depois)
+
+Defina senha do root
+````
+- Particionamento
+````
+Escolher: Assistido - usar disco inteiro com LVM
+
+Depois: /home, /var e /tmp separados
+````
+- Seleção de software
+````
+Servidor SSH
+
+Utilitários padrão
+````
+
 
 
 ### Passo 2) Instalar o Java no Linux
