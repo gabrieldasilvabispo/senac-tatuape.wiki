@@ -459,17 +459,22 @@ Verificar se está instalado:
 
 ### Passo 3) Instalar o Apache Tomcat
 
+- Instalar:
 ````apt install tomcat11 tomcat11-admin tomcat11-examples tomcat11-docs````
 
-````systemctl status tomcat11``
+- Verificar Serviço:
+````systemctl status tomcat11````
 
 
 ### Passo 4) Criar um admin para gerenciar remotamente o servidor tomcat
 
+- Acessar Diretório:
 ````cd /etc/tomcat11````
 
+- Fazer Backup:
 ````cp tomcat-user.xml tomcat-users.xml.bkp````
 
+- Editar arquivo:
 ````nano tomcat-users.xml````
 
 Apagar o comentario:
@@ -489,7 +494,7 @@ Reiniciar o tomcat:
 ````apt install gnupg````
 
 Baixar do site oficial da oracle o repositório mysql 
-mysql.com -> downloads -> mysql community
+[mysql.com](https://www.mysql.com/) -> downloads -> mysql community
 
 Baixar pacote: ````wget https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb````
 
