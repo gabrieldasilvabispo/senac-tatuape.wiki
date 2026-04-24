@@ -379,27 +379,108 @@ Selecione: Domínio
 Digite: gabrielbispo.tec
 ````
 
-# Criar usuarios e colocar em grupos
+# Usuários, Grupos e Permissões de Pasta
+
+### Criar Unidade Organizacional:
 ````
-Botão direito -> Novo -> Grupo
- 
-Colocar Nome do Grupo
+Abra: Usuários e Computadores do Active Directory
+
+Clique com o botão direito no domínio
+
+Vá em: Novo → Unidade Organizacional
+
+Defina um nome (ex: TI, Financeiro, Projetos)
+
+Criar usuários
 ````
 
-### Escolher escopo do grupo:
+### Criar grupo
 
-Domínio local: Só o seu domínio
+Dentro da Unidade Organizacional
+````
+Novo → Grupo
 
-Global: Compatilhada com sua árvore 
+Defina um nome
+````
+### Tipos de grupo:
 
-Universal: Compartilhada com sua floresta
- 
-### Tipo de grupo:
+````Segurança```` → usado para permissões (acesso a pastas, arquivos, etc)
 
-Segurança:  
+````Distribuição```` → usado para e-mails (listas)
 
-Distribuição:
+### Escopo do grupo:
 
+````Domínio Local````: Usado dentro do domínio específico
+
+````Global````: Usado dentro do domínio e recomendado para usuários
+
+````Universal````: Usado em toda a floresta
+
+# Adicionar usuários ao grupo
+````
+Dê duplo clique no grupo
+
+Vá em: Membros → Adicionar
+
+Digite os nomes dos usuários
+
+Clique em:Verificar nomes → OK → Aplicar → OK
+````
+Também é possível adicionar grupos dentro de grupos.
+
+# Compartilhamento simples de pasta
+````
+Crie uma pasta em qualquer HD
+
+Clique com botão direito: Conceder acesso a → Pessoas específicas
+
+Selecione: Todos
+
+Defina permissão: Leitura/Gravação
+
+Clique em: Compartilhar
+````
+
+# Compartilhamento avançado (controle real)
+
+- ABA COMPARTILHAMENTO
+
+````
+Clique com botão direito na pasta: Propriedades → Compartilhamento → Compartilhamento Avançado
+
+Marque: Compartilhar esta pasta
+
+Clique em: Permissões
+
+Remova: Todos
+
+Adicione: Usuários do domínio
+
+Marque: Alteração
+
+Clique em OK
+````
+
+- ABA SEGURANÇA:
+```` 
+Vá em: Segurança → Avançadas
+
+Clique em: Desabilitar herança
+
+Selecione: Converter permissões herdadas
+
+Clique em: Editar
+
+Remova: Usuários
+
+Clique em: Adicionar
+
+Adicione usuários ou grupos desejados
+
+Marque: Modificar
+
+Clique em OK
+````
 
 
 
