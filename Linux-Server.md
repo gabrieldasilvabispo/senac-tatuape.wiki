@@ -494,7 +494,9 @@ Reiniciar o tomcat:
 ````apt install gnupg````
 
 Baixar do site oficial da oracle o repositório mysql 
-[mysql.com](https://www.mysql.com/) -> downloads -> mysql community
+[mysql.com](https://www.mysql.com/) -> Downloads → MySQL Community Edition → MySQL APT Repository
+
+
 
 Baixar pacote: ````wget https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb````
 
@@ -519,7 +521,8 @@ Usar banco: ````USE agenda;````
 Ver tabelas: ````SHOW TABLES;````
 
 Criar tabela:
-````CREATE TABLE contatos (
+````
+CREATE TABLE contatos (
   idcon INT PRIMARY KEY AUTO_INCREMENT,
   nome VARCHAR(30) NOT NULL,
   fone VARCHAR(15) NOT NULL,
