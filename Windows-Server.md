@@ -482,6 +482,70 @@ Marque: Modificar
 Clique em OK
 ````
 
+# Script de Logon e Mapeamento de Rede
+
+### Aonde gravar o script:
+
+````C:\Windows\SYSVOL\sysvol\NOMEDODOMINIO\scripts````
+
+# Mapear uma pasta de rede
+
+Abra o Bloco de Notas e escreva:````net use P: \\SERVIDOR\PASTA````
+
+### Abrir programas automaticamente: Exemplo -> ````start "C:\Program Files\Google\Chrome\Application\chrome.exe"````
+
+### Abrir sites automaticamente: Exemplo -> ````start https://www.google.com````
+
+
+# Criar um arquivo de script completo
+````
+Abra o Bloco de Notas
+
+Escreva os comandos:
+net use P: \\SRV-ARQUIVOS\Projetos
+start "C:\Program Files\Google\Chrome\Application\chrome.exe"
+start https://www.google.com
+
+Clique em Salvar como
+
+Escolha o local: C:\Windows\SYSVOL\sysvol\NOMEDODOMINIO\scripts
+
+Nome do arquivo: logon.cmd ou logon.bat
+
+Em Tipo, selecione: Todos os arquivos
+````
+### Vincular script ao usuário
+`````
+Abra: Usuários e Computadores do Active Directory
+
+Clique com botão direito no usuário
+
+Vá em: Propriedades → Perfil
+
+No campo: Script de logon
+
+Digite: logon.cmd ou logon.bat ( tem que ser igual o script)
+````
+# Enumeração baseada em acesso (Segurança)
+Esse recurso faz com que o usuário veja apenas o que ele tem permissão para acessar.
+
+---
+````
+Abra o:
+Gerenciador do Servidor
+
+Vá em: Serviços de Arquivo e Armazenamento → Compartilhamentos
+
+Selecione a pasta desejada
+
+Clique em: Propriedades → Configurações
+
+Ative: Habilitar enumeração baseada em acesso
+````
+
+
+
+
 
 
 
