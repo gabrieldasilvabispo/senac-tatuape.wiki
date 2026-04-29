@@ -490,11 +490,11 @@ Clique em OK
 
 # Mapear uma pasta de rede
 
-Abra o Bloco de Notas e escreva:````net use P: \\SERVIDOR\PASTA````
+- Abra o Bloco de Notas e escreva:````net use P: \\SERVIDOR\PASTA````
 
-### Abrir programas automaticamente: Exemplo -> ````start "C:\Program Files\Google\Chrome\Application\chrome.exe"````
+- Abrir programas automaticamente: Exemplo -> ````start "C:\Program Files\Google\Chrome\Application\chrome.exe"````
 
-### Abrir sites automaticamente: Exemplo -> ````start https://www.google.com````
+- Abrir sites automaticamente: Exemplo -> ````start https://www.google.com````
 
 
 # Criar um arquivo de script completo
@@ -515,7 +515,7 @@ Nome do arquivo: logon.cmd ou logon.bat
 Em Tipo, selecione: Todos os arquivos
 ````
 ### Vincular script ao usuário
-`````
+````
 Abra: Usuários e Computadores do Active Directory
 
 Clique com botão direito no usuário
@@ -531,8 +531,7 @@ Esse recurso faz com que o usuário veja apenas o que ele tem permissão para ac
 
 ---
 ````
-Abra o:
-Gerenciador do Servidor
+Abra o: Gerenciador do Servidor
 
 Vá em: Serviços de Arquivo e Armazenamento → Compartilhamentos
 
