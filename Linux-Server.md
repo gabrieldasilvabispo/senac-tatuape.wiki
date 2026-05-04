@@ -659,11 +659,42 @@ Isso aumenta a segurança.
 
 
 
+# Linux Server: NAT - Firewall - bloqueio de sites e redes sociais
 
+### Passo 1) Instalação do Debian:
 
+VirtualBox - Habilitar 2 placas de rede
 
+Adaptador 1 - NAT
+Adaptador 2 - Rede interna
 
+Instalar apenas o sistema básico e SHH
 
+### Passo 2) Configuração da rede 
+
+````cd /etc/network````
+
+Fazer uma cópia de segurança do arquivo interfaces:
+````cp interfaces interfaces.bkp````
+
+Verificar as interfaces de rede
+````lspci````
+````ip a````
+
+Editar o arquivo interfaces para configurar a rede
+````nano interfaces```` (atenção! Precisa estar dentro de /etc/network)
+
+Acrescentar no script a 2ª interface de rede com ip fixo:
+````
+#LAN
+allow-hotplug enp0s8
+iface enp0s8 inet static
+address ip/máscara (ex: 172.16.100.1/24  obs: Usar no gateway final 1 ou 254)
+````
+Salvar e sair: Ctrl + 
+
+Reiniciar o servidor: comando ````reboot```` ou ````systemctl restart networking````
+ 
 
 
 
