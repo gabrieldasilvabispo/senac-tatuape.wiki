@@ -692,9 +692,11 @@ allow-hotplug enp0s8
 iface enp0s8 inet static
 address ip/máscara (ex: 172.16.100.1/24  obs: Usar no gateway final 1 ou 254)
 ````
-Salvar e sair:
+Salvar:
 
 ````Ctrl + o````
+
+Sair:
 
 ````Ctrl + x````
 
