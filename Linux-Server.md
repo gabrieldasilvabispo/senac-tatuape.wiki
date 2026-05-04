@@ -681,7 +681,8 @@ Verificar as interfaces de rede
 ````lspci````
 ````ip a````
 
-Editar o arquivo interfaces para configurar a rede
+Editar o arquivo interfaces para configurar a rede:
+
 ````nano interfaces```` (atenção! Precisa estar dentro de /etc/network)
 
 Acrescentar no script a 2ª interface de rede com ip fixo:
@@ -691,9 +692,15 @@ allow-hotplug enp0s8
 iface enp0s8 inet static
 address ip/máscara (ex: 172.16.100.1/24  obs: Usar no gateway final 1 ou 254)
 ````
-Salvar e sair: ````Ctrl + o```` . ````Ctrl + x````
+Salvar e sair:
 
-Reiniciar o servidor: comando ````reboot```` ou ````systemctl restart networking````
+````Ctrl + o````
+
+````Ctrl + x````
+
+Reiniciar o servidor:  
+
+````reboot```` ou ````systemctl restart networking````
  
 
 
