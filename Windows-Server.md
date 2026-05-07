@@ -542,38 +542,80 @@ Clique em: Propriedades → Configurações
 Ative: Habilitar enumeração baseada em acesso
 ````
 
+# Pasta Base
+
+A Pasta Base funciona como uma “gaveta pessoal” de cada usuário dentro da rede.
+
+### Criando a Pasta Base (HOME)
+````
+Criar pasta: Nome: HOME
+
+Compartilhar
+
+Botão direito → Propriedades
+
+Aba: Compartilhamento
+Compartilhamento Avançado
+
+Marcar: Compartilhar esta pasta
+Nome: home$
 
 
+Permissões de compartilhamento
 
+Clique em: Permissões
 
+Remover:Todos
 
+Adicionar:Usuários do domínio
 
+Marcar:Alteração
 
+Isso permite criar e alterar arquivos via rede
+````
+COLOCAR ````$```` NO NOME DO COMPARTILHAMENTO OCULTA ELA DA REDE.
 
+### Configuração da Pasta Base de forma mais segura:
+````
+Botão direito na pasta home$
 
+Aba: Segurança
 
+Clique:Avançadas
 
+Clique: Desabilitar herança
 
+Selecionar: Remover todas as permissões herdadas
 
+Clique em: Adicionar
 
+Selecionar entidade de segurança
 
+Digitar: Usuários 
 
+Em: Aplicável a 
+Selecionar: Esta pasta somente
 
+Em permissões: Marcar Modificar
+````
 
+# Vincular Pasta Base ao Usuário
+````
+Abrir: Usuários e Computadores do AD
+Selecionar usuários
 
+Botão direito → Propriedades
 
+Aba: Perfil
 
+Em: Pasta Base
 
+Marcar: Conectar
 
+Escolher letra: Ex: Z:
 
-
-
-
-
-
-
-
-
+Caminho:\NOMEDODOMINIO\home$%USERNAME%
+````
 
 
 
