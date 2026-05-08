@@ -695,6 +695,9 @@ Colocar os comandos:
 ````pwsh.exe````
 
 
+### Forçar Atualização da GPO
+
+No CMd: ````gpupdate /force````
 
 
 
