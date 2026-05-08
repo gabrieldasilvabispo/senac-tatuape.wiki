@@ -616,6 +616,95 @@ Escolher letra: Ex: Z:
 
 Caminho:\NOMEDODOMINIO\home$%USERNAME%
 ````
+# GPO (Group Policy Objects)
+
+GPO (Group Policy Object) são políticas usadas no Active Directory para:
+
+- Controlar usuários
+- Controlar computadores
+- Padronizar ambientes
+- Restringir ações
+
+GPO se aplica a: Usuários e Computadores
+
+A GPO normalmente é vinculada a:
+
+- Unidade Organizacional (OU)
+- Domínio
+- Site
+
+### Políticas x Preferências
+
+````Políticas````: São regras obrigatórias.
+
+Usuário não consegue alterar
+
+````Preferências````: São sugestões/configurações iniciais.
+
+Usuário pode alterar depois
+
+### Criar uma GPO
+````
+Abrir: Gerenciador do Servidor
+
+Ir em: Ferramentas → Gerenciamento de Política de Grupo
+
+Localizar: Domínio
+Unidade Organizacional (OU)
+
+Botão direito na OU: Criar um GPO neste domínio e vinculá-lo aqui
+
+Nomear a GPO
+
+Editar a GPO: Botão direito na GPO
+````
+
+### Ocultar unidade C:
+````
+Configuração do Usuário → Políticas → Modelos Administrativos → Componentes do Windows → Explorador de Arquivos → Ocultar estas unidades específicas em Meu Computador
+````
+
+### Impedir acesso ao Disco C:
+No mesmo local:
+````
+Impedir o acesso a unidades do Meu Computador
+
+Habilitar
+
+Aplicar
+
+OK
+````
+### Bloquear CMD e PowerShell
+
+Criar nova GPO -> Editar GPO
+````
+Configuração do Usuário → Modelos Administrativos → Sistema → Impedir o acesso ao Prompt de Comando
+````
+
+### Bloquear PowerShell
+
+````Não executar aplicativos especificados do Windows````
+
+Colocar os comandos: ````powershell.exe````: ````powershell_ise.exe````: ````pwsh.exe````
+
+````
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
