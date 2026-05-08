@@ -5,7 +5,7 @@
 
 ````exit````: logoff
 
-````pdw````: exibir o diretorio atual
+````pwd````: exibir o diretorio atual
 
 ````reboot````: reinicia o pc
 
@@ -36,7 +36,7 @@
 
 ````systemctl status````: verifica o status do serviço
 
-````system stop````: parar o serviço
+````systemctl stop````: parar o serviço
 
 ````system start````: inicia o serviço
 
