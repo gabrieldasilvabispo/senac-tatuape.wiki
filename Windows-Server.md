@@ -682,13 +682,18 @@ Criar nova GPO -> Editar GPO
 Configuração do Usuário → Modelos Administrativos → Sistema → Impedir o acesso ao Prompt de Comando
 ````
 
-### Bloquear PowerShell
+### Bloquear PowerShell:
 
 ````Não executar aplicativos especificados do Windows````
 
-Colocar os comandos: ````powershell.exe````: ````powershell_ise.exe````: ````pwsh.exe````
+Colocar os comandos:
 
-````
+````powershell.exe````
+
+````powershell_ise.exe````
+
+````pwsh.exe````
+
 
 
 
