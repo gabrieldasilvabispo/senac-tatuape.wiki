@@ -716,6 +716,9 @@ Verificar status do servidor:
 ````systemctl status dnsmasq````
 
 
+Entrar no diretório:
+
+````cd /etc````
 
 
 
