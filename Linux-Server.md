@@ -705,8 +705,15 @@ Reiniciar o servidor:
 ````reboot```` ou ````systemctl restart networking````
  
 
+# Passo 3) Instalar o DNS
 
+instalar DNS:
 
+````apt install dnsmasq````
+
+Verificar status do servidor:
+
+````systemctl status dnsmasq````
 
 
 
