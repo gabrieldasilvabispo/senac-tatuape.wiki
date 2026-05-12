@@ -707,7 +707,7 @@ Reiniciar o servidor:
 
 # Passo 3) Instalar o DNS
 
-instalar DNS:
+### instalar DNS:
 
 ````apt install dnsmasq````
 
@@ -716,9 +716,143 @@ Verificar status do servidor:
 ````systemctl status dnsmasq````
 
 
-Entrar no diretório:
+### Backup da configuração:
 
 ````cd /etc````
+
+````mv dnsmasq.conf dnsmasq.conf.bkp````
+
+Criar nova configuração:
+
+````nano dnsmasq.conf````
+
+### Configuração LAN:
+````
+#LAN
+interface=enp0s8
+bind-interfaces
+````
+
+### Configuração DNS:
+````
+#DNS
+listen-address=192.168.17.1
+server=8.8.8.8
+server=8.8.4.4
+cache-size=1000
+````
+
+### Reiniciar DNSMasq:
+
+````systemctl restart dnsmasq````
+
+Verificar status:
+
+````systemctl status dnsmasq````
+
+# Ativar NAT
+
+### Habilitar encaminhamento IPv4
+
+````sysctl --system````
+
+Editar configuração:
+
+````cd /etc/sysctl.d````
+
+````nano sysctl.conf````
+
+Adicionar:
+````
+#NAT
+net.ipv4.ip_forward=1
+````
+
+# NFTables (Firewall)
+
+Verificar status:
+
+````systemctl status nftables````
+
+### Ativar firewall:
+
+````systemctl start nftables````
+
+````systemctl enable nftables````
+
+````systemctl status nftables````
+
+# Ver regras do firewall
+
+````nft list ruleset````
+
+Backup da configuração:
+
+````cd /etc````
+
+````cp nftables.conf nftables.conf.bkp````
+
+### Editar firewall:
+
+````nano nftables.conf````
+
+# Configuração NAT no Firewall
+
+Adicionar ao final:
+````
+table ip nat {
+    chain postrouting {
+        type nat hook postrouting priority 100;
+        policy accept;
+        oif "enp0s3" masquerade;
+    }
+}
+````
+
+### Reiniciar firewall:
+
+````systemctl restart nftables````
+
+````systemctl status nftables````
+
+````nft list ruleset````
+
+# Bloqueio de Sites (Blacklist DNS)
+
+### Criar blacklist:
+
+````cd /etc/dnsmasq.d````
+
+````nano blacklist.conf````
+
+Adicionar:
+````
+#Lista negra
+address=/netflix.com/0.0.0.0
+address=/facebook.com/0.0.0.0
+````
+
+### Vincular blacklist ao DNSMasq
+
+````nano /etc/dnsmasq.conf````
+
+Adicionar:
+````
+#Blacklist
+domain-needed
+conf-file=/etc/dnsmasq.d/blacklist.conf
+````
+
+### Reiniciar serviço:
+
+````systemctl restart dnsmasq````
+
+````systemctl status dnsmasq````
+
+
+
+
+
 
 
 
