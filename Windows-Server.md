@@ -355,6 +355,8 @@ Depois colocar:
 
 # Criar uma copia do administrador
 ````
+Feramentas: Usuários e Computadores do Active Directory
+
 Users
 
 Clique com botão direito em: Administrador
@@ -378,6 +380,14 @@ Selecione: Domínio
 
 Digite: gabrielbispo.tec
 ````
+
+Verificar no servidor
+
+No Active Directory: ````Domínio → Computers````
+
+O computador aparecerá na lista
+
+
 
 # Usuários, Grupos e Permissões de Pasta
 
