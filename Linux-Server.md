@@ -768,6 +768,11 @@ Adicionar:
 net.ipv4.ip_forward=1
 ````
 
+Aplicar:
+
+````sysctl --system````
+
+
 # NFTables (Firewall)
 
 Verificar status:
