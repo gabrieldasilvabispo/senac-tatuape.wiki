@@ -583,7 +583,7 @@ Marcar:Alteração
 
 Isso permite criar e alterar arquivos via rede
 ````
-COLOCAR ````$```` NO NOME DO COMPARTILHAMENTO OCULTA ELA DA REDE.
+COLOCAR ````$```` NO FINAL DO NOME DO COMPARTILHAMENTO OCULTA ELA DA REDE.
 
 ### Configuração da Pasta Base de forma mais segura:
 ````
