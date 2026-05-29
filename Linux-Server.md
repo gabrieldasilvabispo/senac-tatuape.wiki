@@ -968,8 +968,6 @@ conf-file=/etc/dnsmasq.d/blacklist.conf
 
 
 
-
-
 # Resumo dos Programas e Serviços
  
 ---
@@ -1203,6 +1201,57 @@ cat issue.linuxlogo > issue
  
 ---
  
+## dnsmasq
+ 
+**O que é:** Servidor DNS e DHCP leve, muito usado em redes locais e servidores Linux.
+ 
+**Para que serve:** No projeto NAT, atua como DNS da rede interna — resolve nomes de domínio para os clientes da LAN e permite bloquear sites via blacklist.
+ 
+**Comandos principais:**
+```bash
+apt install dnsmasq
+systemctl restart dnsmasq
+systemctl status dnsmasq
+```
+ 
+**Arquivos de configuração:**
+- Principal: `/etc/dnsmasq.conf`
+- Blacklist: `/etc/dnsmasq.d/blacklist.conf`
+**Bloquear um site:**
+```
+address=/facebook.com/0.0.0.0
+```
+ 
+---
+ 
+## NFTables (Firewall)
+ 
+**O que é:** Ferramenta de firewall padrão no Linux moderno, substituta do iptables.
+ 
+**Para que serve:** Controlar o tráfego de rede — no projeto NAT, é usado para ativar o mascaramento (masquerade), permitindo que os clientes da rede interna acessem a internet através do servidor.
+ 
+**Comandos principais:**
+```bash
+systemctl start nftables
+systemctl enable nftables
+systemctl restart nftables
+nft list ruleset          # ver regras ativas
+```
+ 
+**Arquivo de configuração:** `/etc/nftables.conf`
+ 
+**Regra NAT (masquerade):**
+```
+table ip nat {
+    chain postrouting {
+        type nat hook postrouting priority 100;
+        oif "enp0s3" masquerade;
+    }
+}
+```
+ 
+---
+ 
 ## Tabela resumo
  
 | Programa | Tipo | Porta padrão | Para que serve |
@@ -1216,6 +1265,8 @@ cat issue.linuxlogo > issue
 | WordPress | CMS | 80 | Gerenciar sites |
 | OpenSSH | Acesso remoto | 22 | Administrar o servidor remotamente |
 | Tomcat | Servidor Java | 8080 | Hospedar aplicações Java |
-| systemd-resolved | DNS | 53 | Resolução de nomes de domínio |
+| systemd-resolved | DNS | 53 | Resolução de nomes (IP fixo) |
+| dnsmasq | DNS/DHCP | 53 | DNS da LAN + bloqueio de sites |
+| NFTables | Firewall | — | Firewall e NAT/masquerade |
 | linuxlogo | Utilitário | — | Banner de login no terminal |
  
