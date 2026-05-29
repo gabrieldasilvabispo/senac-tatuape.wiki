@@ -742,9 +742,6 @@ No CMd: ````gpupdate /force````
 
 
 
-
-
-# RESUMO
 # Resumo Geral — Windows Server
  
 ---
@@ -1016,6 +1013,136 @@ Marcar: Modificar → OK
  
 ---
  
+## Script de Logon e Mapeamento de Rede
+ 
+**Local para salvar o script:**
+```
+C:\Windows\SYSVOL\sysvol\NOMEDODOMINIO\scripts
+```
+ 
+**Comandos usados no script:**
+```batch
+net use P: \\SERVIDOR\PASTA                                      :: mapeia unidade de rede
+start "C:\Program Files\Google\Chrome\Application\chrome.exe"   :: abre programa
+start https://www.google.com                                     :: abre site
+```
+ 
+**Criar o arquivo de script:**
+```
+Bloco de Notas → escrever os comandos
+Salvar como → local: ...SYSVOL\scripts
+Nome: logon.cmd ou logon.bat
+Tipo: Todos os arquivos
+```
+ 
+**Vincular script ao usuário:**
+```
+Usuários e Computadores do AD
+Botão direito no usuário → Propriedades → Perfil
+Campo: Script de logon → digitar: logon.cmd (mesmo nome do arquivo)
+```
+ 
+---
+ 
+## Enumeração Baseada em Acesso
+ 
+Faz com que o usuário veja **apenas** as pastas e arquivos aos quais tem permissão.
+ 
+```
+Gerenciador do Servidor
+Serviços de Arquivo e Armazenamento → Compartilhamentos
+Selecionar a pasta → Propriedades → Configurações
+Ativar: Habilitar enumeração baseada em acesso
+```
+ 
+---
+ 
+## Pasta Base (HOME)
+ 
+Funciona como uma "gaveta pessoal" de cada usuário na rede.
+ 
+**Criar e compartilhar a pasta:**
+```
+Criar pasta: HOME
+Botão direito → Propriedades → Compartilhamento → Compartilhamento Avançado
+Marcar: Compartilhar esta pasta
+Nome: home$          ← o $ no final oculta a pasta na rede
+Permissões → Remover: Todos → Adicionar: Usuários do domínio → Marcar: Alteração
+```
+ 
+> Colocar `$` no final do nome de compartilhamento **oculta a pasta na rede**.
+ 
+**Configurar segurança da pasta:**
+```
+Botão direito em home$ → Propriedades → Segurança → Avançadas
+Desabilitar herança → Remover todas as permissões herdadas
+Adicionar → Selecionar entidade → digitar: Usuários
+Aplicável a: Esta pasta somente
+Permissões: Marcar Modificar → OK
+```
+ 
+**Vincular Pasta Base ao usuário:**
+```
+Usuários e Computadores do AD → selecionar usuário
+Botão direito → Propriedades → Perfil → Pasta Base
+Marcar: Conectar → Letra: Z:
+Caminho: \\NOMEDODOMINIO\home$\%USERNAME%
+```
+ 
+---
+ 
+## GPO (Group Policy Objects)
+ 
+**O que é:** Políticas usadas no Active Directory para controlar usuários e computadores, padronizar ambientes e restringir ações.
+ 
+**Aplica-se a:** Unidade Organizacional (OU), Domínio ou Site.
+ 
+| Tipo | Descrição |
+|---|---|
+| Políticas | Regras obrigatórias — o usuário não pode alterar |
+| Preferências | Configurações iniciais — o usuário pode alterar depois |
+ 
+**Criar uma GPO:**
+```
+Gerenciador do Servidor → Ferramentas → Gerenciamento de Política de Grupo
+Localizar a OU desejada
+Botão direito na OU → Criar um GPO neste domínio e vinculá-lo aqui
+Nomear → Botão direito na GPO → Editar
+```
+ 
+**Ocultar unidade C::**
+```
+Configuração do Usuário → Políticas → Modelos Administrativos
+→ Componentes do Windows → Explorador de Arquivos
+→ Ocultar estas unidades específicas em Meu Computador
+```
+ 
+**Impedir acesso ao disco C::**
+```
+(mesmo caminho acima)
+→ Impedir o acesso a unidades do Meu Computador → Habilitar → OK
+```
+ 
+**Bloquear CMD:**
+```
+Configuração do Usuário → Modelos Administrativos → Sistema
+→ Impedir o acesso ao Prompt de Comando → Habilitar
+```
+ 
+**Bloquear PowerShell:**
+```
+(mesmo caminho acima)
+→ Não executar aplicativos especificados do Windows
+Adicionar: powershell.exe | powershell_ise.exe | pwsh.exe
+```
+ 
+**Forçar atualização da GPO:**
+```cmd
+gpupdate /force
+```
+ 
+---
+ 
 ## Adicionar computador ao domínio
  
 ```
@@ -1043,3 +1170,7 @@ Digitar: gabrielbispo.tec
 | Grupos de Segurança | Controlam permissões de acesso a pastas e recursos |
 | Grupos de Distribuição | Listas de e-mail dentro do domínio |
 | Compartilhamento Avançado | Controle granular de acesso a pastas por usuário/grupo |
+| Script de Logon | Executa comandos automáticos ao usuário fazer login |
+| Pasta Base (HOME) | Pasta pessoal de rede para cada usuário (home$) |
+| GPO | Políticas para controlar e restringir usuários e computadores |
+| Enumeração por Acesso | Oculta arquivos/pastas que o usuário não tem permissão de ver |
