@@ -226,7 +226,7 @@ Cópia do servidor principal
 
 # Instalação do Active Directory
 
-Para fazer a instalção pe necessario ter antes:
+Para fazer a instalção é necessario ter antes:
 
 - Nome do servidor definido
 
@@ -235,6 +235,12 @@ Para fazer a instalção pe necessario ter antes:
 - Espaço em disco disponível
 
 - DNS (instalado automaticamente com o AD)
+
+
+!!!ATENÇÃO: O **NOME DO SERVIDOR** NAO PODE TER, Ç,., TRAÇO,ACENTO,ETC. TEM QUE SER LIMPO.
+
+
+
 
 Passo a passo:
 
