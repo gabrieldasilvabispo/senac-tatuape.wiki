@@ -1,720 +1,526 @@
-O Windows Server é um sistema operacional da Microsoft criado especialmente para gerenciar redes, usuários e serviços dentro de empresas.
-
+# 🖥️ Windows Server — Curso Técnico de Informática | Senac Tatuapé
+ 
+> Documentação de referência sobre Windows Server, Active Directory, RAID, GPO e muito mais.
+ 
 ---
-
-# Versões do Windows Server:
-
-O Windows Server possui diferentes versões, cada uma com objetivos específicos.
-
-### Windows Server Standard: 
-
-- Possui menos recursos avançados
-
-- Indicado para pequenas e médias empresas
-
-- Suporta virtualização, mas com limitações
-
-### Windows Server Datacenter:
-
-- Versão mais completa
-
-- Possui todos os recursos disponíveis
-
-- Indicado para:
-
-Grandes empresas
-
-Data centers
-
-Ambientes com muita virtualização
-
+ 
+## Sumário
+ 
+- [O que é Windows Server](#o-que-é-windows-server)
+- [Versões do Windows Server](#versões-do-windows-server)
+- [Instalação do Windows Server](#instalação-do-windows-server)
+- [Configuração de Rede (NIC Teaming)](#configuração-de-rede-nic-teaming)
+- [RAID — RAID 1 e RAID 5](#raid--raid-1-e-raid-5)
+- [Rede Cliente-Servidor e Active Directory](#rede-cliente-servidor-e-active-directory)
+- [Instalação do Active Directory](#instalação-do-active-directory)
+- [Instalação e Configuração do DHCP](#instalação-e-configuração-do-dhcp)
+- [Usuários, Grupos e Permissões de Pasta](#usuários-grupos-e-permissões-de-pasta)
+- [Script de Logon e Mapeamento de Rede](#script-de-logon-e-mapeamento-de-rede)
+- [Pasta Base (HOME)](#pasta-base-home)
+- [GPO — Group Policy Objects](#gpo--group-policy-objects)
 ---
-
-# Instalação do Windows Server
-
-````
-Iniciar a instalação pelo ISO.
-
-Escolher idioma.
-
-Avançar normalmente.
-````
-
-### Escolha da Versão:
-````
+ 
+## O que é Windows Server
+ 
+O Windows Server é um sistema operacional da Microsoft criado especialmente para **gerenciar redes, usuários e serviços** dentro de empresas.
+ 
+---
+ 
+## Versões do Windows Server
+ 
+| Versão | Indicado para | Características |
+|---|---|---|
+| **Standard** | Pequenas e médias empresas | Menos recursos avançados; suporta virtualização com limitações |
+| **Datacenter** | Grandes empresas e data centers | Versão mais completa; todos os recursos; ideal para ambientes com muita virtualização |
+ 
+---
+ 
+## Instalação do Windows Server
+ 
+1. Iniciar a instalação pelo ISO
+2. Escolher idioma e avançar normalmente
+3. Na escolha da versão, selecione:
+```
 Datacenter (Experiência com área de trabalho)
-````
-Essa opção inclui interface gráfica.
-
-----
-# Configuração de Rede (NIC Teaming)
-
-O NIC Teaming permite unir várias placas de rede em uma só.
+```
+ 
+> Esta opção inclui interface gráfica.
+ 
 ---
-
-### Criar equipe de rede:
-
-````
-Vá em Servidor Local
-
-Em Agrupamento NIC, clique em: Desabilidado.
-
-Clique em Tarefas → Nova Equipe
-
-Defina um nome NICgabrielbispo (exemplo)
-
+ 
+## Configuração de Rede (NIC Teaming)
+ 
+O **NIC Teaming** permite unir várias placas de rede em uma só, aumentando desempenho e redundância.
+ 
+### Criar equipe de rede
+ 
+```
+Gerenciador do Servidor → Servidor Local
+Em "Agrupamento NIC", clique em: Desabilitado
+Clique em: Tarefas → Nova Equipe
+Defina um nome (ex: NICgabrielbispo)
 Selecione as placas de rede disponíveis
-````
-
+```
+ 
+### Configurações recomendadas
+ 
+| Configuração | Valor |
+|---|---|
+| Modo de agrupamento | Alternar independente |
+| Balanceamento de carga | Dinâmico |
+| Adaptador em espera | Nenhum (todos ativos) |
+| Interface primária | Padrão |
+ 
 ---
-
-### Configurações recomendadas:
-
-````Modo de agrupamento````: Alternar independente
-
-````Balanceamento de carga````: Dinâmico
-
-````Adaptador em espera````: Nenhum (todos ativos)
-
-````Interface primária````: padrão
-
----
-
-
-# RAID — RAID 1 e RAID 5
-
-RAID é uma tecnologia que usa vários discos (HDs/SSDs) para melhorar:
-
-- Segurança dos dados
-
-- Desempenho
-
-- Disponibilidade
-
-# RAID 1 — Espelhamento
-
-- Usa no mínimo 2 discos
-
-- Um disco é uma cópia exata do outro
-
-Tudo que acontece em um disco → acontece no outro automaticamente.
-
-# Configurar RAID 1
-````
-Clique com botão direito no menu iniciar
-
-Abra o Gerenciamento de Disco
-````
-Inicializar discos:
-
-Escolha entre MBR ou GPT.
-
-MBR → suporta até 2TB
-
-GPT → suporta discos maiores e é mais moderno
-
-Recomandado: GPT
-
-### Criar espelhamento:
-````
-Clique com botão direito no disco
-
-Selecione: Novo volume espelhado
-
-Se não aparecer: Converta para Disco Dinâmico
-
-Adicione o segundo disco
-
-Avance → Formate → Concluir
-````
-### Se um HD falha
-````
-Vá em Gerenciamento de Disco
-
-Clique no volume espelhado
-
-Selecione: Remover espelho
-
-Escolha o disco com problema
-````
-
-### Refazer o espelho
-````
+ 
+## RAID — RAID 1 e RAID 5
+ 
+O RAID é uma tecnologia que utiliza vários discos para melhorar **segurança**, **desempenho** e **disponibilidade** dos dados.
+ 
+### RAID 1 — Espelhamento
+ 
+- Mínimo de **2 discos**
+- Um disco é cópia exata do outro — tudo que acontece em um reflete no outro automaticamente
+#### Configurar RAID 1
+ 
+```
+Botão direito no menu Iniciar → Gerenciamento de Disco
+```
+ 
+**Inicializar os discos:** escolha entre MBR ou GPT.
+ 
+| Tipo | Limite | Recomendação |
+|---|---|---|
+| MBR | Até 2 TB | Sistemas legados |
+| GPT | Sem limite prático | ✅ Recomendado |
+ 
+```
+Botão direito no disco → Novo volume espelhado
+(Se não aparecer: converta para Disco Dinâmico)
+Adicione o segundo disco → Avance → Formate → Concluir
+```
+ 
+#### Se um HD falhar
+ 
+```
+Gerenciamento de Disco
+→ Clique no volume espelhado
+→ Remover espelho
+→ Escolha o disco com problema
+```
+ 
+#### Refazer o espelho
+ 
+```
 Clique no disco ativo
-
-Selecione: Adicionar espelho
-
-Escolha o novo disco
-
-Confirme
-````
---- 
-
-# RAID 5 — Paridade
-
-- Usa mínimo 3 discos
-
-- Os dados são distribuídos entre os discos
-
-- Existe uma informação de paridade que permite recuperar dados
-
-
-# Configurar RAID 5
-```´
-Abra Gerenciamento de Disco
-
-Clique com botão direito em um disco
-
-Selecione: Novo volume RAID-5
-
-Adicione pelo menos 3 discos
-
-Avance → Formate → Concluir
-````
+→ Adicionar espelho
+→ Escolha o novo disco
+→ Confirme
+```
+ 
 ---
-
-### Se um HD falhar
-
-O sistema continua funcionando.
-
-Os dados ainda estão acessíveis.
-
-Mas a segurança diminui.
-
+ 
+### RAID 5 — Paridade
+ 
+- Mínimo de **3 discos**
+- Os dados são distribuídos entre os discos com informação de paridade, permitindo recuperação em caso de falha
+#### Configurar RAID 5
+ 
+```
+Gerenciamento de Disco
+→ Botão direito em um disco
+→ Novo volume RAID-5
+→ Adicione pelo menos 3 discos
+→ Avance → Formate → Concluir
+```
+ 
+#### Se um HD falhar
+ 
+> O sistema **continua funcionando** e os dados permanecem acessíveis, mas a segurança fica reduzida até a substituição do disco.
+ 
+```
+Gerenciamento de Disco
+→ Clique no volume RAID
+→ Reparar volume
+→ Escolha um novo disco
+→ Confirme
+```
+ 
 ---
-
-### Reparar RAID 5:
-````
-Vá em Gerenciamento de Disco
-
-Clique no volume RAID
-
-Selecione: Reparar volume
-
-Escolha um novo disco
-
-Confirme
-````
-
-
-# Rede Cliente-Servidor (Active Directory)
-
-É uma rede centralizada, onde existe um servidor que controla tudo, esse servidor roda o Active Directory (AD) no Windows Server.
-
-### Active Directory (AD): 
-
-Quando você instala o AD, o servidor vira um ````Controlador de Domínio (Domain Controller - DC)````, Ele é o cérebro da rede
-
-
+ 
+## Rede Cliente-Servidor e Active Directory
+ 
+É uma rede centralizada onde um servidor controla tudo por meio do **Active Directory (AD)**.
+ 
+### Active Directory (AD)
+ 
+Ao instalar o AD, o servidor se torna um **Controlador de Domínio (Domain Controller — DC)**, o centro de controle da rede.
+ 
 ### Estrutura de Domínio
-
-Exemplo:
-
-````gabrielbispo.tec → domínio principal (matriz)````
-
-````sp.gabrielbispo.tec → filial```` 
-
-````sc.gabrielbispo.tec → filial````
-
-Isso forma uma estrutura chamada ````árvore de domínio````.
-
-# RODC (Read-Only Domain Controller)
-
-Controlador de domínio somente leitura
-
-Cópia do servidor principal
-
-# Instalação do Active Directory
-
-Para fazer a instalção é necessario ter antes:
-
-- Nome do servidor definido
-
-- IP fixo configurado
-
-- Espaço em disco disponível
-
-- DNS (instalado automaticamente com o AD)
-
-
-!!!ATENÇÃO: O **NOME DO SERVIDOR** NAO PODE TER, Ç,., TRAÇO,ACENTO,ETC. TEM QUE SER LIMPO.
-
-
-
-
-Passo a passo:
-
-````
-Abrir Gerenciador do Servidor
-
-Clicar em: Gerenciar → Adicionar funções e recursos
-
-Avançar até selecionar o servidor
-
-Marcar: Serviços de Domínio Active Directory
-
-Clicar em Adicionar recursos
-
-Avançar até Instalar 
-````
-
-Após instalar , Clique em:````Promover este servidor a um controlador de domínio````.
-
-### Configuração do Active Directory(AD):
-````
-Escolher: Adicionar uma nova floresta
-
-Definir domínio (ex: gabrielbispo.tec)
-
-Escolher nível funcional (versão do servidor)
-
-Criar senha de recuperação
-
-Avançar até instalar
-````
-O servidor vai reiniciar automaticamente.
-
-### Instalação do DHCP
-
-````
+ 
+```
+gabrielbispo.tec          → domínio principal (matriz)
+sp.gabrielbispo.tec       → filial SP
+sc.gabrielbispo.tec       → filial SC
+```
+ 
+Essa hierarquia é chamada de **árvore de domínio**.
+ 
+### RODC (Read-Only Domain Controller)
+ 
+Controlador de domínio **somente leitura** — funciona como uma cópia do servidor principal para filiais ou locais menos seguros.
+ 
+---
+ 
+## Instalação do Active Directory
+ 
+### Pré-requisitos
+ 
+- ✅ Nome do servidor definido (sem Ç, traços, acentos ou pontos)
+- ✅ IP fixo configurado
+- ✅ Espaço em disco disponível
+- ✅ DNS (instalado automaticamente junto com o AD)
+> ⚠️ **ATENÇÃO:** O nome do servidor deve conter apenas letras e números, sem caracteres especiais.
+ 
+### Instalar a função AD DS
+ 
+```
 Gerenciador do Servidor
-
-Clique em: Gerenciar → Adicionar funções e recursos
-
-Selecionar: Servidor DHCP
-
-Avançar até instalar
-
-Concluir configuração
-````
-
-### Configurar Escopo DHCP
-
-Informações necessárias (exemplo):
-
-````IP inicial: 192.168.17.100 ````
-
-````IP final: 192.168.17.200````
-
-````Duração: 2 horas```` 
-
-````DNS: 192.168.17.10````
-
-````Gateway: 192.168.17.1````
-
-### Criar escopo:
-````
-Abrir: Ferramentas → DHCP
-
-Clique com botão direito em IPv4
-
-Selecione: Novo Escopo
-
-Avançar e configurar:
-
-- Nome e descrição
-
-- Intervalo de IP
-
-- Tempo de concessão
-
-- Gateway
-
-- DNS
-````
-Ignorar WINS (não é necessário).
-
-
-
-
-# Criar um usuário e Unidade Organizacional
-
-
-### Criar Unidade Organizacional:
-````
-Ferramentas
-
-Usuários e Computadores do Active Directory
-
-Botão direito no nome: exemplo (gabrielbispo.tec)
-
-Novo
-
-Unidade Organizacional:Exemplo(Aula1-senac)
-````
-
-### Criar Usuarios:
-````
-Clicar em Aula1-senac(Exemplo)
-
-Novo
-
-Usuário 
-````
-Depois colocar:
-
-````NOME````
-
-````SOBRENOME````
-
-````NOME DO LOGON DO USUÁRIO```` 
-
-# Criar uma copia do administrador
-````
-Feramentas: Usuários e Computadores do Active Directory
-
-Users
-
-Clique com botão direito em: Administrador
-
-Clique em: Copiar
-
-Crie o novo usuário
-````
-
-MARQUE: A SENHA NUNCA EXPIRA
-
-# Adicionar um computador ao domínio
-````
-Vá em: Configurações → Sistema → Sobre
-
-Clique em: Configurações avançadas do sistema
-
-Aba: Nome do computador → Alterar
-
-Selecione: Domínio
-
-Digite: gabrielbispo.tec
-````
-
-Verificar no servidor
-
-No Active Directory: ````Domínio → Computers````
-
-O computador aparecerá na lista
-
-
-
-# Usuários, Grupos e Permissões de Pasta
-
-### Criar Unidade Organizacional:
-````
-Abra: Usuários e Computadores do Active Directory
-
-Clique com o botão direito no domínio
-
-Vá em: Novo → Unidade Organizacional
-
-Defina um nome (ex: TI, Financeiro, Projetos)
-
-Criar usuários
-````
-
-### Criar grupo
-
-Dentro da Unidade Organizacional
-````
-Novo → Grupo
-
-Defina um nome
-````
-### Tipos de grupo:
-
-````Segurança```` → usado para permissões (acesso a pastas, arquivos, etc)
-
-````Distribuição```` → usado para e-mails (listas)
-
-### Escopo do grupo:
-
-````Domínio Local````: Usado dentro do domínio específico
-
-````Global````: Usado dentro do domínio e recomendado para usuários
-
-````Universal````: Usado em toda a floresta
-
-# Adicionar usuários ao grupo
-````
-Dê duplo clique no grupo
-
-Vá em: Membros → Adicionar
-
-Digite os nomes dos usuários
-
-Clique em:Verificar nomes → OK → Aplicar → OK
-````
-Também é possível adicionar grupos dentro de grupos.
-
-# Compartilhamento simples de pasta
-````
-Crie uma pasta em qualquer HD
-
-Clique com botão direito: Conceder acesso a → Pessoas específicas
-
-Selecione: Todos
-
-Defina permissão: Leitura/Gravação
-
-Clique em: Compartilhar
-````
-
-# Compartilhamento avançado (controle real)
-
-- ABA COMPARTILHAMENTO
-
-````
-Clique com botão direito na pasta: Propriedades → Compartilhamento → Compartilhamento Avançado
-
-Marque: Compartilhar esta pasta
-
-Clique em: Permissões
-
-Remova: Todos
-
-Adicione: Usuários do domínio
-
-Marque: Alteração
-
-Clique em OK
-````
-
-- ABA SEGURANÇA:
-```` 
-Vá em: Segurança → Avançadas
-
-Clique em: Desabilitar herança
-
-Selecione: Converter permissões herdadas
-
-Clique em: Editar
-
-Remova: Usuários
-
-Clique em: Adicionar
-
-Adicione usuários ou grupos desejados
-
-Marque: Modificar
-
-Clique em OK
-````
-
-# Script de Logon e Mapeamento de Rede
-
-### Aonde gravar o script:
-
-````C:\Windows\SYSVOL\sysvol\NOMEDODOMINIO\scripts````
-
-# Mapear uma pasta de rede
-
-- Abra o Bloco de Notas e escreva:````net use P: \\SERVIDOR\PASTA````
-
-- Abrir programas automaticamente: Exemplo -> ````start "C:\Program Files\Google\Chrome\Application\chrome.exe"````
-
-- Abrir sites automaticamente: Exemplo -> ````start https://www.google.com````
-
-
-# Criar um arquivo de script completo
-````
-Abra o Bloco de Notas
-
-Escreva os comandos:
+→ Gerenciar → Adicionar funções e recursos
+→ Avançar até selecionar o servidor
+→ Marcar: Serviços de Domínio Active Directory
+→ Adicionar recursos
+→ Avançar até Instalar
+```
+ 
+Após a instalação, clique em: **Promover este servidor a um controlador de domínio**
+ 
+### Configurar o Active Directory
+ 
+```
+Escolher: Adicionar uma nova floresta
+→ Definir o domínio (ex: gabrielbispo.tec)
+→ Escolher nível funcional (versão do servidor)
+→ Criar senha de recuperação
+→ Avançar até Instalar
+```
+ 
+> O servidor reiniciará automaticamente ao concluir.
+ 
+---
+ 
+## Instalação e Configuração do DHCP
+ 
+### Instalar a função DHCP
+ 
+```
+Gerenciador do Servidor
+→ Gerenciar → Adicionar funções e recursos
+→ Selecionar: Servidor DHCP
+→ Avançar até Instalar
+→ Concluir configuração
+```
+ 
+### Informações necessárias para o escopo (exemplo)
+ 
+| Campo | Valor |
+|---|---|
+| IP inicial | `192.168.17.100` |
+| IP final | `192.168.17.200` |
+| Duração da concessão | 2 horas |
+| DNS | `192.168.17.10` |
+| Gateway | `192.168.17.1` |
+ 
+### Criar escopo DHCP
+ 
+```
+Ferramentas → DHCP
+→ Botão direito em IPv4
+→ Novo Escopo
+→ Configurar: nome, intervalo de IP, tempo de concessão, gateway e DNS
+```
+ 
+> Ignore a configuração de WINS — não é necessária.
+ 
+---
+ 
+## Usuários, Grupos e Permissões de Pasta
+ 
+### Criar Unidade Organizacional (OU)
+ 
+```
+Ferramentas → Usuários e Computadores do Active Directory
+→ Botão direito no domínio
+→ Novo → Unidade Organizacional
+→ Defina um nome (ex: TI, Financeiro, Projetos)
+```
+ 
+### Criar Usuário
+ 
+```
+Dentro da OU criada
+→ Novo → Usuário
+→ Preencha: Nome, Sobrenome e Nome de logon
+```
+ 
+### Criar cópia do Administrador
+ 
+```
+Ferramentas → Usuários e Computadores do Active Directory
+→ Users → botão direito em: Administrador
+→ Copiar → Crie o novo usuário
+```
+ 
+> ✅ Marque: **A senha nunca expira**
+ 
+### Criar Grupo
+ 
+```
+Dentro da OU
+→ Novo → Grupo
+→ Defina um nome
+```
+ 
+### Tipos de grupo
+ 
+| Tipo | Uso |
+|---|---|
+| **Segurança** | Permissões de acesso a pastas e arquivos |
+| **Distribuição** | Listas de e-mail |
+ 
+### Escopo do grupo
+ 
+| Escopo | Uso |
+|---|---|
+| Domínio Local | Dentro do domínio específico |
+| Global | Dentro do domínio — ✅ recomendado para usuários |
+| Universal | Em toda a floresta |
+ 
+### Adicionar usuários ao grupo
+ 
+```
+Duplo clique no grupo
+→ Membros → Adicionar
+→ Digite os nomes → Verificar nomes → OK → Aplicar → OK
+```
+ 
+> Também é possível adicionar grupos dentro de grupos.
+ 
+### Adicionar computador ao domínio
+ 
+```
+Configurações → Sistema → Sobre
+→ Configurações avançadas do sistema
+→ Aba: Nome do computador → Alterar
+→ Selecione: Domínio
+→ Digite: gabrielbispo.tec
+```
+ 
+Verificar no servidor: **Active Directory → Computers** — o computador aparecerá na lista.
+ 
+---
+ 
+### Compartilhamento simples de pasta
+ 
+```
+Botão direito na pasta
+→ Conceder acesso a → Pessoas específicas
+→ Selecione: Todos
+→ Permissão: Leitura/Gravação
+→ Compartilhar
+```
+ 
+### Compartilhamento avançado (controle real)
+ 
+**Aba Compartilhamento:**
+ 
+```
+Botão direito na pasta → Propriedades → Compartilhamento → Compartilhamento Avançado
+→ Marcar: Compartilhar esta pasta
+→ Permissões → Remover: Todos
+→ Adicionar: Usuários do domínio → Marcar: Alteração → OK
+```
+ 
+**Aba Segurança:**
+ 
+```
+Segurança → Avançadas
+→ Desabilitar herança → Converter permissões herdadas
+→ Editar → Remover: Usuários
+→ Adicionar → Adicionar usuários ou grupos desejados
+→ Marcar: Modificar → OK
+```
+ 
+---
+ 
+## Script de Logon e Mapeamento de Rede
+ 
+### Onde salvar o script
+ 
+```
+C:\Windows\SYSVOL\sysvol\NOMEDODOMINIO\scripts
+```
+ 
+### Criar o script de logon
+ 
+Abra o Bloco de Notas e escreva os comandos desejados:
+ 
+```batch
 net use P: \\SRV-ARQUIVOS\Projetos
 start "C:\Program Files\Google\Chrome\Application\chrome.exe"
 start https://www.google.com
-
-Clique em Salvar como
-
-Escolha o local: C:\Windows\SYSVOL\sysvol\NOMEDODOMINIO\scripts
-
-Nome do arquivo: logon.cmd ou logon.bat
-
-Em Tipo, selecione: Todos os arquivos
-````
+```
+ 
+| Comando | Função |
+|---|---|
+| `net use P: \\SERVIDOR\PASTA` | Mapeia uma pasta de rede na letra P: |
+| `start "caminho\app.exe"` | Abre um programa automaticamente |
+| `start https://site.com` | Abre um site automaticamente |
+ 
+Salvar como:
+- Local: `C:\Windows\SYSVOL\sysvol\NOMEDODOMINIO\scripts`
+- Nome: `logon.cmd` ou `logon.bat`
+- Tipo: **Todos os arquivos**
 ### Vincular script ao usuário
-````
-Abra: Usuários e Computadores do Active Directory
-
-Clique com botão direito no usuário
-
-Vá em: Propriedades → Perfil
-
-No campo: Script de logon
-
-Digite: logon.cmd ou logon.bat ( tem que ser igual o script)
-````
-# Enumeração baseada em acesso (Segurança)
-Esse recurso faz com que o usuário veja apenas o que ele tem permissão para acessar.
-
+ 
+```
+Usuários e Computadores do Active Directory
+→ Botão direito no usuário → Propriedades
+→ Aba: Perfil → Script de logon
+→ Digite: logon.cmd (igual ao nome do arquivo)
+```
+ 
+### Enumeração baseada em acesso
+ 
+Faz com que o usuário **veja apenas o que tem permissão** de acessar.
+ 
+```
+Gerenciador do Servidor
+→ Serviços de Arquivo e Armazenamento → Compartilhamentos
+→ Selecione a pasta → Propriedades → Configurações
+→ Ativar: Habilitar enumeração baseada em acesso
+```
+ 
 ---
-````
-Abra o: Gerenciador do Servidor
-
-Vá em: Serviços de Arquivo e Armazenamento → Compartilhamentos
-
-Selecione a pasta desejada
-
-Clique em: Propriedades → Configurações
-
-Ative: Habilitar enumeração baseada em acesso
-````
-
-# Pasta Base
-
-A Pasta Base funciona como uma “gaveta pessoal” de cada usuário dentro da rede.
-
-### Criando a Pasta Base (HOME)
-````
-Criar pasta: Nome: HOME
-
-Compartilhar
-
-Botão direito → Propriedades
-
-Aba: Compartilhamento
-Compartilhamento Avançado
-
-Marcar: Compartilhar esta pasta
-Nome: home$
-
-
-Permissões de compartilhamento
-
-Clique em: Permissões
-
-Remover:Todos
-
-Adicionar:Usuários do domínio
-
-Marcar:Alteração
-
-Isso permite criar e alterar arquivos via rede
-````
-COLOCAR ````$```` NO FINAL DO NOME DO COMPARTILHAMENTO OCULTA ELA DA REDE.
-
-### Configuração da Pasta Base de forma mais segura:
-````
-Botão direito na pasta home$
-
-Aba: Segurança
-
-Clique:Avançadas
-
-Clique: Desabilitar herança
-
-Selecionar: Remover todas as permissões herdadas
-
-Clique em: Adicionar
-
-Selecionar entidade de segurança
-
-Digitar: Usuários 
-
-Em: Aplicável a 
-Selecionar: Esta pasta somente
-
-Em permissões: Marcar Modificar
-````
-
-# Vincular Pasta Base ao Usuário
-````
-Abrir: Usuários e Computadores do AD
-Selecionar usuários
-
-Botão direito → Propriedades
-
-Aba: Perfil
-
-Em: Pasta Base
-
-Marcar: Conectar
-
-Escolher letra: Ex: Z:
-
-Caminho:\NOMEDODOMINIO\home$%USERNAME%
-````
-# GPO (Group Policy Objects)
-
-GPO (Group Policy Object) são políticas usadas no Active Directory para:
-
-- Controlar usuários
-- Controlar computadores
-- Padronizar ambientes
-- Restringir ações
-
-GPO se aplica a: Usuários e Computadores
-
-A GPO normalmente é vinculada a:
-
+ 
+## Pasta Base (HOME)
+ 
+A Pasta Base funciona como uma **gaveta pessoal** de cada usuário na rede.
+ 
+### Criar e compartilhar a pasta HOME
+ 
+```
+Criar pasta com nome: HOME
+→ Botão direito → Propriedades → Compartilhamento → Compartilhamento Avançado
+→ Marcar: Compartilhar esta pasta
+→ Nome: home$
+→ Permissões → Remover: Todos
+→ Adicionar: Usuários do domínio → Marcar: Alteração → OK
+```
+ 
+> ⚠️ Colocar `$` no final do nome de compartilhamento **oculta a pasta** na rede.
+ 
+### Configuração de segurança da Pasta Base
+ 
+```
+Botão direito na pasta home$ → Segurança → Avançadas
+→ Desabilitar herança → Remover todas as permissões herdadas
+→ Adicionar → Selecionar entidade: Usuários
+→ Aplicável a: Esta pasta somente
+→ Permissões: Marcar Modificar → OK
+```
+ 
+### Vincular Pasta Base ao usuário
+ 
+```
+Usuários e Computadores do AD
+→ Botão direito no usuário → Propriedades → Aba: Perfil
+→ Pasta Base → Marcar: Conectar
+→ Escolher letra (ex: Z:)
+→ Caminho: \\NOMEDODOMINIO\home$\%USERNAME%
+```
+ 
+---
+ 
+## GPO — Group Policy Objects
+ 
+As GPOs são políticas do Active Directory para **controlar e padronizar** o ambiente de usuários e computadores.
+ 
+### Onde se aplica
+ 
 - Unidade Organizacional (OU)
 - Domínio
 - Site
-
 ### Políticas x Preferências
-
-````Políticas````: São regras obrigatórias.
-
-Usuário não consegue alterar
-
-````Preferências````: São sugestões/configurações iniciais.
-
-Usuário pode alterar depois
-
+ 
+| Tipo | Descrição |
+|---|---|
+| **Políticas** | Regras obrigatórias — o usuário **não pode** alterar |
+| **Preferências** | Configurações iniciais — o usuário **pode** alterar depois |
+ 
 ### Criar uma GPO
-````
-Abrir: Gerenciador do Servidor
-
-Ir em: Ferramentas → Gerenciamento de Política de Grupo
-
-Localizar: Domínio
-Unidade Organizacional (OU)
-
-Botão direito na OU: Criar um GPO neste domínio e vinculá-lo aqui
-
-Nomear a GPO
-
-Editar a GPO: Botão direito na GPO
-````
-
-### Ocultar unidade C:
-````
-Configuração do Usuário → Políticas → Modelos Administrativos → Componentes do Windows → Explorador de Arquivos → Ocultar estas unidades específicas em Meu Computador
-````
-
-### Impedir acesso ao Disco C:
+ 
+```
+Gerenciador do Servidor
+→ Ferramentas → Gerenciamento de Política de Grupo
+→ Localizar a OU desejada
+→ Botão direito na OU: Criar um GPO neste domínio e vinculá-lo aqui
+→ Nomear a GPO
+→ Botão direito na GPO → Editar
+```
+ 
+### Exemplos de políticas comuns
+ 
+#### Ocultar unidade C:
+ 
+```
+Configuração do Usuário
+→ Políticas → Modelos Administrativos
+→ Componentes do Windows → Explorador de Arquivos
+→ Ocultar estas unidades específicas em Meu Computador
+```
+ 
+#### Impedir acesso ao disco C:
+ 
 No mesmo local:
-````
-Impedir o acesso a unidades do Meu Computador
-
-Habilitar
-
-Aplicar
-
-OK
-````
-### Bloquear CMD e PowerShell
-
-Criar nova GPO -> Editar GPO
-````
-Configuração do Usuário → Modelos Administrativos → Sistema → Impedir o acesso ao Prompt de Comando
-````
-
-### Bloquear PowerShell:
-
-````Não executar aplicativos especificados do Windows````
-
-Colocar os comandos:
-
-````powershell.exe````
-
-````powershell_ise.exe````
-
-````pwsh.exe````
-
-
-### Forçar Atualização da GPO
-
-No CMd: ````gpupdate /force````
-
+ 
+```
+Impedir o acesso a unidades do Meu Computador → Habilitar → Aplicar → OK
+```
+ 
+#### Bloquear CMD
+ 
+```
+Configuração do Usuário → Modelos Administrativos → Sistema
+→ Impedir o acesso ao Prompt de Comando
+```
+ 
+#### Bloquear PowerShell
+ 
+```
+Não executar aplicativos especificados do Windows
+```
+ 
+Adicionar à lista:
+ 
+```
+powershell.exe
+powershell_ise.exe
+pwsh.exe
+```
+ 
+### Forçar atualização da GPO
+ 
+No CMD do cliente:
+ 
+```cmd
+gpupdate /force
+```
+ 
+---
+ 
+*Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
+ 
 
 
 
