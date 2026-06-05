@@ -1,5 +1,3 @@
-# 🖥️ Windows Server — Curso Técnico de Informática | Senac Tatuapé
- 
 > Documentação de referência sobre Windows Server, Active Directory, RAID, GPO e muito mais.
  
 ---
