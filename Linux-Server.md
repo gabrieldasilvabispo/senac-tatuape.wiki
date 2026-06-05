@@ -1,810 +1,568 @@
-# Comandos 
+> Documentação de referência rápida sobre Linux, servidores e redes.
+ 
 ---
-
-````shutdown -h now````: desligar 
-
-````exit````: logoff
-
-````pwd````: exibir o diretorio atual
-
-````reboot````: reinicia o pc
-
-````root````: entrar no modo administrador
-
-````cd````: Voltar para o diretório pessoal
-
-````cd /````: Ir para a raiz do sistema
-
-````ls````: lista os arquivos e diretório
-
-````ls -l````: lista as permissões
-
-````cd ..````: volta um nível 
-
-````cp````: cria uma copia 
-
-````history````: mostrar os ultimos 1000 comandos digitados
-
-
-````ip a````: informaões de rede
-
-````link/ether````: MAC
-
-````hostnamectl````: informações do sistema
-
-````systemctl````: gerenciador de serviços
-
-````systemctl status````: verifica o status do serviço
-
-````systemctl stop````: parar o serviço
-
-````system start````: inicia o serviço
-
-````system restart````: verifica o serviço
-
-````cliente ssh recomendado````: putty
-
-````rm````: excluir um arquivo
-
-````cat````: Mostra o conteúdo de um arquivo diretamente no terminal.
-
-
-
-
-# Nomes e siglas 
+ 
+## Sumário
+ 
+- [Referência Rápida de Comandos](#referência-rápida-de-comandos)
+- [Nomes e Siglas](#nomes-e-siglas)
+- [Instalação do Debian 13 Server](#instalação-do-debian-13-server)
+- [Instalação do SSH](#instalação-do-ssh)
+- [Instalação do Debian — Servidor Web](#instalação-do-debian--servidor-web)
+- [Configurando IP Fixo no Debian](#configurando-ip-fixo-no-debian)
+- [Instalação do LinuxLogo](#instalação-do-linuxlogo)
+- [Instalação do WordPress](#instalação-do-wordpress)
+- [Projeto Tomcat — Servidor de Aplicações Java](#projeto-tomcat--servidor-de-aplicações-java)
+- [Tomcat — MySQL, Workbench e Backup](#tomcat--mysql-workbench-e-backup)
+- [NAT, Firewall e Bloqueio de Sites](#nat-firewall-e-bloqueio-de-sites)
 ---
-
-````ssh````: acesso remoto seguro ao servidor
-
-````etc````: diretório de configuração
-
-````~````: diretorio padrão do usuario 
-
-````#````: root
-
-````$````: Usuário comum
-
-````home````: diretório do usuário
-
-````/lost+found````: Diretório utilizado pelo sistema para recuperação de arquivos em caso de erros no disco.
-
-# Instalação do Debian 13.3.0 Server
-
-### Passo 1)
-
+ 
+## Referência Rápida de Comandos
+ 
+### Sistema
+ 
+| Comando | Descrição |
+|---|---|
+| `shutdown -h now` | Desligar o sistema |
+| `reboot` | Reiniciar o sistema |
+| `exit` | Fazer logoff |
+| `hostnamectl` | Informações do sistema |
+| `history` | Exibir os últimos 1000 comandos digitados |
+ 
+### Navegação e Arquivos
+ 
+| Comando | Descrição |
+|---|---|
+| `pwd` | Exibir o diretório atual |
+| `cd` | Voltar para o diretório pessoal (`~`) |
+| `cd /` | Ir para a raiz do sistema |
+| `cd ..` | Voltar um nível |
+| `ls` | Listar arquivos e diretórios |
+| `ls -l` | Listar com permissões |
+| `cp <origem> <destino>` | Criar uma cópia de arquivo |
+| `rm <arquivo>` | Excluir um arquivo |
+| `cat <arquivo>` | Exibir o conteúdo de um arquivo no terminal |
+| `nano <arquivo>` | Editar um arquivo no terminal |
+ 
+### Rede
+ 
+| Comando | Descrição |
+|---|---|
+| `ip a` | Exibir informações de rede |
+| `link/ether` | Endereço MAC da interface |
+ 
+### Serviços (systemctl)
+ 
+| Comando | Descrição |
+|---|---|
+| `systemctl status <serviço>` | Verificar o status do serviço |
+| `systemctl start <serviço>` | Iniciar o serviço |
+| `systemctl stop <serviço>` | Parar o serviço |
+| `systemctl restart <serviço>` | Reiniciar o serviço |
+| `systemctl enable <serviço>` | Habilitar o serviço na inicialização |
+ 
+> **Cliente SSH recomendado:** PuTTY
+ 
+---
+ 
+## Nomes e Siglas
+ 
+| Símbolo / Termo | Significado |
+|---|---|
+| `ssh` | Acesso remoto seguro ao servidor |
+| `/etc` | Diretório de configuração do sistema |
+| `~` | Diretório padrão do usuário (`/home/usuario`) |
+| `#` | Indica usuário **root** (administrador) |
+| `$` | Indica usuário comum |
+| `/home` | Diretório dos usuários |
+| `/lost+found` | Recuperação de arquivos em caso de erros no disco |
+ 
+---
+ 
+## Instalação do Debian 13 Server
+ 
+### Passo 1 — Iniciar o instalador
+ 
+Selecione `Graphical Install` para usar a interface gráfica.
+ 
+### Passo 2 — Configurações regionais e de rede
+ 
+Configure:
+- Idioma
+- Região
+- Teclado
+- Rede (o nome de domínio pode ficar em branco por ora)
+### Passo 3 — Senha do administrador
+ 
+Defina a senha do usuário `root`.
+ 
+### Passo 4 — Particionamento de disco
+ 
 Selecione:
-
-````Graphical Install ````
-
-Isso inicia o instalador com interface gráfica.
-
-### Passo 2) 
-
-Selecionar:
-
-- idioma
-
-- região
-
-- teclado
-
-- rede
-
-Na parte de nome de domínio, você pode deixar em branco e configurar depois.
-
-### Passo 3) Senha do administrador
-
-A senha do usuário root
-
-
-### Passo 4) Particionamento de disco
-
+ 
+```
+Assistido — usar disco inteiro e configurar LVM
+```
+ 
+> O LVM (Logical Volume Manager) permite gerenciar discos de forma mais flexível.
+ 
+### Passo 5 — Esquema de partições
+ 
 Selecione:
-
-
-````Assistido - usar disco inteiro e configurar LVM````
-
-LVM (Logical Volume Manager) permite gerenciar discos de forma mais flexível.
-
-### Passo 5) Esquema de Partições
-
-Selecione:
-
-````Partições /home, /var e /tmp separadas````
-
-Função de cada diretório
-
-- /home → arquivos dos usuários
-- /var → logs e dados variáveis do sistema
-- /tmp → arquivos temporários
-
-
-### Passo 6) Gerenciador de Pacotes
-
-Ler mídia de instalação adicional, selecione: ````NÃO````
-
+ 
+```
+Partições /home, /var e /tmp separadas
+```
+ 
+| Partição | Função |
+|---|---|
+| `/home` | Arquivos dos usuários |
+| `/var` | Logs e dados variáveis do sistema |
+| `/tmp` | Arquivos temporários |
+ 
+### Passo 6 — Gerenciador de pacotes
+ 
+- **Ler mídia adicional:** `NÃO`
+- **Espelho (mirror):** escolha o primeiro da lista
+- **Proxy HTTP:** deixe em branco se não usar proxy
+**Seleção de software** — marque apenas:
+ 
+- ✅ Servidor SSH
+- ✅ Utilitários de sistema padrão
 ---
-
-
-
-- Repositório Debian:
-
-Selecione um espelho (mirror) do Debian para baixar atualizações.
-
-Normalmente a primeira opção funciona bem.
-
+ 
+## Instalação do SSH
+ 
+```bash
+apt install openssh-server
+systemctl start ssh
+systemctl status ssh
+```
+ 
 ---
-
-- Proxy HTTP
-Se aparecer a configuração de proxy HTTP, deixe em branco caso não utilize proxy na rede.
-
----
-
-- Seleção de Software
-
-Selecione apenas:
-
-````Servidor SSH````
-
-````Utilitários de sistema padrão````
-
-Desmarque as outras opções se a intenção for manter o servidor mais leve.
-
-
-# Instalação do seviço SSH
-
-
-Instalar:
-````apt install openssh-serverP````
-
-Iniciar o serviço:
-````systemctl start ssh````
-
-Verificar se esta instalado:
-
-````systemctl status ssh````
-
-
-
-
-
-# Instalação Debian Servidor WEB
-
-### Nome de domínio:
-
-Quando aparecer a opção
-
-Digite: 
-
+ 
+## Instalação do Debian — Servidor Web
+ 
+### Nome de domínio
+ 
+Quando solicitado, digite:
+ 
+```
 domain.com.br
-
-### Outras Opões: 
-````
+```
+ 
+### Outras opções
+ 
+```
 Ler mídia adicional: NÃO
 Proxy: deixe em branco
-Perguntas (Sim/Não): pode seguir com Sim, como na instalação padrão
-````
-
-
-### Seleção de software
-
-Selecione:
-
-- Servidor Web
-
-- Servidor SSH
-
-- Utilitários de sistema padrão
+Demais perguntas (Sim/Não): pode confirmar com Sim
+```
  
-Desmarque o restante.
-
-
-
-
-
-
-
-# Instalação e configuração do linuxlogo
+### Seleção de software
+ 
+- ✅ Servidor Web
+- ✅ Servidor SSH
+- ✅ Utilitários de sistema padrão
 ---
-
-
-````apt install linuxlogo````
-
-````cd /etc````
-
-
-````cat issue.linuxlogo > issue````
-
-
-
-# Cofigurando um IP fixo no debian
-
-- Editar um arquivo:
-  
-  ````IP/Máscara````
-  
-  ````Gateway````
-
-- Instalar um serviço DNS
-
-
-
-Observações: 
-
-- Identificar a rede e o Gateway
-
-````address 10.26.44.valor/24 (Mudar para o valor do seu ip)````
-
-````netmask 255.255.255.0````(Colocar a máscara) 
-
-````Gateway 10.26.44.1````( Colocar o gateway da rede)
-
-###  Passo 1 (Ir para o diretório de configuração de rede):
-
-````cd /etc/network ( diretório onde configuramos a rede)````
-
-
-###  Passo 2 ( Editar o arquivo interfaces):
-
-
-````nano interfaces````
-
-
-````Editar o arquivo iface enp0s3 inet dhcp para static````
-
-````Colocar o ip: address 10.26.44.X````
-
-````Colocar o gateway: 10.26.44.1````
-
-### Passo 3 ( instalar um serviço DNS)
-
-````apt install systemd-resolved````
-
-### configura o DNS:
-
-````cd /etc/systemd/````
-
-````cp resolved.conf resolved.conf.bkp````
-
-````nano resolved.conf````
-
-Abaixo da linha ````resolved```` colocar:
-
-````DNS=8.8.8.8  8.8.8.4````
-
-Salvar e  sair:
-
-````Ctrl + O```` ( Salvar)
-
-````Enter```` (confirmar)
-
-````Ctrl + X```` ( Sair)
-
-
+ 
+## Configurando IP Fixo no Debian
+ 
+> **Antes de começar:** identifique o IP da máquina, a máscara de rede e o gateway da rede.
+ 
+### Passo 1 — Acessar o diretório de rede
+ 
+```bash
+cd /etc/network
+```
+ 
+### Passo 2 — Editar o arquivo de interfaces
+ 
+```bash
+cp interfaces interfaces.bkp     # backup
+nano interfaces
+```
+ 
+Altere a linha `iface enp0s3 inet dhcp` para `static` e adicione:
+ 
+```
+iface enp0s3 inet static
+  address 10.26.44.X/24       # substitua X pelo seu IP
+  netmask 255.255.255.0
+  gateway 10.26.44.1
+```
+ 
+Salvar e sair: `Ctrl+O` → `Enter` → `Ctrl+X`
+ 
+### Passo 3 — Instalar e configurar o DNS
+ 
+```bash
+apt install systemd-resolved
+cd /etc/systemd
+cp resolved.conf resolved.conf.bkp
+nano resolved.conf
+```
+ 
+Adicione abaixo da linha `[Resolve]`:
+ 
+```
+DNS=8.8.8.8 8.8.4.4
+```
+ 
 Reiniciar o serviço:
  
-
-````systemctl restart systemd-resolved````
-
-### Passo 4) Reiniciar o serviço de rede( ou reiniciar o servidor)
-
-````systemctl restart networking ou reboot```` 
-
-
-
-# Instalação do Wordpress
-
-Passo 1) instalar o Linux (Debian -> Servidor WEB)
-
-Passo 2) Fixar o IP
-
-Passo 3) Verificar se o apache foi instalado, ````systemctl status apache2```` se não ````systemctl start apache2````
-
-Passo 4) Instalar o banco de dados MariaDB
-
-````apt install mariadb-server````
-
-Vericar o o status: ````systemctl status mariadb````
-
-
-Executar um script de segurança do mariadb
-
-````mariadb-secure-installation````
-
-Criar o banco de dados do wordpress e associar um usuario a este banco 
-
-Entrar no maridb: ````maridb````
-
-
-
-
-Criar o wordpress: ````create database wordpress;````
-
-````show database wordpress;````
-
-Cria o usuario````create user 'admin'@'localhost' identified by '123@senac';````
-
-Garante privilégios ao wordpress: ````grant all privileges on wordpress.* to 'admin'@'localhost';````
-
-Aplicar a diretivas sem precisar reiniciar:````flush privileges;````
-
-````select User,Db,Host from mysql.db;````( Para ver os usuários configurados)
-
-Sai do maridb: ````quit````
-
-### Passo) 5 Instalar o PHP:
-
-````apt install php phpmyadmin````
-
-Importante! apos a instalação do php, reiniciar o apache
-
-````systemctl restart apache2```` 
-
-````php -v````
-
-Para administrar o banco de dados:
-
-No navegador, digitar o ip do servidor/phpmyadmin
-
-usuario: admin
-
-senha: 123@senac
-
----
-
-### Ajustar Memória do PHP:
-
-````cd /etc/php/8.x/apache2````(No lugar do x colocar a sua versão)
-
-````cp php.ini php.ini.bkp````(Backup)
-
-````nano php.ini````( Procurar por memory_limit = 128M)
-
-
-Padrão → 128M
-
-Uso comum → 256M
-
-E-commerce → 512M
-
----
-
-
-### Passo 6) Instalar o wordpress
-
-````cd /var/www/html````(diretório padrão de hospedagem)
-
-Exluir o index.html:
-
-````rm index.html````
+```bash
+systemctl restart systemd-resolved
+```
  
-````cd ..````(voltar um nivel de diretorio)
-
-Baixar a ultima versão do wordpress:
-
-````wget http://wordpress.org/latest.tar.gz````
-
-Descompactar o arquivo baixado:
-
-````tar -xzvf latest.tar.gz````
-
-Copiar os arquivos do wordpress, sincronizando permissões para o diretório html:
-
-````rsync -avP wordpress/ /var/www/html````
-
-Permitir ao apache gerenciar o wordpress:
-
-````chown -R www-data:www-data /var/www/html````
-
-
-
-
-
-
-# Projeto Tomcat - Servidor de aplicações Java 
-
-O Apache Tomcat é um servidor que executa aplicações Java na web.
-
-
-
-### Passo 1) Instalar o linux
-
-- 1 placa de rede
-
-- Instalar apenas sistema básico e SSH ( ATENÇÃO! Não instalar o servidor WEB)
-
-- Linux logo
-
-- Configurar um ip fixo no debian (rede senac), mudar no Virtual Box a rede para o modo bridge
-
-- Teste: ping google.com
-
-PC real -> (ping) Debian
-
-
-### Instalar Debian
-````
-Escolha Graphic Install
-
-Domínio → pode deixar em branco (configura depois)
-
-Defina senha do root
-````
-- Particionamento
-````
-Escolher: Assistido - usar disco inteiro com LVM
-
-Depois: /home, /var e /tmp separados
-````
-- Seleção de software
-````
-Servidor SSH
-
-Utilitários padrão
-````
-
-
-
-### Passo 2) Instalar o Java no Linux
-
-Instalar o java: 
-
-````apt install default-jdk````
-
-Verificar se está instalado: 
-
-````java -version```` 
-
-````javac -version````
-
-### Passo 3) Instalar o Apache Tomcat
-
-- Instalar:
-````apt install tomcat11 tomcat11-admin tomcat11-examples tomcat11-docs````
-
-- Verificar Serviço:
-````systemctl status tomcat11````
-
-
-### Passo 4) Criar um admin para gerenciar remotamente o servidor tomcat
-
-- Acessar Diretório:
-````cd /etc/tomcat11````
-
-- Fazer Backup:
-````cp tomcat-user.xml tomcat-users.xml.bkp````
-
-- Editar arquivo:
-````nano tomcat-users.xml````
-
-Apagar o comentario:
-
-````<!--```` e colocar entre ````user username=````
-
-Depois editar o ````roles=```` para ````roles=manager-gui,admin-gui````
-
-Reiniciar o tomcat:
-
-````systemctl restart tomcat11````
-
-
-### Passo 5) Instalar o banco de dados MySQL Oracle
-
-
-````apt install gnupg````
-
-Baixar do site oficial da oracle o repositório mysql 
-[mysql.com](https://www.mysql.com/) -> Downloads → MySQL Community Edition → MySQL APT Repository
-
-
-
-Baixar pacote: ````wget https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb````
-
-Instalar pacote: ````dpkg -i mysql-apt-config*.deb````
-
-Atualizar repositórios: ````apt update````
-
-Instalar MySQL: ````apt install mysql-server````
-
-Verificar instalação: ````mysql -V````
-
-### Entrando no MySQL:
-
-Acessar o banco: ````mysql -u root -p````
-
-Ver bancos existentes: ````SHOW DATABASES;````
-
-Criar banco de dados: ````CREATE DATABASE agenda;````
-
-Usar banco: ````USE agenda;````
-
-Ver tabelas: ````SHOW TABLES;````
-
-Criar tabela:
-````
-CREATE TABLE contatos (
-  idcon INT PRIMARY KEY AUTO_INCREMENT,
-  nome VARCHAR(30) NOT NULL,
-  fone VARCHAR(15) NOT NULL,
-  email VARCHAR(30)
-);
-````
-Descrever tabela: ````DESCRIBE contatos;````
-
-Sair do MySQL: ````Ctrl + D````
-
-
-# Implantar aplicação no Tomcat
-````
-Abra o navegador: http://IP_DO_SERVIDOR:8080
-
-Clique em: Manager App
-
-Faça login com usuário admin
-````
-### Fazer upload do WAR:
-````
-Na seção: WAR file to deploy
-
-Clique em Escolher arquivo
-
-Selecione seu arquivo .war
-
-Clique em: Deploy
-````
-Após o deploy, aparecerá algo como: /agenda
-
-### Acessar aplicação:
-
-No navegador: http://IP_DO_SERVIDOR:8080/agenda
-
+### Passo 4 — Reiniciar a rede
+ 
+```bash
+systemctl restart networking
+# ou
+reboot
+```
+ 
 ---
-
-Após instalar o MySQL, é recomendado: ````mysql_secure_installation````
-
-Isso melhora a segurança do banco.
-
-
-# Tomcat - MySQL (Usuários, Workbench e Backup)
-
-### Criar usuário administrador no MySQL:
-
-Acessar o MySQL:
-
-````mysql -u root -p````
-
-Criar usuário:
-
-````CREATE USER 'dba'@'%' IDENTIFIED BY '123@senac';````
-
-% significa que o usuário pode acessar de qualquer IP.
-
-Dar permissões:
-
-````GRANT ALL PRIVILEGES ON *.* TO 'dba'@'%';````
-
-````FLUSH PRIVILEGES;````
-
-# MySQL Workbench
-
-O MySQL Workbench é uma ferramenta gráfica para gerenciar bancos de dados.
-
-### Criar conexão:
-````
-Clique em + (Nova conexão)
-
-Preencha:
-
-Nome da conexão: qualquer (ex: ServidorDB)
-
-Host: IP do servidor
-
-Usuário: dba
-
-Clique em OK
-````
-Conectar clique na conexão criada.
-
-
-# Comandos MySQL Workbench:
-
-````SHOW DATABASES;````
-
-````USE agenda;````
-
-````SELECT * FROM contatos;````
-
-DIFERENTE DO TERMINAL PARA USAR ````Ctrl + Enter```` PARA EXECUTAR COMANDOS.
-
-
-# Backup de Banco de Dados
-````
-Vá em: Administration → Data Export
-
-Selecione o banco (ex: agenda)
-
-Escolha: Dump Structure and Data
-
-Clique em: Start Export
-````
-### Apagar banco de dados:
-
-````DROP DATABASE agenda;````
-
-
-# Restaurar Backup (Importar)
-
-IMPORTANTE!!: Você precisa criar o banco antes de restaurar.
-
-Criar banco:
-
-````CREATE DATABASE agenda;````
-
-# Importar no Workbench (Restaurar Backup)
-````
-Vá em: Administration → Data Import/Restore
-
-Clique nos 3 pontinhos e selecione o backup
-
-Escolha o banco (agenda)
-
-Clique em: Start Import
-````
-INFORMAÇÃO: Permitir acesso com '%' é prático, mas: Em produção, o ideal é limitar por IP:
-
-````'dba'@'192.168.0.%'````
-
-Isso aumenta a segurança.
-
-
-
-
-# Linux Server: NAT - Firewall - bloqueio de sites e redes sociais
-
-### Passo 1) Instalação do Debian:
-
-VirtualBox - Habilitar 2 placas de rede
-
-Adaptador 1 - NAT
-Adaptador 2 - Rede interna
-
-Instalar apenas o sistema básico e SHH
-
-### Passo 2) Configuração da rede 
-
-````cd /etc/network````
-
-Fazer uma cópia de segurança do arquivo interfaces:
-````cp interfaces interfaces.bkp````
-
-Verificar as interfaces de rede
-````lspci````
-````ip a````
-
-Editar o arquivo interfaces para configurar a rede:
-
-````nano interfaces```` (atenção! Precisa estar dentro de /etc/network)
-
-Acrescentar no script a 2ª interface de rede com ip fixo:
-````
-#LAN
+ 
+## Instalação do LinuxLogo
+ 
+```bash
+apt install linuxlogo
+cd /etc
+cat issue.linuxlogo > issue
+```
+ 
+---
+ 
+## Instalação do WordPress
+ 
+### Passo 1 — Instalar o Linux
+ 
+Instalar o Debian como **Servidor Web** e fixar o IP (conforme seções anteriores).
+ 
+### Passo 2 — Verificar o Apache
+ 
+```bash
+systemctl status apache2
+systemctl start apache2    # se não estiver rodando
+```
+ 
+### Passo 3 — Instalar o MariaDB
+ 
+```bash
+apt install mariadb-server
+systemctl status mariadb
+mariadb-secure-installation
+```
+ 
+### Passo 4 — Criar banco de dados e usuário
+ 
+```bash
+mariadb
+```
+ 
+```sql
+CREATE DATABASE wordpress;
+CREATE USER 'admin'@'localhost' IDENTIFIED BY '123@senac';
+GRANT ALL PRIVILEGES ON wordpress.* TO 'admin'@'localhost';
+FLUSH PRIVILEGES;
+SELECT User, Db, Host FROM mysql.db;   -- confirmar configuração
+QUIT;
+```
+ 
+### Passo 5 — Instalar o PHP
+ 
+```bash
+apt install php phpmyadmin
+systemctl restart apache2
+php -v
+```
+ 
+Acesse o phpMyAdmin pelo navegador: `http://IP_DO_SERVIDOR/phpmyadmin`  
+Usuário: `admin` | Senha: `123@senac`
+ 
+#### Ajustar limite de memória do PHP
+ 
+```bash
+cd /etc/php/8.x/apache2    # substitua x pela sua versão
+cp php.ini php.ini.bkp
+nano php.ini               # procure por: memory_limit
+```
+ 
+| Uso | Valor recomendado |
+|---|---|
+| Padrão | `128M` |
+| Uso comum | `256M` |
+| E-commerce | `512M` |
+ 
+### Passo 6 — Instalar o WordPress
+ 
+```bash
+cd /var/www/html
+rm index.html
+cd ..
+ 
+wget http://wordpress.org/latest.tar.gz
+tar -xzvf latest.tar.gz
+rsync -avP wordpress/ /var/www/html
+chown -R www-data:www-data /var/www/html
+```
+ 
+---
+ 
+## Projeto Tomcat — Servidor de Aplicações Java
+ 
+> O Apache Tomcat é um servidor que executa aplicações Java na web.
+ 
+### Passo 1 — Instalar o Linux
+ 
+- 1 placa de rede (modo bridge)
+- Instalar apenas **sistema básico** e **SSH** (⚠️ **não instalar Servidor Web**)
+- Configurar LinuxLogo e IP fixo
+- Testar: `ping google.com`
+**Particionamento:** Assistido com LVM → `/home`, `/var` e `/tmp` separados  
+**Seleção de software:** Servidor SSH + Utilitários padrão
+ 
+### Passo 2 — Instalar o Java
+ 
+```bash
+apt install default-jdk
+java -version
+javac -version
+```
+ 
+### Passo 3 — Instalar o Apache Tomcat 11
+ 
+```bash
+apt install tomcat11 tomcat11-admin tomcat11-examples tomcat11-docs
+systemctl status tomcat11
+```
+ 
+### Passo 4 — Criar usuário administrador do Tomcat
+ 
+```bash
+cd /etc/tomcat11
+cp tomcat-users.xml tomcat-users.xml.bkp
+nano tomcat-users.xml
+```
+ 
+Remova os comentários `<!--` e `-->` ao redor da tag de usuário e edite:
+ 
+```xml
+<user username="admin" password="sua_senha" roles="manager-gui,admin-gui"/>
+```
+ 
+```bash
+systemctl restart tomcat11
+```
+ 
+### Passo 5 — Instalar o MySQL (Oracle)
+ 
+```bash
+apt install gnupg
+wget https://dev.mysql.com/get/mysql-apt-config_0.8.36-1_all.deb
+dpkg -i mysql-apt-config*.deb
+apt update
+apt install mysql-server
+mysql -V
+```
+ 
+> Após instalar: `mysql_secure_installation`
+ 
+#### Criar banco de dados da aplicação
+ 
+```bash
+mysql -u root -p
+```
+ 
+```sql
+SHOW DATABASES;
+CREATE DATABASE agenda;
+USE agenda;
+ 
+CREATE TABLE contatos (
+  idcon  INT PRIMARY KEY AUTO_INCREMENT,
+  nome   VARCHAR(30) NOT NULL,
+  fone   VARCHAR(15) NOT NULL,
+  email  VARCHAR(30)
+);
+ 
+DESCRIBE contatos;
+-- Ctrl+D para sair
+```
+ 
+### Passo 6 — Implantar a aplicação no Tomcat
+ 
+1. Acesse: `http://IP_DO_SERVIDOR:8080`
+2. Clique em **Manager App** e faça login com o usuário `admin`
+3. Na seção **WAR file to deploy**, selecione o arquivo `.war` e clique em **Deploy**
+4. A aplicação ficará disponível em: `http://IP_DO_SERVIDOR:8080/agenda`
+---
+ 
+## Tomcat — MySQL, Workbench e Backup
+ 
+### Criar usuário administrador no MySQL
+ 
+```bash
+mysql -u root -p
+```
+ 
+```sql
+CREATE USER 'dba'@'%' IDENTIFIED BY '123@senac';
+GRANT ALL PRIVILEGES ON *.* TO 'dba'@'%';
+FLUSH PRIVILEGES;
+```
+ 
+> `%` permite acesso de qualquer IP. Em produção, prefira: `'dba'@'192.168.0.%'`
+ 
+### MySQL Workbench
+ 
+Ferramenta gráfica para gerenciar bancos de dados MySQL.
+ 
+**Criar conexão:**
+1. Clique em `+` (Nova conexão)
+2. Preencha: nome, host (IP do servidor), usuário (`dba`)
+3. Clique em **OK** e depois na conexão para conectar
+**Comandos úteis no Workbench:**
+ 
+```sql
+SHOW DATABASES;
+USE agenda;
+SELECT * FROM contatos;
+```
+ 
+> ⚠️ No Workbench, use `Ctrl+Enter` para executar comandos.
+ 
+### Backup do banco de dados
+ 
+```
+Administration → Data Export
+→ Selecione o banco (ex: agenda)
+→ Dump Structure and Data
+→ Start Export
+```
+ 
+### Restaurar backup
+ 
+> ⚠️ Crie o banco antes de restaurar!
+ 
+```sql
+CREATE DATABASE agenda;
+```
+ 
+```
+Administration → Data Import/Restore
+→ Selecione o arquivo de backup
+→ Escolha o banco (agenda)
+→ Start Import
+```
+ 
+### Apagar banco de dados
+ 
+```sql
+DROP DATABASE agenda;
+```
+ 
+---
+ 
+## NAT, Firewall e Bloqueio de Sites
+ 
+### Passo 1 — Instalar o Linux
+ 
+No VirtualBox, habilite **2 placas de rede**:
+- **Adaptador 1:** NAT
+- **Adaptador 2:** Rede interna
+Instalar apenas sistema básico e SSH.
+ 
+### Passo 2 — Configurar as interfaces de rede
+ 
+```bash
+cd /etc/network
+cp interfaces interfaces.bkp
+lspci
+ip a
+nano interfaces
+```
+ 
+Adicione a segunda interface com IP fixo:
+ 
+```
+# LAN
 allow-hotplug enp0s8
 iface enp0s8 inet static
-address ip/máscara (ex: 192.168.17.1/24  obs: Usar no gateway final 1 ou 254)
-````
-Salvar:
-
-````Ctrl + o````
-
-Sair:
-
-````Ctrl + x````
-
-Reiniciar o servidor:  
-
-````reboot```` ou ````systemctl restart networking````
+address 192.168.17.1/24
+```
  
-
-# Passo 3) Instalar o DNS
-
-### instalar DNS:
-
-````apt install dnsmasq````
-
-Verificar status do servidor:
-
-````systemctl status dnsmasq````
-
-
-### Backup da configuração:
-
-````cd /etc````
-
-````mv dnsmasq.conf dnsmasq.conf.bkp````
-
-Criar nova configuração:
-
-````nano dnsmasq.conf````
-
-### Configuração LAN:
-````
-#LAN
+```bash
+reboot   # ou: systemctl restart networking
+```
+ 
+### Passo 3 — Instalar e configurar o DNS (dnsmasq)
+ 
+```bash
+apt install dnsmasq
+systemctl status dnsmasq
+cd /etc
+mv dnsmasq.conf dnsmasq.conf.bkp
+nano dnsmasq.conf
+```
+ 
+Conteúdo do arquivo:
+ 
+```
+# LAN
 interface=enp0s8
 bind-interfaces
-````
-
-### Configuração DNS:
-````
-#DNS
+ 
+# DNS
 listen-address=192.168.17.1
 server=8.8.8.8
 server=8.8.4.4
 cache-size=1000
-````
-
-### Reiniciar DNSMasq:
-
-````systemctl restart dnsmasq````
-
-Verificar status:
-
-````systemctl status dnsmasq````
-
-# Ativar NAT
-
-### Habilitar encaminhamento IPv4
-
-````sysctl --system````
-
-Editar configuração:
-
-````cd /etc/sysctl.d````
-
-````nano sysctl.conf````
-
-Adicionar:
-````
-#NAT
+```
+ 
+```bash
+systemctl restart dnsmasq
+systemctl status dnsmasq
+```
+ 
+### Passo 4 — Ativar NAT (encaminhamento IPv4)
+ 
+```bash
+cd /etc/sysctl.d
+nano sysctl.conf
+```
+ 
+Adicione:
+ 
+```
+# NAT
 net.ipv4.ip_forward=1
-````
-
-Aplicar:
-
-````sysctl --system````
-
-
-# NFTables (Firewall)
-
-Verificar status:
-
-````systemctl status nftables````
-
-### Ativar firewall:
-
-````systemctl start nftables````
-
-````systemctl enable nftables````
-
-````systemctl status nftables````
-
-# Ver regras do firewall
-
-````nft list ruleset````
-
-Backup da configuração:
-
-````cd /etc````
-
-````cp nftables.conf nftables.conf.bkp````
-
-### Editar firewall:
-
-````nano nftables.conf````
-
-# Configuração NAT no Firewall
-
-Adicionar ao final:
-````
+```
+ 
+```bash
+sysctl --system
+```
+ 
+### Passo 5 — Configurar o Firewall (nftables)
+ 
+```bash
+systemctl start nftables
+systemctl enable nftables
+systemctl status nftables
+nft list ruleset
+```
+ 
+```bash
+cd /etc
+cp nftables.conf nftables.conf.bkp
+nano nftables.conf
+```
+ 
+Adicione ao final do arquivo:
+ 
+```
 table ip nat {
     chain postrouting {
         type nat hook postrouting priority 100;
@@ -812,57 +570,50 @@ table ip nat {
         oif "enp0s3" masquerade;
     }
 }
-````
-
-### Reiniciar firewall:
-
-````systemctl restart nftables````
-
-````systemctl status nftables````
-
-````nft list ruleset````
-
-# Bloqueio de Sites (Blacklist DNS)
-
-### Criar blacklist:
-
-````cd /etc/dnsmasq.d````
-
-````nano blacklist.conf````
-
-Adicionar:
-````
-#Lista negra
+```
+ 
+```bash
+systemctl restart nftables
+nft list ruleset
+```
+ 
+### Passo 6 — Bloqueio de sites (Blacklist DNS)
+ 
+```bash
+cd /etc/dnsmasq.d
+nano blacklist.conf
+```
+ 
+Conteúdo:
+ 
+```
+# Lista negra
 address=/netflix.com/0.0.0.0
 address=/facebook.com/0.0.0.0
-````
-
-### Vincular blacklist ao DNSMasq
-
-````nano /etc/dnsmasq.conf````
-
-Adicionar:
-````
-#Blacklist
+```
+ 
+Vincular ao dnsmasq:
+ 
+```bash
+nano /etc/dnsmasq.conf
+```
+ 
+Adicione:
+ 
+```
+# Blacklist
 domain-needed
 conf-file=/etc/dnsmasq.d/blacklist.conf
-````
-
-### Reiniciar serviço:
-
-````systemctl restart dnsmasq````
-
-````systemctl status dnsmasq````
-
-
-
-
-
-
-
-
-
-
+```
+ 
+```bash
+systemctl restart dnsmasq
+systemctl status dnsmasq
+```
+ 
+---
+ 
+*Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
 
 
 
