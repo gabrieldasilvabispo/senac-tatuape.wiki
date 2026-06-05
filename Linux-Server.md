@@ -1,5 +1,3 @@
-# 🐧 Linux Server — Curso Técnico de Informática | Senac Tatuapé
- 
 > Documentação de referência sobre Linux, servidores e redes — com explicações detalhadas de cada comando e conceito.
  
 ---
