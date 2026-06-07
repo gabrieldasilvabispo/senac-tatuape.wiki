@@ -16,6 +16,7 @@
 - [Script de Logon e Mapeamento de Rede](#script-de-logon-e-mapeamento-de-rede)
 - [Pasta Base (HOME)](#pasta-base-home)
 - [GPO — Group Policy Objects](#gpo--group-policy-objects)
+- [Web Server — IIS](#web-server--iis)
 ---
  
 ## O que é Windows Server
@@ -599,6 +600,141 @@ gpupdate /force
 ```
  
 > 💡 Use `gpupdate /force` sempre que fizer alterações em GPOs e precisar testar imediatamente, sem esperar o ciclo automático.
+ 
+---
+ 
+## Web Server — IIS
+ 
+O **IIS (Internet Information Services)** é o servidor web da Microsoft integrado ao Windows Server. Permite hospedar sites e aplicações web acessíveis pela rede local ou pela internet — equivalente ao Apache no Linux.
+ 
+### Instalar o IIS
+ 
+```
+Gerenciador do Servidor
+→ Gerenciar → Adicionar funções e recursos
+→ Servidor Web (IIS)
+→ Avançar até Instalar
+```
+ 
+Após a instalação, acesse `http://localhost` no navegador do servidor para confirmar que o IIS está rodando (aparece a página padrão de boas-vindas do IIS).
+ 
+---
+ 
+### Estrutura do Site
+ 
+O IIS serve arquivos a partir de uma pasta raiz padrão:
+ 
+```
+C:\inetpub\wwwroot\
+```
+ 
+| Arquivo / Pasta | Função |
+|---|---|
+| `index.html` | Página inicial do site (carregada automaticamente) |
+| `imagens/` | Pasta com imagens do site |
+| `css/` | Folhas de estilo |
+| `js/` | Scripts JavaScript |
+ 
+> 💡 O IIS serve o `index.html` automaticamente quando o usuário acessa o IP ou domínio sem especificar um arquivo — igual ao Apache no Linux.
+ 
+---
+ 
+### Publicar um Site
+ 
+```
+1. Copie os arquivos do projeto (index.html, imagens, CSS, JS)
+2. Navegue até: C:\inetpub\wwwroot
+3. Remova os arquivos padrão do IIS (iisstart.html, iisstart.png)
+4. Cole os arquivos do seu projeto na pasta
+```
+ 
+> ⚠️ Remova os arquivos padrão do IIS antes de colar o projeto — se `index.html` e `iisstart.html` coexistirem, o IIS pode servir o arquivo errado dependendo da configuração de documentos padrão.
+ 
+---
+ 
+### Configurar DNS para o Site
+ 
+Para acessar o site pelo nome (ex: `www.gabrielbispo.tec`) em vez do IP, é necessário criar um registro DNS no servidor.
+ 
+#### Criar a Zona de Pesquisa Direta
+ 
+```
+Gerenciador do Servidor
+→ Ferramentas → DNS
+→ Botão direito no servidor → Gerenciar DNS
+→ Botão direito em: Zonas de Pesquisa Direta
+→ Nova Zona → Avançar
+→ Zona Primária → Avançar
+→ Nome da zona: gabrielbispo.tec
+→ Avançar até Concluir
+```
+ 
+> 💡 Uma **Zona de Pesquisa Direta** resolve nomes em IPs (ex: `www.gabrielbispo.tec` → `192.168.17.10`). O inverso (IP → nome) é feito pela **Zona de Pesquisa Inversa**.
+ 
+#### Criar o Registro Host (A)
+ 
+Dentro da zona criada:
+ 
+```
+Área em branco → botão direito
+→ Novo Host (A ou AAAA)
+→ Nome: www
+→ Endereço IP: 192.168.17.10
+→ Adicionar Host
+```
+ 
+> 💡 O **Registro A** (Address) mapeia um nome para um endereço IPv4. O **Registro AAAA** faz o mesmo para IPv6. Para a rede local com IPv4, use sempre o tipo **A**.
+ 
+Após criar o registro, o nome `www.gabrielbispo.tec` resolverá para `192.168.17.10` — o IP do servidor IIS.
+ 
+---
+ 
+### Hospedar Mais de Um Site (Host Headers)
+ 
+O IIS permite hospedar múltiplos sites no mesmo servidor e no mesmo IP, diferenciando-os pelo **nome do host** informado na requisição HTTP.
+ 
+#### Passo 1 — Preparar os arquivos
+ 
+```
+Crie uma pasta dedicada para o novo site (ex: C:\inetpub\site2)
+Cole os arquivos: index.html, imagens, CSS, JS
+```
+ 
+> 💡 Organize cada site em sua própria pasta — misturar arquivos de sites diferentes em `wwwroot` dificulta a manutenção e pode causar conflitos.
+ 
+#### Passo 2 — Adicionar o Site no IIS
+ 
+```
+Gerenciador do Servidor
+→ Ferramentas → Gerenciador dos Serviços de Informações da Internet (IIS)
+→ Expandir o servidor no painel esquerdo
+→ Botão direito em: Sites
+→ Adicionar Site
+```
+ 
+Preencha:
+ 
+| Campo | Valor | Observação |
+|---|---|---|
+| **Nome do site** | nome-do-site | Identificação interna no IIS |
+| **Caminho físico** | `C:\inetpub\site2` | Pasta com os arquivos do site |
+| **Nome do host** | `www.site2.tec` | Domínio que o IIS usará para diferenciar os sites |
+| **Porta** | 80 | Padrão HTTP — não alterar se não houver conflito |
+ 
+> 💡 O **Nome do host** é o que permite dois sites no mesmo IP e porta 80. O IIS lê o cabeçalho `Host` da requisição HTTP e encaminha para o site correto. Sem nome de host diferente, o IIS não saberia qual site servir.
+ 
+#### Passo 3 — Criar o registro DNS para o novo site
+ 
+Repita o processo de DNS para o novo domínio:
+ 
+```
+DNS → Zona do novo domínio (ou zona existente)
+→ Novo Host (A)
+→ Nome: www
+→ IP: 192.168.17.10 (mesmo servidor, IIS diferencia pelo nome do host)
+```
+ 
+> 💡 Vários sites podem apontar para o **mesmo IP** — o IIS os diferencia pelo nome do host. Isso é chamado de **Virtual Hosting**, e é exatamente como servidores de hospedagem na internet funcionam.
  
 ---
  
