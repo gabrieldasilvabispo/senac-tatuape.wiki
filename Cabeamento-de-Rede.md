@@ -1,196 +1,183 @@
-
-## Cabeamento de Rede
-
-### LAN: 
-
-A palavra "LAN" é uma sigla que significa "Local Area Network", ou em português, Rede de Área Local
-
-Uma LAN é um tipo de rede de computadores que conecta dispositivos em uma área geográfica limitada, como:
-
-Uma casa
-
-Um escritório
-
-Uma escola
-
-Um laboratório
-
+> Referência sobre tipos de rede, cabos, conectores, normas de crimpagem e tipos de cabo especiais.
+ 
+---
+ 
+## Sumário
+ 
+- [Tipos de Rede por Abrangência](#tipos-de-rede-por-abrangência)
+- [Cabos de Rede (CAT)](#cabos-de-rede-cat)
+- [Conector RJ45](#conector-rj45)
+- [Normas de Cabeamento — T568A e T568B](#normas-de-cabeamento--t568a-e-t568b)
+- [Cabo Crossover](#cabo-crossover)
+- [Cabo Rollover (Console)](#cabo-rollover-console)
+- [Tabela Resumo — Tipos de Cabo](#tabela-resumo--tipos-de-cabo)
+---
+ 
+## Tipos de Rede por Abrangência
+ 
+| Sigla | Nome | Abrangência | Exemplo real |
+|---|---|---|---|
+| **LAN** | Local Area Network | Área limitada — casa, escritório, escola | Rede do laboratório de informática |
+| **MAN** | Metropolitan Area Network | Cidade ou bairro | Empresa com vários prédios conectados na mesma cidade |
+| **WAN** | Wide Area Network | Países ou o mundo inteiro | A internet — conecta computadores do mundo todo |
+ 
+### LAN — Rede Local
+ 
 Características principais:
-
-Curta distância (geralmente dentro de um mesmo prédio)
-
-Alta velocidade de conexão
-
-Geralmente controlada por uma única organização ou pessoa
-
-Usa cabos Ethernet ou conexões sem fio (Wi-Fi)
-
-### MAN: 
-
-(Metropolitan Area Network) – Rede metropolitana
-
-Onde? Em uma cidade ou bairro.
-
-Exemplo: Uma empresa com vários prédios em uma cidade, todos conectados entre si.
-
-### WAN: 
-
-(Wide Area Network) – Rede de longa distância
-
-Onde? Em lugares MUITO distantes (cidades, países, até o mundo todo).
-
-Exemplo: A internet é uma WAN — ela conecta computadores do mundo inteiro.
-
-### Cabos de Rede (CAT)
-
-“CAT” significa *Categoria*. Cada tipo define velocidade máxima e qualidade de transmissão
-
-CAT5e
-- Tipo: cabo mais antigo, porém eficiente.  
-- Significado de “e” : versão aprimorada do CAT5.  
-- Distância máxima: 100 metros.  
-- Velocidade máxima: 1000 Mb/s (1 Gb/s).  
-- Preço médio: R$ 1,00 por metro.  
-- Características:
-  - Fino e maleável.  
-  - 4 pares de fios (8 fios no total).  
-  - Fácil de passar em conduítes.
-
-CAT6
-- Tipo: mais moderno e rápido.  
-- *Distância máxima: 100 metros.  
-- *Velocidade máxima: até 10.000 Mb/s (10 Gb/s).  
-- *Preço médio: R$ 3,00 por metro.  
-- *Características:
-  - Cabo mais grosso, com separador plástico interno.  
-  - Mais difícil de passar em tubulação.
-
-- Para cabos acima de 100 metros, é necessário usar um repetidor de sinal
-
-### Conectores RJ45
-
-Use o conector compatível com o tipo de cabo:
-- CAT5e → RJ45 CAT5e  
-- CAT6 → RJ45 CAT6
-
-Pinos e Funções (da esquerda para a direita)
-| Pino | Função | Descrição |
-|------|---------|-----------|
-
-| 1 e 2 | TX | Transmissor |
-
-| 3 e 6 | RX | Receptor |
-
-| 4 e 5 | Fone / GND | Telefonia ou aterramento |
-
-| 7 e 8 | GND | Aterramento |
-
-Resumo
-- 1 MB/s = 8 Mb/s  
-- Upload alto é essencial para jogos e lives.  
-- Fibra óptica é a melhor opção de conexão.  
-- Cabos CAT5e e CAT6 têm funções parecidas, mas o CAT6 é mais rápido e resistente.  
-- Use conectores RJ45 corretos para evitar perda de sinal.
-
-## Normas de Cabeamento de Rede – T568A, T568B e Crossover
-
-As normas *T568A* e *T568B* definem a *ordem dos fios* dentro de um conector *RJ45, garantindo **padrão e compatibilidade* na montagem de cabos de rede Ethernet.
-
-## O que são as normas T568A e T568B?
-
-Essas normas padronizam a *disposição dos pares de fios* (de cores diferentes) em cabos de rede *CAT5e, **CAT6* e superiores.
-
-## Norma T568A
-- É a mais comum em *instalações residenciais*.
-- Utilizada por padrão em *cabos CAT5e*.
-
-## Norma T568B
-- É a mais usada em *instalações comerciais e profissionais*.
-- É *obrigatória* para cabos *CAT6* e superiores.
-
-## Importante
-
-- *Mantenha o mesmo padrão em todo o projeto.*  
-  Se o projeto começou com a *norma T568A, continue **tudo em T568A*.  
-  Se começou com *T568B, mantenha **tudo em T568B*.  
-- *Nunca misture as duas normas* no mesmo sistema, pois isso pode causar falhas na comunicação de rede.
-
-# Norma Crossover
-
-A *Norma Crossover* é usada para *conectar dois dispositivos do mesmo tipo diretamente*, sem a necessidade de um switch ou roteador (por exemplo, PC ↔ PC ou switch ↔ switch).
-
-Ela serve como *ferramenta de teste ou ligação direta* entre equipamentos.
-
-## Configuração do Cabo Crossover
-
-- *Em uma ponta:* Norma *T568A*  
-- *Na outra ponta:* Norma *T568B*
-
-Isso faz com que os pares de *transmissão (TX)* e *recepção (RX)* se cruzem, permitindo a comunicação direta.
-
-## Pinagem
-
-| Função | Pinos | Norma 568A | Norma 568B |
-|:--------|:------|:------------|:------------|
-| *Transmissão (TX)* | 1, 2 | Branco/Verde – Verde | Branco/Laranja – Laranja |
-| *Recepção (RX)* | 3, 6 | Branco/Laranja – Laranja | Branco/Verde – Verde |
-
-No *cabo crossover, os fios de **TX e RX* são invertidos entre as pontas, possibilitando a troca direta de dados entre dois dispositivos sem intermediários.
-
-## Dica Final
-
-- Use *T568B* em cabos *CAT6* e projetos novos.  
-- Mantenha *um único padrão* em todo o cabeamento.  
-- Utilize o *crossover* apenas para *testes ou conexões diretas* entre equipamentos.
-
-
-
-
-
-![padrões](https://github.com/user-attachments/assets/a8c4967a-0a2c-4edd-a08b-0937ffae3e1d)
-
-
-
-# Cabo Rollover (Console)
-
-O *cabo Rollover* é um tipo especial de cabo de rede usado, principalmente, para *conexões de console* em roteadores, switches e outros equipamentos de rede.  
-Ele é diferente do cabo padrão, pois suas conexões são *invertidas (em espelho)*.
-
+ 
+- Curta distância (geralmente dentro de um mesmo prédio ou campus)
+- Alta velocidade de conexão
+- Controlada por uma única organização ou pessoa
+- Usa cabos Ethernet (CAT5e, CAT6) ou Wi-Fi
+> 💡 Quando você conecta seu notebook ao roteador de casa, você está em uma LAN. Quando acessa um site, seus dados saem da LAN, passam pelo roteador e entram na WAN (internet).
+ 
 ---
-
-## Estrutura do Cabo
-
-- *Norma:* Utiliza a *mesma norma 568B* em ambos os lados.  
-- *Diferença:* Em um dos conectores, os fios seguem a *ordem espelhada* da norma 568B.
-
-Ou seja, os pinos são invertidos de ponta a ponta — o *pino 1* de um lado se conecta ao *pino 8* do outro, e assim por diante.
-
+ 
+## Cabos de Rede (CAT)
+ 
+**CAT** significa *Categoria*. Cada categoria define a velocidade máxima suportada e a qualidade de transmissão do cabo.
+ 
+| Especificação | CAT5e | CAT6 |
+|---|---|---|
+| **Velocidade máxima** | 1 Gb/s (1000 Mb/s) | 10 Gb/s (10.000 Mb/s) |
+| **Distância máxima** | 100 metros | 100 metros |
+| **Espessura** | Fino e maleável | Mais grosso (separador plástico interno) |
+| **Facilidade de instalação** | Fácil de passar em conduítes | Mais difícil em tubulações apertadas |
+| **Pares de fios** | 4 pares (8 fios) | 4 pares (8 fios) |
+| **Preço médio** | ~R$ 1,00/metro | ~R$ 3,00/metro |
+| **Indicação** | Instalações residenciais e upgrades simples | Instalações novas, comerciais e profissionais |
+ 
+> ⚠️ Para distâncias acima de 100 metros, é necessário usar um **repetidor de sinal** (switch ou access point intermediário) — o sinal se degrada além desse limite.
+ 
+> 💡 O sufixo **"e"** no CAT5e significa *enhanced* (aprimorado) — é uma versão melhorada do CAT5 com menos interferência entre pares (*crosstalk*), permitindo alcançar 1 Gb/s de forma mais confiável.
+ 
+> 💡 O separador plástico interno do CAT6 (chamado *spline*) isola fisicamente os 4 pares de fios entre si, reduzindo drasticamente a interferência e permitindo os 10 Gb/s.
+ 
+### Referência rápida
+ 
+- **1 MB/s = 8 Mb/s** — megabytes por segundo vs megabits por segundo (velocidade de internet é medida em Mb/s)
+- **Upload alto** é essencial para jogos online e lives — não só o download
+- **Fibra óptica** é superior a qualquer cabo de cobre para longas distâncias e alta velocidade
 ---
-
-## Conectores
-
-O cabo pode utilizar:
-
-- *RJ45 Passante:*  
-  Facilita a montagem do conector, permitindo verificar a posição dos fios antes de crimpá-los.
-
-- *M8V, Jack ou Keystone:*  
-  Usados em painéis de rede ou tomadas modulares, garantindo melhor acabamento e organização.
-
+ 
+## Conector RJ45
+ 
+O RJ45 é o conector padrão para cabos de rede Ethernet. Possui **8 pinos**, cada um com uma função específica.
+ 
+> ⚠️ Use sempre o conector compatível com o cabo: **CAT5e → RJ45 CAT5e** / **CAT6 → RJ45 CAT6**. Misturar pode causar perda de sinal ou dificuldade de crimpagem.
+ 
+### Funções dos pinos (da esquerda para a direita com o clipe para baixo)
+ 
+| Pino(s) | Sinal | Função |
+|---|---|---|
+| **1 e 2** | TX+ / TX− | Transmissão de dados (par diferencial) |
+| **3 e 6** | RX+ / RX− | Recepção de dados (par diferencial) |
+| **4 e 5** | Bi-Di / GND | Usado em PoE ou telefonia |
+| **7 e 8** | Bi-Di / GND | Usado em PoE ou aterramento |
+ 
+> 💡 Os sinais TX e RX funcionam em **pares diferenciais** — os dois fios de cada par carregam o mesmo sinal em polaridades opostas. Isso cancela interferências externas e é por isso que os pares 1-2 e 3-6 precisam ser do mesmo par trançado.
+ 
+> 💡 **PoE (Power over Ethernet)** usa os pinos 4, 5, 7 e 8 para transmitir energia elétrica pelo cabo de rede — permite alimentar access points, câmeras IP e telefones VoIP sem fonte separada.
+ 
 ---
-
-## Dica Técnica
-
-- O *Rollover* é *diferente do Crossover*:  
-  - Rollover → fios completamente invertidos (espelhados).  
-  - Crossover → apenas alguns fios trocam de posição (1↔3 e 2↔6).  
-- É muito utilizado para *configurações diretas* de equipamentos de rede via *porta console*.
-
-# Resumo
-
-| Tipo de Cabo | Norma | Conexão | Uso Comum |
-|:--------------|:--------|:------------|:-------------|
-| Rollover | 568B (espelhado) | Invertido (1↔8, 2↔7...) | Console de switches e roteadores |
-| Crossover | 568A ↔ 568B | Parcialmente cruzado | Conexão direta entre PCs ou roteadores |
-| Direto (Padrão) | 568B ↔ 568B | Igual nas duas pontas | Conexão PC → Switch/Router |
-
+ 
+## Normas de Cabeamento — T568A e T568B
+ 
+As normas T568A e T568B definem a **ordem dos fios** dentro do conector RJ45. Seguir uma norma garante compatibilidade e desempenho.
+ 
+### Quando usar cada norma
+ 
+| Norma | Uso recomendado | Obrigatoriedade |
+|---|---|---|
+| **T568A** | Instalações residenciais, cabos CAT5e | Opcional — padrão TIA/EIA para residências |
+| **T568B** | Instalações comerciais e profissionais, CAT6+ | ✅ Obrigatória para CAT6 e superiores |
+ 
+> ⚠️ **Nunca misture as duas normas** no mesmo projeto. Se começou com T568B, use T568B em todos os pontos — patch panels, tomadas, conectores. Misturar causa falhas intermitentes difíceis de diagnosticar.
+ 
+### Pinagem T568A e T568B
+ 
+| Pino | T568A | T568B |
+|---|---|---|
+| 1 | Branco/Verde | Branco/Laranja |
+| 2 | Verde | Laranja |
+| 3 | Branco/Laranja | Branco/Verde |
+| 4 | Azul | Azul |
+| 5 | Branco/Azul | Branco/Azul |
+| 6 | Laranja | Verde |
+| 7 | Branco/Marrom | Branco/Marrom |
+| 8 | Marrom | Marrom |
+ 
+> 💡 A diferença entre T568A e T568B está apenas na **troca dos pares laranja e verde** (pinos 1-2 trocam com 3-6). Os pares azul e marrom ficam iguais nas duas normas.
+ 
+---
+ 
+## Cabo Crossover
+ 
+O cabo crossover conecta **dois dispositivos do mesmo tipo diretamente**, sem switch ou roteador intermediário.
+ 
+```
+PC ←——— cabo crossover ———→ PC
+Switch ←——— cabo crossover ———→ Switch
+```
+ 
+### Como funciona
+ 
+O crossover cruza os pares de TX e RX entre as pontas — o que um dispositivo transmite, o outro recebe diretamente:
+ 
+| Função | Pinos | Ponta A (T568A) | Ponta B (T568B) |
+|---|---|---|---|
+| **TX** (transmissão) | 1 e 2 | Branco/Verde – Verde | Branco/Laranja – Laranja |
+| **RX** (recepção) | 3 e 6 | Branco/Laranja – Laranja | Branco/Verde – Verde |
+ 
+> 💡 Hoje, a maioria dos equipamentos modernos tem a função **Auto-MDIX** — detectam automaticamente se o cabo é direto ou crossover e se ajustam. Na prática, um cabo direto já funciona entre dois PCs em equipamentos modernos. O crossover ainda é relevante em equipamentos mais antigos e em provas.
+ 
+---
+ 
+## Cabo Rollover (Console)
+ 
+O cabo Rollover é usado para **acesso via porta console** em roteadores e switches Cisco — permite configurar o equipamento diretamente pelo terminal, mesmo sem rede configurada.
+ 
+```
+PC (porta serial/USB) ←——— cabo rollover ———→ Porta Console do switch/roteador
+```
+ 
+### Como funciona
+ 
+Usa a norma T568B em **ambas as pontas**, mas com os fios completamente invertidos em espelho:
+ 
+| Pino na Ponta A | Pino na Ponta B |
+|---|---|
+| 1 | 8 |
+| 2 | 7 |
+| 3 | 6 |
+| 4 | 5 |
+| 5 | 4 |
+| 6 | 3 |
+| 7 | 2 |
+| 8 | 1 |
+ 
+> 💡 A inversão completa é o que diferencia o rollover do crossover — no crossover, apenas os pares TX/RX trocam. No rollover, **todos os 8 pinos são espelhados**.
+ 
+### Tipos de conector no lado do PC
+ 
+| Conector | Uso |
+|---|---|
+| **RJ45 Passante** | Facilita a montagem — permite ver a posição dos fios antes de crimpagem |
+| **DB9 (serial)** | PCs mais antigos com porta serial |
+| **USB** (via adaptador) | PCs modernos sem porta serial |
+ 
+> 💡 O programa mais usado para acessar o equipamento via cabo console é o **PuTTY** — configure como *Serial*, selecione a porta COM correta e use velocidade **9600 baud** (padrão Cisco).
+ 
+---
+ 
+## Tabela Resumo — Tipos de Cabo
+ 
+| Tipo de Cabo | Norma | Fios | Uso |
+|---|---|---|---|
+| **Direto (Patch)** | T568B ↔ T568B (ou A ↔ A) | Iguais nas duas pontas | PC → Switch, PC → Roteador |
+| **Crossover** | T568A ↔ T568B | TX e RX cruzados | PC ↔ PC, Switch ↔ Switch (sem Auto-MDIX) |
+| **Rollover** | T568B espelhado | Todos os pinos invertidos | Acesso à porta console de switches e roteadores |
+ 
+---
+ 
+*Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
