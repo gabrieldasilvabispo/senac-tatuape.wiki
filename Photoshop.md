@@ -20,6 +20,19 @@
 - [Inserindo Outra Imagem no Projeto](#inserindo-outra-imagem-no-projeto)
 - [Salvando o Projeto](#salvando-o-projeto)
 - [Passo a Passo Geral — Fluxo Completo](#passo-a-passo-geral--fluxo-completo)
+- [Ferramenta Texto](#ferramenta-texto)
+- [Estilos de Camada (FX)](#estilos-de-camada-fx)
+- [Corrigindo o Modo de Cor da Imagem](#corrigindo-o-modo-de-cor-da-imagem)
+- [Renomeando Camadas](#renomeando-camadas)
+- [Selecionando Várias Camadas](#selecionando-várias-camadas)
+- [Grupos de Camadas](#grupos-de-camadas)
+- [Adicionando uma Imagem de Fundo](#adicionando-uma-imagem-de-fundo)
+- [Apagando com Cor de Fundo](#apagando-com-cor-de-fundo)
+- [Apagando em Áreas com Degradê](#apagando-em-áreas-com-degradê)
+- [Criando um Novo Documento](#criando-um-novo-documento)
+- [Ferramenta Pincel](#ferramenta-pincel)
+- [Criando um Pincel Personalizado](#criando-um-pincel-personalizado)
+- [Passo a Passo — Texto, Camadas e Pincel Personalizado](#passo-a-passo--texto-camadas-e-pincel-personalizado)
 ---
  
 ## Ideia Principal
@@ -521,6 +534,473 @@ Resumo de um fluxo típico de criação e edição no Photoshop:
 | **12. Salvar o projeto** | `Arquivo → Salvar como → .psd` |
  
 > 💡 Esse fluxo segue um princípio central: **trabalhar sempre em camadas separadas e de forma não-destrutiva** — preservando a imagem original e mantendo a flexibilidade de editar qualquer parte do projeto a qualquer momento.
+ 
+---
+ 
+## Ferramenta Texto
+ 
+A **Ferramenta Texto** serve para escrever palavras ou frases dentro do projeto. Na barra de ferramentas à esquerda, é representada pelo ícone com a letra `T`.
+ 
+### Como usar
+ 
+```
+1. Selecionar a ferramenta Texto
+2. Clicar na área da imagem
+3. Digitar o texto desejado
+4. Editar a aparência na parte superior da janela
+```
+ 
+### O que pode ser modificado no texto
+ 
+| Propriedade | O que controla |
+|---|---|
+| Fonte | Tipo de letra usada |
+| Tamanho da letra | Escala do texto |
+| Cor | Cor do preenchimento do texto |
+| Alinhamento | Esquerda, centro, direita |
+| Espaçamento | Distância entre letras/linhas |
+| Estilo da fonte | Negrito, itálico, regular |
+| Suavização das bordas | Anti-aliasing — deixa as bordas menos serrilhadas |
+| Posição do texto | Localização dentro do projeto |
+ 
+### Camada de texto
+ 
+Ao escrever algo com a Ferramenta Texto, o Photoshop cria automaticamente uma **camada de texto**, visível no painel de Camadas.
+ 
+Vantagens de ter o texto em camada própria:
+ 
+- Mover apenas o texto
+- Alterar a cor do texto
+- Mudar a fonte
+- Aplicar efeitos
+- Apagar ou ocultar o texto sem mexer na imagem
+- Reorganizar o texto no projeto
+> **Analogia:** a camada de texto funciona como um adesivo transparente colocado por cima da imagem — é possível trocar, mover ou remover esse adesivo sem estragar o desenho que está embaixo.
+ 
+> 💡 Enquanto a camada de texto não for rasterizada, o texto continua **editável** — é possível voltar e mudar a palavra, a fonte ou a cor a qualquer momento, mesmo depois de salvo (em `.psd`).
+ 
+---
+ 
+## Estilos de Camada (FX)
+ 
+### O que é o botão FX?
+ 
+No painel de Camadas, no canto inferior direito, existe o botão `FX` — usado para adicionar **efeitos de camada**.
+ 
+Os efeitos de camada permitem personalizar visualmente uma camada **sem alterar diretamente os pixels** dela.
+ 
+### Como adicionar efeitos em um texto
+ 
+```
+1. Selecionar a camada do texto
+2. Clicar no botão FX
+3. Escolher o efeito desejado
+4. Configurar o efeito
+5. Confirmar
+```
+ 
+### Efeitos mais usados
+ 
+| Efeito | O que faz |
+|---|---|
+| **Traçado** | Cria uma borda ao redor das letras ou da forma |
+| **Sombra projetada** | Cria uma sombra atrás do texto ou camada |
+| **Brilho externo** | Adiciona um brilho ao redor da camada |
+| **Brilho interno** | Adiciona um brilho dentro da forma da camada |
+| **Sobreposição de cor** | Aplica uma cor sólida sobre a camada |
+| **Sobreposição de degradê** | Aplica uma transição de cores sobre a camada |
+| **Chanfro e entalhe** | Cria efeito de relevo (3D) na camada |
+ 
+### Traçado — borda e contraste
+ 
+O **Traçado** cria uma borda ao redor das letras.
+ 
+> **Exemplo:** um texto branco sobre uma imagem clara pode ficar difícil de enxergar. Adicionando um traçado preto ao redor do texto, ele ganha contraste e fica mais legível.
+ 
+### Sombra Projetada — profundidade
+ 
+A **Sombra Projetada** cria uma sombra atrás do texto ou da camada, dando profundidade e destaque.
+ 
+> **Exemplo:** um texto com sombra parece estar um pouco "levantado" da imagem — isso faz o texto se destacar melhor do fundo.
+ 
+### Por que usar efeitos de camada?
+ 
+Além de deixar o projeto mais bonito e profissional, os efeitos de camada são **não-destrutivos e reversíveis**: se a sombra aplicada não ficar boa, basta reabrir o `FX` e ajustar — sem precisar refazer o texto do zero.
+ 
+---
+ 
+## Corrigindo o Modo de Cor da Imagem
+ 
+### Quando não é possível pintar uma imagem
+ 
+Às vezes, ao tentar pintar uma imagem, a cor não muda como deveria. Isso pode ocorrer porque a imagem está em um **modo de cor limitado**, como:
+ 
+- Tons de cinza
+- Cores indexadas
+- Outro modo que restringe a edição
+### Mudar para Cores RGB
+ 
+```
+Imagem → Modo → Cores RGB
+```
+ 
+Depois disso, a imagem passa a aceitar cores normalmente.
+ 
+### Por que usar RGB?
+ 
+O RGB é o modo mais indicado para trabalhos digitais — imagens feitas para telas. Usa três cores principais (Vermelho, Verde, Azul) que, combinadas com luz, formam as demais cores.
+ 
+> **Exemplo:** ao colorir uma imagem de um personagem (ex: Hello Kitty ou Mickey), o ideal é trabalhar em RGB — assim é possível escolher e aplicar cores com total liberdade.
+ 
+> 💡 Esse problema é comum em imagens baixadas da internet ou escaneadas, que às vezes já vêm em modo **Escala de Cinza** ou **Cor Indexada** (paleta limitada de cores) — sempre vale verificar `Imagem → Modo` antes de começar a pintar.
+ 
+---
+ 
+## Renomeando Camadas
+ 
+### Como colocar nome nas camadas
+ 
+```
+1. Dar dois cliques no nome da camada
+2. Digitar o novo nome
+3. Pressionar Enter
+```
+ 
+Exemplos de nomes úteis: `Original`, `Fundo`, `Texto`, `Cor da roupa`, `Sombra`, `Personagem`, `Borda`.
+ 
+### Por que nomear camadas?
+ 
+Em projetos pequenos pode parecer desnecessário, mas em projetos maiores — com muitas imagens, textos e efeitos — fica difícil saber o que é cada coisa.
+ 
+> **Exemplo:** dez camadas chamadas "Camada 1", "Camada 2", "Camada 3"... fazem você se perder facilmente. Já camadas nomeadas como "Fundo", "Texto", "Personagem" e "Sombra" tornam a edição muito mais rápida e organizada.
+ 
+---
+ 
+## Selecionando Várias Camadas
+ 
+### Como selecionar várias camadas
+ 
+```
+1. Segurar Ctrl
+2. Clicar nas camadas desejadas
+3. Soltar Ctrl quando terminar
+```
+ 
+### Para que serve selecionar várias camadas
+ 
+| Utilidade | Exemplo |
+|---|---|
+| Mover várias partes ao mesmo tempo | Mover um personagem inteiro formado por várias camadas |
+| Agrupar camadas | Organizar em pastas |
+| Alinhar elementos | Centralizar vários objetos juntos |
+| Transformar vários elementos juntos | Redimensionar tudo proporcionalmente |
+| Manter o projeto organizado | Facilitar edições futuras |
+ 
+> 💡 Para selecionar um **intervalo** de camadas adjacentes de uma vez (em vez de uma por uma), use `Shift` + clique na primeira e na última camada do intervalo.
+ 
+---
+ 
+## Grupos de Camadas
+ 
+### Como criar um grupo
+ 
+Depois de selecionar várias camadas:
+ 
+```
+Ctrl + G
+```
+ 
+Ou pelo menu:
+ 
+```
+Camada → Agrupar camadas
+```
+ 
+### O que é um grupo de camadas?
+ 
+Um grupo funciona como uma **pasta** dentro do Photoshop — guarda várias camadas relacionadas dentro de si.
+ 
+### Exemplo de organização por grupos
+ 
+```
+Grupo Hello Kitty
+  ├─ Original
+  ├─ Cor do laço
+  ├─ Cor da roupa
+  ├─ Sombra
+  └─ Detalhes
+ 
+Grupo Texto
+  ├─ Nome
+  ├─ Borda do texto
+  └─ Sombra do texto
+ 
+Grupo Fundo
+  ├─ Imagem de fundo
+  └─ Efeitos
+```
+ 
+> 💡 Grupos também podem receber **efeitos de camada (FX)** aplicados ao conjunto inteiro, e podem ser ocultados ou bloqueados de uma só vez — útil para esconder temporariamente uma parte inteira do projeto (ex: ocultar o "Grupo Texto" para ver como a arte fica sem legendas).
+ 
+---
+ 
+## Adicionando uma Imagem de Fundo
+ 
+### Como abrir uma imagem de fundo
+ 
+```
+Arquivo → Abrir → Selecionar a imagem de fundo → Abrir
+```
+ 
+A imagem abre em uma **nova aba** do Photoshop.
+ 
+### Colocar o desenho em cima do fundo
+ 
+```
+1. Abrir a imagem principal
+2. Abrir a imagem de fundo
+3. Ir para a aba da imagem principal
+4. Arrastar a imagem principal para a aba do fundo
+5. Soltar a imagem sobre o fundo
+6. Ajustar posição e tamanho
+```
+ 
+Na prática, o desenho passa a ser uma **nova camada** sobre a imagem de fundo.
+ 
+### Por que o desenho fica em cima do fundo?
+ 
+No painel de Camadas, a **ordem das camadas** define o que aparece na frente e o que aparece atrás:
+ 
+- Camadas superiores aparecem por cima
+- Camadas inferiores aparecem por baixo
+> **Exemplo:** se a camada da Hello Kitty está acima da camada do fundo, a Hello Kitty aparece na frente. Se a camada do fundo for arrastada para cima na lista, ela passa a cobrir a personagem.
+ 
+### Fechando o arquivo original
+ 
+Depois de arrastar a imagem principal para o arquivo de fundo, o arquivo original pode ser fechado (salvando alterações se necessário). A composição final fica no arquivo onde está o fundo com o desenho por cima.
+ 
+> 💡 Esse processo de levar uma camada de um arquivo para outro é chamado de **compositing** (composição) — uma das técnicas mais usadas no design gráfico para combinar elementos de fontes diferentes em uma única imagem final.
+ 
+---
+ 
+## Apagando com Cor de Fundo
+ 
+### Bloquear pixels transparentes
+ 
+No painel de Camadas existe a opção **Bloquear pixels transparentes**, na área de bloqueio da camada. Ela impede que pixels transparentes sejam alterados, mudando o comportamento de algumas ferramentas.
+ 
+### Apagando usando a cor de fundo
+ 
+Com essa opção ativada, a **Borracha** pode preencher com a **cor de fundo** em vez de deixar a área transparente.
+ 
+O Photoshop trabalha com dois quadrados de cor na barra de ferramentas:
+ 
+| Quadrado | Função |
+|---|---|
+| Da frente | Cor principal |
+| De trás | Cor de fundo |
+ 
+### Como escolher a cor de fundo
+ 
+```
+1. Clicar no segundo quadrado de cor
+2. Escolher uma cor manualmente
+   (ou clicar em uma parte da imagem para "pegar" aquela cor)
+3. Confirmar em OK
+```
+ 
+### Para que serve
+ 
+Útil quando se quer "apagar" uma parte **sem deixar transparente** — cobrindo a área com uma cor parecida com o fundo, em vez de removê-la totalmente.
+ 
+> **Exemplo:** existe uma mancha em um fundo azul sólido. Ao escolher esse mesmo azul como cor de fundo e passar a Borracha sobre a mancha, ela parece ter sido removida — mesmo sem ficar transparente.
+ 
+---
+ 
+## Apagando em Áreas com Degradê
+ 
+### O problema de apagar em degradê
+ 
+Quando o fundo tem degradê, não existe apenas uma cor sólida — a cor muda gradualmente. Apagar com uma cor fixa e borda dura pode deixar uma marca visível.
+ 
+> **Exemplo:** um fundo que vai do azul claro ao azul escuro — apagar usando apenas um tom de azul fixo pode deixar uma mancha perceptível no resultado.
+ 
+### Como suavizar a Borracha
+ 
+Com a Borracha selecionada, na barra superior é possível ajustar:
+ 
+| Propriedade | Função |
+|---|---|
+| Tamanho | Largura da ponta da borracha |
+| **Dureza** | Define se a borda é dura ou suave |
+ 
+Para apagar de forma mais suave:
+ 
+```
+Dureza: 0%
+Enter (confirmar)
+```
+ 
+### O que significa dureza 0%?
+ 
+| Dureza | Resultado |
+|---|---|
+| Alta (100%) | Borda marcada, bem definida |
+| Baixa (0%) | Borda suave, "esfumada" |
+ 
+### Por que usar dureza 0% em degradê?
+ 
+O degradê tem transição suave de cor — uma borracha de borda dura cria uma edição artificial e perceptível. Com dureza 0%, a transição entre a parte apagada e o fundo fica mais natural e imperceptível.
+ 
+> 💡 Esse mesmo princípio de dureza 0% se aplica a qualquer ferramenta de pincel ao trabalhar próximo a transições suaves de cor — sombras, degradês, ou ao mesclar bordas entre duas imagens.
+ 
+---
+ 
+## Criando um Novo Documento
+ 
+### Como criar um arquivo novo
+ 
+```
+Arquivo → Novo
+```
+ 
+Configurações de exemplo:
+ 
+| Campo | Valor |
+|---|---|
+| Largura | 1000 pixels |
+| Altura | 1000 pixels |
+| Unidade | Pixels |
+| Resolução | 118 pixels/polegada |
+ 
+Depois, clicar em **Criar**.
+ 
+### O que significa 1000 x 1000 pixels?
+ 
+O documento terá 1000 pixels de largura por 1000 de altura — um formato **quadrado**. Esse tamanho é útil para treinar pincéis, criar artes quadradas (ex: posts de Instagram) ou testar composições.
+ 
+### O que é resolução em pixels por polegada?
+ 
+A resolução indica quantos pixels existem dentro de uma polegada — a unidade é **ppi** (*pixels per inch*, pixels por polegada).
+ 
+| Contexto | O que importa mais |
+|---|---|
+| Imagens digitais (tela) | Tamanho em pixels (ex: 1000×1000) |
+| Impressão | Resolução em ppi/dpi — define a densidade de pixels no papel |
+ 
+> 💡 Para uso digital (redes sociais, sites), a resolução em ppi quase não importa — o que conta é o tamanho em pixels. Para impressão, vale revisitar a seção [Polegadas e Centímetros](#polegadas-e-centímetros) — o padrão de qualidade é 300 dpi.
+ 
+---
+ 
+## Ferramenta Pincel
+ 
+A **Ferramenta Pincel** serve para pintar livremente no Photoshop — fica na barra de ferramentas à esquerda, com o ícone de um pincel.
+ 
+Com ela é possível:
+ 
+- Desenhar
+- Pintar
+- Sombrear
+- Usar pincéis personalizados
+- Criar efeitos
+- Aplicar formas repetidas
+### Pincel x Balde de Tinta
+ 
+| Ferramenta | Comportamento |
+|---|---|
+| **Balde de Tinta** | Preenche uma área inteira com uma cor de uma vez |
+| **Pincel** | Pinta manualmente, de acordo com o movimento do mouse |
+ 
+> **Exemplo:** preencher uma região inteira de uma vez → Balde de Tinta. Desenhar, fazer detalhes ou aplicar textura gradualmente → Pincel.
+ 
+---
+ 
+## Criando um Pincel Personalizado
+ 
+### O que é um pincel personalizado?
+ 
+Um pincel criado a partir de uma imagem ou forma — em vez de pintar com um círculo comum, o pincel passa a pintar com o **formato da imagem escolhida**.
+ 
+> **Exemplo:** é possível criar pincéis com formato de estrela, coração, flor, personagem, símbolo, textura ou qualquer desenho específico.
+ 
+### Escolhendo uma boa imagem para virar pincel
+ 
+O ideal é uma imagem com **fundo branco** e **bom contraste** — por exemplo, um desenho preto sobre fundo branco. Isso ajuda o Photoshop a identificar melhor o formato do pincel.
+ 
+> ⚠️ Se o desenho for muito claro ou tiver detalhes fracos, o pincel resultante pode ficar ruim ou impreciso.
+ 
+### Copiando uma imagem da internet
+ 
+```
+1. Buscar uma imagem
+2. Clicar com o botão direito
+3. Selecionar: Copiar imagem
+```
+ 
+> ⚠️ Para projetos escolares, é aceitável usar imagens para fins educativos. Em trabalhos públicos ou comerciais, o ideal é usar imagens livres de direitos autorais ou com licença permitida (veja a seção [Banco de Imagens Gratuitos](#banco-de-imagens-gratuitos)).
+ 
+### Criando um novo arquivo com a imagem copiada
+ 
+```
+Arquivo → Novo → Criar
+```
+ 
+O Photoshop geralmente reconhece o tamanho da imagem copiada e já sugere um documento no tamanho correto. Se necessário, cole a imagem com:
+ 
+```
+Ctrl + V
+```
+ 
+### Transformando a imagem em pincel
+ 
+Com a imagem aberta no Photoshop:
+ 
+```
+Editar → Definir predefinição de pincel
+```
+ 
+Dê um nome ao pincel e confirme. A partir desse momento, a imagem funciona como um pincel reutilizável.
+ 
+### Como usar o pincel personalizado
+ 
+```
+1. Selecionar a Ferramenta Pincel
+2. Escolher o pincel criado
+3. Escolher uma cor
+4. Clicar ou arrastar na tela
+```
+ 
+O Photoshop pinta usando o formato da imagem transformada em pincel.
+ 
+### Como o Photoshop interpreta a imagem do pincel
+ 
+O Photoshop geralmente interpreta os **tons** da imagem original:
+ 
+| Tom na imagem original | Comportamento no pincel |
+|---|---|
+| Mais escuro (preto) | Aparece com força total no pincel |
+| Mais claro (branco) | Tende a desaparecer ou ficar transparente |
+ 
+> **Exemplo:** um desenho preto em fundo branco — a parte preta aparece no pincel, a parte branca tende a desaparecer. Por isso, imagens com **alto contraste** funcionam muito melhor como base para pincéis personalizados.
+ 
+---
+ 
+## Passo a Passo — Texto, Camadas e Pincel Personalizado
+ 
+| Etapa | Ação |
+|---|---|
+| **1. Escrever texto** | `T` → clicar na imagem → digitar → editar fonte/tamanho/cor |
+| **2. Aplicar efeitos no texto** | Selecionar camada → `FX` → escolher efeito (borda, sombra) → confirmar |
+| **3. Corrigir modo de cor** | `Imagem → Modo → Cores RGB` (se a pintura não funcionar) |
+| **4. Renomear camadas** | Duplo clique no nome → digitar → `Enter` |
+| **5. Selecionar várias camadas** | `Ctrl` + clique em cada camada desejada |
+| **6. Criar grupo de camadas** | Selecionar camadas → `Ctrl + G` |
+| **7. Adicionar imagem de fundo** | Abrir o fundo → arrastar a imagem principal para a aba do fundo → ajustar |
+| **8. Apagar com cor de fundo** | Bloquear pixels transparentes → escolher cor de fundo → usar Borracha |
+| **9. Apagar em degradê com suavidade** | Borracha com Dureza `0%` |
+| **10. Criar documento 1000×1000** | `Arquivo → Novo` → 1000×1000 px → Criar |
+| **11. Criar pincel personalizado** | Copiar imagem com contraste → `Editar → Definir predefinição de pincel` |
+| **12. Usar o pincel personalizado** | Selecionar Pincel → escolher o pincel criado → pintar |
  
 ---
  
