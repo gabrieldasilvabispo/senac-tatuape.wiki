@@ -15,6 +15,19 @@
 - [Ordem das Operações — PEMDAS](#ordem-das-operações--pemdas)
 - [Relação entre Matemática e Programação](#relação-entre-matemática-e-programação)
 - [Conceito Fundamental](#conceito-fundamental)
+- [Programa de Computador](#programa-de-computador)
+- [Tipos de Linguagem de Programação](#tipos-de-linguagem-de-programação)
+- [Variáveis e Constantes](#variáveis-e-constantes)
+- [Tipos de Dados](#tipos-de-dados)
+- [Nomes de Variáveis — Boas Práticas](#nomes-de-variáveis--boas-práticas)
+- [Operadores Aritméticos](#operadores-aritméticos)
+- [Operadores de Atribuição](#operadores-de-atribuição)
+- [Operadores de Comparação](#operadores-de-comparação)
+- [Operadores Lógicos](#operadores-lógicos)
+- [Teste Lógico](#teste-lógico)
+- [Algoritmos — Exemplos Práticos](#algoritmos--exemplos-práticos)
+- [Teste de Mesa](#teste-de-mesa)
+- [VisualG — Primeiros Algoritmos em Código](#visualg--primeiros-algoritmos-em-código)
 ---
  
 ## Ideia Principal
@@ -516,6 +529,537 @@ Esse ciclo, junto com a representação binária e a lógica booleana, forma a b
  
 ---
  
+## Programa de Computador
+ 
+Um programa de computador é um **conjunto de instruções** criadas para fazer o computador executar alguma tarefa. Essas instruções precisam estar em ordem lógica — o computador executa exatamente o que foi pedido, sem interpretação própria.
+ 
+> **Analogia:** um programa é como uma lista de ordens para uma pessoa muito obediente, mas sem interpretação própria. Se uma etapa for esquecida, o computador não vai "adivinhar" — assim como uma pessoa que segue instruções ao pé da letra.
+ 
+Dizer "Faça um bolo" é genérico demais. O programa precisa de uma sequência clara:
+ 
+```
+1. Pegue os ingredientes
+2. Misture os ingredientes
+3. Coloque na forma
+4. Leve ao forno
+5. Espere assar
+6. Retire do forno
+```
+ 
+Na programação, essa **sequência lógica** é essencial. Um programa pode ser algo simples, como uma calculadora, ou complexo, como um sistema bancário, um jogo ou um sistema operacional.
+ 
+---
+ 
+## Tipos de Linguagem de Programação
+ 
+As linguagens de programação são classificadas principalmente em dois grupos:
+ 
+| Tipo | Proximidade | Facilidade para o humano | Exemplos |
+|---|---|---|---|
+| **Baixo nível** | Próxima da máquina | Difícil de ler | Assembly |
+| **Alto nível** | Próxima do humano | Fácil de ler e escrever | Python, Java, C#, JavaScript |
+ 
+### Linguagem de Baixo Nível
+ 
+Conversa mais diretamente com o hardware — processador, memória e registradores.
+ 
+**Características:**
+- Mais próxima do funcionamento interno da máquina
+- Mais difícil de ler para o ser humano
+- Mais rápida em casos que exigem controle total do hardware
+- Menos portátil (depende da arquitetura do processador)
+**Usos comuns:** sistemas embarcados, drivers, firmware, programas que precisam de alto desempenho.
+ 
+#### Assembly — exemplo
+ 
+```asm
+MOV AX, 5   ; coloca o valor 5 no registrador AX
+ADD AX, 3   ; soma 3 ao valor que está em AX
+```
+ 
+> 💡 Um **registrador** é um espaço de armazenamento minúsculo e ultra-rápido dentro do próprio processador — muito mais rápido que a RAM, mas com capacidade mínima. O Assembly manipula esses registradores diretamente.
+ 
+---
+ 
+### Linguagem de Alto Nível
+ 
+Possui sintaxe mais organizada, legível e próxima da linguagem humana.
+ 
+**Exemplos:** Python, Java, JavaScript, C#, PHP, VisualG, C, C++
+ 
+**Características:**
+ 
+| Vantagem | Desvantagem |
+|---|---|
+| Código mais fácil de ler e escrever | Pode ocupar mais memória |
+| Maior produtividade | Gera rotinas mais genéricas |
+| Mais portátil | Depende de compilador ou interpretador |
+| Mais próxima da lógica humana | Menos controle direto sobre o hardware |
+ 
+### Sintaxe
+ 
+**Sintaxe** é o conjunto de regras de escrita de uma linguagem — cada linguagem tem sua forma correta de escrever comandos. Escrever fora do padrão gera erro.
+ 
+Exemplo em VisualG:
+```
+escreval("Digite seu nome: ")
+leia(nome)
+```
+ 
+### Compilador x Interpretador
+ 
+| Ferramenta | Como funciona |
+|---|---|
+| **Compilador** | Traduz o código inteiro de uma vez para linguagem de máquina antes da execução |
+| **Interpretador** | Traduz e executa o código linha por linha durante a execução |
+ 
+```
+Código do programador → Compilador → Código executável pela máquina
+```
+ 
+> 💡 Python e JavaScript costumam usar interpretação ou modelos mistos. C e C++ são tipicamente compilados. O VisualG interpreta Portugol diretamente no ambiente.
+ 
+---
+ 
+## Variáveis e Constantes
+ 
+### Variável
+ 
+Uma **variável** é um espaço reservado na memória do computador para armazenar um dado. O valor pode mudar durante a execução do programa.
+ 
+> **Analogia da caixa:** uma variável é como uma caixa com nome, tipo e conteúdo.
+ 
+```
+nome:  caractere   → caixa que guarda texto
+idade: inteiro     → caixa que guarda número inteiro
+```
+ 
+**Atribuindo um valor:**
+ 
+```
+idade <- 18
+```
+ 
+Lê-se: "a variável `idade` **recebe** o valor `18`".
+ 
+### Constante
+ 
+Também guarda um valor na memória, mas esse valor **não muda** durante a execução.
+ 
+```
+PI = 3.14159
+```
+ 
+| | Variável | Constante |
+|---|---|---|
+| Valor | Pode mudar | Permanece fixo |
+| Exemplo | `idade`, `nome`, `resultado` | `PI`, `TAXA_JUROS` |
+ 
+---
+ 
+## Tipos de Dados
+ 
+Os tipos de dados indicam qual tipo de informação uma variável pode armazenar — o computador precisa saber como tratar cada valor.
+ 
+| Tipo | Nome alternativo | O que armazena | Exemplos |
+|---|---|---|---|
+| **char** | caractere (único) | Um único símbolo | `'A'`, `'7'`, `'@'` |
+| **int** | inteiro | Números inteiros sem decimal | `1`, `25`, `-8`, `0` |
+| **float** | real | Números com casas decimais (precisão simples) | `7.5`, `3.14` |
+| **double** | — | Números decimais com mais precisão | `3.1415926535` |
+| **string** | caractere (VisualG) | Texto (sequência de caracteres) | `"Gabriel"`, `"Técnico em Informática"` |
+| **boolean** | lógico | Apenas verdadeiro ou falso | `verdadeiro`, `falso` |
+ 
+> 💡 No VisualG, o tipo `caractere` armazena tanto um único caractere quanto textos inteiros. O tipo `real` equivale ao `float`/`double` de outras linguagens.
+ 
+> 💡 O tipo **boolean** é fundamental para estruturas de decisão (`se/senão`) — toda condição (`se nota >= 6`) resulta em um valor booleano (verdadeiro ou falso) que o programa usa para decidir o próximo passo.
+ 
+---
+ 
+## Nomes de Variáveis — Boas Práticas
+ 
+### Regras obrigatórias
+ 
+| Regra | Correto | Incorreto |
+|---|---|---|
+| Deve iniciar com letra | `idade`, `nome` | `1valor` (começa com número) |
+| Sem espaços | `media_final` | `nome completo` (tem espaço) |
+| Pode conter números (não no início) | `valor1`, `valor2` | `1valor` |
+| Pode usar `_` | `media_final` | — |
+| Não usar palavras reservadas | `resultado` | `inicio`, `fim`, `var` |
+ 
+### Case sensitive
+ 
+Em muitas linguagens, `idade`, `Idade` e `IDADE` são **três variáveis diferentes**. Manter um padrão consistente evita erros difíceis de encontrar.
+ 
+### Nomes com significado
+ 
+| ✅ Prefira | ❌ Evite |
+|---|---|
+| `media`, `idade`, `resultado` | `x`, `y`, `z` |
+| `nomeAluno`, `media_final` | `a`, `b`, `c` |
+ 
+> 💡 Nomes claros facilitam a leitura e manutenção do código — especialmente quando outra pessoa (ou você mesmo, semanas depois) precisar entender o que cada variável faz.
+ 
+---
+ 
+## Operadores Aritméticos
+ 
+Usados para realizar cálculos matemáticos.
+ 
+| Operador | Significado | Exemplo | Resultado |
+|---|---|---|---|
+| `+` | Soma | `5 + 2` | `7` |
+| `-` | Subtração | `5 - 2` | `3` |
+| `*` | Multiplicação | `5 * 2` | `10` |
+| `/` | Divisão | `10 / 2` | `5` |
+| `%` ou `mod` | Resto da divisão | `5 % 2` | `1` |
+ 
+### Resto da divisão (`%` / `mod`)
+ 
+```
+5 % 2 = 1
+(5 ÷ 2 = 2, sobra 1)
+```
+ 
+> 💡 O operador `mod` é muito usado para verificar paridade:
+> - `numero % 2 == 0` → número **par**
+> - `numero % 2 == 1` → número **ímpar**
+ 
+---
+ 
+## Operadores de Atribuição
+ 
+Usados para colocar ou atualizar valores dentro de variáveis.
+ 
+| Operador | Significado | Exemplo | Equivalente a |
+|---|---|---|---|
+| `=` / `<-` | Atribuição simples | `idade = 18` / `idade <- 18` | — |
+| `++` | Incremento de 1 | `contador++` | `contador = contador + 1` |
+| `--` | Decremento de 1 | `contador--` | `contador = contador - 1` |
+| `+=` | Soma e atribui | `total += 10` | `total = total + 10` |
+| `-=` | Subtrai e atribui | `total -= 5` | `total = total - 5` |
+ 
+> 💡 No VisualG, a atribuição usa o símbolo `<-` (seta para a esquerda). Em linguagens como Python, Java e JavaScript, usa-se `=`.
+ 
+---
+ 
+## Operadores de Comparação
+ 
+Usados para comparar valores. O resultado de uma comparação é sempre **verdadeiro ou falso**.
+ 
+| Operador | Significado | Exemplo | Resultado |
+|---|---|---|---|
+| `==` | Igualdade | `idade == 18` | verdadeiro se idade for 18 |
+| `!=` | Diferença | `senha != correta` | verdadeiro se forem diferentes |
+| `>` | Maior que | `idade > 18` | verdadeiro se maior que 18 |
+| `<` | Menor que | `idade < 18` | verdadeiro se menor que 18 |
+| `>=` | Maior ou igual | `idade >= 18` | verdadeiro se 18 ou mais |
+| `<=` | Menor ou igual | `idade <= 18` | verdadeiro se 18 ou menos |
+ 
+> ⚠️ Em muitas linguagens, `=` é atribuição e `==` é comparação. Usar `=` onde deveria ser `==` é um dos erros mais comuns em iniciantes — o programa não dá erro de sintaxe, mas se comporta de forma inesperada.
+ 
+---
+ 
+## Operadores Lógicos
+ 
+Usados para **combinar** testes lógicos. Trabalham com valores verdadeiro/falso.
+ 
+| Operador | Comportamento | Exemplo |
+|---|---|---|
+| **E** (`AND`) | Verdadeiro somente se **todas** as condições forem verdadeiras | `idade >= 18 E possuiDocumento` |
+| **OU** (`OR`) | Verdadeiro se **pelo menos uma** condição for verdadeira | `pagamento = dinheiro OU pagamento = cartão` |
+| **NÃO** (`NOT`) | **Inverte** o resultado lógico | `NÃO aprovado` |
+ 
+### Tabela-verdade resumida
+ 
+| Condição A | Condição B | A E B | A OU B |
+|---|---|---|---|
+| verdadeiro | verdadeiro | verdadeiro | verdadeiro |
+| verdadeiro | falso | **falso** | verdadeiro |
+| falso | verdadeiro | **falso** | verdadeiro |
+| falso | falso | **falso** | **falso** |
+ 
+---
+ 
+## Teste Lógico
+ 
+Um teste lógico é uma verificação que retorna apenas **verdadeiro ou falso**.
+ 
+```
+10 > 5   → verdadeiro
+3 == 8   → falso
+```
+ 
+Na programação, esses testes são a base das estruturas de decisão:
+ 
+```
+Se nota >= 6 → aluno aprovado
+Caso contrário → aluno reprovado
+```
+ 
+---
+ 
+## Algoritmos — Exemplos Práticos
+ 
+### Boas práticas ao escrever algoritmos
+ 
+- Resolver uma parte do problema por vez
+- Usar verbos de ação no início de cada passo (`Pegar`, `Somar`, `Exibir`, `Ler`, `Guardar`)
+- Evitar passos ambíguos
+- Testar se a solução realmente funciona
+- Melhorar o algoritmo se necessário
+> 💡 Um algoritmo não precisa começar com código. Escrever a solução em linguagem natural primeiro ajuda a organizar o pensamento antes de partir para a sintaxe de uma linguagem específica.
+ 
+---
+ 
+### Algoritmo 1 — Trocar a Lâmpada
+ 
+```
+Algoritmo "Trocar a Lâmpada"
+ 
+Início
+  1. Pegar uma escada
+  2. Posicionar a escada
+  3. Subir na escada
+  4. Tirar a lâmpada velha
+  5. Colocar a lâmpada nova
+  6. Descer da escada
+  7. Acender a lâmpada nova
+  8. Guardar a escada
+Fim
+```
+ 
+| Passo | Por que é necessário |
+|---|---|
+| Pegar a escada | Sem ela, não é possível alcançar o local da lâmpada |
+| Posicionar a escada | Apenas pegar não basta — precisa estar bem posicionada para segurança |
+| Subir na escada | Alcançar fisicamente a lâmpada |
+| Tirar a lâmpada velha | Remover para abrir espaço para a nova |
+| Colocar a lâmpada nova | A substituição em si |
+| Descer da escada | Segurança após o trabalho |
+| Acender a lâmpada nova | Testar se a troca funcionou |
+| Guardar a escada | Finalizar e organizar o ambiente |
+ 
+---
+ 
+### Algoritmo 2 — Somar dois valores
+ 
+```
+Algoritmo "Somar dois valores"
+ 
+Início
+  1. Criar a variável valor1
+  2. Criar a variável valor2
+  3. Criar a variável resultado
+  4. Inserir o primeiro valor
+  5. Inserir o segundo valor
+  6. Somar os valores das variáveis
+  7. Armazenar o resultado da soma na variável resultado
+  8. Exibir o resultado
+Fim
+```
+ 
+---
+ 
+### Algoritmo 3 — Somar 3 valores e dividir por 2
+ 
+```
+Algoritmo "Somar 3 valores e dividir por 2"
+ 
+Início
+  1. Criar a variável valor1
+  2. Criar a variável valor2
+  3. Criar a variável valor3
+  4. Criar a variável resultado
+  5. Inserir o primeiro valor
+  6. Inserir o segundo valor
+  7. Inserir o terceiro valor
+  8. Somar os valores das variáveis
+  9. Dividir o valor da soma por 2
+  10. Armazenar o valor na variável resultado
+  11. Exibir o resultado
+Fim
+```
+ 
+**Exemplo de execução:**
+ 
+```
+valor1 = 10, valor2 = 20, valor3 = 30
+Soma:      10 + 20 + 30 = 60
+Divisão:   60 / 2 = 30
+Resultado: 30
+```
+ 
+> ⚠️ Este algoritmo **não calcula a média** de três valores — para isso, seria necessário dividir por 3. Aqui a divisão é por 2, o que produz um resultado diferente.
+ 
+---
+ 
+## Teste de Mesa
+ 
+O **teste de mesa** é uma forma de testar manualmente um algoritmo — simulando o funcionamento passo a passo, como se você fosse o computador. Ajuda a descobrir erros na lógica antes mesmo de usar um programa.
+ 
+### Exemplo
+ 
+```
+valor1 = 10
+valor2 = 5
+resultado = valor1 + valor2
+```
+ 
+| Variável | Valor |
+|---|---|
+| `valor1` | 10 |
+| `valor2` | 5 |
+| `resultado` | 15 |
+ 
+**Resultado final:** `15`
+ 
+> 💡 O teste de mesa é especialmente útil em algoritmos com estruturas de decisão e repetição — onde o fluxo do programa pode mudar dependendo dos valores. Fazer o teste com valores diferentes ajuda a cobrir mais cenários.
+ 
+---
+ 
+## VisualG — Primeiros Algoritmos em Código
+ 
+O **VisualG** é um software para escrever e testar algoritmos em **Portugol** — uma linguagem didática em português, usada no início dos estudos de programação para praticar lógica sem precisar aprender de imediato uma linguagem complexa.
+ 
+**Atalho para executar:** `F9`
+ 
+---
+ 
+### Código 1 — Leitor de nome e idade
+ 
+```portugol
+algoritmo "Leitor de nome e idade"
+ 
+var
+   nome: caractere
+   idade: inteiro
+ 
+inicio
+   escreval("Digite o seu nome: ")
+   leia(nome)
+ 
+   escreval("Digite a sua idade: ")
+   leia(idade)
+ 
+   escreval("O nome digitado é ", nome, " e sua idade é ", idade)
+ 
+fimalgoritmo
+```
+ 
+#### Explicação linha por linha
+ 
+| Linha | O que faz |
+|---|---|
+| `algoritmo "..."` | Define o nome do algoritmo (identificação) |
+| `var` | Início da área de declaração de variáveis |
+| `nome: caractere` | Cria a variável `nome` para guardar texto |
+| `idade: inteiro` | Cria a variável `idade` para guardar número inteiro |
+| `inicio` | Marca onde começa a execução dos comandos |
+| `escreval(...)` | Exibe uma mensagem na tela |
+| `leia(nome)` | Lê o valor digitado pelo usuário e guarda em `nome` |
+| `leia(idade)` | Lê o valor digitado e guarda em `idade` |
+| `escreval("...", nome, "...", idade)` | Exibe mensagem com os valores das variáveis (**concatenação**) |
+| `fimalgoritmo` | Marca o fim do algoritmo |
+ 
+#### Concatenação
+ 
+Concatenar significa **juntar informações** — neste caso, texto fixo com valores de variáveis.
+ 
+```portugol
+escreval("Olá, ", nome)
+```
+ 
+Se `nome` tiver o valor `Gabriel`, a saída será:
+ 
+```
+Olá, Gabriel
+```
+ 
+---
+ 
+### Código 2 — Somar dois valores
+ 
+```portugol
+algoritmo "Somar dois valores"
+ 
+var
+   resultado, valor1, valor2: inteiro
+ 
+inicio
+   escreval("Digite o primeiro valor")
+   leia(valor1)
+ 
+   escreval("Digite o segundo valor")
+   leia(valor2)
+ 
+   resultado <- valor1 + valor2
+ 
+   escreval("O resultado da soma dos valores é ", resultado)
+ 
+fimalgoritmo
+```
+ 
+#### Destaques
+ 
+- `resultado, valor1, valor2: inteiro` — declara três variáveis do mesmo tipo em uma única linha
+- `resultado <- valor1 + valor2` — o símbolo `<-` significa **"recebe"**: `resultado` recebe o valor de `valor1 + valor2`
+**Exemplo de execução:**
+ 
+```
+valor1 = 10, valor2 = 20
+resultado = 10 + 20 = 30
+ 
+Saída: O resultado da soma dos valores é 30
+```
+ 
+---
+ 
+### Código 3 — Média de quatro valores
+ 
+```portugol
+algoritmo "Média de quatro valores"
+ 
+var
+   media, valor1, valor2, valor3, valor4: real
+ 
+inicio
+   escreval("Digite o primeiro valor")
+   leia(valor1)
+ 
+   escreval("Digite o segundo valor")
+   leia(valor2)
+ 
+   escreval("Digite o terceiro valor")
+   leia(valor3)
+ 
+   escreval("Digite o quarto valor")
+   leia(valor4)
+ 
+   media <- (valor1 + valor2 + valor3 + valor4) / 4
+ 
+   escreval("O resultado da média dos valores é ", media)
+ 
+fimalgoritmo
+```
+ 
+#### Destaques
+ 
+- Variáveis declaradas como `real` porque a média pode ter casas decimais (ex: `7.5`)
+- Os **parênteses** em `(valor1 + valor2 + valor3 + valor4) / 4` garantem que a soma aconteça **antes** da divisão — sem eles, apenas o último valor seria dividido por 4 (regra PEMDAS)
+**Exemplo de execução:**
+ 
+```
+valor1 = 8, valor2 = 7, valor3 = 9, valor4 = 6
+ 
+media = (8 + 7 + 9 + 6) / 4
+media = 30 / 4
+media = 7.5
+ 
+Saída: O resultado da média dos valores é 7.5
+```
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
- 
- 
