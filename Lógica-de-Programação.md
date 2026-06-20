@@ -28,6 +28,7 @@
 - [Algoritmos — Exemplos Práticos](#algoritmos--exemplos-práticos)
 - [Teste de Mesa](#teste-de-mesa)
 - [VisualG — Primeiros Algoritmos em Código](#visualg--primeiros-algoritmos-em-código)
+- [Exercícios Práticos no VisualG](#exercícios-práticos-no-visualg)
 ---
  
 ## Ideia Principal
@@ -1059,6 +1060,372 @@ media = 7.5
  
 Saída: O resultado da média dos valores é 7.5
 ```
+ 
+---
+ 
+## Exercícios Práticos no VisualG
+ 
+Exercícios aplicando os conceitos fundamentais já vistos: entrada de dados (`leia`), saída de dados (`escreval`), variáveis, operações matemáticas, atribuição e processamento — transformando problemas do cotidiano em algoritmos que realizam cálculos automaticamente.
+ 
+---
+ 
+### Exercício 1 — Calculadora Simples
+ 
+**Objetivo:** realizar as quatro operações matemáticas básicas (soma, subtração, multiplicação e divisão).
+ 
+```portugol
+algoritmo "Calculadora"
+ 
+var
+   num1, num2, resSoma, resSub, resMult, resDiv: real
+ 
+inicio
+ 
+// Bloco de Entrada de Dados
+   escreval("Digite o primeiro número")
+   leia(num1)
+ 
+   escreval("Digite o segundo número")
+   leia(num2)
+ 
+// Bloco de Processamento de Dados
+   resSoma <- num1 + num2
+   resSub <- num1 - num2
+   resMult <- num1 * num2
+   resDiv <- num1 / num2
+ 
+// Bloco de Saída de Dados
+   escreval("A soma dos dois valores é: ", resSoma)
+   escreval("A subtração dos dois valores é: ", resSub)
+   escreval("A multiplicação dos dois valores é: ", resMult)
+   escreval("A divisão dos dois valores é: ", resDiv)
+ 
+fimalgoritmo
+```
+ 
+#### Variáveis declaradas
+ 
+| Variável | Função |
+|---|---|
+| `num1` | Primeiro número digitado |
+| `num2` | Segundo número digitado |
+| `resSoma` | Resultado da soma |
+| `resSub` | Resultado da subtração |
+| `resMult` | Resultado da multiplicação |
+| `resDiv` | Resultado da divisão |
+ 
+> 💡 Foi usado o tipo **real** (não `inteiro`) porque o usuário pode digitar números com casas decimais (ex: `10,5`, `7,8`, `3,14`).
+ 
+#### Estrutura utilizada
+ 
+O código segue, de forma explícita (com comentários `//` separando cada parte), a estrutura clássica:
+ 
+```
+Entrada → Processamento → Saída
+```
+ 
+> 💡 Comentar o código dividindo em blocos (`// Bloco de Entrada`, `// Bloco de Processamento`, `// Bloco de Saída`) é uma boa prática que deixa a lógica do programa mais fácil de seguir, mesmo em algoritmos curtos.
+ 
+---
+ 
+### Exercício 2 — Expressão Numérica
+ 
+**Objetivo:** resolver uma expressão matemática usando variáveis, sem entrada de dados do usuário.
+ 
+```portugol
+algoritmo "Expressao Numerica"
+ 
+var
+   num1, num2, result: real
+ 
+inicio
+ 
+   num1 <- 2
+   num2 <- 3
+ 
+// Processamento dos Dados
+   result <- ((num1 + num2) * (num1 - num2)) / 4
+ 
+// Saída de Dados
+   escreval("Cálculo da expressão ((a+b)*(a-b))/4")
+   escreval("O resultado da expressão numérica é: ", result)
+ 
+fimalgoritmo
+```
+ 
+#### O que muda neste algoritmo
+ 
+Não existe entrada de dados (`leia`) — os valores já vêm definidos diretamente no código pelo programador:
+ 
+```
+num1 <- 2
+num2 <- 3
+```
+ 
+> 💡 Nem todo algoritmo precisa de interação com o usuário. Quando os valores são fixos e conhecidos de antemão, eles podem ser atribuídos diretamente — é o caso de muitas fórmulas e cálculos pré-definidos.
+ 
+#### Resolvendo a expressão passo a passo
+ 
+```
+((a+b)*(a-b)) / 4
+```
+ 
+Substituindo pelos valores (`a=2`, `b=3`):
+ 
+```
+((2+3)*(2-3)) / 4
+(5 × -1) / 4
+-5 / 4
+-1,25
+```
+ 
+#### Importância dos parênteses
+ 
+Os parênteses controlam a ordem das operações — sem eles, o resultado seria diferente (revise a seção [Ordem das Operações — PEMDAS](#ordem-das-operações--pemdas)).
+ 
+| Letra | Operação |
+|---|---|
+| **P** | Parênteses |
+| **E** | Expoentes |
+| **M** | Multiplicação |
+| **D** | Divisão |
+| **A** | Adição |
+| **S** | Subtração |
+ 
+---
+ 
+### Exercício 3 — Cálculo da Altura de um Prédio
+ 
+**Objetivo:** calcular a altura de um prédio usando a sombra como referência.
+ 
+```portugol
+algoritmo "Altura do Predio"
+ 
+var
+   comprimentoSombra, alturaReferencia, alturaPredio: real
+ 
+inicio
+ 
+   escreval("Digite o comprimento da sombra do prédio")
+   leia(comprimentoSombra)
+ 
+   escreval("Digite a altura de referência")
+   leia(alturaReferencia)
+ 
+   alturaPredio <- alturaReferencia * (comprimentoSombra / comprimentoSombra)
+ 
+   escreval("A altura do prédio é: ", alturaPredio)
+ 
+fimalgoritmo
+```
+ 
+> ⚠️ **Observação importante — erro de lógica neste código:**
+>
+> ```
+> comprimentoSombra / comprimentoSombra
+> ```
+>
+> Qualquer número dividido por ele mesmo resulta sempre em **1**:
+>
+> ```
+> 10 ÷ 10   = 1
+> 50 ÷ 50   = 1
+> 100 ÷ 100 = 1
+> ```
+>
+> Por consequência, `alturaPredio <- alturaReferencia * 1` sempre resulta exatamente na altura de referência digitada — o cálculo não usa de fato a sombra do prédio para nada. O algoritmo, como escrito, não calcula a altura real do prédio.
+ 
+#### Como esse problema é resolvido corretamente
+ 
+Em matemática, o cálculo correto usa **semelhança de triângulos** — são necessárias três informações:
+ 
+- Altura de um objeto de referência
+- Sombra do objeto de referência
+- Sombra do prédio
+```
+Altura do prédio = (Altura da referência × Sombra do prédio) / Sombra da referência
+```
+ 
+Essa fórmula gera um resultado proporcional — diferente da versão com erro lógico acima, que sempre devolve o mesmo valor de entrada.
+ 
+> 💡 Esse exercício é um bom exemplo de como um código pode **rodar sem erro de sintaxe** (compila e executa normalmente) mas estar **logicamente errado**. Testar o algoritmo com valores conhecidos (teste de mesa) ajuda a identificar esse tipo de problema antes que ele passe despercebido.
+ 
+---
+ 
+### Exercício 4 — Área de um Quadrado
+ 
+**Objetivo:** calcular a área de um quadrado.
+ 
+**Fórmula:** `Área = lado × lado` (ou `lado²`)
+ 
+```portugol
+algoritmo "Area do Quadrado"
+ 
+var
+   result, lado: real
+ 
+inicio
+ 
+   escreval("Cálculo da área do quadrado")
+ 
+   escreval("Digite a medida de um dos lados do quadrado")
+   leia(lado)
+ 
+   result <- lado * lado
+ 
+   escreval("A área do quadrado é: ", result, " m²")
+ 
+fimalgoritmo
+```
+ 
+**Exemplo de execução:**
+ 
+```
+lado = 5
+área = 5 × 5 = 25
+ 
+Resultado: 25 m²
+```
+ 
+---
+ 
+### Exercício 5 — Área do Retângulo
+ 
+**Objetivo:** calcular a área de um retângulo.
+ 
+**Fórmula:** `Área = lado maior × lado menor`
+ 
+```portugol
+algoritmo "Area do Retangulo"
+ 
+var
+   result, ladoMenor, ladoMaior: real
+ 
+inicio
+ 
+   escreval("Cálculo da área do retângulo")
+ 
+   escreval("Digite o lado maior do retângulo")
+   leia(ladoMaior)
+ 
+   escreval("Digite o lado menor do retângulo")
+   leia(ladoMenor)
+ 
+   result <- ladoMaior * ladoMenor
+ 
+   escreval("A área do retângulo é: ", result, " m²")
+ 
+fimalgoritmo
+```
+ 
+**Exemplo de execução:**
+ 
+```
+ladoMaior = 8, ladoMenor = 4
+8 × 4 = 32
+ 
+Resultado: 32 m²
+```
+ 
+---
+ 
+### Exercício 6 — Comissão sobre Vendas
+ 
+**Objetivo:** calcular a comissão de um vendedor (12% sobre o total vendido).
+ 
+```portugol
+algoritmo "Comissao"
+ 
+var
+   vendas, comissao, resultado: real
+ 
+inicio
+ 
+   escreval("========")
+   escreval("Magazine das Roupas")
+   escreval("========")
+   escreval("")
+ 
+   escreval("Digite o total das vendas realizadas pelo vendedor:")
+   leia(vendas)
+ 
+   comissao <- 12/100
+ 
+   resultado <- vendas * comissao
+ 
+   escreval("A comissão do vendedor é de R$: ", resultado)
+ 
+fimalgoritmo
+```
+ 
+#### Explicando o cálculo da porcentagem
+ 
+```
+comissao <- 12/100
+```
+ 
+Transforma `12%` em sua forma decimal: `0,12`.
+ 
+> 💡 **Por que dividir por 100?** Porcentagem significa literalmente "por cem" — `12%` é `12` partes de `100`, ou seja, `12/100 = 0,12`. Multiplicar um valor por `0,12` é o mesmo que calcular 12% desse valor.
+ 
+**Exemplo de execução:**
+ 
+```
+vendas = R$ 5.000
+resultado = 5000 × 0,12 = R$ 600
+```
+ 
+---
+ 
+### Exercício 7 — Desconto para Cliente
+ 
+**Objetivo:** aplicar um desconto de 15% sobre o valor de uma compra.
+ 
+```portugol
+algoritmo "Desconto Cliente"
+ 
+var
+   valCompra, valFinal, desconto: real
+   cliente: caractere
+ 
+inicio
+ 
+   escreval("Escreva o valor da compra")
+   leia(valCompra)
+ 
+   escreval("Digite o nome do cliente")
+   leia(cliente)
+ 
+   desconto <- valCompra * 15/100
+ 
+   valFinal <- valCompra - desconto
+ 
+   escreval("O cliente é: ", cliente)
+   escreval("O valor da compra é: ", valCompra)
+   escreval("O valor a ser descontado é: ", desconto)
+   escreval("O valor final é: ", valFinal)
+ 
+fimalgoritmo
+```
+ 
+#### Como o cálculo funciona
+ 
+| Passo | Operação |
+|---|---|
+| 1. Calcular o desconto | `desconto <- valCompra * 15/100` |
+| 2. Subtrair o desconto do valor original | `valFinal <- valCompra - desconto` |
+ 
+**Exemplo de execução:**
+ 
+```
+Compra: R$ 1.000
+Desconto: 15% de 1000 = 150
+Valor final: 1000 - 150 = 850
+ 
+Resultado: Valor final = R$ 850
+```
+ 
+> 💡 Esse exercício mistura **dois tipos de dados** na mesma declaração (`valCompra, valFinal, desconto: real` e `cliente: caractere`) — é possível declarar variáveis de tipos diferentes separadamente, mesmo dentro do mesmo bloco `var`. Também reforça o uso de `escreval` para montar um pequeno **recibo** combinando texto fixo com várias variáveis diferentes em sequência.
  
 ---
  
