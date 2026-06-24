@@ -29,6 +29,7 @@
 - [Teste de Mesa](#teste-de-mesa)
 - [VisualG — Primeiros Algoritmos em Código](#visualg--primeiros-algoritmos-em-código)
 - [Exercícios Práticos no VisualG](#exercícios-práticos-no-visualg)
+- [Estruturas Condicionais — SE / SENÃO](#estruturas-condicionais--se--senão)
 ---
  
 ## Ideia Principal
@@ -1429,4 +1430,328 @@ Resultado: Valor final = R$ 850
  
 ---
  
+## Estruturas Condicionais — SE / SENÃO
+ 
+### Ideia principal
+ 
+Até agora os algoritmos executavam instruções sempre em sequência:
+ 
+```
+Início → passo 1 → passo 2 → passo 3 → Fim
+```
+ 
+Com estruturas condicionais, o programa passa a **tomar decisões**:
+ 
+```
+SE acontecer uma condição
+    faça uma coisa
+SENÃO
+    faça outra
+```
+ 
+É exatamente assim que sistemas reais funcionam:
+ 
+| Condição | Ação |
+|---|---|
+| Senha correta | Permitir acesso |
+| Saldo suficiente | Realizar compra |
+| Média ≥ 5 | Aprovar aluno |
+| Salário < R$ 2.000 | Conceder aumento |
+ 
+### Sintaxe no VisualG
+ 
+```portugol
+se (condição) entao
+   comandos
+senao
+   outros comandos
+fimse
+```
+ 
+> **Analogia:** imagine uma catraca de metrô. SE possuir bilhete → entrar. SENÃO → bloquear entrada. É exatamente esse raciocínio que o computador utiliza.
+ 
+> 💡 O bloco `senao` é **opcional** — é possível ter um `se` sem `senao` quando só existe ação para o caso verdadeiro, sem nada a fazer no caso falso.
+ 
+---
+ 
+### Exercício 1 — Cálculo de Combustível
+ 
+**Objetivo:** calcular o valor total a ser pago pelo abastecimento.
+ 
+```portugol
+algoritmo "Calculo Combustivel"
+ 
+var
+   valorCombustivel, litrosCombustivel, resultado: real
+ 
+inicio
+ 
+   escreval("Digite o valor do combustível:")
+   leia(valorCombustivel)
+ 
+   escreval("Digite a quantidade de litros abastecida:")
+   leia(litrosCombustivel)
+ 
+   escreval("")
+ 
+   resultado <- valorCombustivel * litrosCombustivel
+ 
+   escreval("O valor a ser pago será de R$ ", resultado)
+ 
+fimalgoritmo
+```
+ 
+**Exemplo de execução:**
+ 
+```
+valorCombustivel = 5,89
+litrosCombustivel = 40
+ 
+resultado = 5,89 × 40 = 235,60
+ 
+Resultado: R$ 235,60
+```
+ 
+---
+ 
+### Exercício 2 — Consumo do Veículo
+ 
+**Objetivo:** calcular o valor pago pelo abastecimento e o consumo médio do veículo.
+ 
+```portugol
+algoritmo "Consumo do Veiculo"
+ 
+var
+   valorCombustivel, litrosCombustivel, resultado: real
+   kmPercorrido, kmLitro, consumo: real
+ 
+inicio
+ 
+   escreval("Digite o valor do combustível:")
+   leia(valorCombustivel)
+ 
+   escreval("Digite a quantidade de litros abastecida:")
+   leia(litrosCombustivel)
+ 
+   escreval("Digite quantos Km/L o carro faz:")
+   leia(kmLitro)
+ 
+   escreval("Informe quantos quilômetros foram percorridos:")
+   leia(kmPercorrido)
+ 
+   resultado <- valorCombustivel * litrosCombustivel
+ 
+   consumo <- kmPercorrido / litrosCombustivel
+ 
+   escreval("O valor a ser pago será de R$ ", resultado)
+   escreval("O seu consumo será de: ", consumo, " Km/L")
+ 
+fimalgoritmo
+```
+ 
+**Fórmula de consumo:**
+ 
+```
+Consumo = Km Percorrido ÷ Litros Gastos
+ 
+300 ÷ 25 = 12 Km/L
+```
+ 
+> ⚠️ A variável `kmLitro` foi declarada e lida, mas **não é utilizada** no cálculo — o consumo já é calculado diretamente com `kmPercorrido / litrosCombustivel`. Essa variável acaba sendo desnecessária neste algoritmo. Em projetos reais, variáveis declaradas e não utilizadas são chamadas de "variáveis mortas" — uma boa prática é removê-las para manter o código limpo.
+ 
+---
+ 
+### Exercício 3 — Hospedagem em Hotel
+ 
+**Objetivo:** calcular o valor total de uma hospedagem (diária: R$ 180).
+ 
+```portugol
+algoritmo "Hospedagem"
+ 
+var
+   valorDiaria, dias, resultado, quantidadePessoas: real
+ 
+inicio
+ 
+   escreval("Digite a quantidade de pessoas")
+   leia(quantidadePessoas)
+ 
+   escreval("Digite a quantidade de dias")
+   leia(dias)
+ 
+   valorDiaria <- 180
+ 
+   resultado <- quantidadePessoas * valorDiaria * dias
+ 
+   escreval("O valor a ser pago será de R$ ", resultado)
+ 
+fimalgoritmo
+```
+ 
+**Fórmula:**
+ 
+```
+resultado = quantidadePessoas × valorDiaria × dias
+```
+ 
+**Exemplo de execução:**
+ 
+```
+4 pessoas × R$ 180 × 6 dias = R$ 4.320
+```
+ 
+> 💡 `valorDiaria <- 180` é um valor **fixo definido pelo programador** — o usuário não digita esse número. Esse é um bom uso para constantes: valores que fazem parte das regras do sistema e não devem depender da entrada do usuário.
+ 
+---
+ 
+### Exercício 4 — Média Final com Condicional
+ 
+**Objetivo:** calcular a média de um aluno e informar se foi aprovado ou reprovado (critério: média ≥ 5).
+ 
+```portugol
+algoritmo "Media Final"
+ 
+var
+   media, nota1, nota2, nota3, nota4: real
+ 
+inicio
+ 
+   escreval("Algoritmo para calcular a Média Final")
+   escreval("")
+ 
+   escreval("Digite a nota do 1° bimestre")
+   leia(nota1)
+ 
+   escreval("Digite a nota do 2° bimestre")
+   leia(nota2)
+ 
+   escreval("Digite a nota do 3° bimestre")
+   leia(nota3)
+ 
+   escreval("Digite a nota do 4° bimestre")
+   leia(nota4)
+ 
+   media <- (nota1 + nota2 + nota3 + nota4) / 4
+ 
+   se (media >= 5) entao
+      escreval("Aluno aprovado com média final: ", media)
+   senao
+      escreval("Aluno reprovado com média final: ", media)
+   fimse
+ 
+fimalgoritmo
+```
+ 
+**Como o computador decide:**
+ 
+```
+notas: 7, 8, 5, 6
+ 
+media = (7+8+5+6) / 4 = 26/4 = 6,5
+ 
+Teste: 6,5 >= 5 → Verdadeiro
+ 
+Resultado: Aluno aprovado com média final: 6.5
+```
+ 
+---
+ 
+### Exercício 5 — Hospedagem com Desconto
+ 
+**Objetivo:** conceder desconto de 15% para clientes que ficarem mais de 8 dias hospedados.
+ 
+```portugol
+algoritmo "Hotel com Desconto"
+ 
+var
+   valorDiaria, dias, resultado, quantidadePessoas: real
+   desconto, valorDesconto: real
+ 
+inicio
+ 
+   escreval("Digite a quantidade de pessoas")
+   leia(quantidadePessoas)
+ 
+   escreval("Digite a quantidade de dias")
+   leia(dias)
+ 
+   valorDiaria <- 180
+ 
+   resultado <- quantidadePessoas * valorDiaria * dias
+ 
+   se (dias > 8) entao
+      desconto <- 15/100
+      valorDesconto <- resultado - (resultado * desconto)
+      escreval("O valor com desconto é de R$ ", valorDesconto)
+   senao
+      escreval("O valor a ser pago será de R$ ", resultado)
+   fimse
+ 
+fimalgoritmo
+```
+ 
+**Fluxo do cálculo com desconto:**
+ 
+```
+resultado = R$ 5.000
+desconto  = 15/100 = 0,15
+ 
+valor descontado = 5000 × 0,15 = 750
+valor final      = 5000 - 750  = R$ 4.250
+```
+ 
+> 💡 Observe que o cálculo de `resultado` acontece **antes** do `se` — independente da condição, o total bruto sempre é calculado. O `se` decide apenas se o desconto será aplicado ou não sobre esse valor. Essa é uma boa estratégia: calcular o valor base primeiro, depois verificar se há ajuste.
+ 
+---
+ 
+### Exercício 6 — Reajuste Salarial
+ 
+**Objetivo:** conceder aumento de 25% apenas para funcionários com salário inferior a R$ 2.000.
+ 
+```portugol
+algoritmo "Reajuste Salarial"
+ 
+var
+   salario, aumento, valorFinal: real
+   nome: caractere
+ 
+inicio
+ 
+   escreval("Digite o seu nome")
+   leia(nome)
+ 
+   escreval("Digite o seu salário")
+   leia(salario)
+ 
+   escreval("Funcionário: ", nome)
+ 
+   se (salario < 2000) entao
+      aumento <- 25/100
+      valorFinal <- salario + (salario * aumento)
+      escreval("Seu salário foi de R$ ", salario,
+                " para R$ ", valorFinal)
+   senao
+      escreval("Seu salário não terá aumento")
+   fimse
+ 
+fimalgoritmo
+```
+ 
+**Exemplo de execução:**
+ 
+```
+salario = R$ 1.800
+aumento = 25/100 = 0,25
+ 
+valor do aumento = 1800 × 0,25 = 450
+novo salário     = 1800 + 450  = R$ 2.250
+ 
+Resultado: Seu salário foi de R$ 1800 para R$ 2250
+```
+ 
+> 💡 A expressão `salario + (salario * aumento)` pode ser lida como: *"valor original mais o percentual do valor original"*. Uma forma alternativa e equivalente seria `salario * 1,25` — multiplicar por 1,25 já inclui o valor original (1) mais os 25% (0,25).
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
+ 
