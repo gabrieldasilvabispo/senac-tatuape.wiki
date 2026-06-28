@@ -30,6 +30,7 @@
 - [VisualG — Primeiros Algoritmos em Código](#visualg--primeiros-algoritmos-em-código)
 - [Exercícios Práticos no VisualG](#exercícios-práticos-no-visualg)
 - [Estruturas Condicionais — SE / SENÃO](#estruturas-condicionais--se--senão)
+- [Estruturas Condicionais Encadeadas — SE / SENÃO SE / SENÃO](#estruturas-condicionais-encadeadas--se--senão-se--senão)
 ---
  
 ## Ideia Principal
@@ -1750,6 +1751,251 @@ Resultado: Seu salário foi de R$ 1800 para R$ 2250
 ```
  
 > 💡 A expressão `salario + (salario * aumento)` pode ser lida como: *"valor original mais o percentual do valor original"*. Uma forma alternativa e equivalente seria `salario * 1,25` — multiplicar por 1,25 já inclui o valor original (1) mais os 25% (0,25).
+ 
+---
+ 
+## Estruturas Condicionais Encadeadas — SE / SENÃO SE / SENÃO
+ 
+### Ideia principal
+ 
+O `SE / SENÃO` simples lida com duas possibilidades. Quando existem **mais de duas possibilidades** para uma mesma situação, usam-se condições **encadeadas**:
+ 
+```portugol
+se (condição 1) entao
+   faça algo
+senao
+   se (condição 2) entao
+      faça outra coisa
+   senao
+      faça uma terceira coisa
+   fimse
+fimse
+```
+ 
+Esse padrão é extremamente comum em sistemas reais:
+ 
+| Situação | Possibilidades |
+|---|---|
+| Desempenho escolar | Aprovado, recuperação ou reprovado |
+| Valor do frete | Grátis, R$ 15,50, R$ 25,50 ou R$ 37,50 |
+| Reajuste salarial | 5%, 10% ou 15% conforme a faixa |
+| Classificação de clientes | Bronze, Prata, Ouro, Diamante |
+ 
+> 💡 A lógica de condicionais encadeadas funciona como uma **escada de decisões** — o algoritmo desce os degraus um a um e para no primeiro que for verdadeiro.
+ 
+---
+ 
+### Exercício 1 — Média Escolar com Recuperação
+ 
+**Objetivo:** classificar o aluno em Aprovado (média ≥ 6), Recuperação (média ≥ 5) ou Reprovado.
+ 
+```portugol
+algoritmo "Media Escolar"
+ 
+var
+   media, n1, n2, n3, n4: real
+ 
+inicio
+ 
+   escreval("Entre com a nota 1")
+   leia(n1)
+ 
+   escreval("Entre com a nota 2")
+   leia(n2)
+ 
+   escreval("Entre com a nota 3")
+   leia(n3)
+ 
+   escreval("Entre com a nota 4")
+   leia(n4)
+ 
+   media <- (n1 + n2 + n3 + n4) / 4
+ 
+   se (media >= 6) entao
+      escreval("Aluno Aprovado")
+   senao
+      se (media >= 5) entao
+         escreval("Aluno em Recuperação")
+      senao
+         escreval("Aluno Reprovado")
+      fimse
+   fimse
+ 
+fimalgoritmo
+```
+ 
+#### Como o algoritmo decide
+ 
+```
+1ª verificação: media >= 6 ?
+   Sim → "Aluno Aprovado" (para aqui)
+   Não ↓
+ 
+2ª verificação: media >= 5 ?
+   Sim → "Aluno em Recuperação" (para aqui)
+   Não → "Aluno Reprovado"
+```
+ 
+> 💡 A ordem das verificações importa. Como verificamos `>= 6` primeiro, quando chegamos no `>= 5` já sabemos que a média é **menor que 6** — ou seja, o `senao se (media >= 5)` na prática cobre a faixa `5 ≤ media < 6`.
+ 
+#### Exemplos de execução
+ 
+| Notas | Média | Resultado |
+|---|---|---|
+| 8, 7, 6, 9 | 7,5 | Aluno Aprovado |
+| 5, 5, 6, 4 | 5,0 | Aluno em Recuperação |
+| 4, 3, 5, 4 | 4,0 | Aluno Reprovado |
+ 
+---
+ 
+### Exercício 2 — Sistema de Frete
+ 
+**Objetivo:** calcular o frete de acordo com o valor da compra.
+ 
+| Valor da Compra | Frete |
+|---|---|
+| Acima de R$ 300 | Grátis |
+| R$ 200 a R$ 299,99 | R$ 15,50 |
+| R$ 150 a R$ 199,99 | R$ 25,50 |
+| Abaixo de R$ 150 | R$ 37,50 |
+ 
+```portugol
+algoritmo "Frete"
+ 
+var
+   valorDaCompra, valorFinal: real
+ 
+inicio
+ 
+   escreval("Digite o valor da compra:")
+   leia(valorDaCompra)
+ 
+   se (valorDaCompra >= 300) entao
+      escreval("Frete Grátis")
+ 
+   senao
+      se (valorDaCompra >= 200) entao
+         valorFinal <- valorDaCompra + 15.50
+         escreval("Você pagará R$ 15,50 de frete")
+         escreval("O valor total da compra é R$ ", valorFinal)
+ 
+      senao
+         se (valorDaCompra >= 150) entao
+            valorFinal <- valorDaCompra + 25.50
+            escreval("Você pagará R$ 25,50 de frete")
+            escreval("O valor total da compra é R$ ", valorFinal)
+ 
+         senao
+            valorFinal <- valorDaCompra + 37.50
+            escreval("Você pagará R$ 37,50 de frete")
+            escreval("O valor total da compra é R$ ", valorFinal)
+ 
+         fimse
+      fimse
+   fimse
+ 
+fimalgoritmo
+```
+ 
+#### Escada de decisões
+ 
+```
+valorDaCompra >= 300 ?
+   Sim → Frete Grátis
+   Não ↓
+ 
+valorDaCompra >= 200 ?
+   Sim → Frete R$ 15,50
+   Não ↓
+ 
+valorDaCompra >= 150 ?
+   Sim → Frete R$ 25,50
+   Não → Frete R$ 37,50
+```
+ 
+> 💡 Note que `valorFinal` é calculado apenas nas faixas com frete — no caso de frete grátis, não há soma, então a variável nem é usada. Isso é correto: não adianta calcular o que não vai ser exibido.
+ 
+> ⚠️ No VisualG, valores decimais nos cálculos usam **ponto** como separador (`15.50`), mas nas mensagens ao usuário usamos **vírgula** por ser o padrão do português (`R$ 15,50`). Fique atento a essa diferença ao escrever os códigos.
+ 
+---
+ 
+### Exercício 3 — Reajuste Salarial por Faixa
+ 
+**Objetivo:** aplicar diferentes reajustes conforme a faixa salarial.
+ 
+| Salário | Reajuste |
+|---|---|
+| Acima de R$ 3.000 | 5% |
+| Entre R$ 2.000 e R$ 2.999,99 | 10% |
+| Abaixo de R$ 2.000 | 15% |
+ 
+```portugol
+algoritmo "Reajuste Salarial"
+ 
+var
+   salario, valorFinal, aumento1, aumento2, aumento3: real
+   nome: caractere
+ 
+inicio
+ 
+   escreval("Digite o seu nome")
+   leia(nome)
+ 
+   escreval("Digite o seu salário")
+   leia(salario)
+ 
+   escreval("Funcionário: ", nome)
+ 
+   se (salario >= 3000) entao
+      aumento1 <- 5/100
+      valorFinal <- salario + (salario * aumento1)
+      escreval("O seu salário teve um reajuste de 5%")
+      escreval("Foi de R$ ", salario, " para R$ ", valorFinal)
+ 
+   senao
+      se (salario >= 2000) entao
+         aumento2 <- 10/100
+         valorFinal <- salario + (salario * aumento2)
+         escreval("O seu salário teve um reajuste de 10%")
+         escreval("Foi de R$ ", salario, " para R$ ", valorFinal)
+ 
+      senao
+         aumento3 <- 15/100
+         valorFinal <- salario + (salario * aumento3)
+         escreval("O seu salário teve um reajuste de 15%")
+         escreval("Foi de R$ ", salario, " para R$ ", valorFinal)
+ 
+      fimse
+   fimse
+ 
+fimalgoritmo
+```
+ 
+#### Exemplo de execução
+ 
+```
+salario = R$ 2.500
+ 
+2500 >= 3000 ? Falso → próxima condição
+2500 >= 2000 ? Verdadeiro → reajuste de 10%
+ 
+aumento = 2500 × 0,10 = 250
+valorFinal = 2500 + 250 = R$ 2.750
+```
+ 
+> 💡 As três variáveis de aumento (`aumento1`, `aumento2`, `aumento3`) poderiam ser substituídas por uma única variável `aumento` — já que apenas uma delas é usada em cada execução. Usar uma variável por faixa funciona, mas é redundante. Em projetos maiores, preferir reutilizar a mesma variável deixa o código mais enxuto.
+ 
+---
+ 
+### Conceito Fundamental
+ 
+As estruturas condicionais encadeadas permitem criar programas capazes de analisar diversas situações antes de tomar uma decisão. Quanto mais condições existem, mais próximo de um sistema real o algoritmo se torna.
+ 
+```
+Condição 1 → Condição 2 → Condição 3 → Resultado Final
+```
+ 
+Praticamente qualquer sistema empresarial — cálculo de impostos, classificação de clientes, definição de descontos, faixas de entrega — utiliza esse conceito diariamente.
  
 ---
  
