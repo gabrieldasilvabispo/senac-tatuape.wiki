@@ -33,6 +33,12 @@
 - [Ferramenta Pincel](#ferramenta-pincel)
 - [Criando um Pincel Personalizado](#criando-um-pincel-personalizado)
 - [Passo a Passo — Texto, Camadas e Pincel Personalizado](#passo-a-passo--texto-camadas-e-pincel-personalizado)
+- [Formas Geométricas e Cartão de Viagem](#formas-geométricas-e-cartão-de-viagem)
+- [Opacidade](#opacidade)
+- [Caixa de Texto](#caixa-de-texto)
+- [Máscaras Visuais e Composição](#máscaras-visuais-e-composição)
+- [Ferramenta Caneta (Pen Tool)](#ferramenta-caneta-pen-tool)
+ 
 ---
  
 ## Ideia Principal
@@ -225,6 +231,7 @@ Aparece com frequência em:
 - Dimensões de imagem
 - DPI (pontos por polegada)
 - Configuração de documentos
+ 
 ### Exemplo de conversão
  
 ```
@@ -460,6 +467,7 @@ Ao arrastar uma imagem para dentro do Photoshop, ela pode entrar como **Objeto I
 - Varinha Mágica
 - Filtros
 - Ajustes diretos nos pixels
+ 
 ### Como rasterizar
  
 ```
@@ -575,6 +583,7 @@ Vantagens de ter o texto em camada própria:
 - Aplicar efeitos
 - Apagar ou ocultar o texto sem mexer na imagem
 - Reorganizar o texto no projeto
+ 
 > **Analogia:** a camada de texto funciona como um adesivo transparente colocado por cima da imagem — é possível trocar, mover ou remover esse adesivo sem estragar o desenho que está embaixo.
  
 > 💡 Enquanto a camada de texto não for rasterizada, o texto continua **editável** — é possível voltar e mudar a palavra, a fonte ou a cor a qualquer momento, mesmo depois de salvo (em `.psd`).
@@ -638,6 +647,7 @@ Além de deixar o projeto mais bonito e profissional, os efeitos de camada são 
 - Tons de cinza
 - Cores indexadas
 - Outro modo que restringe a edição
+ 
 ### Mudar para Cores RGB
  
 ```
@@ -773,6 +783,7 @@ No painel de Camadas, a **ordem das camadas** define o que aparece na frente e o
  
 - Camadas superiores aparecem por cima
 - Camadas inferiores aparecem por baixo
+ 
 > **Exemplo:** se a camada da Hello Kitty está acima da camada do fundo, a Hello Kitty aparece na frente. Se a camada do fundo for arrastada para cima na lista, ela passa a cobrir a personagem.
  
 ### Fechando o arquivo original
@@ -904,6 +915,7 @@ Com ela é possível:
 - Usar pincéis personalizados
 - Criar efeitos
 - Aplicar formas repetidas
+ 
 ### Pincel x Balde de Tinta
  
 | Ferramenta | Comportamento |
@@ -1001,6 +1013,313 @@ O Photoshop geralmente interpreta os **tons** da imagem original:
 | **10. Criar documento 1000×1000** | `Arquivo → Novo` → 1000×1000 px → Criar |
 | **11. Criar pincel personalizado** | Copiar imagem com contraste → `Editar → Definir predefinição de pincel` |
 | **12. Usar o pincel personalizado** | Selecionar Pincel → escolher o pincel criado → pintar |
+ 
+---
+ 
+## Formas Geométricas e Cartão de Viagem
+ 
+### Ferramenta Formas
+ 
+Na barra de ferramentas à esquerda existe um ícone de forma geométrica (normalmente aparece como **Retângulo**). Ao clicar e segurar, são exibidas as outras formas disponíveis:
+ 
+| Forma | Uso comum |
+|---|---|
+| **Retângulo** | Fundos, molduras, botões |
+| **Elipse** | Círculos, ícones, avatares |
+| **Triângulo** | Setas, elementos decorativos |
+| **Polígono** | Estrelas, hexágonos, formas geométricas |
+| **Linha** | Divisórias, separadores |
+| **Forma Personalizada** | Modelos prontos (setas, corações, símbolos, estrelas) |
+ 
+### Formas são vetoriais
+ 
+Diferente de uma imagem comum (feita de pixels), formas são **criadas matematicamente** pelo Photoshop — podem ser redimensionadas livremente sem perder qualidade.
+ 
+> 💡 Essa é a mesma diferença explicada na seção [Imagem Rasterizada x Vetor](#imagem-rasterizada-x-vetor) — formas do Photoshop são objetos vetoriais.
+ 
+### Personalizando formas
+ 
+As principais propriedades editáveis de uma forma são:
+ 
+| Propriedade | O que controla |
+|---|---|
+| Cor de preenchimento | Cor da área interna |
+| Cor da borda | Cor do contorno |
+| Espessura da borda | Grossura do contorno |
+| Arredondamento dos cantos | Cantos retos → cantos suaves |
+| Tamanho | Largura e altura |
+| Posição | Local na tela |
+ 
+#### Arredondando cantos
+ 
+Após criar um retângulo, selecione a forma e abra o painel **Propriedades** para ajustar o arredondamento dos cantos — o resultado é um visual mais moderno e amigável (muito usado em interfaces de aplicativos).
+ 
+#### Quadrado e círculo perfeitos com Shift
+ 
+| Ferramenta | Sem Shift | Com Shift |
+|---|---|---|
+| Retângulo | Qualquer proporção | Quadrado perfeito |
+| Elipse | Elipse livre | Círculo perfeito |
+ 
+> 💡 O `Shift` força largura e altura a crescerem juntas — nenhum dos lados fica maior que o outro.
+ 
+#### Forma Personalizada
+ 
+A ferramenta **Forma Personalizada** dá acesso a modelos prontos do Photoshop: setas, corações, estrelas, símbolos, placas e elementos decorativos — economizam tempo quando se precisa de um elemento rápido sem desenhá-lo do zero.
+ 
+---
+ 
+### Projeto — Cartão de Viagem
+ 
+**Documento:** 1000 × 700 pixels | 118 ppi
+ 
+> 💡 As dimensões 1000×700 são adequadas para cartões promocionais, banners simples, posts e layouts para redes sociais.
+ 
+#### Estrutura do cartão
+ 
+```
+[Fundo colorido]
+   ↳ Retângulo branco (moldura)
+      ↳ Foto do destino (dentro da moldura)
+   ↳ Texto: nome do destino
+   ↳ Texto: preço
+```
+ 
+#### Passo a passo completo
+ 
+| Etapa | Ação |
+|---|---|
+| **1.** Criar o documento | 1000×700 px → Criar |
+| **2.** Pintar o fundo | Escolher cor → preencher a área base |
+| **3.** Criar retângulo branco | Sem borda — funciona como moldura da foto |
+| **4.** Inserir foto | Arrastar imagem para o Photoshop |
+| **5.** Ajustar a foto | Diminuir e posicionar dentro do retângulo, deixando borda branca visível |
+| **6.** Adicionar nome do destino | Ferramenta Texto → clicar fora do retângulo |
+| **7.** Adicionar preço | Novo texto abaixo do nome |
+| **8.** Agrupar elementos | Selecionar todas as camadas → `Ctrl + G` |
+| **9.** Duplicar o grupo | `Ctrl + J` |
+| **10.** Alterar foto, nome e preço | Criar os outros destinos na mesma estrutura |
+| **11.** Personalizar | Cores, fontes, sombras, bordas, ícones, degradês |
+ 
+#### Por que duplicar grupos?
+ 
+`Ctrl + J` cria uma cópia exata do grupo selecionado — em vez de recriar toda a estrutura (foto + moldura + textos) para cada destino, basta duplicar e trocar apenas o conteúdo. Isso economiza muito tempo em projetos repetitivos.
+ 
+#### Inclinação das imagens
+ 
+As fotos podem ser levemente rotacionadas para criar um visual mais dinâmico. Não é obrigatório — serve apenas como recurso estético para transmitir movimento e criatividade.
+ 
+---
+ 
+## Opacidade
+ 
+A **opacidade** controla o quanto uma camada é visível. Fica no painel de Camadas, no canto superior direito.
+ 
+| Valor | Resultado |
+|---|---|
+| `100%` | Totalmente visível |
+| `50%` | Parcialmente transparente — permite ver o que está atrás |
+| `0%` | Completamente invisível |
+ 
+**Usos comuns da opacidade:**
+ 
+- Marcas d'água
+- Fundos suaves
+- Sobreposições de imagens
+- Efeitos visuais e composições fotográficas
+ 
+> 💡 Opacidade é diferente de transparência de pixel — reduzir a opacidade afeta **a camada inteira**. Apagar com a Borracha remove pixels específicos de forma permanente. Para efeitos reversíveis, prefira ajustar a opacidade.
+ 
+---
+ 
+## Caixa de Texto
+ 
+A ferramenta Texto possui dois modos de uso distintos:
+ 
+| Modo | Como ativar | Comportamento |
+|---|---|---|
+| **Texto simples** | Clicar uma vez na tela | Cria uma linha de texto que se estende indefinidamente |
+| **Caixa de texto** | Clicar e **arrastar** na tela | Cria uma área delimitada — o texto quebra automaticamente ao atingir a borda |
+ 
+### Quando usar cada modo
+ 
+| Modo | Indicado para |
+|---|---|
+| Texto simples | Títulos curtos, nomes, palavras isoladas |
+| Caixa de texto | Descrições, parágrafos, textos longos, anúncios |
+ 
+> 💡 A caixa de texto funciona como um campo de texto no Word — ao chegar no limite da caixa, o texto quebra para a linha de baixo automaticamente, sem precisar dar `Enter` manualmente.
+ 
+---
+ 
+## Máscaras Visuais e Composição
+ 
+### Ideia principal
+ 
+O objetivo é combinar várias imagens em uma única arte, criando uma composição com profundidade e aparência profissional — indo além de simplesmente empilhar imagens.
+ 
+---
+ 
+### Projeto — Cartão de Cafeteria
+ 
+**Imagens utilizadas:**
+ 
+| Imagem | Função na composição |
+|---|---|
+| Grãos de café | Textura principal |
+| Xícara de café | Objeto em destaque |
+| Pôr do sol | Plano de fundo |
+ 
+**Ordem das camadas (de cima para baixo):**
+ 
+```
+Xícara de café      ← aparece na frente
+Grãos de café       ← textura intermediária
+Pôr do sol          ← plano de fundo
+```
+ 
+---
+ 
+### Ferramenta Seleção de Objeto
+ 
+Evolução das ferramentas tradicionais de seleção — usa **inteligência artificial** para identificar automaticamente objetos dentro da imagem.
+ 
+**Como acessar:**
+ 
+```
+Varinha Mágica → clicar e segurar → Seleção de Objeto
+```
+ 
+Ela consegue reconhecer automaticamente: pessoas, animais, carros, copos, xícaras e objetos em geral — economizando muito tempo comparado a uma seleção manual.
+ 
+---
+ 
+### Removendo o fundo da xícara
+ 
+```
+1. Selecionar a Ferramenta Seleção de Objeto
+2. Clicar sobre a xícara — o Photoshop seleciona o objeto automaticamente
+3. Inverter a seleção: Ctrl + Shift + I
+   (antes: xícara selecionada → depois: fundo selecionado)
+4. Delete — o fundo é removido
+```
+ 
+O fundo quadriculado confirma que a área está transparente.
+ 
+> 💡 **Por que inverter?** Queremos apagar o fundo, não a xícara. A Seleção de Objeto seleciona o objeto — invertendo com `Ctrl + Shift + I`, passamos a selecionar tudo que **não é** o objeto. Aí basta apagar.
+ 
+---
+ 
+### Criando transição suave nos grãos de café
+ 
+Com a camada dos grãos selecionada, configure a Borracha:
+ 
+```
+Dureza: 0%
+```
+ 
+Apague **gradualmente a parte superior** — o objetivo não é remover completamente, mas criar uma **transição visual** suave entre os grãos e o plano de fundo:
+ 
+```
+Grãos (visíveis)
+     ↓↓↓↓
+  Transição
+     ↓↓↓↓
+  Fundo (pôr do sol)
+```
+ 
+> 💡 A **opacidade da Borracha** (diferente da opacidade da camada) controla a intensidade do apagamento: `100%` apaga completamente, `50%` apaga parcialmente. Usar opacidade reduzida na borracha permite construir a transição de forma gradual, clique a clique — dando mais controle sobre o resultado final.
+ 
+---
+ 
+### Composição Visual
+ 
+**Composição visual** é a forma como os elementos são organizados dentro de uma arte. Uma boa composição define:
+ 
+| Princípio | O que significa |
+|---|---|
+| **Equilíbrio** | Nenhum lado da arte "pesa" mais que o outro |
+| **Hierarquia** | O elemento mais importante chama atenção primeiro |
+| **Destaque** | O objeto principal se diferencia do fundo |
+| **Harmonia** | Os elementos funcionam juntos visualmente |
+ 
+> 💡 Uma boa composição faz o olhar da pessoa percorrer naturalmente a arte — do elemento mais importante para os secundários, sem se perder.
+ 
+---
+ 
+## Ferramenta Caneta (Pen Tool)
+ 
+A **Ferramenta Caneta** é uma das ferramentas mais importantes e precisas do Photoshop — muito usada por designers profissionais, mas com curva de aprendizado maior que as outras ferramentas.
+ 
+### Para que serve
+ 
+| Uso | Exemplo |
+|---|---|
+| Recortes profissionais | Remover fundo de produtos para e-commerce |
+| Criação de contornos | Desenhar formas personalizadas com precisão |
+| Caminhos vetoriais | Base para seleções, logos e ilustrações |
+| Design gráfico | Embalagens, logotipos, peças publicitárias |
+ 
+> 💡 A Caneta oferece mais precisão que a Varinha Mágica, o Laço e a Seleção de Objeto — especialmente em bordas complexas, cabelos, detalhes finos ou fundos com cores similares ao objeto.
+ 
+---
+ 
+### Verificando o modo correto
+ 
+Antes de começar, confirme na barra superior que está selecionado:
+ 
+```
+Caminho
+```
+ 
+> 💡 No modo **Caminho**, a Caneta cria trajetos vetoriais que podem ser transformados em seleções precisas posteriormente. No modo **Forma**, ela cria uma camada de forma preenchida. Para recortes, use sempre **Caminho**.
+ 
+---
+ 
+### Como funciona
+ 
+#### Linhas retas
+ 
+```
+Clique em um ponto → Clique em outro ponto
+```
+ 
+O Photoshop cria automaticamente uma linha reta entre os dois **pontos de ancoragem**.
+ 
+#### Curvas
+ 
+```
+Clique → Segure o botão do mouse → Arraste
+```
+ 
+Surgem as **alças de controle** — determinam a direção, a intensidade e a suavidade da curva.
+ 
+> **Analogia:** imagine a linha como um arame flexível. Os **pontos de ancoragem** são onde você segura o arame. As **alças** são as forças que puxam o arame para criar a curvatura.
+ 
+---
+ 
+### Pontos de ancoragem e alças
+ 
+| Elemento | Função |
+|---|---|
+| **Ponto de ancoragem** | Define onde a linha passa ou muda de direção |
+| **Alça de controle** | Define a direção e intensidade da curva em cada ponto |
+ 
+> 💡 Dominar a Caneta exige prática — é normal levar algum tempo até conseguir criar curvas controladas. O recomendado é treinar traçando contornos de formas simples (círculos, letras) antes de usar em imagens reais.
+ 
+---
+ 
+### Passo a passo do projeto Caneta
+ 
+```
+1. Abrir uma imagem com fundo simples (preferencialmente fundo branco)
+2. Selecionar a Ferramenta Caneta
+3. Confirmar: modo = Caminho (barra superior)
+4. Criar linhas retas clicando em pontos diferentes
+5. Criar curvas clicando e arrastando
+6. Treinar o posicionamento dos pontos de ancoragem
+7. Praticar contornos precisos ao redor de objetos
+```
  
 ---
  
