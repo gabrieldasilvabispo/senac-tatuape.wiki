@@ -38,7 +38,10 @@
 - [Caixa de Texto](#caixa-de-texto)
 - [Máscaras Visuais e Composição](#máscaras-visuais-e-composição)
 - [Ferramenta Caneta (Pen Tool)](#ferramenta-caneta-pen-tool)
- 
+- [Máscara de Recorte (Clipping Mask)](#máscara-de-recorte-clipping-mask)
+- [Ferramentas de Seleção — Comparativo Completo](#ferramentas-de-seleção--comparativo-completo)
+- [Desfoque Gaussiano](#desfoque-gaussiano)
+- [Ferramenta Laço Poligonal](#ferramenta-laço-poligonal)
 ---
  
 ## Ideia Principal
@@ -231,7 +234,6 @@ Aparece com frequência em:
 - Dimensões de imagem
 - DPI (pontos por polegada)
 - Configuração de documentos
- 
 ### Exemplo de conversão
  
 ```
@@ -467,7 +469,6 @@ Ao arrastar uma imagem para dentro do Photoshop, ela pode entrar como **Objeto I
 - Varinha Mágica
 - Filtros
 - Ajustes diretos nos pixels
- 
 ### Como rasterizar
  
 ```
@@ -583,7 +584,6 @@ Vantagens de ter o texto em camada própria:
 - Aplicar efeitos
 - Apagar ou ocultar o texto sem mexer na imagem
 - Reorganizar o texto no projeto
- 
 > **Analogia:** a camada de texto funciona como um adesivo transparente colocado por cima da imagem — é possível trocar, mover ou remover esse adesivo sem estragar o desenho que está embaixo.
  
 > 💡 Enquanto a camada de texto não for rasterizada, o texto continua **editável** — é possível voltar e mudar a palavra, a fonte ou a cor a qualquer momento, mesmo depois de salvo (em `.psd`).
@@ -647,7 +647,6 @@ Além de deixar o projeto mais bonito e profissional, os efeitos de camada são 
 - Tons de cinza
 - Cores indexadas
 - Outro modo que restringe a edição
- 
 ### Mudar para Cores RGB
  
 ```
@@ -783,7 +782,6 @@ No painel de Camadas, a **ordem das camadas** define o que aparece na frente e o
  
 - Camadas superiores aparecem por cima
 - Camadas inferiores aparecem por baixo
- 
 > **Exemplo:** se a camada da Hello Kitty está acima da camada do fundo, a Hello Kitty aparece na frente. Se a camada do fundo for arrastada para cima na lista, ela passa a cobrir a personagem.
  
 ### Fechando o arquivo original
@@ -915,7 +913,6 @@ Com ela é possível:
 - Usar pincéis personalizados
 - Criar efeitos
 - Aplicar formas repetidas
- 
 ### Pincel x Balde de Tinta
  
 | Ferramenta | Comportamento |
@@ -1127,7 +1124,6 @@ A **opacidade** controla o quanto uma camada é visível. Fica no painel de Cama
 - Fundos suaves
 - Sobreposições de imagens
 - Efeitos visuais e composições fotográficas
- 
 > 💡 Opacidade é diferente de transparência de pixel — reduzir a opacidade afeta **a camada inteira**. Apagar com a Borracha remove pixels específicos de forma permanente. Para efeitos reversíveis, prefira ajustar a opacidade.
  
 ---
@@ -1319,6 +1315,170 @@ Surgem as **alças de controle** — determinam a direção, a intensidade e a s
 5. Criar curvas clicando e arrastando
 6. Treinar o posicionamento dos pontos de ancoragem
 7. Praticar contornos precisos ao redor de objetos
+```
+ 
+---
+ 
+## Máscara de Recorte (Clipping Mask)
+ 
+### O que é?
+ 
+A **Máscara de Recorte** faz uma imagem aparecer somente dentro dos limites de outra camada — normalmente uma forma geométrica. A forma funciona como uma "janela": exibe apenas a parte da imagem que está dentro dela.
+ 
+> **Analogia:** imagine uma fotografia colocada atrás de um molde de papel. Você só enxerga a parte da foto que aparece através do recorte do molde. No Photoshop, a forma é o molde e a imagem aparece apenas dentro dela.
+ 
+### Como aplicar
+ 
+```
+1. Criar uma forma (retângulo, círculo, estrela, forma personalizada)
+2. Adicionar a imagem em uma camada ACIMA da forma
+3. Selecionar a camada da imagem
+4. Pressionar: Ctrl + Alt + G
+```
+ 
+A imagem fica limitada ao contorno da camada inferior — ela não é apagada, apenas as partes fora da forma ficam ocultas.
+ 
+### Organização das camadas
+ 
+```
+Camada da imagem   ← deve estar ACIMA
+Camada da forma    ← serve como "molde"
+```
+ 
+> ⚠️ Se as camadas estiverem invertidas (forma acima da imagem), o efeito não será aplicado. A imagem precisa estar **acima** da forma para que `Ctrl + Alt + G` funcione.
+ 
+### Por que usar Máscara de Recorte?
+ 
+| Vantagem | Detalhe |
+|---|---|
+| Não destrói a imagem original | A foto continua inteira — só as partes fora da forma ficam ocultas |
+| Flexível | É possível mover ou redimensionar a foto depois sem perder qualidade |
+| Versátil | Funciona com qualquer forma: retângulo, círculo, texto, forma personalizada |
+ 
+> 💡 Como a imagem **não é apagada**, é possível reposicioná-la dentro da forma depois — basta selecionar a camada da imagem e mover. A forma permanece no lugar e a "janela" mostra a área da foto que você escolher.
+ 
+---
+ 
+## Ferramentas de Seleção — Comparativo Completo
+ 
+Com todas as ferramentas vistas até agora, é possível montar um comparativo completo:
+ 
+| Ferramenta | Melhor uso | Como seleciona |
+|---|---|---|
+| **Varinha Mágica** | Áreas de cor sólida e uniforme | Cor semelhante ao pixel clicado |
+| **Seleção Rápida** | Objetos com textura e bordas definidas | Analisa textura, contraste e bordas |
+| **Seleção de Objeto** | Objetos reconhecíveis (pessoas, produtos) | Inteligência artificial |
+| **Laço Poligonal** | Objetos com bordas retas | Cliques manuais formando linhas retas |
+| **Caneta (Pen Tool)** | Recortes profissionais com máxima precisão | Pontos de ancoragem e curvas vetoriais |
+ 
+> 💡 **Seleção Rápida vs Varinha Mágica:** a Seleção Rápida costuma ser mais eficiente em imagens com muitos detalhes porque analisa textura e bordas, não apenas cor. A Varinha Mágica é mais simples e funciona melhor em fundos lisos e uniformes.
+ 
+### O que é a linha pontilhada em movimento?
+ 
+Após qualquer seleção, aparece uma linha pontilhada animada — chamada de **seleção ativa** (ou "formigas marchando"). Ela indica qual região será afetada pelas edições. Qualquer ferramenta aplicada enquanto essa seleção existir afetará **apenas** essa área.
+ 
+---
+ 
+## Ferramenta Seleção Rápida
+ 
+Fica no mesmo grupo da Varinha Mágica:
+ 
+```
+Varinha Mágica → clicar e segurar → Seleção Rápida
+```
+ 
+Em vez de selecionar apenas uma cor, a Seleção Rápida analisa **textura, contraste, bordas e diferenças de cor** — selecionando objetos de forma muito mais inteligente e rápida.
+ 
+---
+ 
+## Desfoque Gaussiano
+ 
+O **Desfoque Gaussiano** (*Gaussian Blur*) é um filtro que cria uma transição suave entre pixels, deixando uma região menos nítida.
+ 
+### Como aplicar
+ 
+```
+1. Selecionar a área a ser desfocada (com qualquer ferramenta de seleção)
+2. Filtro → Desfoque → Desfoque Gaussiano
+3. Ajustar a intensidade do desfoque
+4. Confirmar
+```
+ 
+O Photoshop desfoca **apenas a área selecionada** — o restante da imagem permanece intacto.
+ 
+### Para que serve
+ 
+| Uso | Exemplo |
+|---|---|
+| Destacar um objeto | Desfocar o fundo, deixando o produto nítido |
+| Esconder informações | Censurar texto, rosto ou dado sensível |
+| Suavizar imperfeições | Pele, texturas, transições |
+| Criar profundidade | Simular desfoque de câmera (bokeh) |
+ 
+> 💡 Efeito muito comum em fotografia profissional: selecionar o fundo de um retrato e aplicar Desfoque Gaussiano — a pessoa permanece nítida e o fundo fica suave, criando profundidade mesmo em fotos sem esse recurso na câmera.
+ 
+> ⚠️ O Desfoque Gaussiano é aplicado diretamente nos pixels — é uma edição **destrutiva**. Para aplicar de forma não-destrutiva (podendo ajustar ou remover depois), converta a camada em Objeto Inteligente antes de aplicar o filtro.
+ 
+---
+ 
+## Ferramenta Laço Poligonal
+ 
+O **Laço Poligonal** cria seleções usando apenas **linhas retas** — ideal para objetos com cantos retos e bordas definidas.
+ 
+### Como funciona
+ 
+```
+Clique → Clique → Clique → ... → Clique no ponto inicial (fecha a seleção)
+```
+ 
+Cada clique cria um novo ponto de ancoragem. O Photoshop liga os pontos com linhas retas automaticamente.
+ 
+### Quando usar
+ 
+| Indicado para | Não indicado para |
+|---|---|
+| Caixas, prédios, placas | Objetos com bordas curvas ou orgânicas |
+| Computadores, celulares | Cabelos, árvores, animais |
+| Livros, mesas, móveis | Formas irregulares em geral |
+ 
+### Corrigindo erros durante a seleção
+ 
+```
+Delete → remove o último ponto criado (sem precisar recomeçar)
+```
+ 
+> 💡 Essa é uma das grandes vantagens do Laço Poligonal — ao errar um ponto, basta pressionar `Delete` para voltar um passo e continuar de onde estava, sem refazer a seleção inteira.
+ 
+---
+ 
+### Passo a passo — Máscara de Recorte
+ 
+```
+1. Criar uma forma no documento
+2. Adicionar a imagem ao projeto
+3. Mover a camada da imagem para ACIMA da forma
+4. Selecionar a camada da imagem
+5. Ctrl + Alt + G → imagem fica visível apenas dentro da forma
+```
+ 
+### Passo a passo — Desfoque Gaussiano
+ 
+```
+1. Selecionar a área desejada (Seleção Rápida, Laço Poligonal, etc.)
+2. Confirmar a linha pontilhada (seleção ativa)
+3. Filtro → Desfoque → Desfoque Gaussiano
+4. Ajustar a intensidade
+5. Confirmar
+```
+ 
+### Passo a passo — Laço Poligonal
+ 
+```
+1. Selecionar a ferramenta Laço Poligonal
+2. Clicar para criar o primeiro ponto
+3. Continuar clicando — cada clique cria uma linha reta
+4. Fechar a seleção clicando sobre o ponto inicial
+5. Se errar um ponto: Delete (remove apenas o último ponto)
 ```
  
 ---
