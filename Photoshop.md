@@ -45,6 +45,10 @@
 - [Caneta — Recortes Precisos e Conversão em Seleção](#caneta--recortes-precisos-e-conversão-em-seleção)
 - [Máscara de Camada (Layer Mask)](#máscara-de-camada-layer-mask)
 - [Modo Máscara Rápida (Quick Mask)](#modo-máscara-rápida-quick-mask)
+- [Ferramenta Carimbo (Clone Stamp)](#ferramenta-carimbo-clone-stamp)
+- [Carimbo de Padronagem (Pattern Stamp)](#carimbo-de-padronagem-pattern-stamp)
+- [Ferramenta Carimbo (Clone Stamp)](#ferramenta-carimbo-clone-stamp)
+- [Carimbo de Padronagem (Pattern Stamp)](#carimbo-de-padronagem-pattern-stamp)
 ---
  
 ## Ideia Principal
@@ -1631,6 +1635,108 @@ Ao ativar o Modo Máscara Rápida, o Photoshop transforma a seleção em uma **�
 | **Caneta → Seleção** | Recorte vetorial de alta precisão | Depende do que fizer depois |
  
 > 💡 Em trabalhos profissionais, o fluxo ideal costuma combinar essas ferramentas: usar a **Caneta** para criar o contorno preciso, converter em seleção, e aplicar uma **Máscara de Camada** para ocultar o fundo — assim tanto o recorte quanto a edição são não-destrutivos.
+ 
+---
+ 
+## Ferramenta Carimbo (Clone Stamp)
+ 
+### O que é
+ 
+A **Ferramenta Carimbo** copia pixels de uma região da imagem e os reproduz em outra região — em vez de pintar com cor, ela pinta com outra parte da própria imagem. Por isso também é chamada de ferramenta de **clonagem**.
+ 
+> **Analogia:** imagine um carimbo de tinta — você pressiona em um desenho e o aplica em outro lugar, copiando o desenho. A Ferramenta Carimbo faz exatamente isso com pixels da imagem.
+ 
+### Como usar
+ 
+```
+1. Selecionar a Ferramenta Carimbo
+2. Segurar Alt + clicar na área de origem (região que será copiada)
+3. Soltar Alt
+4. Pintar na região de destino — o Photoshop reproduz os pixels da origem continuamente
+```
+ 
+> 💡 Enquanto o pincel se move, a ferramenta continua copiando pixels da área de origem — é possível ver um cursor de referência indicando de onde os pixels estão sendo copiados.
+ 
+### Para que serve
+ 
+| Uso | Exemplo |
+|---|---|
+| Remover objetos | Apagar um poste copiando a grama ao redor |
+| Esconder manchas | Cobrir imperfeições com textura parecida |
+| Remover fios ou cabos | Copiar o céu ao lado para cobrir o fio |
+| Restaurar fotos antigas | Reconstruir áreas danificadas com pixels próximos |
+| Duplicar detalhes | Repetir um elemento da imagem em outro local |
+ 
+### Controles do pincel
+ 
+| Controle | Efeito |
+|---|---|
+| **Tamanho** | Maior = área clonada maior; menor = mais precisão |
+| **Dureza** | Alta = borda marcada; baixa = transição suave |
+| **Opacidade** | Controla a intensidade da clonagem |
+| **Fluxo** | Controla a velocidade de aplicação dos pixels |
+ 
+> 💡 Trabalhe com **bastante zoom** durante os retoques — quanto maior o zoom, mais fácil é alinhar a clonagem e evitar marcas perceptíveis. Use um pincel com **dureza baixa** para que as bordas da clonagem se misturem naturalmente com a imagem ao redor.
+ 
+> ⚠️ Clonar não é o mesmo que duplicar uma camada — nenhuma camada é copiada. Apenas os pixels da região escolhida são reproduzidos em outro local. Sempre que possível, faça os retoques em uma **nova camada** para preservar a imagem original.
+ 
+---
+ 
+## Carimbo de Padronagem (Pattern Stamp)
+ 
+### O que é
+ 
+O **Carimbo de Padronagem** não copia partes da imagem — ele pinta usando um **padrão repetitivo** previamente definido.
+ 
+> **Analogia:** imagine um piso de cerâmica. Cada azulejo é igual ao anterior — quando vários são colocados juntos, forma-se um padrão contínuo. O Photoshop usa esse mesmo princípio para preencher áreas com repetições de uma imagem.
+ 
+### Diferença entre as duas ferramentas
+ 
+| Ferramenta | O que faz |
+|---|---|
+| **Carimbo** | Copia pixels de uma região da própria imagem |
+| **Carimbo de Padronagem** | Pinta com um padrão repetitivo previamente definido |
+ 
+### Criando um padrão personalizado
+ 
+Qualquer imagem pode ser transformada em padrão:
+ 
+```
+Editar → Definir Padrão → dar um nome → confirmar
+```
+ 
+O padrão ficará disponível na biblioteca de padrões do Photoshop para uso futuro.
+ 
+### Usando o Carimbo de Padronagem
+ 
+```
+1. Selecionar a ferramenta Carimbo de Padronagem
+2. Escolher o padrão desejado na barra superior
+3. Pintar na área — o Photoshop preenche com repetições do padrão
+```
+ 
+### Para que serve
+ 
+O Carimbo de Padronagem é muito usado para criar:
+ 
+| Uso | Exemplos de padrão |
+|---|---|
+| Fundos e papéis de parede | Flores, formas geométricas, texturas |
+| Texturas de superfície | Madeira, tecido, tijolos, metal |
+| Estampas decorativas | Folhas, café em grãos, papel |
+| Composições gráficas | Qualquer elemento repetitivo |
+ 
+> 💡 Para que um padrão fique natural ao ser repetido, prefira imagens cujas bordas se **conectem bem entre si** — bordas que não fecham criam uma "emenda" visível onde o padrão se repete. Imagens simétricas ou com fundo uniforme funcionam melhor.
+ 
+### Passo a passo — Carimbo de Padronagem
+ 
+```
+1. Abrir a imagem que será o padrão
+2. Editar → Definir Padrão → nomear → confirmar
+3. Selecionar a ferramenta Carimbo de Padronagem
+4. Escolher o padrão criado
+5. Pintar na área desejada
+```
  
 ---
  
