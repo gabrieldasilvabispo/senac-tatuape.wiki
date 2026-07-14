@@ -15,6 +15,7 @@
 - [EtherChannel](#etherchannel)
 - [Protocolo RIP](#protocolo-rip)
 - [Configuração de Senhas](#configuração-de-senhas)
+- [Packet Tracer — Roteador com Acesso à Internet](#packet-tracer--roteador-com-acesso-à-internet)
 ---
  
 ## Protocolos de Rede
@@ -365,7 +366,232 @@ SP(config)# service password-encryption
  
 ---
  
+## Packet Tracer — Roteador com Acesso à Internet
+ 
+O **Cisco Packet Tracer** é um simulador de redes da Cisco usado para montar e testar topologias sem precisar de equipamentos físicos. Esta seção documenta como configurar um roteador para fornecer internet a uma rede local dentro do simulador.
+ 
+### Topologia básica
+ 
+```
+[Nuvem (Internet)] — [Roteador] — [Switch] — [PCs]
+```
+ 
+| Dispositivo | Função na rede |
+|---|---|
+| Nuvem (Cloud) | Simula a internet no Packet Tracer |
+| Roteador | Conecta a rede local à internet e roteia o tráfego |
+| Switch | Distribui a conexão entre os PCs da rede local |
+| PCs | Dispositivos finais da rede |
+ 
+---
+ 
+### Passo 1 — Montar a topologia
+ 
+No Packet Tracer:
+ 
+```
+1. Adicionar um Roteador (ex: Router 2911 ou 1941)
+2. Adicionar um Switch
+3. Adicionar PCs (pelo menos 2)
+4. Adicionar uma Nuvem (Cloud-PT) para simular a internet
+5. Conectar os cabos:
+   - Nuvem → Roteador (interface WAN, ex: G0/0 ou S0/0/0)
+   - Roteador → Switch (interface LAN, ex: G0/1)
+   - Switch → PCs (portas FastEthernet)
+```
+ 
+> 💡 Use o cabo **Copper Straight-Through** para conectar dispositivos diferentes (PC → Switch, Switch → Roteador). Use **Copper Cross-Over** para conectar dispositivos iguais (Switch → Switch, PC → PC diretamente). Dispositivos modernos com **Auto-MDIX** aceitam qualquer cabo, mas é boa prática usar o correto.
+ 
+---
+ 
+### Passo 2 — Configurar a interface LAN do roteador
+ 
+A interface LAN é a que conecta o roteador ao switch — ela será o **gateway** dos PCs.
+ 
+```
+Router> enable
+Router# conf t
+Router(config)# interface g0/1
+Router(config-if)# ip address 192.168.1.1 255.255.255.0
+Router(config-if)# no shutdown
+Router(config-if)# exit
+```
+ 
+> 💡 O IP `192.168.1.1` será o **gateway padrão** que os PCs usarão para sair da rede local. Pode ser qualquer IP válido da faixa — o `.1` é apenas convenção.
+ 
+---
+ 
+### Passo 3 — Configurar a interface WAN do roteador
+ 
+A interface WAN é a que conecta o roteador à nuvem (internet). No Packet Tracer, a nuvem geralmente fornece um IP via configuração manual ou DHCP.
+ 
+#### Opção A — IP estático na WAN
+ 
+```
+Router(config)# interface g0/0
+Router(config-if)# ip address 200.0.0.2 255.255.255.252
+Router(config-if)# no shutdown
+Router(config-if)# exit
+```
+ 
+> 💡 A faixa `/30` (máscara `255.255.255.252`) é muito usada em links ponto-a-ponto WAN — comporta apenas 2 hosts (os dois lados do link), sem desperdício de IPs.
+ 
+#### Opção B — DHCP na WAN (quando a nuvem fornece IP automaticamente)
+ 
+```
+Router(config)# interface g0/0
+Router(config-if)# ip address dhcp
+Router(config-if)# no shutdown
+Router(config-if)# exit
+```
+ 
+---
+ 
+### Passo 4 — Configurar rota padrão (acesso à internet)
+ 
+A **rota padrão** diz ao roteador para onde enviar pacotes com destino desconhecido (ou seja, a internet).
+ 
+```
+Router(config)# ip route 0.0.0.0 0.0.0.0 200.0.0.1
+```
+ 
+| Parte do comando | Significado |
+|---|---|
+| `0.0.0.0 0.0.0.0` | "Qualquer destino" — rota padrão (default route) |
+| `200.0.0.1` | IP do próximo salto (next-hop) — gateway da nuvem |
+ 
+> 💡 `0.0.0.0 0.0.0.0` é a **rota padrão** — cobre todos os destinos que não estão na tabela de roteamento. É como dizer: "tudo que eu não conhecer, manda para esse endereço". No Packet Tracer, o IP do próximo salto é o IP que a nuvem (internet) usa na interface conectada ao roteador.
+ 
+---
+ 
+### Passo 5 — Configurar NAT (tradução de endereços)
+ 
+O **NAT** (Network Address Translation) traduz os IPs privados da rede local (192.168.1.x) para o IP público do roteador antes de sair para a internet — sem NAT, os pacotes saem com IP privado e a internet não sabe para onde devolver a resposta.
+ 
+```
+# Definir qual interface é interna (LAN) e qual é externa (WAN)
+Router(config)# interface g0/1
+Router(config-if)# ip nat inside
+Router(config-if)# exit
+ 
+Router(config)# interface g0/0
+Router(config-if)# ip nat outside
+Router(config-if)# exit
+ 
+# Criar uma ACL permitindo a rede local
+Router(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+ 
+# Ativar NAT com sobrecarga (PAT) — vários PCs compartilham 1 IP público
+Router(config)# ip nat inside source list 1 interface g0/0 overload
+```
+ 
+| Comando | O que faz |
+|---|---|
+| `ip nat inside` | Marca a interface como lado interno (rede local) |
+| `ip nat outside` | Marca a interface como lado externo (internet) |
+| `access-list 1 permit` | Define quais IPs podem usar o NAT |
+| `overload` | Ativa PAT — múltiplos dispositivos compartilham o mesmo IP público usando portas diferentes |
+ 
+> 💡 **PAT** (Port Address Translation) é o tipo de NAT mais comum — é o que acontece no seu roteador de casa. Todos os dispositivos saem para a internet com o mesmo IP público, mas o roteador diferencia as conexões pelas portas.
+ 
+---
+ 
+### Passo 6 — Configurar DHCP no roteador (opcional)
+ 
+Em vez de configurar IP manualmente em cada PC, o roteador pode distribuir IPs automaticamente via DHCP.
+ 
+```
+Router(config)# ip dhcp pool REDE_LOCAL
+Router(dhcp-config)# network 192.168.1.0 255.255.255.0
+Router(dhcp-config)# default-router 192.168.1.1
+Router(dhcp-config)# dns-server 8.8.8.8
+Router(dhcp-config)# exit
+ 
+# Excluir o IP do próprio roteador da distribuição
+Router(config)# ip dhcp excluded-address 192.168.1.1
+```
+ 
+| Comando | O que faz |
+|---|---|
+| `ip dhcp pool` | Cria um pool de endereços DHCP com um nome |
+| `network` | Define a faixa de IPs a ser distribuída |
+| `default-router` | Informa o gateway aos clientes |
+| `dns-server` | Informa o servidor DNS aos clientes |
+| `excluded-address` | Reserva IPs que não devem ser distribuídos (ex: o IP do roteador) |
+ 
+> ⚠️ Sempre exclua o IP do gateway (`192.168.1.1`) da distribuição DHCP — se ele for atribuído a um PC, o PC assumirá o papel de gateway e a rede parará de funcionar.
+ 
+---
+ 
+### Passo 7 — Configurar os PCs
+ 
+#### Com DHCP (automático)
+ 
+Nos PCs do Packet Tracer:
+ 
+```
+Desktop → IP Configuration → DHCP
+```
+ 
+O PC receberá IP, máscara, gateway e DNS automaticamente do roteador.
+ 
+#### Com IP estático (manual)
+ 
+```
+Desktop → IP Configuration → Static
+ 
+IP Address:      192.168.1.x     (x = 2 a 254)
+Subnet Mask:     255.255.255.0
+Default Gateway: 192.168.1.1
+DNS Server:      8.8.8.8
+```
+ 
+---
+ 
+### Passo 8 — Verificar a configuração
+ 
+```
+# Ver todas as interfaces e seus IPs
+Router# show ip interface brief
+ 
+# Ver a tabela de roteamento
+Router# show ip route
+ 
+# Ver as traduções NAT ativas
+Router# show ip nat translations
+ 
+# Testar conectividade de um PC
+ping 192.168.1.1        # gateway (deve funcionar)
+ping 200.0.0.1          # WAN do roteador
+ping 8.8.8.8            # simular internet
+```
+ 
+| Comando | O que verifica |
+|---|---|
+| `show ip interface brief` | Status de todas as interfaces (up/down) e IPs configurados |
+| `show ip route` | Tabela de roteamento — confirma a rota padrão |
+| `show ip nat translations` | Mostra as traduções NAT em tempo real |
+ 
+---
+ 
+### Resumo do fluxo de configuração
+ 
+| Etapa | Comando principal |
+|---|---|
+| **1.** Interface LAN | `ip address 192.168.1.1 255.255.255.0` + `no shutdown` |
+| **2.** Interface WAN | `ip address <IP_WAN> <máscara>` + `no shutdown` |
+| **3.** Rota padrão | `ip route 0.0.0.0 0.0.0.0 <gateway_WAN>` |
+| **4.** NAT inside/outside | `ip nat inside` / `ip nat outside` |
+| **5.** ACL para NAT | `access-list 1 permit 192.168.1.0 0.0.0.255` |
+| **6.** Ativar PAT | `ip nat inside source list 1 interface g0/0 overload` |
+| **7.** DHCP (opcional) | `ip dhcp pool` + `network` + `default-router` + `dns-server` |
+| **8.** Salvar | `wr` ou `copy run star` |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
+ 
+
 ## Redes locais
 
 Existem redes locais de diversos tamanhos. Elas podem variar desde redes simples com apenas dois computadores até redes que conectam milhões de dispositivos. As redes instaladas em pequenos escritórios ou em residências e escritórios domésticos são conhecidas como redes SOHO (Pequeno Escritório Doméstico). Redes SOHO compartilhamento recursos, tais como: impressoras, documentos, fotos e músicas, entre alguns computadores locais.
