@@ -592,6 +592,119 @@ ping 8.8.8.8            # simular internet
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
 
+# Guia de Referência: Endereçamento IP (Público vs. Privado e Máscaras)
+
+Este guia consolida os conceitos fundamentais de redes IPv4, diferenciando o tráfego de internet pública das configurações de redes locais (LAN), além de detalhar o funcionamento e a lógica das máscaras de sub-rede.
+
+---
+
+## 1. IP Público vs. IP Privado
+
+A internet e as redes locais funcionam através de uma divisão clara entre o que é visível publicamente e o que é restrito ao ambiente interno.
+
+
++------------------+                   +------------------+
+|  Rede Local      |                   |    Internet      |
+|  (IPs Privados)  | [ Roteador ]> |   (IP Público)   |
+|  10.0.10.10      |       (NAT)       |   177.124.20.5   |
+|  192.168.1.15    |                   |                  |
++------------------+                   +------------------+
+
+
+### IP Público
+* **Definição:** É o endereço exclusivo globalmente que identifica a sua rede para o resto do mundo na internet.
+* **Quem fornece:** O seu Provedor de Internet (ISP).
+* **Analogia:** É o **número do edifício** de uma empresa. Quem está na rua o utiliza para saber onde o prédio fica.
+
+### IP Privado
+* **Definição:** É o endereço atribuído a cada dispositivo dentro de uma rede local (LAN), invisível para quem está fora dela. Ele permite que celulares, computadores e servidores se comuniquem localmente.
+* **Quem fornece:** O roteador local (via protocolo DHCP).
+* **Analogia:** São os **ramais internos** dos telefones de um edifício corporativo.
+
+> **O papel do NAT (Network Address Translation):** Como os endereços IPv4 públicos são escassos, o roteador usa o NAT para "traduzir" os IPs privados dos seus dispositivos domésticos em um único IP público na hora de enviar e receber dados da internet.
+
+---
+
+## 2. As 3 Faixas de IPs Privados Oficiais (RFC 1918)
+
+Para evitar que redes locais usem IPs da internet pública, a norma **RFC 1918** reservou três blocos de endereços exclusivamente para uso privado:
+
+| Faixa de Endereços | Classe Original | Capacidade Teórica | Uso Comum |
+| :--- | :--- | :--- | :--- |
+| **`10.0.0.0`** a **`10.255.255.255`** | Classe A | ~16,7 Milhões | Grandes corporações, data centers e lab Cisco. |
+| **`172.16.0.0`** a **`172.31.255.255`** | Classe B | ~1 Milhão | Redes de médio porte, VMs e Docker. |
+| **`192.168.0.0`** a **`192.168.255.255`** | Classe C | 65.536 (geralmente /24) | Redes domésticas e pequenos escritórios. |
+
+### O Endereço APIPA (`169.254.x.x`)
+Se o seu dispositivo pegar um IP começando com `169.254.x.x`, **não** é um IP privado configurado. Trata-se do **APIPA** (Automatic Private IP Addressing), indicando que o seu computador não conseguiu se comunicar com o roteador (servidor DHCP) e está sem conexão de rede.
+
+---
+
+## 3. Máscaras de Rede e a Lógica de Divisão (Network vs. Host)
+
+A máscara de rede funciona como um filtro (ou "trava") que diz ao dispositivo qual parte do IP representa a **Rua (Rede)** e qual parte representa a **Casa (Dispositivo/Host)**.
+
+### Resumo das Máscaras Padrão:
+
+| Máscara Comum | Notação CIDR | Quem é a Rede? | Quem é o Host? | Nº de Hosts Úteis |
+| :--- | :--- | :--- | :--- | :--- |
+| **`255.0.0.0`** | `/8` | 1º Octeto | 3 Últimos (`.X.X.X`) | 16.777.214 |
+| **`255.255.0.0`** | `/16` | 2 Primeiros | 2 Últimos (`.X.X`) | 65.534 |
+| **`255.255.255.0`** | `/24` | 3 Primeiros | Apenas o Último (`.X`) | **254** |
+
+---
+
+## 4. Exemplos Práticos de Configuração e Comportamento
+
+### Cenário A: O Bloco `10` com Máscara `/24` (`255.255.255.0`)
+Ao aplicar uma máscara `/24` na faixa `10`, travamos os 3 primeiros grupos como rede.
+
+* **Exemplo de IP:** `10.0.10.50`
+* **Identificador da Rede:** `10.0.10.0` (Não pode ser usado em dispositivos).
+* **Gateway (Roteador):** `10.0.10.1`
+* **Broadcast:** `10.0.10.255` (Grito para toda a rede).
+* **Hosts válidos:** `10.0.10.1` até `10.0.10.254`.
+
+> **Regra de Isolamento:** Os IPs `10.0.10.20` and `10.0.20.20` com máscara `/24` estão em **redes diferentes** (`10.0.10.0` e `10.0.20.0`). Eles não se comunicam diretamente sem um roteador intermediando.
+
+### Cenário B: O Bloco `10` com Máscara `/16` (`255.255.0.0`)
+Se aumentarmos o espaço de host usando `/16`, destravamos o terceiro octeto.
+
+* **Exemplo de IPs:** `10.10.5.20` e `10.10.20.100` com máscara `255.255.0.0`.
+* **Comportamento:** Ambos **estão na mesma rede** (`10.10.0.0`) porque os dois primeiros grupos são idênticos. Eles se comunicam diretamente sem precisar de roteamento.
+
+### Cenário C: A Limitação do IP `192.168`
+* No IP `192.168.x.x`, os dois primeiros blocos são travados por lei de privacidade global (RFC 1918). 
+* Se usamos a máscara `/24`, o último bloco fica travado para os computadores.
+* **Resultado:** O terceiro grupo (`X`) torna-se o **único** número que podemos alterar para criar novas redes (Ex: `192.168.1.0`, `192.168.2.0`, etc.).
+
+---
+
+## 5. Endereçamento em Redes WAN
+
+As interfaces **WAN** interligam redes distantes (como filiais de empresas ou sua casa com a internet):
+
+1. **WAN de Internet Real:** Utiliza **IPs Públicos** (Ex: `177.124.20.5`). Geralmente configurada com máscara `/30` (`255.255.255.252`), reservando apenas 2 IPs úteis (economiza endereços ao ligar ponto-a-ponto).
+2. **WAN de CGNAT:** Utilizada por provedores de internet residencial. Atribui IPs da faixa **`100.64.0.0`** a **`100.127.255.255`** para a porta WAN do seu roteador doméstico.
+3. **WAN de Links Privados (MPLS/Corporativo):** Interligações seguras entre escritórios corporativos costumam usar o próprio bloco privado **`10.x.x.x`** para fechar conexões entre os roteadores de borda.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Redes locais
 
 Existem redes locais de diversos tamanhos. Elas podem variar desde redes simples com apenas dois computadores até redes que conectam milhões de dispositivos. As redes instaladas em pequenos escritórios ou em residências e escritórios domésticos são conhecidas como redes SOHO (Pequeno Escritório Doméstico). Redes SOHO compartilhamento recursos, tais como: impressoras, documentos, fotos e músicas, entre alguns computadores locais.
