@@ -31,6 +31,7 @@
 - [Exercícios Práticos no VisualG](#exercícios-práticos-no-visualg)
 - [Estruturas Condicionais — SE / SENÃO](#estruturas-condicionais--se--senão)
 - [Estruturas Condicionais Encadeadas — SE / SENÃO SE / SENÃO](#estruturas-condicionais-encadeadas--se--senão-se--senão)
+- [Estrutura ESCOLHA...CASO (Switch Case)](#estrutura-escolhacaso-switch-case)
 ---
  
 ## Ideia Principal
@@ -1996,6 +1997,310 @@ Condição 1 → Condição 2 → Condição 3 → Resultado Final
 ```
  
 Praticamente qualquer sistema empresarial — cálculo de impostos, classificação de clientes, definição de descontos, faixas de entrega — utiliza esse conceito diariamente.
+ 
+---
+ 
+## Estrutura ESCOLHA...CASO (Switch Case)
+ 
+### Ideia principal
+ 
+Quando uma variável pode assumir **muitos valores diferentes** e cada valor executa uma ação específica, usar vários `SE / SENÃO SE` deixa o código longo e difícil de ler. Para esses casos existe o `ESCOLHA...CASO`.
+ 
+### SE encadeado vs ESCOLHA...CASO
+ 
+| Aspecto | SE / SENÃO SE | ESCOLHA...CASO |
+|---|---|---|
+| Quantidade de comparações | Uma por `SE` | Uma única vez |
+| Legibilidade | Diminui conforme aumentam as opções | Mantém-se clara independente da quantidade |
+| Indicado para | Condições com faixas ou expressões complexas | Valores fixos e discretos de uma mesma variável |
+ 
+> **Analogia:** imagine um elevador. Você aperta um botão — dependendo do número escolhido, ele leva para um andar diferente. O `ESCOLHA` funciona exatamente assim: verifica o valor da variável uma única vez e executa o bloco correspondente.
+ 
+### Sintaxe
+ 
+```portugol
+escolha variavel
+   caso valor1
+      comandos
+   caso valor2
+      comandos
+   caso valor3
+      comandos
+   outrocaso
+      comandos   // executado quando nenhum caso corresponde
+fimescolha
+```
+ 
+> 💡 O bloco `outrocaso` é equivalente ao `senao` final das condicionais encadeadas — captura qualquer valor que não tenha um `caso` correspondente. É uma boa prática sempre incluí-lo para tratar entradas inválidas.
+ 
+### Quando usar ESCOLHA...CASO
+ 
+- Dias da semana
+- Meses do ano
+- Menus de opções
+- Calculadoras com operações selecionáveis
+- Sistemas bancários e caixas eletrônicos
+- Categorias, regiões, status fixos
+---
+ 
+### Exercício 1 — Dia da Semana
+ 
+**Objetivo:** exibir o nome do dia correspondente ao número digitado (1 a 7).
+ 
+```portugol
+algoritmo "Escolha-Caso"
+ 
+var
+   diaDaSemana: inteiro
+ 
+inicio
+ 
+   escreval("Digite um número entre 1 e 7 para saber o dia da semana")
+   leia(diaDaSemana)
+ 
+   escolha diaDaSemana
+      caso 1
+         escreval("Domingo")
+      caso 2
+         escreval("Segunda-feira")
+      caso 3
+         escreval("Terça-feira")
+      caso 4
+         escreval("Quarta-feira")
+      caso 5
+         escreval("Quinta-feira")
+      caso 6
+         escreval("Sexta-feira")
+      caso 7
+         escreval("Sábado")
+      outrocaso
+         escreval("Você digitou um valor inválido")
+   fimescolha
+ 
+fimalgoritmo
+```
+ 
+**Exemplo de execução:**
+ 
+```
+Entrada: 4
+O computador encontra: caso 4
+Resultado: Quarta-feira
+ 
+Entrada: 15
+Nenhum caso corresponde → outrocaso
+Resultado: Você digitou um valor inválido
+```
+ 
+---
+ 
+### Exercício 2 — Calculadora com Menu
+ 
+**Objetivo:** o usuário informa dois valores e escolhe qual operação realizar.
+ 
+```portugol
+algoritmo "Calculadora"
+ 
+var
+   calculo: inteiro
+   valor1, valor2, result: real
+ 
+inicio
+ 
+   escreval("Digite o primeiro valor:")
+   leia(valor1)
+ 
+   escreval("Digite o segundo valor:")
+   leia(valor2)
+ 
+   escreval("Escolha a operação matemática")
+   escreval("1 - Adição")
+   escreval("2 - Subtração")
+   escreval("3 - Multiplicação")
+   escreval("4 - Divisão")
+ 
+   leia(calculo)
+ 
+   escolha calculo
+      caso 1
+         result <- valor1 + valor2
+         escreval("O resultado é ", result)
+      caso 2
+         result <- valor1 - valor2
+         escreval("O resultado é ", result)
+      caso 3
+         result <- valor1 * valor2
+         escreval("O resultado é ", result)
+      caso 4
+         result <- valor1 / valor2
+         escreval("O resultado é ", result)
+      outrocaso
+         escreval("Você digitou um valor inválido.")
+   fimescolha
+ 
+fimalgoritmo
+```
+ 
+**Exemplo de execução:**
+ 
+```
+valor1 = 20, valor2 = 10, operação = 3
+ 
+caso 3 → multiplicação
+20 × 10 = 200
+ 
+Resultado: O resultado é 200
+```
+ 
+> 💡 Apenas **um** dos casos é executado — os demais são completamente ignorados. Isso torna o algoritmo muito eficiente em comparação a uma sequência de `SE` onde todas as condições seriam avaliadas mesmo após encontrar a verdadeira.
+ 
+---
+ 
+### Exercício 3 — Sistema de Doação
+ 
+**Objetivo:** simular um menu de doações com valores fixos ou valor personalizado.
+ 
+```portugol
+algoritmo "Doacao"
+ 
+var
+   valor: real
+   doacao: inteiro
+ 
+inicio
+ 
+   escreval("Doação para uma pessoa bem humilde (Eu)")
+   escreval("")
+   escreval("Digite o número de acordo com a sua escolha")
+   escreval("")
+   escreval("1 - Doar R$ 10,00")
+   escreval("2 - Doar R$ 25,00")
+   escreval("3 - Doar R$ 50,00")
+   escreval("4 - Doar outro valor")
+   escreval("5 - Cancelar a doação")
+ 
+   leia(doacao)
+ 
+   escolha doacao
+      caso 1
+         escreval("Você doou R$ 10,00")
+      caso 2
+         escreval("Você doou R$ 25,00")
+      caso 3
+         escreval("Você doou R$ 50,00")
+      caso 4
+         escreval("Digite o valor desejado")
+         leia(valor)
+         escreval("Você doou R$ ", valor)
+      caso 5
+         escreval("Você doou o total de R$ 0,00")
+      outrocaso
+         escreval("Valor inválido")
+   fimescolha
+ 
+fimalgoritmo
+```
+ 
+> 💡 O **caso 4** lê uma variável adicional (`valor`) dentro do próprio bloco — é possível executar vários comandos dentro de um único caso, incluindo leituras. Esse padrão é muito comum em menus de sistemas reais onde uma opção leva a uma entrada adicional.
+ 
+> 💡 Essa é exatamente a lógica usada em **caixas eletrônicos**, aplicativos e menus de sistemas — o usuário escolhe um número e o sistema executa a ação correspondente.
+ 
+---
+ 
+### Exercício 4 — Frete por Região
+ 
+**Objetivo:** calcular o valor final de uma compra de acordo com a região de entrega.
+ 
+| Região | Frete |
+|---|---|
+| Sudeste | Grátis |
+| Sul | R$ 10,00 |
+| Centro-Oeste | R$ 25,00 |
+| Norte | R$ 50,00 |
+| Nordeste | R$ 40,00 |
+ 
+```portugol
+algoritmo "Frete por Regiao"
+ 
+var
+   valorF, valorC: real
+   frete: inteiro
+ 
+inicio
+ 
+   escreval("Digite o valor da compra")
+   leia(valorC)
+ 
+   escreval("Digite o número da região")
+   escreval("1 - Sudeste")
+   escreval("2 - Sul")
+   escreval("3 - Centro-Oeste")
+   escreval("4 - Norte")
+   escreval("5 - Nordeste")
+ 
+   leia(frete)
+ 
+   escolha frete
+      caso 1
+         escreval("O valor da sua compra é de R$ ", valorC)
+         escreval("O seu frete é grátis")
+      caso 2
+         valorF <- valorC + 10
+         escreval("O valor da sua compra é de R$ ", valorC)
+         escreval("O valor do frete é de R$ 10,00")
+         escreval("O valor final a ser pago é de R$ ", valorF)
+      caso 3
+         valorF <- valorC + 25
+         escreval("O valor da sua compra é de R$ ", valorC)
+         escreval("O valor do frete é de R$ 25,00")
+         escreval("O valor final a ser pago é de R$ ", valorF)
+      caso 4
+         valorF <- valorC + 50
+         escreval("O valor da sua compra é de R$ ", valorC)
+         escreval("O valor do frete é de R$ 50,00")
+         escreval("O valor final a ser pago é de R$ ", valorF)
+      caso 5
+         valorF <- valorC + 40
+         escreval("O valor da sua compra é de R$ ", valorC)
+         escreval("O valor do frete é de R$ 40,00")
+         escreval("O valor final a ser pago é de R$ ", valorF)
+      outrocaso
+         escreval("Número inválido")
+   fimescolha
+ 
+fimalgoritmo
+```
+ 
+**Exemplo de execução:**
+ 
+```
+Compra = R$ 200,00
+Região = 4 (Norte)
+ 
+caso 4 → frete R$ 50,00
+valorF = 200 + 50 = 250
+ 
+Resultado: O valor final a ser pago é de R$ 250
+```
+ 
+> 💡 Compare este exercício com o [Sistema de Frete com SE encadeado](#exercício-2--sistema-de-frete) feito anteriormente — a lógica é idêntica, mas o `ESCOLHA` elimina toda a aninhação de `fimse`, tornando o código mais limpo e fácil de manter. Quando as condições são valores fixos de uma mesma variável, `ESCOLHA` é sempre a escolha mais legível.
+ 
+---
+ 
+### Conceito Fundamental
+ 
+A estrutura `ESCOLHA...CASO` é usada quando uma única variável pode assumir **vários valores possíveis**, e cada valor corresponde a uma ação diferente. Ela substitui longas sequências de `SE...SENÃO`, deixando o algoritmo mais limpo e organizado.
+ 
+```
+ESCOLHA variavel
+   CASO valor1 → ação 1
+   CASO valor2 → ação 2
+   CASO valor3 → ação 3
+   OUTROCASO   → ação padrão
+FIMESCOLHA
+```
+ 
+É amplamente usada em menus de sistemas, calculadoras, caixas eletrônicos, aplicativos, jogos e qualquer programa que ofereça várias opções fixas ao usuário.
  
 ---
  
