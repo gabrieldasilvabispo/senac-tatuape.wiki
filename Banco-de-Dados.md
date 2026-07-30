@@ -13,6 +13,9 @@
 - [Chave Primária (Primary Key)](#chave-primária-primary-key)
 - [Criando a Estrutura Completa e Correta](#criando-a-estrutura-completa-e-correta)
 - [Manipulando Dados](#manipulando-dados)
+- [AUTO_INCREMENT e Inserção de Registros](#autoincrement-e-inserção-de-registros)
+- [Fluxo Completo de Criação do Banco](#fluxo-completo-de-criação-do-banco)
+- [Projeto Prático — Banco de Vendas](#projeto-prático--banco-de-vendas)
 - [Boas Práticas](#boas-práticas)
 ---
  
@@ -347,6 +350,192 @@ O resultado é uma lista com todos os registros cadastrados na tabela.
 | Crie bancos com `utf8` | Garante suporte correto a acentos e caracteres especiais |
 | Use `SELECT * FROM tabela;` após inserções | Confirma se os dados foram gravados corretamente |
 | Evite `DROP TABLE` e `DROP DATABASE` sem certeza | Apagam dados permanentemente sem confirmação |
+ 
+---
+ 
+## AUTO_INCREMENT e Inserção de Registros
+ 
+### O problema da tabela sem Chave Primária
+ 
+Sem Chave Primária, nada impede registros duplicados:
+ 
+| Nome | Nascimento |
+|---|---|
+| Gabriel | 29/05/2007 |
+| Gabriel | 29/05/2007 |
+ 
+O banco não consegue distinguir os dois registros. Em sistemas reais isso gera erros graves — relatórios incorretos, exclusões que afetam o registro errado, inconsistências em relacionamentos entre tabelas.
+ 
+> **Analogia:** em uma sala de aula, mesmo que existam dois alunos chamados João, cada um tem um RA (Registro Acadêmico) diferente. O nome pode repetir — o identificador nunca.
+ 
+### Como o AUTO_INCREMENT funciona
+ 
+Com `AUTO_INCREMENT`, o MySQL gera um número sequencial automaticamente para cada novo registro:
+ 
+| Registro | id gerado |
+|---|---|
+| Primeiro | 1 |
+| Segundo | 2 |
+| Terceiro | 3 |
+ 
+> 💡 Os números são **sequenciais e nunca reutilizados** — se um registro com `id = 3` for excluído, o próximo inserido receberá `id = 4`, não `id = 3`. Isso garante que identificadores antigos nunca se confundam com novos registros.
+ 
+### Inserindo com DEFAULT (forma recomendada)
+ 
+Em vez de informar o `id` manualmente (o que pode causar conflito com valores já existentes), usa-se `DEFAULT`:
+ 
+```sql
+INSERT INTO pessoas
+(id, nome, nascimento, sexo, peso, altura, nacionalidade)
+VALUES
+(DEFAULT, 'Gabriel', '2007-05-29', 'm', 70.00, 1.65, 'Brasileiro');
+```
+ 
+`DEFAULT` instrui o MySQL a usar o valor padrão da coluna — como `id` tem `AUTO_INCREMENT`, o banco gera o próximo número disponível automaticamente.
+ 
+> ⚠️ Informar o `id` manualmente funciona, mas é arriscado — se o número já existir, o banco retorna erro de chave duplicada. Use sempre `DEFAULT` para chaves com `AUTO_INCREMENT`.
+ 
+### Inserindo vários registros de uma vez
+ 
+O SQL permite inserir múltiplos registros em um único comando, separando os grupos de valores por vírgula:
+ 
+```sql
+INSERT INTO pessoas
+(id, nome, nascimento, sexo, peso, altura, nacionalidade)
+VALUES
+(DEFAULT, 'Gabriel', '2007-05-29', 'm', 70.00, 1.65, 'Brasileiro'),
+(DEFAULT, 'João',    '2007-07-10', 'm', 78.00, 1.73, DEFAULT),
+(DEFAULT, 'Douglas', '2003-09-17', 'm', 70.00, 1.35, DEFAULT),
+(DEFAULT, 'Cleiton', '2001-05-13', 'm', 64.00, 1.85, DEFAULT),
+(DEFAULT, 'Jones',   '2009-02-19', 'm', 69.00, 1.76, 'Espanhol'),
+(DEFAULT, 'Lucas',   '2006-02-20', 'm', 86.00, 1.95, 'Estadunidense');
+```
+ 
+> 💡 `DEFAULT` no campo `nacionalidade` aplica o valor padrão definido na tabela — neste caso, `'Brasileiro'`. Isso evita ter que repetir o valor toda vez que ele for o mais comum.
+ 
+Após inserir, consulte para confirmar:
+ 
+```sql
+SELECT * FROM pessoas;
+```
+ 
+---
+ 
+## Fluxo Completo de Criação do Banco
+ 
+Sequência correta para criar e popular um banco do zero:
+ 
+```sql
+-- 1. Criar o banco com suporte a UTF-8
+CREATE DATABASE cadastro
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+ 
+-- 2. Selecionar o banco
+USE cadastro;
+ 
+-- 3. Criar a tabela com Chave Primária
+CREATE TABLE pessoas (
+    id            INT NOT NULL AUTO_INCREMENT,
+    nome          VARCHAR(50) NOT NULL,
+    nascimento    DATE,
+    sexo          ENUM('f','m','o'),
+    peso          DECIMAL(5,2),
+    altura        DECIMAL(3,2),
+    nacionalidade VARCHAR(30) DEFAULT 'Brasileiro',
+    PRIMARY KEY (id)
+) DEFAULT CHARSET=utf8;
+ 
+-- 4. Conferir a estrutura criada
+DESCRIBE pessoas;
+ 
+-- 5. Inserir registros
+INSERT INTO pessoas
+(id, nome, nascimento, sexo, peso, altura, nacionalidade)
+VALUES
+(DEFAULT, 'Gabriel', '2007-05-29', 'm', 70.00, 1.65, 'Brasileiro');
+ 
+-- 6. Consultar os dados inseridos
+SELECT * FROM pessoas;
+```
+ 
+| Etapa | Comando | Por quê |
+|---|---|---|
+| Criar banco | `CREATE DATABASE` | Define o contêiner principal |
+| Selecionar banco | `USE` | Obrigatório antes de qualquer operação |
+| Criar tabela | `CREATE TABLE` | Define a estrutura dos dados |
+| Conferir estrutura | `DESCRIBE` | Valida se a tabela foi criada corretamente |
+| Inserir dados | `INSERT INTO` | Popula a tabela |
+| Consultar dados | `SELECT *` | Confirma que os dados foram gravados |
+ 
+---
+ 
+## Projeto Prático — Banco de Vendas
+ 
+Banco de dados separado para gerenciar produtos de uma loja.
+ 
+### Criando o banco
+ 
+```sql
+CREATE DATABASE vendas
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+ 
+USE vendas;
+```
+ 
+### Criando a tabela de produtos
+ 
+```sql
+CREATE TABLE produtos (
+    codigoProduto INT NOT NULL AUTO_INCREMENT,
+    nomeProduto   VARCHAR(50) NOT NULL,
+    precoProduto  DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (codigoProduto)
+) DEFAULT CHARSET=utf8;
+```
+ 
+| Campo | Tipo | Detalhe |
+|---|---|---|
+| `codigoProduto` | `INT AUTO_INCREMENT` | Identificador único gerado automaticamente |
+| `nomeProduto` | `VARCHAR(50) NOT NULL` | Nome do produto — obrigatório |
+| `precoProduto` | `DECIMAL(10,2) NOT NULL` | Preço com até 10 dígitos e 2 casas decimais — obrigatório |
+ 
+> 💡 `DECIMAL(10,2)` para preços: suporta valores de até `99.999.999,99` — suficiente para qualquer produto. `NOT NULL` impede que um produto seja cadastrado sem preço, o que causaria erros em cálculos de vendas.
+ 
+### Verificando a estrutura
+ 
+```sql
+DESCRIBE produtos;
+```
+ 
+### Inserindo produtos
+ 
+```sql
+INSERT INTO produtos
+(codigoProduto, nomeProduto, precoProduto)
+VALUES
+(DEFAULT, 'Arroz',        23.50),
+(DEFAULT, 'Feijão',       50.00),
+(DEFAULT, 'Salgadinho',   12.00),
+(DEFAULT, 'Café',         70.00),
+(DEFAULT, 'Chocolate',    40.00),
+(DEFAULT, 'Picanha',     100.99),
+(DEFAULT, 'Frango',       32.40),
+(DEFAULT, 'Chiclete',     10.50),
+(DEFAULT, 'Sorvete',      49.99),
+(DEFAULT, 'Refrigerante', 20.78);
+```
+ 
+> 💡 Valores numéricos como preços **não precisam de aspas** — `23.50` é um número; `'23.50'` seria texto. O MySQL pode converter automaticamente em alguns casos, mas a prática correta é sempre inserir números sem aspas e textos com aspas.
+ 
+### Consultando os produtos
+ 
+```sql
+SELECT * FROM produtos;
+```
+ 
+O banco exibirá todos os produtos com seus códigos automáticos e preços.
  
 ---
  
