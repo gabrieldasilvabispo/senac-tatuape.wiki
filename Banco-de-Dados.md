@@ -539,5 +539,49 @@ O banco exibirá todos os produtos com seus códigos automáticos e preços.
  
 ---
  
+
+Alterando o nome da tabela e mexendo nas colunas
+
+
+/* Adicionar uma nova coluna */
+alter table pessoas
+add column profissao varchar(20);
+
+/*Excluir um coluna*/
+alter table pessoas
+drop column profissão;
+
+/*Colocar a coluna nova depois da coluna nome*/
+alter table pessoas
+add column profissao varchar(20) after nome;
+
+/*Colocar uma coluna em primeiro*/
+alter table pessoas
+add column codigo int first;
+
+/*Modificar a coluna adicionando uma nova string*/
+alter table pessoas
+modify column profissao varchar(30) not null default '';
+
+/*Alterar o nome de uma coluna*/
+alter table pessoas
+change column profissao prof varchar(30) not null default '';
+
+/*Alterar o nome da tabela*/
+alter table pessoas
+rename to estudantes;
+
+
+
+
+
+
+
+
+
+
+
+
+
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
