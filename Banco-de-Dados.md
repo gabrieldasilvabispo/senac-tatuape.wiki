@@ -17,6 +17,7 @@
 - [Fluxo Completo de Criação do Banco](#fluxo-completo-de-criação-do-banco)
 - [Projeto Prático — Banco de Vendas](#projeto-prático--banco-de-vendas)
 - [Boas Práticas](#boas-práticas)
+- [ALTER TABLE — Alterando a Estrutura das Tabelas](#alter-table--alterando-a-estrutura-das-tabelas)
 ---
  
 ## O que é um Banco de Dados?
@@ -539,49 +540,203 @@ O banco exibirá todos os produtos com seus códigos automáticos e preços.
  
 ---
  
-
-Alterando o nome da tabela e mexendo nas colunas
-
-
-/* Adicionar uma nova coluna */
-alter table pessoas
-add column profissao varchar(20);
-
-/*Excluir um coluna*/
-alter table pessoas
-drop column profissão;
-
-/*Colocar a coluna nova depois da coluna nome*/
-alter table pessoas
-add column profissao varchar(20) after nome;
-
-/*Colocar uma coluna em primeiro*/
-alter table pessoas
-add column codigo int first;
-
-/*Modificar a coluna adicionando uma nova string*/
-alter table pessoas
-modify column profissao varchar(30) not null default '';
-
-/*Alterar o nome de uma coluna*/
-alter table pessoas
-change column profissao prof varchar(30) not null default '';
-
-/*Alterar o nome da tabela*/
-alter table pessoas
-rename to estudantes;
-
-
-
-
-
-
-
-
-
-
-
-
-
+## ALTER TABLE — Alterando a Estrutura das Tabelas
+ 
+### O que é
+ 
+O comando `ALTER TABLE` modifica a estrutura de uma tabela **já existente** — sem precisar recriá-la do zero.
+ 
+| Comando | O que faz |
+|---|---|
+| `CREATE TABLE` | Cria uma tabela nova |
+| `ALTER TABLE` | Reforma uma tabela existente |
+ 
+> **Analogia:** uma tabela é como uma casa. `CREATE TABLE` constrói a casa; `ALTER TABLE` reforma — adiciona quartos, remove paredes, troca portas — sem demolir tudo.
+ 
+Com `ALTER TABLE` é possível:
+ 
+- Adicionar ou remover colunas
+- Alterar o tipo ou as restrições de um campo
+- Renomear colunas ou a tabela inteira
+- Reposicionar colunas
+- Adicionar ou remover Chaves Primárias
+---
+ 
+### Referência rápida — comandos ALTER TABLE
+ 
+| Comando | Função |
+|---|---|
+| `ADD COLUMN` | Adiciona uma nova coluna |
+| `DROP COLUMN` | Remove uma coluna (e seus dados) |
+| `MODIFY COLUMN` | Altera tipo de dado ou restrições de uma coluna |
+| `CHANGE COLUMN` | Renomeia uma coluna e permite alterar tipo e restrições |
+| `RENAME TO` | Renomeia a tabela |
+| `FIRST` | Posiciona a coluna como a primeira da tabela |
+| `AFTER coluna` | Posiciona a nova coluna logo após outra coluna |
+| `ADD PRIMARY KEY` | Define uma Chave Primária para a tabela |
+ 
+---
+ 
+### Adicionando uma coluna
+ 
+```sql
+ALTER TABLE pessoas
+ADD COLUMN profissao VARCHAR(20);
+```
+ 
+Sem indicar posição, o MySQL adiciona a coluna **no final** da tabela.
+ 
+**Antes:** `id | nome | nascimento | sexo | ...`
+**Depois:** `id | nome | nascimento | sexo | ... | profissao`
+ 
+> 💡 Sempre execute `DESCRIBE pessoas;` após alterações para confirmar que a mudança foi aplicada corretamente.
+ 
+---
+ 
+### Posicionando a coluna — AFTER e FIRST
+ 
+O MySQL não possui `BEFORE` — para controlar a posição usa-se `AFTER` (após uma coluna) ou `FIRST` (primeira posição).
+ 
+#### Colocar após uma coluna específica
+ 
+```sql
+-- Primeiro remove a coluna existente
+ALTER TABLE pessoas
+DROP COLUMN profissao;
+ 
+-- Depois recria na posição correta
+ALTER TABLE pessoas
+ADD COLUMN profissao VARCHAR(20) AFTER nome;
+```
+ 
+**Resultado:** `id | nome | profissao | nascimento | ...`
+ 
+#### Colocar na primeira posição
+ 
+```sql
+ALTER TABLE pessoas
+ADD COLUMN codigo INT FIRST;
+```
+ 
+**Resultado:** `codigo | id | nome | profissao | ...`
+ 
+#### Remover uma coluna
+ 
+```sql
+ALTER TABLE pessoas
+DROP COLUMN codigo;
+```
+ 
+> ⚠️ `DROP COLUMN` remove a coluna **e todos os dados armazenados nela** — permanentemente. Não há lixeira ou desfazer.
+ 
+---
+ 
+### Alterando tipo e restrições — MODIFY COLUMN
+ 
+```sql
+ALTER TABLE pessoas
+MODIFY COLUMN profissao VARCHAR(30) NOT NULL DEFAULT '';
+```
+ 
+O que mudou neste exemplo:
+- Tamanho: de `VARCHAR(20)` para `VARCHAR(30)`
+- Restrição: campo passa a ser `NOT NULL` (obrigatório)
+- Valor padrão: `''` (string vazia) quando nenhum valor for informado
+> ⚠️ **Por que aparece um aviso (⚠️)?** Ao tornar um campo `NOT NULL` em uma tabela que já tem registros, o MySQL pode encontrar linhas com valor nulo nessa coluna — isso gera um *truncation warning*. Para evitar, sempre defina um `DEFAULT` ao adicionar `NOT NULL` em tabelas com dados existentes.
+ 
+---
+ 
+### Renomeando uma coluna — CHANGE COLUMN
+ 
+```sql
+ALTER TABLE pessoas
+CHANGE COLUMN profissao prof VARCHAR(30) NOT NULL DEFAULT '';
+```
+ 
+> ⚠️ `CHANGE COLUMN` exige que **tipo de dado e restrições sejam informados novamente** — mesmo que não mudem. Diferente do `MODIFY COLUMN`, que só altera tipo/restrições sem renomear.
+ 
+**Antes:** coluna `profissao`
+**Depois:** coluna `prof`
+ 
+---
+ 
+### Renomeando uma tabela
+ 
+```sql
+ALTER TABLE pessoas
+RENAME TO estudantes;
+```
+ 
+A partir deste ponto, todos os comandos devem usar o novo nome:
+ 
+```sql
+DESCRIBE estudantes;
+```
+ 
+---
+ 
+### Criando uma tabela com recursos avançados — tabela `cursos`
+ 
+```sql
+CREATE TABLE IF NOT EXISTS cursos (
+    nome      VARCHAR(50) NOT NULL UNIQUE,
+    descricao TEXT,
+    carga     INT UNSIGNED,
+    totalaulas INT,
+    ano       YEAR DEFAULT 2026
+) DEFAULT CHARSET=utf8;
+```
+ 
+#### Novos recursos desta tabela
+ 
+| Campo | Tipo / Restrição | Detalhe |
+|---|---|---|
+| `nome` | `VARCHAR(50) UNIQUE` | `UNIQUE` impede nomes repetidos — dois cursos com o mesmo nome são recusados |
+| `descricao` | `TEXT` | Para textos longos (descrições completas) — sem limite fixo de caracteres |
+| `carga` | `INT UNSIGNED` | `UNSIGNED` aceita apenas números positivos — carga horária nunca será negativa |
+| `totalaulas` | `INT` | Quantidade de aulas |
+| `ano` | `YEAR DEFAULT 2026` | Armazena apenas o ano — valor padrão `2026` se não informado |
+ 
+> 💡 `IF NOT EXISTS` evita erro caso a tabela já exista — o MySQL simplesmente ignora a criação em vez de retornar erro. Útil em scripts que podem ser executados mais de uma vez.
+ 
+> 💡 `UNSIGNED` dobra o limite positivo do inteiro — `INT` suporta até 2.147.483.647; `INT UNSIGNED` suporta até 4.294.967.295. Para campos que nunca terão valores negativos (quantidade, carga, idade), `UNSIGNED` é a escolha mais precisa.
+ 
+#### Adicionando a Chave Primária em etapas
+ 
+```sql
+-- 1. Adicionar a coluna identificadora na primeira posição
+ALTER TABLE cursos
+ADD COLUMN idcurso INT FIRST;
+ 
+-- 2. Definir como Chave Primária
+ALTER TABLE cursos
+ADD PRIMARY KEY (idcurso);
+ 
+-- 3. Configurar AUTO_INCREMENT
+ALTER TABLE cursos
+MODIFY COLUMN idcurso INT NOT NULL AUTO_INCREMENT;
+ 
+-- 4. Verificar o resultado
+DESC cursos;
+```
+ 
+> 💡 É possível adicionar a Chave Primária e o `AUTO_INCREMENT` durante a criação da tabela (como feito na tabela `pessoas`). Aqui foi feito em etapas separadas para demonstrar como aplicar `ALTER TABLE` em uma tabela que começou sem PK — situação comum ao evoluir um banco de dados existente.
+ 
+---
+ 
+### Conceito — Tupla
+ 
+Durante os estudos pode aparecer o termo **tupla**.
+ 
+> No contexto de Banco de Dados, **tupla** é simplesmente um **registro** — uma linha da tabela.
+ 
+| id | nome |
+|---|---|
+| 1 | Gabriel |
+ 
+Toda essa linha é uma tupla. Hoje o termo mais usado é **registro**, mas ambos têm o mesmo significado.
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
