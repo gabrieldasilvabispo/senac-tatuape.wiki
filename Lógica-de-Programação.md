@@ -32,6 +32,8 @@
 - [Estruturas Condicionais — SE / SENÃO](#estruturas-condicionais--se--senão)
 - [Estruturas Condicionais Encadeadas — SE / SENÃO SE / SENÃO](#estruturas-condicionais-encadeadas--se--senão-se--senão)
 - [Estrutura ESCOLHA...CASO (Switch Case)](#estrutura-escolhacaso-switch-case)
+- [Estruturas de Repetição — Laços (Loops)](#estruturas-de-repetição--laços-loops)
+- [Vetores e Matrizes](#vetores-e-matrizes)
 ---
  
 ## Ideia Principal
@@ -2301,6 +2303,515 @@ FIMESCOLHA
 ```
  
 É amplamente usada em menus de sistemas, calculadoras, caixas eletrônicos, aplicativos, jogos e qualquer programa que ofereça várias opções fixas ao usuário.
+ 
+---
+ 
+## Estruturas de Repetição — Laços (Loops)
+ 
+### Ideia principal
+ 
+Estruturas de repetição permitem que um bloco de código seja executado **várias vezes** sem precisar reescrevê-lo.
+ 
+Sem laço:
+```portugol
+escreval("Olá")
+escreval("Olá")
+escreval("Olá")
+// ... 100 vezes
+```
+ 
+Com laço:
+```portugol
+// Repita 100 vezes
+escreval("Olá")
+```
+ 
+**Quando usar laços:**
+ 
+| Situação | Exemplo |
+|---|---|
+| Cadastro em massa | Vários clientes, alunos, produtos |
+| Leitura de listas | Notas de uma turma |
+| Impressão repetida | Tabuada, relatórios |
+| Jogos e simulações | Rodadas, turnos |
+| Processamento de dados | Somatórias, médias, buscas |
+ 
+---
+ 
+### Variável Contador
+ 
+Durante uma repetição, normalmente é necessário saber quantas vezes o laço já rodou. Para isso usa-se uma **variável contador**.
+ 
+| Convenção | Uso |
+|---|---|
+| `i` | Contador principal (mais comum) |
+| `j` | Contador secundário (laços aninhados) |
+ 
+```portugol
+i <- 1       // inicializa o contador
+i <- i + 1   // incrementa a cada repetição
+```
+ 
+> 💡 Os nomes `i` e `j` são **convenção universal** entre programadores — qualquer nome funciona, mas esses dois são imediatamente reconhecidos por qualquer pessoa que leia o código.
+ 
+---
+ 
+### Comparativo das três estruturas
+ 
+| Estrutura | Verifica condição | Garante ao menos 1 execução | Ideal para |
+|---|---|---|---|
+| **PARA** (`for`) | Antes | ❌ | Quantidade de repetições conhecida |
+| **ENQUANTO** (`while`) | Antes | ❌ | Repetição depende de condição |
+| **REPITA...ATÉ** (`do...while`) | Depois | ✅ | Precisa executar pelo menos uma vez |
+ 
+---
+ 
+### PARA...FAÇA (for)
+ 
+Usado quando já se sabe **exatamente** quantas vezes o bloco será executado.
+ 
+```portugol
+algoritmo "Para"
+ 
+var
+   x, z, i: inteiro
+ 
+inicio
+ 
+   escreval("Algoritmo para repetir uma ação 5 vezes")
+   escreval("Para cada ação, digite um número inteiro")
+ 
+   para i de 1 ate 5 faca
+      leia(x)
+      z <- x * 3
+      escreval("O valor digitado ", x, " multiplicado por 3 é: ", z)
+   fimpara
+ 
+fimalgoritmo
+```
+ 
+#### Como funciona o PARA
+ 
+```
+i = 1 → executa → i = 2 → executa → i = 3 → executa → i = 4 → executa → i = 5 → executa → i = 6 → para
+```
+ 
+> 💡 O `PARA` incrementa o contador **automaticamente** — não é necessário escrever `i <- i + 1`. Essa é a principal diferença em relação ao `ENQUANTO`.
+ 
+**Exemplo de execução:**
+ 
+```
+Entradas: 2, 5, 8, 10, 12
+Saídas:   6, 15, 24, 30, 36
+```
+ 
+---
+ 
+### ENQUANTO...FAÇA (while)
+ 
+O `ENQUANTO` verifica a condição **antes** de executar o bloco — se a condição for falsa desde o início, o laço não roda nenhuma vez.
+ 
+#### Exemplo 1 — leitura fora do laço (mesmo valor repetido)
+ 
+```portugol
+algoritmo "Enquanto"
+ 
+var
+   x, z, i: inteiro
+ 
+inicio
+ 
+   leia(x)
+   i <- 1
+ 
+   enquanto (i <= 5) faca
+      z <- x * 3
+      escreval(z)
+      i <- i + 1
+   fimenquanto
+ 
+fimalgoritmo
+```
+ 
+O número é digitado **uma única vez** — o laço usa sempre o mesmo valor.
+ 
+```
+x = 8 → resultado: 24, 24, 24, 24, 24
+```
+ 
+#### Exemplo 2 — leitura dentro do laço (valores diferentes)
+ 
+```portugol
+algoritmo "Enquanto"
+ 
+var
+   x, z, i: inteiro
+ 
+inicio
+ 
+   i <- 1
+ 
+   enquanto (i <= 5) faca
+      leia(x)
+      z <- x * 3
+      escreval(z)
+      i <- i + 1
+   fimenquanto
+ 
+fimalgoritmo
+```
+ 
+O usuário digita um número **diferente a cada repetição**.
+ 
+```
+Entradas: 2, 4, 6, 8, 10
+Saídas:   6, 12, 18, 24, 30
+```
+ 
+> ⚠️ **Laço infinito:** no `ENQUANTO`, o contador deve ser atualizado manualmente com `i <- i + 1`. Se essa linha for esquecida, a condição `i <= 5` nunca deixará de ser verdadeira e o programa travará em loop infinito.
+ 
+---
+ 
+### REPITA...ATÉ (do...while)
+ 
+O `REPITA` executa o bloco **primeiro** e verifica a condição **depois** — por isso sempre roda pelo menos uma vez.
+ 
+> ⚠️ A condição do `REPITA` representa o momento de **parar** (ao contrário do `ENQUANTO`, onde a condição representa quando **continuar**).
+ 
+```portugol
+algoritmo "Repita"
+ 
+var
+   x, z, i: inteiro
+ 
+inicio
+ 
+   i <- 1
+ 
+   repita
+      leia(x)
+      z <- x * 3
+      escreval(z)
+      i <- i + 1
+   ate (i > 5)
+ 
+fimalgoritmo
+```
+ 
+```
+Executa → verifica → Executa → verifica → ... → i > 5 → encerra
+```
+ 
+---
+ 
+### Exercício — Tabuada com REPITA
+ 
+```portugol
+algoritmo "Tabuada"
+ 
+var
+   numero, contagem: inteiro
+ 
+inicio
+ 
+   contagem <- 1
+ 
+   escreva("Mostra a tabuada do número: ")
+   leia(numero)
+ 
+   repita
+      escreval(numero, " x ", contagem, " = ", numero * contagem)
+      contagem <- contagem + 1
+   ate (contagem > 10)
+ 
+fimalgoritmo
+```
+ 
+#### escreva vs escreval
+ 
+| Comando | Comportamento |
+|---|---|
+| `escreva(...)` | Imprime e **mantém o cursor na mesma linha** |
+| `escreval(...)` | Imprime e **pula para a próxima linha** |
+ 
+> 💡 `escreva` é usado quando queremos que o usuário digite na mesma linha da mensagem: `Mostra a tabuada do número: 7`. Com `escreval`, o cursor pularia de linha e o `7` apareceria na linha seguinte.
+ 
+**Exemplo de execução (número = 7):**
+ 
+```
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+...
+7 x 10 = 70
+```
+ 
+---
+ 
+## Vetores e Matrizes
+ 
+### O problema de muitas variáveis
+ 
+Para armazenar as médias de 8 alunos, seria necessário:
+ 
+```portugol
+media1, media2, media3, media4, media5, media6, media7, media8: real
+```
+ 
+Com vetores, basta:
+ 
+```portugol
+media: vetor[0..7] de real
+```
+ 
+---
+ 
+### O que é um Vetor?
+ 
+Um vetor é uma **variável que armazena vários valores do mesmo tipo**, acessados por um índice numérico.
+ 
+> **Analogia:** um armário com várias gavetas. O armário tem um único nome, mas cada gaveta tem um número. Cada gaveta guarda uma informação diferente.
+ 
+```
+ARMÁRIO[0]   ARMÁRIO[1]   ARMÁRIO[2]   ARMÁRIO[3]
+```
+ 
+### Índices — começam em 0
+ 
+No VisualG (e na maioria das linguagens), o índice começa em **0**, não em 1:
+ 
+```
+vetor[0]  vetor[1]  vetor[2]  vetor[3]
+```
+ 
+Um vetor com 4 posições vai de `[0]` a `[3]`.
+ 
+> 💡 O índice representa o **deslocamento** a partir da primeira posição da memória. Essa convenção está presente em C, C++, Java, JavaScript, Python e C# — acostumar-se com isso desde o início é fundamental.
+ 
+### Declarando um vetor
+ 
+```portugol
+vet: vetor[0..2] de inteiro
+```
+ 
+| Elemento | Significado |
+|---|---|
+| `vet` | Nome do vetor |
+| `vetor` | Palavra-chave que indica estrutura de vetor |
+| `[0..2]` | Índices de 0 a 2 — três posições |
+| `de inteiro` | Tipo de todos os elementos |
+ 
+---
+ 
+### Exercício 1 — Vetor simples (acesso manual)
+ 
+```portugol
+algoritmo "Vetor"
+ 
+var
+   vet: vetor[0..2] de inteiro
+ 
+inicio
+ 
+   escreva("Digite um número: ")
+   leia(vet[0])
+ 
+   escreva("Digite um número: ")
+   leia(vet[1])
+ 
+   escreva("Digite um número: ")
+   leia(vet[2])
+ 
+   escreval("")
+   escreval("Os números digitados foram: ", vet[0], " ", vet[1], " ", vet[2])
+ 
+fimalgoritmo
+```
+ 
+> 💡 Este exemplo funciona, mas ainda acessa cada posição manualmente. Para vetores grandes, isso se torna inviável — o próximo passo é combinar vetores com laços de repetição.
+ 
+---
+ 
+### Exercício 2 — Cadastro de colaboradores (PARA + vetor)
+ 
+```portugol
+algoritmo "Colaboradores"
+ 
+var
+   nome: vetor[0..4] de caractere
+   i: inteiro
+ 
+inicio
+ 
+   para i de 0 ate 4 faca
+      escreva("Digite o nome do colaborador: ")
+      leia(nome[i])
+   fimpara
+ 
+   escreval("")
+ 
+   para i de 0 ate 4 faca
+      escreval("O nome dos nossos novos colaboradores é: ", nome[i])
+   fimpara
+ 
+fimalgoritmo
+```
+ 
+O contador `i` funciona como **índice** do vetor — a cada iteração acessa uma posição diferente.
+ 
+> 💡 É comum usar **dois laços separados** sobre o mesmo vetor: um para ler os dados e outro para exibi-los. Cada laço tem um objetivo distinto, o que mantém a lógica organizada.
+ 
+---
+ 
+### Exercício 3 — Média da turma (acumulador)
+ 
+```portugol
+algoritmo "Media da Turma"
+ 
+var
+   md: vetor[0..7] de real
+   soma, media: real
+   i: inteiro
+ 
+inicio
+ 
+   escreval("Digite a média da turma:")
+   soma <- 0
+ 
+   para i de 0 ate 7 faca
+      leia(md[i])
+      soma <- soma + md[i]
+   fimpara
+ 
+   media <- soma / 8
+ 
+   escreval("")
+   escreval("A média da turma é de: ", media)
+ 
+fimalgoritmo
+```
+ 
+#### O padrão Acumulador
+ 
+```portugol
+soma <- 0           // inicializa zerado
+soma <- soma + md[i] // acumula a cada iteração
+```
+ 
+| Iteração | Nota | soma |
+|---|---|---|
+| 1 | 8 | 0 + 8 = 8 |
+| 2 | 7 | 8 + 7 = 15 |
+| 3 | 9 | 15 + 9 = 24 |
+| ... | ... | ... |
+ 
+> 💡 **Acumulador** é o nome do padrão onde uma variável começa em zero e vai somando valores ao longo do laço. É um dos padrões mais usados em programação — somatórias, contagens, produtos cumulativos.
+ 
+> ⚠️ A inicialização `soma <- 0` é obrigatória. Sem ela, a variável pode conter um valor residual da memória e o resultado final será incorreto.
+ 
+---
+ 
+### Exercício 4 — Somar cinco números
+ 
+```portugol
+algoritmo "Soma"
+ 
+var
+   numero: vetor[0..4] de real
+   i: inteiro
+   soma: real
+ 
+inicio
+ 
+   soma <- 0
+ 
+   para i de 0 ate 4 faca
+      escreva("Digite o número ", i, ": ")
+      leia(numero[i])
+      soma <- soma + numero[i]
+   fimpara
+ 
+   escreval("")
+   escreval("Números digitados:")
+ 
+   para i de 0 ate 4 faca
+      escreval(numero[i])
+   fimpara
+ 
+   escreval("")
+   escreval("Soma dos números = ", soma)
+ 
+fimalgoritmo
+```
+ 
+---
+ 
+### Exercício 5 — Cadastro de países
+ 
+```portugol
+algoritmo "Paises"
+ 
+var
+   nomePais: vetor[0..4] de caractere
+   i: inteiro
+ 
+inicio
+ 
+   para i de 0 ate 4 faca
+      escreval("Digite o nome de um país:")
+      leia(nomePais[i])
+   fimpara
+ 
+   escreval("")
+ 
+   para i de 0 ate 4 faca
+      escreval("O nome dos países é: ", nomePais[i])
+   fimpara
+ 
+fimalgoritmo
+```
+ 
+> 💡 Os dados ficam armazenados no vetor durante toda a execução do algoritmo — os dois laços (leitura e exibição) acessam o mesmo vetor, e os dados lidos no primeiro laço ainda estão disponíveis no segundo.
+ 
+---
+ 
+### Matrizes — introdução
+ 
+Enquanto um vetor tem **uma dimensão** (uma linha de posições), uma **matriz** tem **duas dimensões**: linhas e colunas.
+ 
+```
+       Colunas
+       [0]   [1]   [2]
+[0]  [   ] [   ] [   ]
+[1]  [   ] [   ] [   ]
+[2]  [   ] [   ] [   ]
+↑
+Linhas
+```
+ 
+> **Analogia:** uma planilha do Excel — cada célula é identificada por linha e coluna.
+ 
+Para acessar um elemento:
+ 
+```portugol
+matriz[2][1]   // linha 2, coluna 1
+```
+ 
+**Usos comuns de matrizes:** tabelas, calendários, mapas, jogos (tabuleiro de xadrez, grade de um jogo), imagens (pixels em grade), planilhas.
+ 
+> 💡 O foco desta aula foi compreender vetores — que são a base para entender matrizes. Uma matriz é essencialmente um vetor de vetores.
+ 
+---
+ 
+### Conceito Fundamental
+ 
+| Estrutura | Dimensões | Declaração em VisualG |
+|---|---|---|
+| **Variável simples** | 0 — valor único | `nota: real` |
+| **Vetor** | 1 — linha de valores | `notas: vetor[0..7] de real` |
+| **Matriz** | 2 — grade de valores | `tabela: vetor[0..2, 0..2] de inteiro` |
+ 
+Vetores tornam os algoritmos **menores, mais organizados e mais fáceis de manter**. Combinados com estruturas de repetição, permitem processar grandes quantidades de dados com poucas linhas de código — são fundamentais em praticamente todas as linguagens de programação.
  
 ---
  
