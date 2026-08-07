@@ -34,6 +34,7 @@
 - [Estrutura ESCOLHA...CASO (Switch Case)](#estrutura-escolhacaso-switch-case)
 - [Estruturas de Repetição — Laços (Loops)](#estruturas-de-repetição--laços-loops)
 - [Vetores e Matrizes](#vetores-e-matrizes)
+- [Algoritmos Integrados — Aplicações Práticas](#algoritmos-integrados--aplicações-práticas)
 ---
  
 ## Ideia Principal
@@ -2812,6 +2813,265 @@ matriz[2][1]   // linha 2, coluna 1
 | **Matriz** | 2 — grade de valores | `tabela: vetor[0..2, 0..2] de inteiro` |
  
 Vetores tornam os algoritmos **menores, mais organizados e mais fáceis de manter**. Combinados com estruturas de repetição, permitem processar grandes quantidades de dados com poucas linhas de código — são fundamentais em praticamente todas as linguagens de programação.
+ 
+---
+ 
+## Algoritmos Integrados — Aplicações Práticas
+ 
+Esta seção reúne algoritmos que combinam condicionais, laços e vetores para resolver problemas matemáticos e do cotidiano.
+ 
+---
+ 
+### Exercício 1 — Equação do 2º Grau (Fórmula de Bhaskara)
+ 
+**Conceito matemático:**
+ 
+```
+ax² + bx + c = 0    (onde a ≠ 0)
+ 
+Δ = b² - 4ac
+ 
+x1 = (-b + √Δ) / 2a
+x2 = (-b - √Δ) / 2a
+```
+ 
+| Valor de Δ | Resultado |
+|---|---|
+| Δ < 0 | Não existem raízes reais |
+| Δ = 0 | Existe uma raiz real (raiz dupla) |
+| Δ > 0 | Existem duas raízes reais diferentes |
+ 
+```portugol
+algoritmo "Equacao do 2 Grau"
+ 
+var
+   a, b, c, delta, x1, x2: real
+ 
+inicio
+ 
+   escreval("Algoritmo para Calcular a Equação do 2º Grau")
+   escreval("ax² + bx + c = 0")
+   escreval("")
+ 
+   escreval("Digite o valor de a:")
+   leia(a)
+ 
+   escreval("Digite o valor de b:")
+   leia(b)
+ 
+   escreval("Digite o valor de c:")
+   leia(c)
+ 
+   se (a = 0) entao
+      escreval("O valor de 'a' não pode ser zero.")
+   senao
+ 
+      delta <- (b * b) - (4 * a * c)
+ 
+      se (delta < 0) entao
+         escreval("Delta = ", delta:0:2)
+         escreval("Não existem raízes reais.")
+ 
+      senao
+         se (delta = 0) entao
+            x1 <- (-b) / (2 * a)
+            escreval("Delta = 0")
+            escreval("Raiz única: ", x1:0:2)
+ 
+         senao
+            x1 <- (-b + raizq(delta)) / (2 * a)
+            x2 <- (-b - raizq(delta)) / (2 * a)
+            escreval("Delta = ", delta:0:2)
+            escreval("x1 = ", x1:0:2)
+            escreval("x2 = ", x2:0:2)
+         fimse
+      fimse
+ 
+   fimse
+ 
+fimalgoritmo
+```
+ 
+#### Recursos utilizados
+ 
+| Recurso | Finalidade |
+|---|---|
+| `se (a = 0)` | Valida se realmente é equação do 2º grau |
+| `raizq(delta)` | Função do VisualG que calcula a raiz quadrada |
+| `delta:0:2` | Formata a saída com 2 casas decimais |
+ 
+> 💡 `raizq()` é uma função nativa do VisualG. Em outras linguagens o equivalente seria `Math.sqrt()` (Java/JavaScript), `sqrt()` (C/C++, Python com `math`).
+ 
+**Exemplo de execução:**
+ 
+```
+Equação: x² - 5x + 6 = 0  (a=1, b=-5, c=6)
+Δ = (-5)² - 4×1×6 = 25 - 24 = 1
+ 
+x1 = (5 + √1) / 2 = 3
+x2 = (5 - √1) / 2 = 2
+```
+ 
+---
+ 
+### Exercício 2 — Par ou Ímpar
+ 
+**Conceito:** um número é par quando seu resto na divisão por 2 é igual a zero.
+ 
+```portugol
+algoritmo "Par ou Impar"
+ 
+var
+   numero: inteiro
+ 
+inicio
+ 
+   escreval("Digite um número:")
+   leia(numero)
+ 
+   se (numero % 2 = 0) entao
+      escreval("O número ", numero, " é PAR")
+   senao
+      escreval("O número ", numero, " é ÍMPAR")
+   fimse
+ 
+fimalgoritmo
+```
+ 
+| Operador | No VisualG | O que retorna |
+|---|---|---|
+| `%` | `mod` | Resto da divisão inteira |
+ 
+```
+10 % 2 = 0  → PAR
+11 % 2 = 1  → ÍMPAR
+18 % 2 = 0  → PAR
+25 % 2 = 1  → ÍMPAR
+```
+ 
+> 💡 O operador `%` (mod) já foi visto na seção de [Operadores Aritméticos](#operadores-aritméticos). Este exercício é uma aplicação direta do conceito de paridade usando condicional simples.
+ 
+---
+ 
+### Exercício 3 — Maior e Menor Valor de um Vetor
+ 
+**Objetivo:** ler 10 números, exibir todos, e mostrar o maior, o menor e suas posições.
+ 
+```portugol
+algoritmo "Maior e Menor"
+ 
+var
+   valores: vetor[1..10] de inteiro
+   i, maior, menor, posMaior, posMenor: inteiro
+ 
+inicio
+ 
+   // Leitura
+   para i de 1 ate 10 faca
+      escreval("Digite o ", i, "º número")
+      leia(valores[i])
+   fimpara
+ 
+   // Inicialização com o primeiro elemento
+   maior    <- valores[1]
+   menor    <- valores[1]
+   posMaior <- 1
+   posMenor <- 1
+ 
+   // Busca pelo maior e menor
+   para i de 1 ate 10 faca
+      se (valores[i] > maior) entao
+         maior    <- valores[i]
+         posMaior <- i
+      fimse
+ 
+      se (valores[i] < menor) entao
+         menor    <- valores[i]
+         posMenor <- i
+      fimse
+   fimpara
+ 
+   // Exibição
+   escreval("Elementos do vetor:")
+   para i de 1 ate 10 faca
+      escreval(valores[i])
+   fimpara
+ 
+   escreval("")
+   escreval("Maior valor: ", maior, " na posição ", posMaior)
+   escreval("Menor valor: ", menor, " na posição ", posMenor)
+ 
+fimalgoritmo
+```
+ 
+#### Como funciona a busca pelo maior e menor
+ 
+```
+Inicializa: maior = valores[1], menor = valores[1]
+ 
+Para cada elemento:
+  Se valores[i] > maior → atualiza maior e posMaior
+  Se valores[i] < menor → atualiza menor e posMenor
+```
+ 
+> 💡 **Por que inicializar com `valores[1]`?** Porque precisamos de um ponto de partida válido para comparar. Inicializar com `0` ou um valor arbitrário poderia dar resultado errado — se todos os números forem negativos, `0` seria o "maior" incorretamente. Começar com o próprio primeiro elemento garante que a comparação sempre parte de um valor real do vetor.
+ 
+> 💡 Este algoritmo usa **três laços separados** sobre o mesmo vetor: um para leitura, um para busca e um para exibição. Separar as responsabilidades em laços distintos deixa a lógica mais clara e fácil de manter.
+ 
+---
+ 
+### Exercício 4 — Fatorial
+ 
+**Conceito:** o fatorial de um número é o produto dele por todos os seus antecessores positivos até 1.
+ 
+```
+5! = 5 × 4 × 3 × 2 × 1 = 120
+4! = 4 × 3 × 2 × 1 = 24
+0! = 1  (por definição matemática)
+```
+ 
+```portugol
+algoritmo "Fatorial"
+ 
+var
+   num, i, fatorial: inteiro
+ 
+inicio
+ 
+   escreval("Digite um número inteiro positivo:")
+   leia(num)
+ 
+   se (num < 0) entao
+      escreval("Erro: não existe fatorial de número negativo.")
+   senao
+ 
+      fatorial <- 1
+ 
+      para i de 1 ate num faca
+         fatorial <- fatorial * i
+      fimpara
+ 
+      escreval("O fatorial de ", num, " é: ", fatorial)
+ 
+   fimse
+ 
+fimalgoritmo
+```
+ 
+#### Acumulador multiplicativo — passo a passo para 5!
+ 
+| Iteração (i) | Operação | fatorial |
+|---|---|---|
+| — | Inicialização | 1 |
+| 1 | 1 × 1 | 1 |
+| 2 | 1 × 2 | 2 |
+| 3 | 2 × 3 | 6 |
+| 4 | 6 × 4 | 24 |
+| 5 | 24 × 5 | **120** |
+ 
+> 💡 **Por que `fatorial <- 1` e não `fatorial <- 0`?** Porque `0` é o elemento neutro da **soma** — qualquer número somado a 0 mantém seu valor. Para multiplicação, o elemento neutro é `1`. Se inicializasse com `0`, qualquer multiplicação resultaria em `0`. Esse conceito se aplica ao [padrão acumulador](#exercício-3--média-da-turma-acumulador) — use `0` para somatórias, `1` para produtos.
+ 
+> 💡 **Por que validar apenas `num < 0` e não `num = 0`?** Porque matematicamente `0! = 1` é definido. O algoritmo trata esse caso corretamente: o `PARA de 1 ate 0` não executa nenhuma iteração, e `fatorial` permanece `1` — o resultado correto.
  
 ---
  
