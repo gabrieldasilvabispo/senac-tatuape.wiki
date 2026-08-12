@@ -2902,6 +2902,31 @@ fimalgoritmo
  
 > 💡 `raizq()` é uma função nativa do VisualG. Em outras linguagens o equivalente seria `Math.sqrt()` (Java/JavaScript), `sqrt()` (C/C++, Python com `math`).
  
+#### Formatação de saída — notação `variavel:largura:casas_decimais`
+ 
+A notação `delta:0:2` é uma **formatação de saída** usada dentro do `escreval`. A sintaxe completa é:
+ 
+```
+variavel : largura : casas_decimais
+```
+ 
+| Parte | O que define | Exemplo com `delta = 5.3333` |
+|---|---|---|
+| `largura` | Espaço mínimo que o número ocupa na tela. `0` = sem espaçamento fixo | `delta:5:2` → `_5.33` (ocupa 5 caracteres) |
+| `casas_decimais` | Quantas casas decimais serão exibidas | `delta:0:2` → `5.33` |
+ 
+**Exemplos práticos:**
+ 
+```
+delta = 5.3333...
+ 
+delta:0:2  → 5.33       (sem espaçamento, 2 casas decimais)
+delta:0:4  → 5.3333     (sem espaçamento, 4 casas decimais)
+delta:5:2  →  5.33      (ocupa pelo menos 5 caracteres, 2 casas decimais)
+```
+ 
+> 💡 Na prática, o valor de `largura` quase nunca é relevante — o que realmente importa é o número de casas decimais. Por isso `variavel:0:2` é o padrão mais comum no VisualG: sem espaçamento fixo, exibindo 2 casas decimais.
+ 
 **Exemplo de execução:**
  
 ```
