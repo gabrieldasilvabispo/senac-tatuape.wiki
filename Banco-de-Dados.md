@@ -18,6 +18,7 @@
 - [Projeto Prático — Banco de Vendas](#projeto-prático--banco-de-vendas)
 - [Boas Práticas](#boas-práticas)
 - [ALTER TABLE — Alterando a Estrutura das Tabelas](#alter-table--alterando-a-estrutura-das-tabelas)
+- [UPDATE, DELETE, TRUNCATE e Backup](#update-delete-truncate-e-backup)
 ---
  
 ## O que é um Banco de Dados?
