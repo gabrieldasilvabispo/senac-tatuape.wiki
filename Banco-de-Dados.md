@@ -739,5 +739,296 @@ Toda essa linha é uma tupla. Hoje o termo mais usado é **registro**, mas ambos
  
 ---
  
+## UPDATE, DELETE, TRUNCATE e Backup
+ 
+### Referência rápida
+ 
+| Comando | O que faz | Remove a tabela? |
+|---|---|---|
+| `UPDATE` | Altera valores em registros existentes | ❌ |
+| `DELETE` | Remove registros específicos (ou todos) | ❌ |
+| `TRUNCATE TABLE` | Remove **todos** os registros rapidamente | ❌ (mantém a estrutura) |
+| `DROP TABLE` | Remove a tabela inteira | ✅ |
+| `DROP DATABASE` | Remove o banco inteiro | ✅ |
+ 
+> **Analogia do caderno:**
+> - `DELETE` → você apaga algumas linhas
+> - `TRUNCATE` → você apaga todas as anotações, mas continua com o caderno
+> - `DROP` → você joga o caderno fora
+ 
+---
+ 
+### UPDATE — Alterando dados
+ 
+A estrutura básica do UPDATE é:
+ 
+```sql
+UPDATE tabela
+SET coluna = novo_valor
+WHERE condição;
+```
+ 
+#### Alterando um campo
+ 
+```sql
+UPDATE cursos
+SET nome = 'Algoritmos'
+WHERE idcurso = 1;
+```
+ 
+> ⚠️ **O `WHERE` é crítico.** Sem ele, **todos** os registros da tabela serão alterados:
+> ```sql
+> UPDATE cursos
+> SET nome = 'Algoritmos';   -- altera TODOS os cursos
+> ```
+> Sempre use a Chave Primária no `WHERE` quando quiser atingir um registro específico — ela garante precisão máxima.
+ 
+#### Alterando vários campos ao mesmo tempo
+ 
+```sql
+UPDATE cursos
+SET nome = 'Algoritmos',
+    carga = 24,
+    totalaulas = 6
+WHERE idcurso = 1;
+```
+ 
+As colunas a alterar são separadas por vírgula dentro do `SET`.
+ 
+---
+ 
+### Safe Updates — Proteção do Workbench
+ 
+O MySQL Workbench possui o **Safe Updates** — mecanismo que rejeita comandos `UPDATE` e `DELETE` sem condição suficientemente restritiva, evitando acidentes.
+ 
+Para desativar (quando necessário):
+ 
+```
+Edit → Preferences → SQL Editor
+→ Desmarcar: Safe Updates (reject UPDATEs and DELETEs with no restrictions)
+→ OK → Reconectar ao servidor
+```
+ 
+> ⚠️ Não desative o Safe Updates sem necessidade. Um comando errado pode modificar ou excluir milhares de registros de uma vez. Se precisar operar em toda a tabela, tenha certeza absoluta antes de desativar a proteção.
+ 
+#### Editando diretamente pela grade do Workbench
+ 
+```sql
+SELECT * FROM cursos;
+```
+ 
+Após executar, o Workbench exibe os registros em formato de tabela. É possível editar os valores diretamente na grade e clicar em **Apply** para confirmar — o Workbench mostra o SQL que será executado antes de confirmar.
+ 
+---
+ 
+### DELETE — Excluindo registros
+ 
+```sql
+-- Excluir um registro específico
+DELETE FROM cursos
+WHERE idcurso = 1;
+ 
+-- Excluir todos os registros (tabela permanece)
+DELETE FROM cursos;
+```
+ 
+> 💡 `DELETE` remove **registros** — a tabela e sua estrutura (colunas, tipos, chaves) continuam intactas.
+ 
+> ⚠️ `DELETE FROM tabela;` sem `WHERE` remove **todos** os registros. Use com extremo cuidado.
+ 
+---
+ 
+### TRUNCATE TABLE
+ 
+```sql
+TRUNCATE TABLE cursos;
+```
+ 
+Remove todos os registros rapidamente. A tabela continua existindo com sua estrutura completa — só os dados são apagados.
+ 
+#### DELETE vs TRUNCATE
+ 
+| | DELETE | TRUNCATE |
+|---|---|---|
+| Remove registros específicos | ✅ (com `WHERE`) | ❌ (sempre todos) |
+| Remove todos os registros | ✅ (sem `WHERE`) | ✅ |
+| Mantém a estrutura da tabela | ✅ | ✅ |
+| Pode ser revertido (com transação) | ✅ | ❌ (em geral) |
+| Velocidade em tabelas grandes | Mais lento | Mais rápido |
+ 
+---
+ 
+### Projeto Prático — Banco cadastro com estudantes e cursos
+ 
+#### Criando o banco
+ 
+```sql
+CREATE DATABASE cadastro
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+ 
+USE cadastro;
+```
+ 
+#### Criando a tabela estudantes
+ 
+```sql
+CREATE TABLE estudantes (
+    nome          VARCHAR(50) NOT NULL,
+    nascimento    DATE,
+    sexo          ENUM('f','m','o'),
+    peso          DECIMAL(5,2),
+    altura        DECIMAL(3,2),
+    nacionalidade VARCHAR(30) DEFAULT 'Brasileiro'
+) DEFAULT CHARSET=utf8;
+ 
+-- Adicionar coluna profissao após nome
+ALTER TABLE estudantes
+ADD COLUMN profissao VARCHAR(50) AFTER nome;
+ 
+-- Adicionar id como Chave Primária AUTO_INCREMENT na primeira posição
+ALTER TABLE estudantes
+ADD COLUMN id INT AUTO_INCREMENT PRIMARY KEY FIRST;
+```
+ 
+> 💡 O comando `ADD COLUMN id INT AUTO_INCREMENT PRIMARY KEY FIRST` faz três coisas em um único `ALTER TABLE`: adiciona a coluna, define o `AUTO_INCREMENT` e a declara como `PRIMARY KEY`, tudo de uma vez.
+ 
+Estrutura final da tabela:
+ 
+```
+id | nome | profissao | nascimento | sexo | peso | altura | nacionalidade
+```
+ 
+#### Criando a tabela cursos
+ 
+```sql
+CREATE TABLE IF NOT EXISTS cursos (
+    nome       VARCHAR(50) NOT NULL UNIQUE,
+    descricao  TEXT,
+    carga      INT UNSIGNED,
+    totalaulas INT,
+    ano        YEAR DEFAULT 2026
+) DEFAULT CHARSET=utf8;
+ 
+-- Adicionar identificador
+ALTER TABLE cursos
+ADD COLUMN idcurso INT AUTO_INCREMENT PRIMARY KEY FIRST;
+```
+ 
+Estrutura do banco:
+ 
+```
+cadastro
+├── estudantes
+└── cursos
+```
+ 
+#### Inserindo cursos
+ 
+```sql
+INSERT INTO cursos
+(nome, descricao, carga, totalaulas, ano)
+VALUES
+('Algoritmos', 'Lógica de programação para desenvolvimento de algoritmos e soluções computacionais.', 40, 10, 2026),
+('Excel Essencial', 'Criação de planilhas, gráficos, fórmulas, funções e armazenamento em nuvem.', 40, 10, 2027),
+('Excel Avançado I', 'Funções avançadas para cálculos, relatórios, gráficos e banco de dados.', 24, 6, 2028),
+('Excel Avançado II', 'Recursos avançados do Excel para automação e análise de dados.', 24, 6, 2025),
+('Formação Excel do Básico ao Avançado', 'Curso completo de Excel 365 do nível básico ao avançado.', 72, 18, 2026),
+('Desenvolvedor Web Front-end I', 'Desenvolvimento de sites responsivos utilizando HTML e CSS.', 60, 15, 2027),
+('Desenvolvedor Web Front-end II JavaScript', 'Desenvolvimento de interatividade em páginas web utilizando JavaScript.', 40, 12, 2028),
+('PHP com MySQL', 'Desenvolvimento de sistemas web utilizando PHP e banco de dados MySQL.', 40, 12, 2025),
+('Lógica de Programação com PHP', 'Desenvolvimento de algoritmos utilizando a linguagem PHP.', 40, 12, 2026);
+```
+ 
+> 💡 O `idcurso` não precisa ser informado — o `AUTO_INCREMENT` gera automaticamente os IDs.
+ 
+#### Inserindo estudantes
+ 
+```sql
+INSERT INTO estudantes
+(nome, profissao, nascimento, sexo, peso, altura, nacionalidade)
+VALUES
+('Ana Beatriz Almeida Souza', 'Enfermeira', '1998-03-15', 'f', 58, 1.65, 'Brasileira'),
+('Carlos Eduardo Pereira Lima', 'Engenheiro', '1995-07-22', 'm', 82, 1.78, 'Português'),
+('Mariana Oliveira Santos', 'Professora', '2001-11-09', 'f', 64, 1.70, 'Brasileira'),
+('João Victor Rodrigues Costa', 'Analista de Sistemas', '1997-01-30', 'm', 85, 1.80, 'Angolano'),
+('Fernanda Martins Ribeiro', 'Enfermeira', '1999-05-18', 'f', 55, 1.62, 'Brasileira'),
+('Lucas Henrique Alves Rocha', 'Advogado', '1996-12-03', 'm', 76, 1.75, 'Argentino'),
+('Juliana Ferreira Gomes', 'Médica', '2000-08-27', 'f', 60, 1.68, 'Brasileira'),
+('Pedro Henrique Barbosa Silva', 'Contador', '1994-04-14', 'm', 88, 1.82, 'Chileno'),
+('Camila Dias Carvalho', 'Designer', '2002-09-06', 'f', 52, 1.60, 'Colombiana'),
+('Rafael Moreira Araújo', 'Administrador', '1993-02-25', 'm', 79, 1.77, 'Brasileiro'),
+('Bruna Cardoso Monteiro', 'Psicóloga', '1998-10-12', 'f', 59, 1.66, 'Portuguesa'),
+('Felipe Nascimento Teixeira', 'Desenvolvedor', '1997-06-19', 'm', 90, 1.83, 'Brasileiro'),
+('Larissa Batista Correia', 'Arquiteta', '2001-03-08', 'f', 63, 1.69, 'Mexicana'),
+('Gabriel Mendes Lopes', 'Técnico em Informática', '1995-11-21', 'm', 74, 1.74, 'Brasileiro'),
+('Isabela Ramos Fernandes', 'Nutricionista', '1999-07-02', 'f', 57, 1.63, 'Espanhola'),
+('Thiago Gonçalves Vieira', 'Policial', '1996-01-17', 'm', 84, 1.79, 'Brasileiro'),
+('Amanda Castro Moura', 'Farmacêutica', '2000-12-29', 'f', 61, 1.67, 'Italiana'),
+('Daniel Freitas Andrade', 'Empresário', '1994-05-10', 'm', 87, 1.81, 'Brasileiro');
+```
+ 
+#### Conferindo as tabelas
+ 
+```sql
+DESC estudantes;
+DESC cursos;
+ 
+SELECT * FROM estudantes;
+SELECT * FROM cursos;
+```
+ 
+---
+ 
+### Backup e Restauração no MySQL Workbench
+ 
+O backup salva uma cópia do banco que pode ser usada para restaurá-lo posteriormente. Em ambientes profissionais é parte essencial da administração de bancos de dados.
+ 
+#### Exportar (criar o backup)
+ 
+```
+Server → Data Export
+→ Selecionar o banco de dados
+→ Dump Structure and Data
+→ Export to Self-Contained File
+→ Marcar: Include Create Schema
+→ Escolher o local de salvamento
+→ Start Export
+```
+ 
+| Opção | O que salva |
+|---|---|
+| **Dump Structure and Data** | Estrutura das tabelas + todos os registros |
+| **Dump Structure Only** | Apenas a estrutura (sem dados) |
+| **Dump Data Only** | Apenas os dados (sem estrutura) |
+| **Self-Contained File** | Tudo em um único arquivo `.sql` |
+| **Include Create Schema** | Inclui o `CREATE DATABASE` no arquivo |
+ 
+#### Importar (restaurar o backup)
+ 
+```
+Server → Data Import
+→ Import from Self-Contained File
+→ Localizar o arquivo de backup (...)
+→ Selecionar o arquivo
+→ Start Import
+```
+ 
+#### Fluxo do backup
+ 
+```
+Banco original
+      ↓
+   EXPORT  → arquivo .sql
+      ↓
+    IMPORT
+      ↓
+Banco restaurado
+```
+ 
+> 💡 O arquivo de backup gerado é um arquivo `.sql` de texto puro — ele contém todos os comandos `CREATE TABLE`, `INSERT INTO` etc. necessários para recriar o banco do zero. É possível abri-lo em qualquer editor de texto para inspecionar o conteúdo.
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
