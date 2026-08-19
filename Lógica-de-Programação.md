@@ -34,6 +34,7 @@
 - [Estrutura ESCOLHA...CASO (Switch Case)](#estrutura-escolhacaso-switch-case)
 - [Estruturas de Repetição — Laços (Loops)](#estruturas-de-repetição--laços-loops)
 - [Vetores e Matrizes](#vetores-e-matrizes)
+- [Matrizes — Aprofundamento](#matrizes--aprofundamento)
 - [Algoritmos Integrados — Aplicações Práticas](#algoritmos-integrados--aplicações-práticas)
 ---
  
@@ -2816,7 +2817,246 @@ Vetores tornam os algoritmos **menores, mais organizados e mais fáceis de mante
  
 ---
  
-## Algoritmos Integrados — Aplicações Práticas
+## Matrizes — Aprofundamento
+ 
+### O que é uma Matriz?
+ 
+Uma **matriz** é uma estrutura de dados que armazena vários valores organizados em **linhas e colunas** — uma extensão do vetor para duas dimensões.
+ 
+| Estrutura | Dimensões | Acesso | Exemplo |
+|---|---|---|---|
+| Variável | 0 | `idade` | Valor único |
+| Vetor | 1 | `vetor[3]` | Uma sequência |
+| Matriz | 2 | `matriz[linha, coluna]` | Uma tabela |
+ 
+```
+          Colunas
+           1     2     3
+        ┌─────┬─────┬─────┐
+Linha 1 │     │     │     │
+        ├─────┼─────┼─────┤
+Linha 2 │     │     │     │
+        ├─────┼─────┼─────┤
+Linha 3 │     │     │     │
+        └─────┴─────┴─────┘
+```
+ 
+Uma matriz 3×3 possui `3 linhas × 3 colunas = 9 posições`.
+ 
+> **Analogia:** imagine uma sala de aula. Cada aluno tem uma posição identificada por linha e coluna — `[2, 3]` significa linha 2, coluna 3. A matriz funciona da mesma forma.
+ 
+---
+ 
+### Declarando uma Matriz no VisualG
+ 
+```portugol
+nome: vetor[1..3, 1..3] de caractere
+```
+ 
+| Parte | Significado |
+|---|---|
+| `nome` | Nome da matriz |
+| `vetor` | Palavra-chave (mesma do vetor — a vírgula indica 2 dimensões) |
+| `[1..3, 1..3]` | Linhas de 1 a 3, colunas de 1 a 3 → 9 posições |
+| `de caractere` | Tipo dos elementos |
+ 
+Para acessar um elemento:
+ 
+```portugol
+nome[2, 1]   // linha 2, coluna 1
+```
+ 
+---
+ 
+### Percorrendo uma Matriz — Dois laços aninhados
+ 
+Para visitar todas as posições de uma matriz, usa-se **dois laços PARA, um dentro do outro**:
+ 
+```portugol
+para i de 1 ate 3 faca        // i controla as LINHAS
+    para j de 1 ate 3 faca    // j controla as COLUNAS
+        // acessa nome[i, j]
+    fimpara
+fimpara
+```
+ 
+A sequência de acesso percorre linha por linha:
+ 
+```
+i=1: [1,1] [1,2] [1,3]
+i=2: [2,1] [2,2] [2,3]
+i=3: [3,1] [3,2] [3,3]
+```
+ 
+> 💡 O laço interno (`j`) completa **todas as colunas** antes do laço externo (`i`) avançar para a próxima linha — igual a ler um texto da esquerda para a direita, linha por linha.
+ 
+---
+ 
+### Exercício 1 — Preencher e Exibir uma Matriz
+ 
+```portugol
+algoritmo "Matriz"
+ 
+var
+   nome: vetor[1..3, 1..3] de caractere
+   i, j: inteiro
+ 
+inicio
+ 
+   // Leitura
+   para i de 1 ate 3 faca
+      para j de 1 ate 3 faca
+         escreval("Digite o dado para a posição [", i, ",", j, "]: ")
+         leia(nome[i,j])
+      fimpara
+   fimpara
+ 
+   escreval("")
+   escreval("Matriz digitada:")
+ 
+   // Exibição
+   para i de 1 ate 3 faca
+      para j de 1 ate 3 faca
+         escreva(nome[i,j], " ")
+      fimpara
+      escreval()    // quebra de linha após cada linha da matriz
+   fimpara
+ 
+fimalgoritmo
+```
+ 
+#### Por que o `escreval()` vazio?
+ 
+```portugol
+escreva(nome[i,j], " ")   // imprime sem quebrar a linha
+escreval()                 // quebra a linha ao terminar a linha da matriz
+```
+ 
+Sem o `escreval()` ao final de cada linha, todos os 9 elementos apareceriam em sequência na mesma linha. Com ele, a saída fica formatada como uma tabela:
+ 
+```
+A B C
+D E F
+G H I
+```
+ 
+---
+ 
+### Exercício 2 — Soma de todos os elementos
+ 
+```portugol
+algoritmo "Soma da Matriz"
+ 
+var
+   valor: vetor[1..3, 1..3] de inteiro
+   i, j, soma: inteiro
+ 
+inicio
+ 
+   soma <- 0
+ 
+   para i de 1 ate 3 faca
+      para j de 1 ate 3 faca
+         escreval("Digite o valor [", i, ",", j, "]: ")
+         leia(valor[i,j])
+         soma <- soma + valor[i,j]   // acumula durante a leitura
+      fimpara
+   fimpara
+ 
+   escreval("")
+   escreval("A soma dos valores da matriz = ", soma)
+ 
+fimalgoritmo
+```
+ 
+**Exemplo de execução:**
+ 
+```
+Matriz:          Acumulador:
+1  2  3          0 → 1 → 3 → 6 → 10 → 15 → 21 → 28 → 36 → 45
+4  5  6
+7  8  9          Soma = 45
+```
+ 
+> 💡 Aqui o acumulador é atualizado **dentro do laço de leitura** — a soma acontece ao mesmo tempo que os valores são digitados, eliminando a necessidade de um terceiro laço só para somar.
+ 
+---
+ 
+### Exercício 3 — Multiplicar todos os elementos por 2
+ 
+```portugol
+algoritmo "Matriz Multiplicada"
+ 
+var
+   valor: vetor[1..3, 1..3] de inteiro
+   i, j: inteiro
+ 
+inicio
+ 
+   // Entrada
+   para i de 1 ate 3 faca
+      para j de 1 ate 3 faca
+         escreval("Digite um número inteiro:")
+         leia(valor[i,j])
+      fimpara
+   fimpara
+ 
+   // Processamento — multiplica cada elemento por 2
+   para i de 1 ate 3 faca
+      para j de 1 ate 3 faca
+         valor[i,j] <- valor[i,j] * 2
+      fimpara
+   fimpara
+ 
+   // Saída
+   escreval("Matriz multiplicada:")
+   para i de 1 ate 3 faca
+      para j de 1 ate 3 faca
+         escreva(valor[i,j], " ")
+      fimpara
+      escreval()
+   fimpara
+ 
+fimalgoritmo
+```
+ 
+**Exemplo:**
+ 
+```
+Antes:          Depois:
+1  2  3         2   4   6
+4  5  6   →     8  10  12
+7  8  9        14  16  18
+```
+ 
+> 💡 O algoritmo **modifica os valores no próprio vetor** — não cria uma cópia. A linha `valor[i,j] <- valor[i,j] * 2` substitui cada elemento pelo seu dobro na mesma posição.
+ 
+Este exercício reforça o modelo fundamental da informática:
+ 
+```
+ENTRADA → PROCESSAMENTO → SAÍDA
+leia()  →  * 2          →  escreva()
+```
+ 
+---
+ 
+### Quando usar Vetor ou Matriz?
+ 
+| Situação | Estrutura adequada |
+|---|---|
+| Lista de nomes | Vetor |
+| Lista de preços | Vetor |
+| Notas em sequência | Vetor |
+| Tabela de notas por aluno e prova | Matriz |
+| Tabuleiro de jogo (xadrez, campo minado) | Matriz |
+| Mapa representado por células | Matriz |
+| Imagem (pixels em grade) | Matriz |
+ 
+> 💡 **Vetor vs Matriz:** não existe uma estrutura "melhor" — a escolha depende de como os dados estão naturalmente organizados. Se os dados têm uma única sequência, use vetor. Se os dados têm uma relação de linha × coluna, use matriz.
+ 
+---
+ 
+*Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
 Esta seção reúne algoritmos que combinam condicionais, laços e vetores para resolver problemas matemáticos e do cotidiano.
  
