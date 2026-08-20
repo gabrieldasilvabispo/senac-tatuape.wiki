@@ -19,6 +19,7 @@
 - [Boas Práticas](#boas-práticas)
 - [ALTER TABLE — Alterando a Estrutura das Tabelas](#alter-table--alterando-a-estrutura-das-tabelas)
 - [UPDATE, DELETE, TRUNCATE e Backup](#update-delete-truncate-e-backup)
+- [Filtrando e Ordenando Registros (SELECT avançado)](#filtrando-e-ordenando-registros-select-avançado)
 ---
  
 ## O que é um Banco de Dados?
@@ -1027,6 +1028,200 @@ Banco restaurado
 ```
  
 > 💡 O arquivo de backup gerado é um arquivo `.sql` de texto puro — ele contém todos os comandos `CREATE TABLE`, `INSERT INTO` etc. necessários para recriar o banco do zero. É possível abri-lo em qualquer editor de texto para inspecionar o conteúdo.
+ 
+---
+ 
+## Filtrando e Ordenando Registros (SELECT avançado)
+ 
+### O que é uma Query?
+ 
+Uma **Query** é uma consulta feita ao banco de dados para pedir uma informação específica — é como fazer uma pergunta ao banco.
+ 
+| Pergunta | Query |
+|---|---|
+| "Quais cursos existem?" | `SELECT * FROM cursos;` |
+| "Quais cursos são de 2028?" | `SELECT * FROM cursos WHERE ano = 2028;` |
+| "Nome e carga dos cursos de 2028?" | `SELECT nome, carga FROM cursos WHERE ano = 2028;` |
+ 
+### Estrutura geral de uma consulta
+ 
+```sql
+SELECT colunas
+FROM tabela
+WHERE condição
+ORDER BY coluna;
+```
+ 
+Como interpretar cada parte:
+ 
+| Cláusula | Pergunta que responde |
+|---|---|
+| `SELECT` | O que quero ver? |
+| `FROM` | De onde vêm os dados? |
+| `WHERE` | Quais registros quero? |
+| `ORDER BY` | Como quero organizar o resultado? |
+ 
+---
+ 
+### ORDER BY — Ordenando resultados
+ 
+```sql
+SELECT * FROM cursos ORDER BY nome;        -- crescente (padrão)
+SELECT * FROM cursos ORDER BY nome ASC;    -- crescente (explícito)
+SELECT * FROM cursos ORDER BY nome DESC;   -- decrescente
+```
+ 
+| Sufixo | Significado | Resultado para texto |
+|---|---|---|
+| `ASC` (padrão) | Ascending — crescente | A → Z |
+| `DESC` | Descending — decrescente | Z → A |
+ 
+---
+ 
+### SELECT — Escolhendo colunas
+ 
+```sql
+SELECT * FROM cursos;                -- todas as colunas
+SELECT nome, carga, ano FROM cursos; -- somente essas três
+```
+ 
+> 💡 Usar `SELECT *` é prático para exploração, mas em sistemas reais é melhor listar as colunas necessárias — evita trafegar dados desnecessários e deixa a Query mais legível.
+ 
+---
+ 
+### WHERE — Filtrando registros
+ 
+#### Operadores de comparação
+ 
+| Operador | Significado | Exemplo |
+|---|---|---|
+| `=` | Igual | `WHERE ano = 2028` |
+| `>` | Maior que | `WHERE carga > 24` |
+| `<` | Menor que | `WHERE carga < 24` |
+| `>=` | Maior ou igual | `WHERE carga >= 24` |
+| `<=` | Menor ou igual | `WHERE carga <= 24` |
+| `<>` | Diferente de | `WHERE ano <> 2028` |
+ 
+> 💡 Textos no `WHERE` usam **aspas simples**: `WHERE nome = 'Algoritmos'`. Números são escritos sem aspas: `WHERE ano = 2028`. Misturar pode causar erros ou comportamentos inesperados.
+ 
+---
+ 
+### BETWEEN — Intervalo de valores
+ 
+```sql
+SELECT * FROM cursos
+WHERE totalaulas BETWEEN 20 AND 30
+ORDER BY nome;
+```
+ 
+Retorna registros onde `20 ≤ totalaulas ≤ 30` — os limites são **incluídos**.
+ 
+> 💡 Equivale a `WHERE totalaulas >= 20 AND totalaulas <= 30`, mas é mais legível.
+ 
+---
+ 
+### IN — Valores específicos
+ 
+```sql
+SELECT nome, carga FROM cursos
+WHERE carga IN (16, 24)
+ORDER BY nome;
+```
+ 
+Equivale a `WHERE carga = 16 OR carga = 24`, mas o `IN` é mais organizado quando há vários valores.
+ 
+---
+ 
+### Operadores lógicos — AND e OR
+ 
+| Operador | Comportamento | Quando usar |
+|---|---|---|
+| `AND` | Todas as condições precisam ser verdadeiras | "Precisa cumprir os dois requisitos" |
+| `OR` | Pelo menos uma condição precisa ser verdadeira | "Pode cumprir qualquer um dos requisitos" |
+ 
+```sql
+-- AND: carga > 24 E totalaulas < 16
+SELECT nome, carga, totalaulas FROM cursos
+WHERE carga > 24 AND totalaulas < 16
+ORDER BY nome;
+ 
+-- OR: carga > 24 OU totalaulas < 16
+SELECT nome, carga, totalaulas FROM cursos
+WHERE carga > 24 OR totalaulas < 16
+ORDER BY nome;
+```
+ 
+---
+ 
+### LIKE — Buscando padrões em texto
+ 
+O `LIKE` é usado para pesquisar textos com padrões flexíveis, usando os **curingas** `%` e `_`.
+ 
+#### Os dois curingas
+ 
+| Curinga | Representa | Exemplo |
+|---|---|---|
+| `%` | Zero ou mais caracteres (qualquer quantidade) | `'E%'` → começa com E |
+| `_` | Exatamente **um** caractere | `'P__T%'` → P + 2 chars + T + qualquer coisa |
+ 
+> 💡 Pense no `%` como uma caixa que aceita qualquer quantidade de caracteres (inclusive nenhum). O `_` é um espaço reservado para exatamente um caractere — nem mais, nem menos.
+ 
+#### Tabela de padrões do LIKE
+ 
+| Padrão | O que encontra | Exemplo de resultado |
+|---|---|---|
+| `LIKE 'E%'` | Começa com E | `Excel Essencial`, `Excel Avançado` |
+| `LIKE '%E'` | Termina com E | `...E` |
+| `LIKE '%E%'` | Contém E em qualquer posição | `Excel`, `Desenvolvedor`, `PHP` |
+| `NOT LIKE '%E%'` | Não contém E | Tudo que não tem E |
+| `LIKE 'E%L%'` | Começa com E e tem L depois | `Excel Avançado` |
+| `LIKE 'P__T%'` | P + 2 chars + T + qualquer coisa | `P..T...` |
+| `LIKE '%silva%'` | Contém "silva" em qualquer posição | `João Silva`, `Silva Web` |
+ 
+```sql
+SELECT * FROM cursos WHERE nome LIKE 'E%';          -- começa com E
+SELECT * FROM cursos WHERE nome LIKE '%E';           -- termina com E
+SELECT * FROM cursos WHERE nome LIKE '%E%';          -- contém E
+SELECT * FROM cursos WHERE nome NOT LIKE '%E%';      -- não contém E
+SELECT * FROM cursos WHERE nome LIKE 'E%L%';         -- começa com E, tem L
+SELECT * FROM cursos WHERE nome LIKE '%silva%';      -- contém "silva"
+```
+ 
+---
+ 
+### Exemplo completo — combinando tudo
+ 
+Mostrar o nome e a carga dos cursos de 2028 com carga maior que 24, em ordem alfabética:
+ 
+```sql
+SELECT nome, carga
+FROM cursos
+WHERE ano = 2028
+  AND carga > 24
+ORDER BY nome;
+```
+ 
+---
+ 
+### Referência rápida — todos os operadores
+ 
+| Comando / Operador | Função |
+|---|---|
+| `SELECT` | Escolhe as colunas exibidas |
+| `FROM` | Indica a tabela |
+| `WHERE` | Filtra registros |
+| `ORDER BY` | Ordena o resultado |
+| `ASC` | Ordem crescente (padrão) |
+| `DESC` | Ordem decrescente |
+| `=`, `>`, `<`, `>=`, `<=`, `<>` | Comparações |
+| `BETWEEN x AND y` | Intervalo inclusivo |
+| `IN (v1, v2, ...)` | Valores específicos |
+| `AND` | Todas as condições verdadeiras |
+| `OR` | Pelo menos uma condição verdadeira |
+| `LIKE` | Busca por padrão em texto |
+| `NOT LIKE` | Exclui registros que correspondem ao padrão |
+| `%` | Zero ou mais caracteres (curinga) |
+| `_` | Exatamente um caractere (curinga) |
  
 ---
  
