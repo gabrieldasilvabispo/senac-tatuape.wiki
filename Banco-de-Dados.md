@@ -20,6 +20,7 @@
 - [ALTER TABLE — Alterando a Estrutura das Tabelas](#alter-table--alterando-a-estrutura-das-tabelas)
 - [UPDATE, DELETE, TRUNCATE e Backup](#update-delete-truncate-e-backup)
 - [Filtrando e Ordenando Registros (SELECT avançado)](#filtrando-e-ordenando-registros-select-avançado)
+- [DISTINCT e Funções de Agregação](#distinct-e-funções-de-agregação)
 ---
  
 ## O que é um Banco de Dados?
@@ -1222,6 +1223,162 @@ ORDER BY nome;
 | `NOT LIKE` | Exclui registros que correspondem ao padrão |
 | `%` | Zero ou mais caracteres (curinga) |
 | `_` | Exatamente um caractere (curinga) |
+ 
+---
+ 
+## DISTINCT e Funções de Agregação
+ 
+### O que são funções de agregação?
+ 
+Funções de agregação **resumem** vários registros em um único valor — em vez de mostrar linha por linha, elas respondem perguntas gerais sobre os dados.
+ 
+| Função | Pergunta que responde |
+|---|---|
+| `DISTINCT` | Quais valores diferentes existem? |
+| `COUNT()` | Quantos registros existem? |
+| `MAX()` | Qual é o maior valor? |
+| `MIN()` | Qual é o menor valor? |
+| `SUM()` | Qual é o total? |
+| `AVG()` | Qual é a média? |
+ 
+> 💡 Funções de agregação normalmente retornam **um único valor resumido**, não uma lista de registros. Se quiser o número máximo de aulas, `MAX()` devolve o número — não o nome do curso que tem esse número.
+ 
+---
+ 
+### DISTINCT — Removendo valores repetidos
+ 
+```sql
+SELECT DISTINCT carga
+FROM cursos
+ORDER BY carga;
+```
+ 
+Sem `DISTINCT`, uma tabela com cargas `40, 40, 24, 40, 60` retornaria todos os cinco valores. Com `DISTINCT`, retorna apenas os valores únicos: `24, 40, 60`.
+ 
+> **Analogia:** você tem uma lista de compras com "Arroz, Feijão, Arroz, Café, Café". O `DISTINCT` devolve "Arroz, Feijão, Café" — cada item uma única vez, sem repetição.
+ 
+---
+ 
+### COUNT() — Contando registros
+ 
+```sql
+SELECT COUNT(*) FROM cursos;                          -- total de cursos
+SELECT COUNT(*) FROM cursos WHERE carga > 40;         -- cursos com carga > 40
+SELECT COUNT(*) FROM estudantes WHERE nacionalidade = 'Brasileiro';
+SELECT COUNT(nome) FROM cursos WHERE carga >= 60;     -- valores não nulos de nome
+```
+ 
+#### COUNT(*) vs COUNT(coluna)
+ 
+| | `COUNT(*)` | `COUNT(coluna)` |
+|---|---|---|
+| O que conta | Todas as linhas | Valores **não nulos** da coluna |
+| Ignora NULL? | ❌ | ✅ |
+ 
+**Exemplo:**
+ 
+```
+id | nome
+1  | Algoritmos
+2  | Excel
+3  | NULL
+ 
+COUNT(*)    → 3   (conta todas as linhas)
+COUNT(nome) → 2   (ignora o NULL)
+```
+ 
+> 💡 Como `nome` foi declarado `NOT NULL`, neste banco `COUNT(nome)` e `COUNT(*)` produzem o mesmo resultado. A diferença aparece em colunas que permitem valores nulos.
+ 
+---
+ 
+### MAX() e MIN() — Maior e menor valor
+ 
+```sql
+SELECT MAX(carga) FROM cursos;                        -- maior carga entre todos os cursos
+SELECT MIN(carga) FROM cursos;                        -- menor carga
+SELECT MAX(totalaulas) FROM cursos WHERE ano = 2026;  -- maior nº de aulas em 2026
+SELECT MIN(totalaulas) FROM cursos WHERE ano = 2026;  -- menor nº de aulas em 2026
+```
+ 
+| Função | Retorna |
+|---|---|
+| `MAX()` | Maior valor da coluna |
+| `MIN()` | Menor valor da coluna |
+ 
+**Exemplo:**
+ 
+```
+cargas: 24, 40, 40, 60, 72
+ 
+MAX(carga) → 72
+MIN(carga) → 24
+```
+ 
+> 💡 Para ver **quais registros** têm determinado valor (não apenas o valor em si), combine com `ORDER BY` e `LIMIT`, ou use uma subconsulta — `MAX()` sozinho não informa qual curso tem a maior carga.
+ 
+---
+ 
+### SUM() — Somando valores
+ 
+```sql
+SELECT SUM(carga) FROM cursos;                        -- soma de todas as cargas
+SELECT SUM(carga) FROM cursos WHERE ano = 2027;       -- soma somente dos cursos de 2027
+```
+ 
+O banco calcula automaticamente a soma de todos os valores da coluna (ou do conjunto filtrado pelo `WHERE`).
+ 
+---
+ 
+### AVG() — Calculando a média
+ 
+```sql
+SELECT AVG(carga) FROM cursos;                        -- média de todas as cargas
+SELECT AVG(totalaulas) FROM cursos WHERE ano = 2028;  -- média das aulas de 2028
+```
+ 
+> 💡 Dependendo dos valores, `AVG()` pode retornar muitas casas decimais (ex: `30.333...`). Para controlar a exibição, usa-se a função `ROUND(AVG(carga), 2)` — arredonda para 2 casas decimais.
+ 
+---
+ 
+### Fluxo de uma consulta com agregação
+ 
+O `WHERE` filtra **antes** da função de agregação ser aplicada:
+ 
+```
+Todos os registros da tabela
+         ↓
+      WHERE
+         ↓
+  Registros filtrados
+         ↓
+  Função de agregação
+  (COUNT, MAX, MIN, SUM, AVG)
+         ↓
+   Resultado resumido
+```
+ 
+---
+ 
+### Resultado resumido vs lista de registros
+ 
+| Consulta | O que retorna |
+|---|---|
+| `SELECT * FROM cursos WHERE ano = 2026 ORDER BY totalaulas` | Vários registros — lista completa dos cursos |
+| `SELECT MAX(totalaulas) FROM cursos WHERE ano = 2026` | Um único valor — o número máximo de aulas |
+ 
+---
+ 
+### Referência rápida — DISTINCT e agregação
+ 
+| Função / Comando | O que faz | Exemplo |
+|---|---|---|
+| `DISTINCT` | Remove valores repetidos do resultado | `SELECT DISTINCT carga FROM cursos` |
+| `COUNT(*)` | Conta todas as linhas | `SELECT COUNT(*) FROM cursos` |
+| `COUNT(col)` | Conta valores não nulos da coluna | `SELECT COUNT(nome) FROM cursos` |
+| `MAX(col)` | Retorna o maior valor | `SELECT MAX(carga) FROM cursos` |
+| `MIN(col)` | Retorna o menor valor | `SELECT MIN(carga) FROM cursos` |
+| `SUM(col)` | Soma os valores | `SELECT SUM(carga) FROM cursos` |
+| `AVG(col)` | Calcula a média | `SELECT AVG(carga) FROM cursos` |
  
 ---
  
