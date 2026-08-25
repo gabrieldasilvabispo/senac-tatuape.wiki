@@ -21,6 +21,8 @@
 - [UPDATE, DELETE, TRUNCATE e Backup](#update-delete-truncate-e-backup)
 - [Filtrando e Ordenando Registros (SELECT avançado)](#filtrando-e-ordenando-registros-select-avançado)
 - [DISTINCT e Funções de Agregação](#distinct-e-funções-de-agregação)
+- [GROUP BY e HAVING](#group-by-e-having)
+- [GROUP BY e HAVING](#group-by-e-having)
 ---
  
 ## O que é um Banco de Dados?
@@ -1379,6 +1381,194 @@ Todos os registros da tabela
 | `MIN(col)` | Retorna o menor valor | `SELECT MIN(carga) FROM cursos` |
 | `SUM(col)` | Soma os valores | `SELECT SUM(carga) FROM cursos` |
 | `AVG(col)` | Calcula a média | `SELECT AVG(carga) FROM cursos` |
+ 
+---
+ 
+## GROUP BY e HAVING
+ 
+### O que é GROUP BY?
+ 
+O `GROUP BY` agrupa registros que possuem o **mesmo valor** em uma coluna — permitindo aplicar funções de agregação sobre cada grupo separadamente.
+ 
+> 💡 **GROUP BY vs DISTINCT:** ambos podem eliminar valores repetidos, mas o `GROUP BY` é muito mais poderoso porque permite **calcular algo dentro de cada grupo** (contar, somar, calcular média etc.). O `DISTINCT` só remove duplicatas — não calcula nada.
+ 
+### Sintaxe básica
+ 
+```sql
+SELECT carga, COUNT(*)
+FROM cursos
+GROUP BY carga
+ORDER BY carga;
+```
+ 
+**Resultado exemplo:**
+ 
+| carga | COUNT(*) |
+|---|---|
+| 24 | 2 |
+| 40 | 4 |
+| 60 | 2 |
+| 72 | 1 |
+ 
+Leitura: "Há 2 cursos com 24h, 4 cursos com 40h..."
+ 
+---
+ 
+### GROUP BY com diferentes funções de agregação
+ 
+O `GROUP BY` define **quais grupos** são analisados — a função de agregação define **o que é calculado** dentro de cada grupo:
+ 
+```sql
+-- Contar cursos por carga
+SELECT carga, COUNT(*) FROM cursos GROUP BY carga;
+ 
+-- Média de carga por ano
+SELECT ano, AVG(carga) FROM cursos GROUP BY ano;
+ 
+-- Soma de carga por ano
+SELECT ano, SUM(carga) FROM cursos GROUP BY ano;
+ 
+-- Maior carga por ano
+SELECT ano, MAX(carga) FROM cursos GROUP BY ano;
+ 
+-- Menor carga por ano
+SELECT ano, MIN(carga) FROM cursos GROUP BY ano;
+```
+ 
+---
+ 
+### WHERE com GROUP BY — Filtrar antes de agrupar
+ 
+O `WHERE` filtra os registros **antes** do agrupamento:
+ 
+```sql
+SELECT carga, totalaulas
+FROM cursos
+WHERE totalaulas = 8
+GROUP BY carga
+ORDER BY carga;
+```
+ 
+Fluxo:
+ 
+```
+Todos os cursos → WHERE (totalaulas = 8) → registros filtrados → GROUP BY carga → ORDER BY
+```
+ 
+---
+ 
+### HAVING — Filtrando grupos
+ 
+O `HAVING` filtra os **grupos** resultantes do `GROUP BY` — diferente do `WHERE`, que filtra registros individuais antes do agrupamento.
+ 
+```sql
+SELECT carga, COUNT(*)
+FROM cursos
+GROUP BY carga
+HAVING COUNT(*) >= 2
+ORDER BY carga;
+```
+ 
+Leitura: "Mostre somente as cargas horárias que possuem pelo menos 2 cursos."
+ 
+### WHERE vs HAVING — diferença essencial
+ 
+| | `WHERE` | `HAVING` |
+|---|---|---|
+| Quando atua | **Antes** do agrupamento | **Depois** do agrupamento |
+| O que filtra | Registros individuais | Grupos inteiros |
+| Pode usar agregação? | ❌ | ✅ |
+ 
+```
+FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
+```
+ 
+> ⚠️ `WHERE` não pode conter funções de agregação (`WHERE COUNT(*) >= 2` é inválido). Para filtrar por resultado de agregação, use sempre `HAVING`.
+ 
+---
+ 
+### Ordem completa de execução de uma consulta
+ 
+```sql
+SELECT ano, COUNT(*)
+FROM cursos
+WHERE carga >= 40
+GROUP BY ano
+HAVING COUNT(*) >= 2
+ORDER BY ano;
+```
+ 
+| Etapa | Cláusula | O que faz |
+|---|---|---|
+| 1 | `FROM` | Define a tabela fonte |
+| 2 | `WHERE` | Filtra registros (carga >= 40) |
+| 3 | `GROUP BY` | Agrupa por ano |
+| 4 | `HAVING` | Mantém grupos com >= 2 registros |
+| 5 | `SELECT` | Define o que será exibido |
+| 6 | `ORDER BY` | Organiza o resultado |
+ 
+Tradução da Query acima: *"Pegue somente cursos com pelo menos 40h, agrupe por ano, mantenha anos com pelo menos 2 cursos e organize em ordem crescente."*
+ 
+---
+ 
+### Subconsulta — consulta dentro de outra consulta
+ 
+Uma **subconsulta** é uma `SELECT` colocada dentro de outra. O banco executa a subconsulta primeiro e usa o resultado como valor na consulta principal.
+ 
+```sql
+SELECT ano, carga, COUNT(*)
+FROM cursos
+WHERE ano > 2026
+GROUP BY carga
+HAVING carga > (SELECT AVG(carga) FROM cursos);
+```
+ 
+#### Como funciona
+ 
+```
+(SELECT AVG(carga) FROM cursos)   → calcula a média geral (ex: 42,38)
+                                          ↓
+HAVING carga > 42,38              → mantém somente grupos acima da média
+```
+ 
+#### Por que usar subconsulta em vez de escrever o número fixo?
+ 
+```sql
+-- Hardcoded (frágil): se a média mudar, o número fica desatualizado
+HAVING carga > 42.38
+ 
+-- Dinâmico: recalcula a média toda vez que a consulta roda
+HAVING carga > (SELECT AVG(carga) FROM cursos)
+```
+ 
+> 💡 Com a subconsulta, a comparação é **dinâmica** — se novos cursos forem inseridos e a média mudar, a consulta se adapta automaticamente sem precisar ser editada.
+ 
+#### Detalhe importante sobre o escopo da subconsulta
+ 
+A subconsulta `(SELECT AVG(carga) FROM cursos)` considera **todos** os cursos — não só os filtrados pelo `WHERE ano > 2026`. Se quiser comparar apenas contra a média dos cursos de 2027 em diante, é preciso replicar o filtro dentro da subconsulta:
+ 
+```sql
+HAVING carga > (
+    SELECT AVG(carga)
+    FROM cursos
+    WHERE ano > 2026
+);
+```
+ 
+---
+ 
+### Referência rápida — GROUP BY e HAVING
+ 
+| Comando | Função |
+|---|---|
+| `GROUP BY coluna` | Agrupa registros com o mesmo valor na coluna |
+| `HAVING condição` | Filtra grupos após o agrupamento |
+| `WHERE` + `GROUP BY` | Filtra registros antes de agrupar |
+| `GROUP BY` + `COUNT(*)` | Conta registros em cada grupo |
+| `GROUP BY` + `AVG()` | Média por grupo |
+| `GROUP BY` + `SUM()` | Soma por grupo |
+| `HAVING COUNT(*) >= n` | Mantém grupos com pelo menos n registros |
+| `HAVING col > (SELECT AVG(...))` | Compara grupos contra valor calculado dinamicamente |
  
 ---
  
