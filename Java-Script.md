@@ -16,6 +16,8 @@
 - [Operadores Lógicos](#operadores-lógicos)
 - [Exemplos Práticos](#exemplos-práticos)
 - [Configurando o Ambiente](#configurando-o-ambiente)
+- [Entrada de Dados pelo Usuário (readline)](#entrada-de-dados-pelo-usuário-readline)
+- [Entrada de Dados com readline](#entrada-de-dados-com-readline)
 ---
  
 ## O que é JavaScript?
@@ -489,6 +491,300 @@ RESULTADOS → true / false / números / textos
 | `!=` / `!==` | Diferente / diferente estrito |
 | `+`, `-`, `*`, `/`, `%`, `**` | Operadores aritméticos |
 | `&&`, `\|\|`, `!` | Operadores lógicos (E, OU, NÃO) |
+ 
+---
+ 
+## Entrada de Dados pelo Usuário (readline)
+ 
+### Por que usar readline?
+ 
+Até aqui, os valores ficavam escritos diretamente no código (`let a = 10`). Com o módulo `readline` do Node.js, o usuário pode digitar os valores durante a execução — tornando o programa interativo.
+ 
+```
+Programa → pergunta → Usuário digita → Programa recebe → processa → exibe resultado
+```
+ 
+---
+ 
+### Estrutura padrão — módulo readline
+ 
+Todo programa com entrada de dados segue essa estrutura de 8 passos:
+ 
+```javascript
+// 1. Importar o módulo
+const readline = require('readline');
+ 
+// 2. Criar a interface de comunicação com o terminal
+const rl = readline.createInterface({
+    input: process.stdin,   // entrada: teclado
+    output: process.stdout  // saída: terminal
+});
+ 
+// 3-7. Perguntar → receber → converter → calcular → exibir
+rl.question('Pergunta: ', (resposta) => {
+    // 'resposta' contém o que o usuário digitou (sempre como String)
+    console.log(`Você digitou: ${resposta}`);
+ 
+    // 8. Fechar a interface
+    rl.close();
+});
+```
+ 
+### Entendendo cada parte
+ 
+| Parte | O que faz |
+|---|---|
+| `require('readline')` | Carrega o módulo nativo do Node.js para entrada/saída interativa |
+| `readline.createInterface()` | Cria a ponte entre o programa e o terminal |
+| `process.stdin` | Entrada padrão — representa o teclado |
+| `process.stdout` | Saída padrão — representa o terminal |
+| `rl.question('texto', callback)` | Exibe a pergunta e aguarda o usuário digitar |
+| `(resposta) => { }` | Função de callback — executada após o usuário pressionar Enter |
+| `rl.close()` | Encerra a interface (sempre necessário ao final) |
+ 
+---
+ 
+### ⚠️ Entrada sempre chega como String
+ 
+Dados recebidos via `rl.question()` são sempre `String` — mesmo que o usuário digite um número.
+ 
+```javascript
+// Usuário digita: 10
+// valor1 = "10" (String, não Number)
+ 
+"10" + "5"           // → "105"  (concatenação de strings)
+Number("10") + Number("5")  // → 15    (soma numérica)
+```
+ 
+> 💡 Sempre use `Number(valor)` antes de fazer cálculos com valores recebidos do usuário. Sem a conversão, o operador `+` concatena strings em vez de somar números.
+ 
+---
+ 
+### Executando pelo terminal
+ 
+```bash
+node nomearquivo.js
+```
+ 
+No VS Code, abra o terminal integrado com `Ctrl + J`.
+ 
+---
+ 
+### Exercício 1 — Primeiro programa com entrada
+ 
+```javascript
+const readline = require('readline');
+ 
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+ 
+rl.question('Digite o seu nome: ', (nome) => {
+    console.log(`Nome: ${nome}`);
+    rl.close();
+});
+```
+ 
+---
+ 
+### Exercício 2 — Somar dois valores
+ 
+```javascript
+const readline = require('readline');
+ 
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+ 
+rl.question('Digite o seu nome: ', (nome) => {
+    rl.question('Digite o primeiro valor: ', (valor1) => {
+        rl.question('Digite o segundo valor: ', (valor2) => {
+ 
+            const soma = Number(valor1) + Number(valor2);
+ 
+            console.log(`Nome: ${nome}`);
+            console.log(`Soma dos valores: ${soma}`);
+ 
+            rl.close();
+        });
+    });
+});
+```
+ 
+> 💡 Múltiplas perguntas são feitas **aninhando callbacks** — cada `rl.question()` fica dentro do callback do anterior. Isso garante que as perguntas apareçam em sequência, uma após a outra.
+ 
+---
+ 
+### Exercício 3 — Calculadora completa
+ 
+```javascript
+const readline = require('readline');
+ 
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+ 
+rl.question('Digite o primeiro valor: ', (valor1) => {
+    rl.question('Digite o segundo valor: ', (valor2) => {
+ 
+        let soma          = Number(valor1) + Number(valor2);
+        let subtracao     = Number(valor1) - Number(valor2);
+        let multiplicacao = Number(valor1) * Number(valor2);
+        let divisao       = Number(valor1) / Number(valor2);
+ 
+        console.log('===== RESULTADO =====');
+        console.log(`Soma: ${soma}`);
+        console.log(`Subtração: ${subtracao}`);
+        console.log(`Multiplicação: ${multiplicacao}`);
+        console.log(`Divisão: ${divisao}`);
+ 
+        rl.close();
+    });
+});
+```
+ 
+---
+ 
+### Exercícios de Geometria
+ 
+#### Área do quadrado (`A = lado × lado`)
+ 
+```javascript
+rl.question('Digite o lado: ', (l) => {
+    const area = Number(l) * Number(l);
+    console.log(`A área do quadrado é: ${area} m²`);
+    rl.close();
+});
+```
+ 
+#### Área do retângulo (`A = base × altura`)
+ 
+```javascript
+rl.question('Digite a base: ', (b) => {
+    rl.question('Digite a altura: ', (h) => {
+        const area = Number(b) * Number(h);
+        console.log(`A área do retângulo é: ${area} m²`);
+        rl.close();
+    });
+});
+```
+ 
+#### Área do triângulo (`A = (base × altura) / 2`)
+ 
+```javascript
+rl.question('Digite a base: ', (b) => {
+    rl.question('Digite a altura: ', (h) => {
+        const area = (Number(b) * Number(h)) / 2;
+        console.log(`A área do triângulo é: ${area} m²`);
+        rl.close();
+    });
+});
+```
+ 
+**Exemplo:** base = 10, altura = 5 → `(10 × 5) / 2 = 25 m²`
+ 
+#### Área do trapézio (`A = ((B + b) × h) / 2`)
+ 
+```javascript
+rl.question('Digite a base maior: ', (B) => {
+    rl.question('Digite a base menor: ', (b) => {
+        rl.question('Digite a altura: ', (h) => {
+            const area = ((Number(B) + Number(b)) * Number(h)) / 2;
+            console.log(`A área do trapézio é: ${area} m²`);
+            rl.close();
+        });
+    });
+});
+```
+ 
+**Exemplo:** B = 10, b = 6, h = 5 → `((10 + 6) × 5) / 2 = 40 m²`
+ 
+#### Área do losango (`A = (D × d) / 2`)
+ 
+```javascript
+rl.question('Digite a diagonal maior: ', (D) => {
+    rl.question('Digite a diagonal menor: ', (d) => {
+        const area = (Number(D) * Number(d)) / 2;
+        console.log(`A área do losango é: ${area} m²`);
+        rl.close();
+    });
+});
+```
+ 
+**Exemplo:** D = 10, d = 6 → `(10 × 6) / 2 = 30 m²`
+ 
+---
+ 
+### Exercícios Financeiros
+ 
+#### Juros simples (`J = C × i × t`)
+ 
+```javascript
+rl.question('Capital: ', (c) => {
+    rl.question('Taxa (%): ', (i) => {
+        rl.question('Tempo (meses): ', (t) => {
+ 
+            const juros    = Number(c) * (Number(i) / 100) * Number(t);
+            const montante = Number(c) + juros;
+ 
+            console.log(`Juros: ${juros}`);
+            console.log(`Montante: ${montante}`);
+ 
+            rl.close();
+        });
+    });
+});
+```
+ 
+> 💡 A taxa é informada em porcentagem (ex: `2` para 2%). A divisão por 100 converte para decimal antes do cálculo: `Number(i) / 100`.
+ 
+**Exemplo:** C = 1000, i = 2%, t = 5 meses → J = 100, M = 1100
+ 
+#### Juros compostos (`M = C × (1 + i)ᵗ`)
+ 
+```javascript
+rl.question('Capital: ', (c) => {
+    rl.question('Taxa (%): ', (i) => {
+        rl.question('Tempo (meses): ', (t) => {
+ 
+            const montante = Number(c) * (1 + Number(i) / 100) ** Number(t);
+            const juros    = montante - Number(c);
+ 
+            console.log(`Montante: ${montante}`);
+            console.log(`Juros compostos: ${juros}`);
+ 
+            rl.close();
+        });
+    });
+});
+```
+ 
+| | Juros Simples | Juros Compostos |
+|---|---|---|
+| Fórmula | `J = C × i × t` | `M = C × (1 + i)ᵗ` |
+| Base de cálculo | Sempre sobre o capital inicial | Sobre o montante acumulado (juros sobre juros) |
+| Operador JS | `*` | `**` (exponenciação) |
+ 
+**Exemplo:** C = 1000, i = 2%, t = 5 meses → M ≈ 1104,08, J ≈ 104,08
+ 
+---
+ 
+### Referência rápida — readline
+ 
+| Elemento | Função |
+|---|---|
+| `require('readline')` | Carrega o módulo |
+| `readline.createInterface({input, output})` | Cria a interface terminal |
+| `process.stdin` | Entrada padrão (teclado) |
+| `process.stdout` | Saída padrão (terminal) |
+| `rl.question('texto', callback)` | Faz uma pergunta e aguarda resposta |
+| `Number(valor)` | Converte String para Number |
+| `` `texto ${variavel}` `` | Template string — insere variável no texto |
+| `rl.close()` | Encerra a interface |
+| `node arquivo.js` | Executa o arquivo no terminal |
  
 ---
  
