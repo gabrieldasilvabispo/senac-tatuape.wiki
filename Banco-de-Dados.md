@@ -22,6 +22,7 @@
 - [Filtrando e Ordenando Registros (SELECT avançado)](#filtrando-e-ordenando-registros-select-avançado)
 - [DISTINCT e Funções de Agregação](#distinct-e-funções-de-agregação)
 - [GROUP BY e HAVING](#group-by-e-having)
+- [Modelo Relacional e Relacionamentos](#modelo-relacional-e-relacionamentos)
 - [GROUP BY e HAVING](#group-by-e-having)
 ---
  
@@ -1569,6 +1570,255 @@ HAVING carga > (
 | `GROUP BY` + `SUM()` | Soma por grupo |
 | `HAVING COUNT(*) >= n` | Mantém grupos com pelo menos n registros |
 | `HAVING col > (SELECT AVG(...))` | Compara grupos contra valor calculado dinamicamente |
+ 
+---
+ 
+## Modelo Relacional e Relacionamentos
+ 
+### Modelo Relacional
+ 
+O **modelo relacional** organiza dados em tabelas relacionadas entre si. Cada tabela representa uma entidade e possui:
+ 
+| Elemento | Equivale a |
+|---|---|
+| Tabela | Entidade / conjunto de entidades |
+| Coluna | Atributo (característica) |
+| Linha | Registro / tupla (uma ocorrência) |
+ 
+---
+ 
+### Categorias do SQL
+ 
+O SQL é dividido em categorias conforme o tipo de operação:
+ 
+| Sigla | Nome | Finalidade | Exemplos |
+|---|---|---|---|
+| **DDL** | Data Definition Language | Estrutura do banco | `CREATE`, `ALTER`, `DROP` |
+| **DML** | Data Manipulation Language | Manipulação de dados | `INSERT`, `UPDATE`, `DELETE` |
+| **DQL** | Data Query Language | Consulta de dados | `SELECT` |
+| **DCL** | Data Control Language | Permissões e controle de acesso | `GRANT`, `REVOKE` |
+| **DTL/TCL** | Data/Transaction Control Language | Controle de transações | `COMMIT`, `ROLLBACK` |
+ 
+> 💡 Forma fácil de memorizar: **DDL** = estrutura · **DML** = dados · **DQL** = consulta · **DCL** = controle · **DTL** = transação
+ 
+---
+ 
+### DER — Diagrama Entidade-Relacionamento
+ 
+O DER é uma **representação visual** do banco de dados — mostra entidades, atributos, relacionamentos, chaves e cardinalidades. É como a planta do banco antes de construí-lo.
+ 
+#### Gerar o DER no MySQL Workbench (Engenharia Reversa)
+ 
+```
+Database → Reverse Engineer → Next → Escolher conexão → Next
+→ Selecionar o banco → Next → Next → Finish
+```
+ 
+> 💡 **Engenharia Reversa** parte do banco existente para gerar o diagrama — caminho inverso ao normal (diagrama → banco). Útil para entender ou documentar um banco já criado.
+ 
+---
+ 
+### Cardinalidade — Quantas ocorrências se relacionam?
+ 
+A **cardinalidade** define quantas ocorrências de uma entidade podem estar associadas a outra:
+ 
+| Símbolo | Significado |
+|---|---|
+| `1` | Exatamente um |
+| `N` | Muitos (zero ou mais) |
+| `0` | Nenhum (opcional) |
+ 
+---
+ 
+### Relacionamento 1 : 1 (Um para Um)
+ 
+Uma ocorrência de A está relacionada a exatamente uma ocorrência de B.
+ 
+```
+PESSOA ──────── DOCUMENTO
+   1                1
+```
+ 
+> 💡 Dependendo das regras do sistema, pode fazer sentido manter as informações em uma única tabela. Mas não é obrigatório — a decisão depende do modelo e das necessidades do projeto.
+ 
+---
+ 
+### Relacionamento 1 : N (Um para Muitos)
+ 
+Uma ocorrência de A está relacionada a várias ocorrências de B.
+ 
+```
+CLIENTE ──────── PEDIDO
+   1                N
+ 
+Cliente 1
+ ├── Pedido 1
+ ├── Pedido 2
+ └── Pedido 3
+```
+ 
+**Implementação:** a **Chave Primária do lado 1** é colocada como **Chave Estrangeira (FK) no lado N**.
+ 
+```
+CLIENTE               PEDIDO
+-----------           -----------
+id_cliente ← PK       id_pedido ← PK
+nome                  data
+                      id_cliente ← FK (referencia CLIENTE.id_cliente)
+```
+ 
+---
+ 
+### Relacionamento N : N (Muitos para Muitos)
+ 
+Um estudante pode fazer vários cursos. Um curso pode ter vários estudantes.
+ 
+```
+ESTUDANTES ──────── CURSOS
+     N                  N
+```
+ 
+**Problema:** no modelo relacional, N:N não pode ser representado diretamente com FKs — precisaria de múltiplos valores em uma única coluna, o que viola a estrutura tabular.
+ 
+**Solução:** criar uma **tabela associativa** (também chamada de tabela de junção ou entidade intermediária):
+ 
+```
+ESTUDANTES 1 ──── N MATRICULAS N ──── 1 CURSOS
+```
+ 
+O N:N vira **dois relacionamentos 1:N**.
+ 
+#### Tabela associativa — MATRICULAS
+ 
+```sql
+CREATE TABLE matriculas (
+    id            INT NOT NULL AUTO_INCREMENT,
+    id_estudante  INT NOT NULL,   -- FK → estudantes.id
+    id_curso      INT NOT NULL,   -- FK → cursos.idcurso
+    data_matricula DATE,
+    status        VARCHAR(20),
+    nota          DECIMAL(4,2),
+    PRIMARY KEY (id)
+);
+```
+ 
+| id | id_estudante | id_curso | data_matricula | nota |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 2026-08-01 | 8.5 |
+| 2 | 1 | 2 | 2026-08-01 | 7.0 |
+| 3 | 2 | 1 | 2026-08-05 | 9.0 |
+ 
+> 💡 A tabela associativa não guarda apenas as duas FKs — pode ter **atributos próprios do relacionamento**, como `data_matricula`, `nota` e `status`. Esses dados pertencem à relação entre estudante e curso, não ao estudante nem ao curso individualmente.
+ 
+---
+ 
+### Chave Primária (PK) e Chave Estrangeira (FK)
+ 
+| | Primary Key (PK) | Foreign Key (FK) |
+|---|---|---|
+| **Função** | Identifica unicamente um registro na própria tabela | Cria referência a outra tabela |
+| **Valores repetidos?** | ❌ Nunca | ✅ Permitido |
+| **Pode ser NULL?** | ❌ Nunca | Depende da regra |
+| **Onde fica** | Na tabela que representa a entidade | Na tabela que depende de outra |
+ 
+> 💡 A coluna da FK deve ser **compatível em tipo** com a coluna referenciada. `estudantes.id` é `INT` → `matriculas.id_estudante` também deve ser `INT`.
+ 
+---
+ 
+### Integridade Referencial
+ 
+Quando há FK configurada, o banco **garante que os relacionamentos são válidos** — impede registros "órfãos":
+ 
+```
+estudantes.id = 1          → válido
+matriculas.id_estudante = 1 → referencia estudante que existe ✅
+ 
+matriculas.id_estudante = 999 → estudante 999 não existe ❌ → banco rejeita
+```
+ 
+---
+ 
+### InnoDB — Storage Engine
+ 
+O **InnoDB** é o mecanismo de armazenamento padrão do MySQL. É necessário para usar:
+ 
+- Chaves estrangeiras e integridade referencial
+- Transações (`COMMIT` / `ROLLBACK`)
+- Controle de concorrência
+```sql
+CREATE TABLE cursos (
+    id   INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE = InnoDB;
+```
+ 
+> 💡 A partir do MySQL 5.5, o InnoDB já é o padrão — não é necessário declarar `ENGINE = InnoDB` explicitamente, mas fazê-lo deixa a intenção clara.
+ 
+---
+ 
+### ACID — Propriedades das Transações
+ 
+Uma **transação** é um conjunto de operações tratado como uma unidade indivisível. As quatro propriedades ACID garantem a confiabilidade das transações:
+ 
+| Letra | Propriedade | O que garante |
+|---|---|---|
+| **A** | Atomicidade | A transação acontece por completo ou não acontece |
+| **C** | Consistência | O banco vai de um estado válido para outro estado válido |
+| **I** | Isolamento | Transações simultâneas não interferem incorretamente entre si |
+| **D** | Durabilidade | Após `COMMIT`, os dados permanecem mesmo se o sistema falhar |
+ 
+#### Atomicidade — Tudo ou nada
+ 
+```
+Transferência bancária:
+  Conta A → -R$ 100
+  Conta B → +R$ 100
+ 
+Tudo certo → COMMIT → confirma as duas operações
+Erro        → ROLLBACK → desfaz as duas operações
+```
+ 
+#### Fluxo de uma transação
+ 
+```
+Início
+  ↓
+Operações (INSERT, UPDATE, DELETE...)
+  ↓
+Tudo certo? ──── SIM ──→ COMMIT  → alterações permanentes
+     │
+    NÃO
+     ↓
+  ROLLBACK → alterações desfeitas
+```
+ 
+> **Analogia — compra em uma loja:**
+> - **Atomicidade:** a compra acontece inteira ou é cancelada
+> - **Consistência:** estoque, pagamento e pedido continuam respeitando as regras
+> - **Isolamento:** duas compras simultâneas não causam conflito incorreto no estoque
+> - **Durabilidade:** após confirmar, a compra permanece registrada mesmo se o sistema reiniciar
+ 
+---
+ 
+### Visão Geral — Estrutura do Banco
+ 
+```
+BANCO DE DADOS
+     │
+     ├── Tabelas
+     │      ├── Colunas → atributos
+     │      └── Linhas  → tuplas / registros
+     │
+     ├── Chaves
+     │      ├── PK → identifica unicamente cada registro
+     │      └── FK → relaciona tabelas entre si
+     │
+     └── Relacionamentos
+            ├── 1 : 1  → FK em um dos lados
+            ├── 1 : N  → FK no lado N
+            └── N : N  → tabela associativa com duas FKs
+```
  
 ---
  
