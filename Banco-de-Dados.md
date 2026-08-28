@@ -23,7 +23,6 @@
 - [DISTINCT e Funções de Agregação](#distinct-e-funções-de-agregação)
 - [GROUP BY e HAVING](#group-by-e-having)
 - [Modelo Relacional e Relacionamentos](#modelo-relacional-e-relacionamentos)
-- [GROUP BY e HAVING](#group-by-e-having)
 ---
  
 ## O que é um Banco de Dados?
