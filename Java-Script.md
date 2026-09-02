@@ -17,6 +17,9 @@
 - [Exemplos Práticos](#exemplos-práticos)
 - [Configurando o Ambiente](#configurando-o-ambiente)
 - [Entrada de Dados pelo Usuário (readline)](#entrada-de-dados-pelo-usuário-readline)
+- [HTML e JavaScript — Primeiros Passos](#html-e-javascript--integração-básica)
+- [HTML e JavaScript no Navegador](#html-e-javascript-no-navegador)
+- [HTML e JavaScript — Integração Básica](#html-e-javascript--integração-básica)
 - [Entrada de Dados com readline](#entrada-de-dados-com-readline)
 ---
  
@@ -788,5 +791,238 @@ rl.question('Capital: ', (c) => {
  
 ---
  
+## HTML e JavaScript — Integração Básica
+ 
+### Contexto
+ 
+Até aqui o JavaScript rodava no terminal (Node.js). Agora começa a rodar **dentro de uma página web**, interagindo com elementos HTML.
+ 
+### As três camadas do desenvolvimento web
+ 
+| Camada | Tecnologia | Responsabilidade |
+|---|---|---|
+| Estrutura | HTML | Cria os elementos da página (textos, botões, parágrafos) |
+| Aparência | CSS | Define cores, fontes, layout |
+| Comportamento | JavaScript | Adiciona interação e lógica |
+ 
+---
+ 
+### Estrutura básica de um arquivo HTML
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+ 
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Primeira página em JavaScript</title>
+</head>
+ 
+<body>
+    <h1>Primeira página em JavaScript</h1>
+    <p id="texto"></p>
+ 
+    <script>
+        // Código JavaScript aqui
+    </script>
+</body>
+ 
+</html>
+```
+ 
+#### Explicação das tags e atributos
+ 
+| Tag / Atributo | Função |
+|---|---|
+| `<!DOCTYPE html>` | Informa ao navegador que o documento usa HTML5 |
+| `<html lang="pt-br">` | Início do documento; define idioma como português do Brasil |
+| `<head>` | Configurações da página (não aparecem para o usuário) |
+| `<meta charset="utf-8">` | Permite acentos, cedilha e caracteres especiais |
+| `<meta name="viewport"...>` | Adapta a página para diferentes tamanhos de tela |
+| `<title>` | Texto que aparece na aba do navegador |
+| `<body>` | Conteúdo visível da página |
+| `<h1>` | Título de nível 1 |
+| `<p id="texto">` | Parágrafo com identificador único `texto` |
+| `<script>` | Bloco de código JavaScript dentro do HTML |
+ 
+> 💡 **`<head>` vs `<body>`:** o `<head>` guarda configurações que o navegador usa mas o usuário não vê diretamente. O `<body>` contém tudo que é exibido na página.
+ 
+---
+ 
+### document.write() e document.getElementById()
+ 
+```html
+<script>
+    document.write('Meu primeiro texto em JavaScript');
+ 
+    document.getElementById('texto').innerHTML =
+        'Segundo texto em JavaScript';
+</script>
+```
+ 
+| Método | O que faz |
+|---|---|
+| `document.write('...')` | Escreve conteúdo diretamente no documento |
+| `document.getElementById('id')` | Localiza o elemento com aquele `id` |
+| `.innerHTML = '...'` | Substitui o conteúdo interno do elemento |
+| `.innerHTML += '...'` | **Acrescenta** ao conteúdo existente (sem apagar) |
+ 
+> ⚠️ `document.write()` executado **após** o carregamento completo da página apaga todo o conteúdo existente. Em páginas modernas, prefira `getElementById` + `innerHTML`.
+ 
+#### Fluxo HTML → JavaScript
+ 
+```
+HTML cria: <p id="texto"></p>
+                    ↓
+JavaScript localiza: document.getElementById("texto")
+                    ↓
+JavaScript modifica: .innerHTML = "novo conteúdo"
+                    ↓
+Resultado na página: <p id="texto">novo conteúdo</p>
+```
+ 
+---
+ 
+### Tipos de dados visualizados no HTML
+ 
+```html
+<script>
+    var a;                                          // undefined
+    var b = 1;                                      // Number
+    var c = [1, 2, 3, 4, 5];                       // Array
+    var d = ['Verde', 'Amarelo', 'Azul', 'Branco']; // Array de strings
+    var e = 'JavaScript';                           // String
+    var f = false;                                  // Boolean
+    var g = null;                                   // null
+ 
+    document.getElementById("teste1").innerHTML += a;      // undefined
+    document.getElementById("teste2").innerHTML += b;      // 1
+    document.getElementById("teste3").innerHTML += c[2];   // 3 (índice 2)
+    document.getElementById("teste4").innerHTML += d;      // Verde,Amarelo,Azul,Branco
+    document.getElementById("teste5").innerHTML += e;      // JavaScript
+    document.getElementById("teste6").innerHTML += f;      // false
+    document.getElementById("teste7").innerHTML += g;      // null
+</script>
+```
+ 
+#### undefined vs null
+ 
+| | `undefined` | `null` |
+|---|---|---|
+| Como surge | Variável declarada sem valor atribuído | Atribuído intencionalmente pelo programador |
+| Significado | "Ainda não foi atribuído um valor" | "Eu defini que não há valor aqui" |
+| Exemplo | `var a;` | `var g = null;` |
+ 
+#### Índices de Array
+ 
+```
+c = [1, 2, 3, 4, 5]
+     ↑  ↑  ↑  ↑  ↑
+     0  1  2  3  4   ← índices (começam em 0)
+ 
+c[2] → 3   (terceira posição, mas índice 2)
+```
+ 
+---
+ 
+### Objeto — agrupando propriedades
+ 
+```javascript
+var meuCarro = new Object();
+meuCarro.fabrica = 'Volkswagen';
+meuCarro.modelo  = 'Jetta';
+meuCarro.cor     = 'Azul';
+meuCarro.ano     = 2026;
+ 
+document.getElementById('dados').innerHTML +=
+    meuCarro.fabrica + ' - ' +
+    meuCarro.modelo  + ' - ' +
+    meuCarro.cor     + ' - ' +
+    meuCarro.ano;
+// Resultado: Volkswagen - Jetta - Azul - 2026
+```
+ 
+> 💡 A mesma estrutura pode ser criada de forma mais compacta com a notação literal de objeto: `var meuCarro = { fabrica: 'Volkswagen', modelo: 'Jetta', cor: 'Azul', ano: 2026 };` — ambas são equivalentes.
+ 
+---
+ 
+### For — estrutura de repetição no JavaScript
+ 
+O `for` repete um bloco enquanto uma condição for verdadeira. Possui três partes:
+ 
+```javascript
+for (var cont = 1; cont <= 3; cont++) {
+    c = c + cont;
+}
+```
+ 
+| Parte | Código | Função |
+|---|---|---|
+| Inicialização | `var cont = 1` | Define o valor inicial do contador |
+| Condição | `cont <= 3` | Enquanto for verdadeira, o bloco executa |
+| Incremento | `cont++` | Executado ao final de cada iteração |
+ 
+**Rastreando a execução:**
+ 
+| cont | c antes | c + cont | c depois |
+|---|---|---|---|
+| 1 | 1 | 1 + 1 | 2 |
+| 2 | 2 | 2 + 2 | 4 |
+| 3 | 4 | 4 + 3 | 7 |
+| 4 | — | 4 > 3 → para | — |
+ 
+---
+ 
+### Pré-incremento vs Pós-incremento — a pegadinha
+ 
+```javascript
+var a = 1;
+var b = 1;
+ 
+a = ++a;   // pré: incrementa ANTES de atribuir → a = 2
+b = b++;   // pós: b++ retorna 1 (valor antigo), depois incrementaria,
+           // mas a atribuição sobrescreve → b = 1 (não muda!)
+```
+ 
+> ⚠️ `b = b++` é uma armadilha clássica — o pós-incremento retorna o valor **antes** do incremento, e a atribuição sobrescreve o resultado. Para simplesmente incrementar, use `b++` sem atribuição.
+ 
+#### Resultado do exercício completo
+ 
+```javascript
+var a = 1, b = 1, c = 1, d = 5;
+ 
+a = ++a;              // a = 2
+b = b++;              // b = 1 (não muda)
+d = --d;              // d = 4
+ 
+for (var cont = 1; cont <= 3; cont++) {
+    c = c + cont;     // c: 1→2→4→7
+}
+ 
+// Resultados: a=2, b=1, c=7, d=4
+```
+ 
+---
+ 
+### Referência rápida — HTML + JavaScript
+ 
+| Elemento | Função |
+|---|---|
+| `<script>` | Bloco de JavaScript dentro do HTML |
+| `id="nome"` | Identificador único de um elemento HTML |
+| `document.getElementById('id')` | Localiza elemento pelo id |
+| `.innerHTML = '...'` | Substitui o conteúdo do elemento |
+| `.innerHTML += '...'` | Acrescenta ao conteúdo existente |
+| `document.write('...')` | Escreve diretamente no documento |
+| `c[2]` | Acessa o índice 2 do array `c` (terceiro elemento) |
+| `objeto.propriedade` | Acessa uma propriedade do objeto |
+| `for (init; cond; incr)` | Repete um bloco enquanto a condição for verdadeira |
+| `undefined` | Variável declarada sem valor |
+| `null` | Ausência intencional de valor |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
