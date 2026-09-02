@@ -23,6 +23,9 @@
 - [DISTINCT e Funções de Agregação](#distinct-e-funções-de-agregação)
 - [GROUP BY e HAVING](#group-by-e-having)
 - [Modelo Relacional e Relacionamentos](#modelo-relacional-e-relacionamentos)
+- [JOIN — Relacionamento N:N na Prática](#join--relacionamento-nn-na-prática)
+- [JOIN — Relacionamento N:N na Prática](#join--relacionamento-nn-na-prática)
+- [GROUP BY e HAVING](#group-by-e-having)
 ---
  
 ## O que é um Banco de Dados?
@@ -1818,6 +1821,215 @@ BANCO DE DADOS
             ├── 1 : N  → FK no lado N
             └── N : N  → tabela associativa com duas FKs
 ```
+ 
+---
+ 
+## JOIN — Relacionamento N:N na Prática
+ 
+### Cenário
+ 
+Estudantes e cursos têm um relacionamento **N:N**:
+- Um estudante pode fazer vários cursos
+- Um curso pode ter vários estudantes
+A solução é uma **tabela intermediária** (`prefere`) que transforma o N:N em dois relacionamentos 1:N.
+ 
+```
+ESTUDANTES 1 ──── N prefere N ──── 1 CURSOS
+```
+ 
+---
+ 
+### Criando a tabela intermediária
+ 
+```sql
+CREATE TABLE prefere (
+    idpref  INT AUTO_INCREMENT PRIMARY KEY,
+    datas   DATE,
+    idest   INT,
+    idcurso INT,
+    FOREIGN KEY (idest)   REFERENCES estudantes(id),
+    FOREIGN KEY (idcurso) REFERENCES cursos(idcurso)
+) DEFAULT CHARSET = utf8;
+```
+ 
+#### Explicação campo por campo
+ 
+| Campo | Tipo | Função |
+|---|---|---|
+| `idpref` | `INT AUTO_INCREMENT PRIMARY KEY` | Identificador único do relacionamento |
+| `datas` | `DATE` | Data em que o relacionamento foi registrado |
+| `idest` | `INT` + FK → `estudantes(id)` | Qual estudante está relacionado |
+| `idcurso` | `INT` + FK → `cursos(idcurso)` | Qual curso está relacionado |
+ 
+#### Como as chaves estrangeiras funcionam
+ 
+```sql
+FOREIGN KEY (idest) REFERENCES estudantes(id)
+```
+O valor em `prefere.idest` **precisa existir** em `estudantes.id` — o banco rejeita qualquer ID que não corresponda a um estudante real.
+ 
+```sql
+FOREIGN KEY (idcurso) REFERENCES cursos(idcurso)
+```
+O mesmo vale para `prefere.idcurso` em relação a `cursos.idcurso`.
+ 
+> 💡 As FKs garantem **integridade referencial** — impossível criar um relacionamento apontando para um estudante ou curso inexistente. Se tentar inserir `idest = 999` e o estudante 999 não existir, o banco retorna erro.
+ 
+---
+ 
+### Inserindo relacionamentos
+ 
+```sql
+INSERT INTO prefere
+(idpref, datas, idest, idcurso)
+VALUES
+(DEFAULT, '2026-08-31', 1,  2),
+(DEFAULT, '2026-08-28', 2,  5),
+(DEFAULT, '2026-08-25', 3, 10),
+(DEFAULT, '2026-08-24', 4, 25);
+```
+ 
+| idpref | datas | estudante (idest) | curso (idcurso) |
+|---|---|---|---|
+| 1 | 2026-08-31 | 1 | 2 |
+| 2 | 2026-08-28 | 2 | 5 |
+| 3 | 2026-08-25 | 3 | 10 |
+| 4 | 2026-08-24 | 4 | 25 |
+ 
+> 💡 A tabela `prefere` guarda apenas os **IDs** — não repete o nome do estudante nem o nome do curso. Isso evita redundância e garante que, se um nome mudar, só precisa ser alterado em um lugar.
+ 
+---
+ 
+### JOIN — Unindo tabelas
+ 
+O `JOIN` combina informações de tabelas relacionadas em uma única consulta, usando a cláusula `ON` para definir como as tabelas se ligam.
+ 
+#### Estudantes + prefere (2 tabelas)
+ 
+```sql
+SELECT * FROM estudantes
+JOIN prefere
+ON estudantes.id = prefere.idest;
+```
+ 
+| Parte | O que faz |
+|---|---|
+| `FROM estudantes` | Tabela principal da consulta |
+| `JOIN prefere` | Tabela a ser unida |
+| `ON estudantes.id = prefere.idest` | Condição de ligação — coluna em comum |
+ 
+#### Cursos + prefere (2 tabelas)
+ 
+```sql
+SELECT * FROM cursos
+JOIN prefere
+ON cursos.idcurso = prefere.idcurso;
+```
+ 
+---
+ 
+### Selecionando colunas específicas com apelidos (AS)
+ 
+Em vez de `SELECT *`, é possível escolher exatamente o que mostrar. O `AS` cria apelidos para as tabelas, tornando a escrita mais concisa:
+ 
+```sql
+SELECT e.nome, e.id, p.idest, p.datas
+FROM estudantes AS e
+JOIN prefere AS p
+ON e.id = p.idest;
+```
+ 
+| Apelido | Tabela original |
+|---|---|
+| `e` | `estudantes` |
+| `p` | `prefere` |
+ 
+`e.nome` é o mesmo que `estudantes.nome` — o apelido vale para toda a consulta.
+ 
+---
+ 
+### Juntando as três tabelas
+ 
+Para descobrir qual estudante está fazendo qual curso, é necessário unir as três tabelas em sequência:
+ 
+```sql
+SELECT
+    estudantes.nome,
+    cursos.nome
+FROM estudantes
+JOIN prefere
+    ON estudantes.id = prefere.idest
+JOIN cursos
+    ON cursos.idcurso = prefere.idcurso
+ORDER BY estudantes.nome;
+```
+ 
+#### Como o banco percorre as relações
+ 
+```
+estudantes.id = 1  →  prefere.idest = 1  →  prefere.idcurso = 2  →  cursos.idcurso = 2  →  "Excel Essencial"
+```
+ 
+O banco não repete o nome do curso dentro da tabela de estudantes — guarda apenas a referência (ID) e usa o JOIN para resolver o nome na hora da consulta.
+ 
+#### Resultado esperado
+ 
+| estudantes.nome | cursos.nome |
+|---|---|
+| Ana Beatriz Almeida Souza | Excel Essencial |
+| Carlos Eduardo Pereira Lima | Formação Excel do Básico ao Avançado |
+| ... | ... |
+ 
+---
+ 
+### Por que não colocar o curso direto na tabela de estudantes?
+ 
+| Abordagem | Problema |
+|---|---|
+| `nome \| curso` (texto) | Um estudante em vários cursos exigiria múltiplos valores em uma coluna — viola o modelo relacional |
+| Repetir o estudante por curso | `1 \| Bruss \| Algoritmos` + `1 \| Bruss \| MySQL` — duplica dados do estudante |
+| **Tabela intermediária** ✅ | Estudante aparece uma vez; relacionamentos ficam em `prefere` com apenas os IDs |
+ 
+---
+ 
+### Conceito de Normalização
+ 
+Essa organização aplica o princípio de **normalização** — que busca:
+ 
+- Reduzir repetição de dados
+- Evitar inconsistências
+- Separar entidades diferentes
+- Facilitar alterações
+> **Exemplo prático:** se o nome de um curso mudar, basta alterar `cursos.nome` em **um único lugar**. Todos os relacionamentos em `prefere` continuam apontando para o mesmo `idcurso` — nada mais precisa ser atualizado.
+ 
+---
+ 
+### Estrutura das chaves neste modelo
+ 
+```
+estudantes.id (PK)
+      ↑
+prefere.idest (FK)
+ 
+cursos.idcurso (PK)
+      ↑
+prefere.idcurso (FK)
+ 
+prefere.idpref (PK própria)
+```
+ 
+---
+ 
+### Referência rápida — JOIN
+ 
+| Comando | Função |
+|---|---|
+| `JOIN tabela` | Une uma tabela à consulta |
+| `ON col1 = col2` | Define as colunas usadas para ligar as tabelas |
+| `tabela AS apelido` | Cria um apelido para a tabela naquela consulta |
+| `SELECT t1.col, t2.col` | Especifica de qual tabela vem cada coluna |
+| Múltiplos `JOIN` | Encadeados para unir 3+ tabelas |
+| `FOREIGN KEY (col) REFERENCES tab(col)` | Define e garante a integridade da FK |
  
 ---
  
