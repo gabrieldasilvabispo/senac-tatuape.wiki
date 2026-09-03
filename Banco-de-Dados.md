@@ -24,8 +24,7 @@
 - [GROUP BY e HAVING](#group-by-e-having)
 - [Modelo Relacional e Relacionamentos](#modelo-relacional-e-relacionamentos)
 - [JOIN — Relacionamento N:N na Prática](#join--relacionamento-nn-na-prática)
-- [JOIN — Relacionamento N:N na Prática](#join--relacionamento-nn-na-prática)
-- [GROUP BY e HAVING](#group-by-e-having)
+- [FK com CONSTRAINT e Tipos de JOIN](#fk-com-constraint-e-tipos-de-join)
 ---
  
 ## O que é um Banco de Dados?
@@ -2033,5 +2032,296 @@ prefere.idpref (PK própria)
  
 ---
  
+## FK com CONSTRAINT e Tipos de JOIN
+ 
+### Adicionando FK a uma tabela existente com ALTER TABLE
+ 
+Em vez de criar a coluna e a FK já na criação da tabela, é possível adicionar depois com `ALTER TABLE`:
+ 
+```sql
+-- 1. Adiciona a coluna que vai receber o relacionamento
+ALTER TABLE estudantes
+ADD COLUMN cursoprefere INT;
+ 
+-- 2. Confirma a estrutura
+DESC estudantes;
+DESC cursos;
+ 
+-- 3. Adiciona a chave estrangeira sobre a coluna criada
+ALTER TABLE estudantes
+ADD FOREIGN KEY (cursoprefere)
+REFERENCES cursos(idcurso);
+```
+ 
+| Passo | Comando | O que faz |
+|---|---|---|
+| 1 | `ADD COLUMN cursoprefere INT` | Cria a coluna que vai armazenar o ID do curso |
+| 2 | `DESC tabela` | Verifica se a estrutura ficou correta |
+| 3 | `ADD FOREIGN KEY ... REFERENCES` | Vincula a coluna à PK da outra tabela |
+ 
+> 💡 A coluna precisa existir **antes** de adicionar a FK sobre ela. Por isso o `ADD COLUMN` vem primeiro.
+ 
+---
+ 
+### ADD CONSTRAINT — FK com nome personalizado
+ 
+O `CONSTRAINT` dá um **nome** à chave estrangeira — facilita remover ou referenciar a FK no futuro:
+ 
+```sql
+ALTER TABLE livros
+ADD CONSTRAINT fk_livros_categorias
+FOREIGN KEY (id_categoria)
+REFERENCES categorias(id_categoria);
+```
+ 
+| Parte | Função |
+|---|---|
+| `ADD CONSTRAINT fk_livros_categorias` | Define um nome para a FK (convenção: `fk_tabela_referencia`) |
+| `FOREIGN KEY (id_categoria)` | Coluna da tabela atual que é a chave estrangeira |
+| `REFERENCES categorias(id_categoria)` | Tabela e coluna referenciadas (geralmente a PK) |
+ 
+> 💡 **Por que nomear a FK?** Com nome, é fácil removê-la depois: `ALTER TABLE livros DROP FOREIGN KEY fk_livros_categorias`. Sem nome, o MySQL gera um nome automático difícil de identificar.
+ 
+> ⚠️ A FK com `REFERENCES` **proíbe deletar** um registro referenciado enquanto houver linhas apontando para ele. Tentando `DELETE FROM cursos WHERE idcurso = 2` quando algum estudante tem `cursoprefere = 2`, o banco retorna erro de integridade referencial.
+ 
+---
+ 
+### Vinculando estudantes a cursos com UPDATE
+ 
+```sql
+-- Vincula o estudante de id=20 ao curso de idcurso=1
+UPDATE estudantes SET cursoprefere = 1 WHERE id = 20;
+ 
+-- Vincula o estudante de id=5 ao curso de idcurso=2
+UPDATE estudantes SET cursoprefere = 2 WHERE id = 5;
+```
+ 
+> 💡 O valor inserido em `cursoprefere` precisa existir em `cursos.idcurso` — caso contrário a FK rejeita a operação. Isso é a integridade referencial funcionando.
+ 
+---
+ 
+### Tentando deletar cursos referenciados
+ 
+```sql
+-- Tenta excluir o curso de idcurso=2 (que tem estudantes vinculados)
+DELETE FROM cursos WHERE idcurso = 2;   -- ERRO se houver estudantes vinculados
+ 
+-- Tenta excluir um curso que não existe (não gera erro, afeta 0 linhas)
+DELETE FROM cursos WHERE idcurso = 30;
+```
+ 
+> ⚠️ Deletar um registro referenciado por FK **sem** tratar o relacionamento gera erro. As opções são: desvincular os estudantes primeiro (`UPDATE estudantes SET cursoprefere = NULL`), ou configurar `ON DELETE SET NULL` / `ON DELETE CASCADE` na FK.
+ 
+---
+ 
+### Consultas para verificar os relacionamentos
+ 
+```sql
+-- Ver os estudantes e seus cursos (só colunas relevantes)
+SELECT nome, cursoprefere FROM estudantes;
+ 
+-- Ver os cursos disponíveis
+SELECT idcurso, nome, ano FROM cursos;
+```
+ 
+---
+ 
+### Tipos de JOIN
+ 
+O JOIN une tabelas, mas existem variações que controlam **quais linhas aparecem no resultado** quando não há correspondência entre as tabelas.
+ 
+#### Cenário de exemplo
+ 
+```
+estudantes              cursos
+-----------             --------
+id=1  cursoprefere=1    idcurso=1
+id=2  cursoprefere=2    idcurso=2
+id=3  cursoprefere=NULL idcurso=3  (sem estudante vinculado)
+id=4  cursoprefere=99   (curso 99 não existe)
+```
+ 
+---
+ 
+#### JOIN / INNER JOIN — somente o que está relacionado
+ 
+```sql
+-- JOIN simples (equivalente ao INNER JOIN)
+SELECT estudantes.nome, cursos.nome, cursos.ano
+FROM estudantes
+JOIN cursos
+ON cursos.idcurso = estudantes.cursoprefere;
+ 
+-- INNER JOIN (forma explícita — mesmo resultado)
+SELECT e.nome, c.nome, c.ano
+FROM estudantes AS e
+INNER JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+ 
+**Traz apenas** os registros que têm correspondência nos dois lados.
+ 
+```
+estudantes.cursoprefere = NULL  → não aparece
+cursos sem nenhum estudante     → não aparece
+```
+ 
+> 💡 `JOIN` e `INNER JOIN` são equivalentes — o `INNER` é apenas a forma explícita. Em projetos profissionais, prefira `INNER JOIN` para deixar claro que é uma junção interna.
+ 
+---
+ 
+#### LEFT JOIN — todos da esquerda, correspondência ou não
+ 
+```sql
+SELECT e.nome, c.nome, c.ano
+FROM estudantes AS e
+LEFT JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+ 
+**Traz todos os estudantes** — mesmo os que não têm curso vinculado. Para os sem curso, as colunas de `cursos` aparecem como `NULL`.
+ 
+```
+Estudante sem curso → aparece com c.nome = NULL, c.ano = NULL
+Cursos sem estudante → NÃO aparecem
+```
+ 
+> 💡 Use `LEFT JOIN` quando quiser **todos os registros da tabela principal** (esquerda), independente de terem correspondência.
+ 
+---
+ 
+#### RIGHT JOIN / RIGHT OUTER JOIN — todos da direita
+ 
+```sql
+SELECT e.nome, c.nome, c.ano
+FROM estudantes AS e
+RIGHT JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+ 
+-- RIGHT OUTER JOIN (equivalente ao RIGHT JOIN)
+SELECT e.nome, c.nome, c.ano
+FROM estudantes AS e
+RIGHT OUTER JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+ 
+**Traz todos os cursos** — mesmo os que não têm estudantes vinculados. Para os sem estudante, as colunas de `estudantes` aparecem como `NULL`.
+ 
+```
+Cursos sem estudante → aparecem com e.nome = NULL
+Estudantes sem curso → NÃO aparecem
+```
+ 
+> 💡 `RIGHT JOIN` e `RIGHT OUTER JOIN` são equivalentes — o `OUTER` é opcional.
+ 
+---
+ 
+### Comparativo dos tipos de JOIN
+ 
+| Tipo | O que traz | Quando usar |
+|---|---|---|
+| `INNER JOIN` | Somente registros com correspondência nos dois lados | Quero apenas os relacionados |
+| `LEFT JOIN` | Todos da tabela da esquerda + correspondências da direita (NULL se não houver) | Quero todos da tabela principal, mesmo sem par |
+| `RIGHT JOIN` | Todos da tabela da direita + correspondências da esquerda (NULL se não houver) | Quero todos da tabela secundária, mesmo sem par |
+ 
+```
+Tabela A    INNER JOIN    Tabela B  →  A ∩ B
+Tabela A    LEFT JOIN     Tabela B  →  A completo + correspondências de B
+Tabela A    RIGHT JOIN    Tabela B  →  B completo + correspondências de A
+```
+ 
+---
+ 
+### Referência rápida — novos comandos
+ 
+| Comando | Função |
+|---|---|
+| `ALTER TABLE t ADD FOREIGN KEY (col) REFERENCES t2(col)` | Adiciona FK a uma tabela existente |
+| `ADD CONSTRAINT nome FOREIGN KEY` | FK com nome personalizado |
+| `INNER JOIN` | Apenas registros relacionados nos dois lados |
+| `LEFT JOIN` | Todos da tabela esquerda + `NULL` onde não há par |
+| `RIGHT JOIN` | Todos da tabela direita + `NULL` onde não há par |
+| `RIGHT OUTER JOIN` | Sinônimo de `RIGHT JOIN` |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
