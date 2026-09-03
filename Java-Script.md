@@ -1,3 +1,8 @@
+
+
+Wiki javascript v2 · MD
+# ⚡ JavaScript — Curso Técnico de Informática | Senac Tatuapé
+ 
 > Introdução ao JavaScript: sintaxe, variáveis, tipos de dados, operadores e primeiros programas.
  
 ---
@@ -17,10 +22,7 @@
 - [Exemplos Práticos](#exemplos-práticos)
 - [Configurando o Ambiente](#configurando-o-ambiente)
 - [Entrada de Dados pelo Usuário (readline)](#entrada-de-dados-pelo-usuário-readline)
-- [HTML e JavaScript — Primeiros Passos](#html-e-javascript--integração-básica)
-- [HTML e JavaScript no Navegador](#html-e-javascript-no-navegador)
 - [HTML e JavaScript — Integração Básica](#html-e-javascript--integração-básica)
-- [Entrada de Dados com readline](#entrada-de-dados-com-readline)
 ---
  
 ## O que é JavaScript?
@@ -1025,4 +1027,78 @@ for (var cont = 1; cont <= 3; cont++) {
  
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
