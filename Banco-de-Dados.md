@@ -24,7 +24,35 @@
 - [GROUP BY e HAVING](#group-by-e-having)
 - [Modelo Relacional e Relacionamentos](#modelo-relacional-e-relacionamentos)
 - [JOIN — Relacionamento N:N na Prática](#join--relacionamento-nn-na-prática)
-- [FK com CONSTRAINT e Tipos de JOIN](#fk-com-constraint-e-tipos-de-join)
+  - [Continuação — Relacionamento entre Tabelas](#continuação--relacionamento-entre-tabelas)
+    - [Aula — 26/08/2026](#aula--26082026)
+    - [Adicionando uma coluna](#adicionando-uma-coluna)
+    - [Visualizando a estrutura das tabelas](#visualizando-a-estrutura-das-tabelas)
+    - [Adicionando a chave estrangeira](#adicionando-a-chave-estrangeira)
+    - [Relacionando o estudante ao curso](#relacionando-o-estudante-ao-curso)
+    - [Aula — 31/08/2026](#aula--31082026)
+    - [Vinculando o estudante 5 ao curso 2](#vinculando-o-estudante-5-ao-curso-2)
+    - [Consultando as tabelas](#consultando-as-tabelas)
+    - [Excluindo cursos](#excluindo-cursos)
+    - [Juntando as tabelas](#juntando-as-tabelas)
+    - [INNER JOIN](#inner-join)
+    - [Apelido para as tabelas](#apelido-para-as-tabelas)
+    - [LEFT JOIN](#left-join)
+    - [RIGHT JOIN](#right-join)
+    - [RIGHT OUTER JOIN](#right-outer-join)
+    - [Chave estrangeira e integridade](#chave-estrangeira-e-integridade)
+    - [Referência rápida — Relacionamento entre tabelas](#referência-rápida--relacionamento-entre-tabelas)
+- [Biblioteca — Chaves Estrangeiras e Relacionamentos](#biblioteca--chaves-estrangeiras-e-relacionamentos)
+  - [Selecionando o banco biblioteca](#selecionando-o-banco-biblioteca)
+  - [Criando a tabela autores](#criando-a-tabela-autores)
+  - [Relacionando livros e autores](#relacionando-livros-e-autores)
+  - [Criando a tabela categoria](#criando-a-tabela-categoria)
+  - [Relacionando livros e categorias](#relacionando-livros-e-categorias)
+  - [Estrutura final dos relacionamentos](#estrutura-final-dos-relacionamentos)
+  - [Atualizando livros já existentes](#atualizando-livros-já-existentes)
+  - [Referência rápida — Biblioteca](#referência-rápida--biblioteca)
+
+
 ---
  
 ## O que é um Banco de Dados?
@@ -2032,296 +2060,791 @@ prefere.idpref (PK própria)
  
 ---
  
-## FK com CONSTRAINT e Tipos de JOIN
- 
-### Adicionando FK a uma tabela existente com ALTER TABLE
- 
-Em vez de criar a coluna e a FK já na criação da tabela, é possível adicionar depois com `ALTER TABLE`:
- 
+
+
+---
+
+---
+
+# Continuação — Relacionamento entre Tabelas
+
+## Aula — 26/08/2026
+
+### Continuação das atividades e explicação de relacionamento
+
+Nesta aula foi dada continuidade às atividades e à explicação de **relacionamento entre tabelas**.
+
+### Adicionando uma coluna
+
 ```sql
--- 1. Adiciona a coluna que vai receber o relacionamento
 ALTER TABLE estudantes
 ADD COLUMN cursoprefere INT;
- 
--- 2. Confirma a estrutura
+```
+
+O `ALTER TABLE` altera a estrutura de uma tabela existente.
+
+O `ADD COLUMN` adiciona uma nova coluna. Neste caso, foi criada a coluna `cursoprefere` com o tipo `INT`, que será usada para guardar o `idcurso` relacionado ao estudante.
+
+---
+
+### Visualizando a estrutura das tabelas
+
+```sql
 DESC estudantes;
 DESC cursos;
- 
--- 3. Adiciona a chave estrangeira sobre a coluna criada
+```
+
+O `DESC` mostra a estrutura da tabela, permitindo verificar suas colunas, tipos de dados, chaves e outras informações.
+
+---
+
+### Adicionando a chave estrangeira
+
+```sql
 ALTER TABLE estudantes
 ADD FOREIGN KEY (cursoprefere)
 REFERENCES cursos(idcurso);
 ```
- 
-| Passo | Comando | O que faz |
-|---|---|---|
-| 1 | `ADD COLUMN cursoprefere INT` | Cria a coluna que vai armazenar o ID do curso |
-| 2 | `DESC tabela` | Verifica se a estrutura ficou correta |
-| 3 | `ADD FOREIGN KEY ... REFERENCES` | Vincula a coluna à PK da outra tabela |
- 
-> 💡 A coluna precisa existir **antes** de adicionar a FK sobre ela. Por isso o `ADD COLUMN` vem primeiro.
- 
+
+Aqui foi criada uma **chave estrangeira** na coluna `cursoprefere`.
+
+- `FOREIGN KEY (cursoprefere)` → define a coluna como chave estrangeira.
+- `REFERENCES cursos(idcurso)` → indica que ela se relaciona com `idcurso` da tabela `cursos`.
+
+O relacionamento fica:
+
+```text
+estudantes.cursoprefere → cursos.idcurso
+```
+
+> 💡 A chave estrangeira ajuda a manter a integridade do relacionamento entre as tabelas.
+
 ---
- 
-### ADD CONSTRAINT — FK com nome personalizado
- 
-O `CONSTRAINT` dá um **nome** à chave estrangeira — facilita remover ou referenciar a FK no futuro:
- 
+
+### Relacionando o estudante ao curso
+
+```sql
+UPDATE estudantes
+SET cursoprefere = 1
+WHERE id = 20;
+```
+
+O `UPDATE` altera dados de registros existentes.
+
+Nesse caso, o estudante com `id = 20` recebe `1` em `cursoprefere`, ficando relacionado ao curso com `idcurso = 1`.
+
+---
+
+## Aula — 31/08/2026
+
+### Selecionando o banco de dados
+
+```sql
+USE cadastro;
+```
+
+O `USE` seleciona o banco de dados que será utilizado nos próximos comandos.
+
+---
+
+### Vinculando o estudante 5 ao curso 2
+
+```sql
+UPDATE estudantes
+SET cursoprefere = 2
+WHERE id = 5;
+```
+
+Aqui, o estudante com `id = 5` recebe `2` em `cursoprefere`, ficando relacionado ao curso com `idcurso = 2`.
+
+---
+
+### Consultando as tabelas
+
+```sql
+SELECT * FROM estudantes;
+SELECT * FROM cursos;
+```
+
+O `SELECT` é usado para consultar dados.
+
+O `*` significa que todas as colunas da tabela serão exibidas.
+
+Também foram utilizadas consultas específicas:
+
+```sql
+SELECT nome, cursoprefere
+FROM estudantes;
+
+SELECT idcurso, nome, ano
+FROM cursos;
+```
+
+Nesse caso, apenas as colunas informadas no `SELECT` são apresentadas.
+
+---
+
+### Excluindo cursos
+
+```sql
+DELETE FROM cursos
+WHERE idcurso = 2;
+
+DELETE FROM cursos
+WHERE idcurso = 30;
+```
+
+O `DELETE` exclui registros da tabela.
+
+O `WHERE` define qual registro será excluído.
+
+> ⚠️ O `WHERE` é importante no `DELETE`. Sem ele, todos os registros da tabela podem ser excluídos.
+
+Quando existe um relacionamento por chave estrangeira, a exclusão de um registro que está sendo utilizado pode ser impedida pelo banco de dados. Isso faz parte da **integridade referencial**.
+
+---
+
+# Juntando as tabelas
+
+```sql
+SELECT estudantes.nome,
+       estudantes.cursoprefere,
+       cursos.idcurso,
+       cursos.nome,
+       cursos.ano
+FROM estudantes
+JOIN cursos
+ON cursos.idcurso = estudantes.cursoprefere;
+```
+
+O `JOIN` permite juntar informações de tabelas relacionadas.
+
+A condição:
+
+```sql
+ON cursos.idcurso = estudantes.cursoprefere;
+```
+
+define como as duas tabelas serão relacionadas.
+
+```text
+cursos.idcurso = estudantes.cursoprefere
+```
+
+---
+
+# INNER JOIN
+
+### inner join só traz quem está ligado
+
+```sql
+SELECT estudantes.nome,
+       cursos.nome,
+       cursos.ano
+FROM estudantes
+INNER JOIN cursos
+ON cursos.idcurso = estudantes.cursoprefere;
+```
+
+O `INNER JOIN` traz **somente os registros que possuem relacionamento entre as tabelas**.
+
+Se um estudante não tiver um curso correspondente, ele não será apresentado.
+
+> 💡 **INNER JOIN → somente o que é relacionado.**
+
+---
+
+# Apelido para as tabelas
+
+### cursos é `c` e estudantes é `e`
+
+Para facilitar a escrita, podemos criar apelidos para as tabelas usando `AS`.
+
+```sql
+SELECT e.nome,
+       c.nome,
+       c.ano
+FROM estudantes AS e
+INNER JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+
+Neste exemplo:
+
+```text
+estudantes → e
+cursos     → c
+```
+
+Assim, `e.nome` representa `estudantes.nome` e `c.nome` representa `cursos.nome`.
+
+### `ORDER BY`
+
+```sql
+ORDER BY e.nome;
+```
+
+O `ORDER BY` ordena os resultados. Neste caso, os nomes dos estudantes serão organizados em ordem crescente.
+
+---
+
+# LEFT JOIN
+
+### left join lista também quem não faz cursos
+
+```sql
+SELECT e.nome,
+       c.nome,
+       c.ano
+FROM estudantes AS e
+LEFT JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+
+O `LEFT JOIN` traz **todos os registros da tabela da esquerda**, mesmo quando não existe um registro correspondente na tabela da direita.
+
+Neste caso, todos os estudantes serão listados. Se o estudante não tiver um curso relacionado, os dados do curso poderão aparecer como `NULL`.
+
+> 💡 **LEFT JOIN → mantém todos os registros da tabela da esquerda.**
+
+---
+
+# RIGHT JOIN
+
+### right join lista também quem não possui estudante relacionado
+
+```sql
+SELECT e.nome,
+       c.nome,
+       c.ano
+FROM estudantes AS e
+RIGHT JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+
+O `RIGHT JOIN` traz **todos os registros da tabela da direita**, mesmo quando não existe um registro correspondente na tabela da esquerda.
+
+Neste caso, todos os cursos serão considerados.
+
+> 💡 **RIGHT JOIN → mantém todos os registros da tabela da direita.**
+
+---
+
+# RIGHT OUTER JOIN
+
+Também foi utilizado:
+
+```sql
+SELECT e.nome,
+       c.nome,
+       c.ano
+FROM estudantes AS e
+RIGHT OUTER JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+
+`RIGHT JOIN` e `RIGHT OUTER JOIN` representam o mesmo tipo de junção.
+
+A palavra `OUTER` deixa explícita a ideia de manter também os registros sem correspondência.
+
+---
+
+# Chave estrangeira e integridade
+
+Outro exemplo de relacionamento foi realizado entre as tabelas `livros` e `categorias`.
+
 ```sql
 ALTER TABLE livros
 ADD CONSTRAINT fk_livros_categorias
 FOREIGN KEY (id_categoria)
 REFERENCES categorias(id_categoria);
 ```
- 
-| Parte | Função |
+
+### `CONSTRAINT`
+
+O `CONSTRAINT` define uma restrição. Neste caso, foi criado o nome:
+
+```text
+fk_livros_categorias
+```
+
+para a chave estrangeira.
+
+### `FOREIGN KEY`
+
+```sql
+FOREIGN KEY (id_categoria)
+```
+
+define `id_categoria` como chave estrangeira na tabela `livros`.
+
+### `REFERENCES`
+
+```sql
+REFERENCES categorias(id_categoria);
+```
+
+indica que `livros.id_categoria` faz referência a `categorias.id_categoria`.
+
+O relacionamento fica:
+
+```text
+livros.id_categoria → categorias.id_categoria
+```
+
+### Regra de integridade
+
+> **Proíbe de excluir quem está ligado, regra de integridade.**
+
+A chave estrangeira ajuda a impedir ações que quebrariam o relacionamento entre as tabelas. Por exemplo, uma categoria que está sendo utilizada por um livro pode não poder ser excluída enquanto esse relacionamento existir.
+
+> ⚠️ O comportamento da exclusão depende das regras configuradas na chave estrangeira.
+
+---
+
+# Referência rápida — Relacionamento entre tabelas
+
+| Comando / conceito | Função |
 |---|---|
-| `ADD CONSTRAINT fk_livros_categorias` | Define um nome para a FK (convenção: `fk_tabela_referencia`) |
-| `FOREIGN KEY (id_categoria)` | Coluna da tabela atual que é a chave estrangeira |
-| `REFERENCES categorias(id_categoria)` | Tabela e coluna referenciadas (geralmente a PK) |
- 
-> 💡 **Por que nomear a FK?** Com nome, é fácil removê-la depois: `ALTER TABLE livros DROP FOREIGN KEY fk_livros_categorias`. Sem nome, o MySQL gera um nome automático difícil de identificar.
- 
-> ⚠️ A FK com `REFERENCES` **proíbe deletar** um registro referenciado enquanto houver linhas apontando para ele. Tentando `DELETE FROM cursos WHERE idcurso = 2` quando algum estudante tem `cursoprefere = 2`, o banco retorna erro de integridade referencial.
- 
+| `ALTER TABLE` | Altera a estrutura de uma tabela |
+| `ADD COLUMN` | Adiciona uma coluna |
+| `DESC` | Mostra a estrutura da tabela |
+| `FOREIGN KEY` | Define uma chave estrangeira |
+| `REFERENCES` | Define a tabela e a coluna relacionadas |
+| `UPDATE` | Altera registros existentes |
+| `USE` | Seleciona o banco de dados |
+| `SELECT` | Consulta dados |
+| `DELETE` | Exclui registros |
+| `JOIN` | Junta dados de tabelas relacionadas |
+| `INNER JOIN` | Traz somente registros relacionados |
+| `AS` | Cria um apelido |
+| `ORDER BY` | Ordena os resultados |
+| `LEFT JOIN` | Mantém todos os registros da tabela da esquerda |
+| `RIGHT JOIN` | Mantém todos os registros da tabela da direita |
+| `CONSTRAINT` | Define uma restrição |
+| Integridade referencial | Mantém a consistência dos relacionamentos |
+
 ---
- 
-### Vinculando estudantes a cursos com UPDATE
- 
+
+---
+
+# Biblioteca — Chaves Estrangeiras e Relacionamentos
+
+Nesta atividade, pratiquei **chaves estrangeiras e relacionamentos** no banco `biblioteca`.
+
+Primeiro, relacionei a tabela `livros` com `autores`. Depois, criei uma tabela própria para `categoria` e substituí a categoria armazenada diretamente em `livros` por uma referência à nova tabela.
+
+---
+
+## Selecionando o banco biblioteca
+
 ```sql
--- Vincula o estudante de id=20 ao curso de idcurso=1
-UPDATE estudantes SET cursoprefere = 1 WHERE id = 20;
- 
--- Vincula o estudante de id=5 ao curso de idcurso=2
-UPDATE estudantes SET cursoprefere = 2 WHERE id = 5;
+USE biblioteca;
 ```
- 
-> 💡 O valor inserido em `cursoprefere` precisa existir em `cursos.idcurso` — caso contrário a FK rejeita a operação. Isso é a integridade referencial funcionando.
- 
+
+O comando `USE` define qual banco de dados será utilizado pelos próximos comandos.
+
+Neste caso:
+
+```text
+biblioteca
+```
+
+passa a ser o banco ativo.
+
+> 💡 Comandos como `CREATE TABLE`, `ALTER TABLE` e `INSERT` serão executados dentro do banco selecionado.
+
 ---
- 
-### Tentando deletar cursos referenciados
- 
+
+## Criando a tabela autores
+
 ```sql
--- Tenta excluir o curso de idcurso=2 (que tem estudantes vinculados)
-DELETE FROM cursos WHERE idcurso = 2;   -- ERRO se houver estudantes vinculados
- 
--- Tenta excluir um curso que não existe (não gera erro, afeta 0 linhas)
-DELETE FROM cursos WHERE idcurso = 30;
+CREATE TABLE autores (
+    id_autor INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    nacionalidade VARCHAR(50),
+    data_nascimento DATE,
+    PRIMARY KEY (id_autor)
+) DEFAULT CHARSET = utf8;
 ```
- 
-> ⚠️ Deletar um registro referenciado por FK **sem** tratar o relacionamento gera erro. As opções são: desvincular os estudantes primeiro (`UPDATE estudantes SET cursoprefere = NULL`), ou configurar `ON DELETE SET NULL` / `ON DELETE CASCADE` na FK.
- 
----
- 
-### Consultas para verificar os relacionamentos
- 
-```sql
--- Ver os estudantes e seus cursos (só colunas relevantes)
-SELECT nome, cursoprefere FROM estudantes;
- 
--- Ver os cursos disponíveis
-SELECT idcurso, nome, ano FROM cursos;
-```
- 
----
- 
-### Tipos de JOIN
- 
-O JOIN une tabelas, mas existem variações que controlam **quais linhas aparecem no resultado** quando não há correspondência entre as tabelas.
- 
-#### Cenário de exemplo
- 
-```
-estudantes              cursos
------------             --------
-id=1  cursoprefere=1    idcurso=1
-id=2  cursoprefere=2    idcurso=2
-id=3  cursoprefere=NULL idcurso=3  (sem estudante vinculado)
-id=4  cursoprefere=99   (curso 99 não existe)
-```
- 
----
- 
-#### JOIN / INNER JOIN — somente o que está relacionado
- 
-```sql
--- JOIN simples (equivalente ao INNER JOIN)
-SELECT estudantes.nome, cursos.nome, cursos.ano
-FROM estudantes
-JOIN cursos
-ON cursos.idcurso = estudantes.cursoprefere;
- 
--- INNER JOIN (forma explícita — mesmo resultado)
-SELECT e.nome, c.nome, c.ano
-FROM estudantes AS e
-INNER JOIN cursos AS c
-ON c.idcurso = e.cursoprefere
-ORDER BY e.nome;
-```
- 
-**Traz apenas** os registros que têm correspondência nos dois lados.
- 
-```
-estudantes.cursoprefere = NULL  → não aparece
-cursos sem nenhum estudante     → não aparece
-```
- 
-> 💡 `JOIN` e `INNER JOIN` são equivalentes — o `INNER` é apenas a forma explícita. Em projetos profissionais, prefira `INNER JOIN` para deixar claro que é uma junção interna.
- 
----
- 
-#### LEFT JOIN — todos da esquerda, correspondência ou não
- 
-```sql
-SELECT e.nome, c.nome, c.ano
-FROM estudantes AS e
-LEFT JOIN cursos AS c
-ON c.idcurso = e.cursoprefere
-ORDER BY e.nome;
-```
- 
-**Traz todos os estudantes** — mesmo os que não têm curso vinculado. Para os sem curso, as colunas de `cursos` aparecem como `NULL`.
- 
-```
-Estudante sem curso → aparece com c.nome = NULL, c.ano = NULL
-Cursos sem estudante → NÃO aparecem
-```
- 
-> 💡 Use `LEFT JOIN` quando quiser **todos os registros da tabela principal** (esquerda), independente de terem correspondência.
- 
----
- 
-#### RIGHT JOIN / RIGHT OUTER JOIN — todos da direita
- 
-```sql
-SELECT e.nome, c.nome, c.ano
-FROM estudantes AS e
-RIGHT JOIN cursos AS c
-ON c.idcurso = e.cursoprefere
-ORDER BY e.nome;
- 
--- RIGHT OUTER JOIN (equivalente ao RIGHT JOIN)
-SELECT e.nome, c.nome, c.ano
-FROM estudantes AS e
-RIGHT OUTER JOIN cursos AS c
-ON c.idcurso = e.cursoprefere
-ORDER BY e.nome;
-```
- 
-**Traz todos os cursos** — mesmo os que não têm estudantes vinculados. Para os sem estudante, as colunas de `estudantes` aparecem como `NULL`.
- 
-```
-Cursos sem estudante → aparecem com e.nome = NULL
-Estudantes sem curso → NÃO aparecem
-```
- 
-> 💡 `RIGHT JOIN` e `RIGHT OUTER JOIN` são equivalentes — o `OUTER` é opcional.
- 
----
- 
-### Comparativo dos tipos de JOIN
- 
-| Tipo | O que traz | Quando usar |
+
+Essa tabela representa a entidade **Autor**.
+
+### Estrutura
+
+| Campo | Tipo | Função |
 |---|---|---|
-| `INNER JOIN` | Somente registros com correspondência nos dois lados | Quero apenas os relacionados |
-| `LEFT JOIN` | Todos da tabela da esquerda + correspondências da direita (NULL se não houver) | Quero todos da tabela principal, mesmo sem par |
-| `RIGHT JOIN` | Todos da tabela da direita + correspondências da esquerda (NULL se não houver) | Quero todos da tabela secundária, mesmo sem par |
- 
+| `id_autor` | `INT` | Identificador do autor |
+| `nome` | `VARCHAR(100)` | Nome do autor |
+| `nacionalidade` | `VARCHAR(50)` | Nacionalidade |
+| `data_nascimento` | `DATE` | Data de nascimento |
+
+### `id_autor`
+
+```sql
+id_autor INT NOT NULL AUTO_INCREMENT
 ```
-Tabela A    INNER JOIN    Tabela B  →  A ∩ B
-Tabela A    LEFT JOIN     Tabela B  →  A completo + correspondências de B
-Tabela A    RIGHT JOIN    Tabela B  →  B completo + correspondências de A
+
+- `INT` → número inteiro;
+- `NOT NULL` → não pode ficar vazio;
+- `AUTO_INCREMENT` → o MySQL gera automaticamente o próximo número.
+
+E:
+
+```sql
+PRIMARY KEY (id_autor)
 ```
- 
+
+define `id_autor` como **chave primária**.
+
+Assim, cada autor possui um identificador único.
+
+### Verificando a tabela
+
+```sql
+DESC autores;
+```
+
+`DESC` é uma forma abreviada de `DESCRIBE` e mostra a estrutura da tabela.
+
+Já:
+
+```sql
+SELECT * FROM autores;
+```
+
+mostra os registros existentes.
+
 ---
- 
-### Referência rápida — novos comandos
- 
-| Comando | Função |
+
+### Inserindo os autores
+
+```sql
+INSERT INTO autores
+(id_autor, nome, nacionalidade, data_nascimento)
+VALUES
+(DEFAULT, 'J.K. Rowling', 'Britânica', '1965-07-31'),
+(DEFAULT, 'Dan Brown', 'Americana', '1964-06-22'),
+(DEFAULT, 'Markus Zusak', 'Australiana', '1975-06-23'),
+(DEFAULT, 'Stephenie Meyer', 'Americana', '1973-12-24'),
+(DEFAULT, 'Suzanne Collins', 'Americana', '1962-08-10'),
+(DEFAULT, 'Rick Riordan', 'Americana', '1964-06-05'),
+(DEFAULT, 'Patrick Rothfuss', 'Americana', '1973-06-06'),
+(DEFAULT, 'John Green', 'Americana', '1977-08-24'),
+(DEFAULT, 'R.J. Palacio', 'Americana', '1963-07-13'),
+(DEFAULT, 'Carlos Ruiz Zafón', 'Espanhola', '1964-09-25');
+```
+
+Como `id_autor` é `AUTO_INCREMENT`, usamos `DEFAULT` para deixar o MySQL gerar os IDs.
+
+Esses IDs serão utilizados para relacionar cada livro ao seu autor.
+
+---
+
+## Relacionando livros e autores
+
+Agora a tabela `livros` precisa ter uma coluna capaz de guardar qual autor escreveu cada livro.
+
+### Adicionando `id_autor`
+
+```sql
+ALTER TABLE livros
+ADD COLUMN id_autor INT;
+```
+
+O `ALTER TABLE` modifica a estrutura de uma tabela existente.
+
+O `ADD COLUMN` adiciona a nova coluna `id_autor`.
+
+Inicialmente, ela é apenas uma coluna `INT`. Ainda falta definir o relacionamento.
+
+### Criando a chave estrangeira
+
+```sql
+ALTER TABLE livros
+ADD FOREIGN KEY (id_autor)
+REFERENCES autores(id_autor);
+```
+
+A coluna `livros.id_autor` passa a fazer referência a `autores.id_autor`.
+
+```text
+autores.id_autor ← livros.id_autor
+```
+
+Isso representa um relacionamento **1:N**:
+
+```text
+AUTORES 1 ───── N LIVROS
+```
+
+> 💡 Um autor pode ter vários livros, enquanto cada livro, nesse modelo, referencia um autor.
+
+### Inserindo livros com seus autores
+
+```sql
+INSERT INTO livros
+(id_livro, titulo, editora, categoria, paginas, preco, estoque, lingua, ano, disponivel, id_autor)
+VALUES
+(DEFAULT, 'Inferno', 'Arqueiro', 'Suspense', 448, 54.90, 14, 'Português', 2013, DEFAULT, 2),
+(DEFAULT, 'O Mar de Monstros', 'Intrínseca', 'Fantasia', 304, 42.90, 16, 'Português', 2006, DEFAULT, 6),
+(DEFAULT, 'O Teorema Katherine', 'Intrínseca', 'Romance', 304, 39.90, 10, 'Português', 2006, DEFAULT, 8);
+```
+
+O último valor de cada registro representa o `id_autor`.
+
+```text
+Inferno              → id_autor = 2 → Dan Brown
+O Mar de Monstros    → id_autor = 6 → Rick Riordan
+O Teorema Katherine  → id_autor = 8 → John Green
+```
+
+---
+
+## Criando a tabela categoria
+
+Na segunda parte da atividade, foi feita uma melhoria na estrutura do banco.
+
+Em vez de guardar diretamente o texto da categoria dentro de `livros`, foi criada uma tabela própria:
+
+```sql
+CREATE TABLE categoria (
+    id_categoria INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    descricao TEXT,
+    PRIMARY KEY (id_categoria)
+) DEFAULT CHARSET = utf8;
+```
+
+Agora existe uma tabela específica para armazenar as categorias.
+
+### Estrutura
+
+| Campo | Função |
 |---|---|
-| `ALTER TABLE t ADD FOREIGN KEY (col) REFERENCES t2(col)` | Adiciona FK a uma tabela existente |
-| `ADD CONSTRAINT nome FOREIGN KEY` | FK com nome personalizado |
-| `INNER JOIN` | Apenas registros relacionados nos dois lados |
-| `LEFT JOIN` | Todos da tabela esquerda + `NULL` onde não há par |
-| `RIGHT JOIN` | Todos da tabela direita + `NULL` onde não há par |
-| `RIGHT OUTER JOIN` | Sinônimo de `RIGHT JOIN` |
- 
+| `id_categoria` | Identificador único da categoria |
+| `nome` | Nome da categoria |
+| `descricao` | Descrição da categoria |
+
+### Inserindo as categorias
+
+```sql
+INSERT INTO categoria
+(id_categoria, nome, descricao)
+VALUES
+(DEFAULT, 'Fantasia', 'Livros que apresentam elementos mágicos, mundos imaginários e criaturas fantásticas.'),
+(DEFAULT, 'Suspense', 'Livros que apresentam mistério, tensão e situações que prendem a atenção do leitor.'),
+(DEFAULT, 'Drama', 'Livros que abordam conflitos emocionais, sociais ou pessoais dos personagens.'),
+(DEFAULT, 'Romance', 'Livros que têm relacionamentos amorosos e questões afetivas como parte importante da história.'),
+(DEFAULT, 'Ficção Científica', 'Livros que exploram ciência, tecnologia, futuro e conceitos científicos imaginários ou especulativos.'),
+(DEFAULT, 'Distopia', 'Livros que apresentam sociedades fictícias marcadas por controle, desigualdade ou condições sociais negativas.');
+```
+
+O `AUTO_INCREMENT` gera os IDs automaticamente:
+
+```text
+1 → Fantasia
+2 → Suspense
+3 → Drama
+4 → Romance
+5 → Ficção Científica
+6 → Distopia
+```
+
 ---
- 
+
+## Relacionando livros e categorias
+
+Agora precisamos substituir o campo antigo `categoria` por uma referência à tabela `categoria`.
+
+### Adicionando `id_categoria`
+
+```sql
+ALTER TABLE livros
+ADD COLUMN id_categoria INT;
+```
+
+A coluna `id_categoria` armazenará o ID da categoria relacionada ao livro.
+
+### Removendo a coluna antiga
+
+```sql
+ALTER TABLE livros
+DROP COLUMN categoria;
+```
+
+A antiga coluna textual `categoria` é removida.
+
+> 💡 Agora `livros` não guarda mais o nome da categoria diretamente. Guarda apenas sua referência.
+
+### Criando a chave estrangeira da categoria
+
+```sql
+ALTER TABLE livros
+ADD CONSTRAINT fk_livros_categorias
+FOREIGN KEY (id_categoria)
+REFERENCES categoria(id_categoria);
+```
+
+O `ADD CONSTRAINT` cria uma restrição com um nome específico.
+
+Neste caso:
+
+```text
+fk_livros_categorias
+```
+
+`fk` é uma abreviação muito utilizada para **Foreign Key**.
+
+O relacionamento fica:
+
+```text
+categoria.id_categoria ← livros.id_categoria
+```
+
+Uma categoria pode estar associada a vários livros.
+
+---
+
+### O que mudou no banco?
+
+Antes, a categoria era armazenada diretamente como texto:
+
+```text
+Inferno → "Suspense"
+O Mar de Monstros → "Fantasia"
+```
+
+Agora, `livros` guarda apenas o ID:
+
+```text
+livros.id_categoria = 2
+          ↓
+categoria.id_categoria = 2
+          ↓
+categoria.nome = "Suspense"
+```
+
+Esse modelo evita repetir informações e facilita a manutenção do banco.
+
+---
+
+## Estrutura final dos relacionamentos
+
+Ao final da atividade, temos três entidades relacionadas:
+
+```text
+AUTORES ───────< LIVROS >─────── CATEGORIA
+```
+
+Ou de forma mais detalhada:
+
+```text
+AUTORES
+┌─────────────┐
+│ id_autor PK │
+│ nome        │
+└──────┬──────┘
+       │ 1
+       │
+       │ N
+┌──────▼──────────────┐
+│       LIVROS        │
+├─────────────────────┤
+│ id_livro PK         │
+│ titulo              │
+│ id_autor FK         │
+│ id_categoria FK     │
+└──────────┬──────────┘
+           │ N
+           │
+           │ 1
+┌──────────▼──────────┐
+│      CATEGORIA      │
+├─────────────────────┤
+│ id_categoria PK     │
+│ nome                │
+│ descricao           │
+└─────────────────────┘
+```
+
+> 💡 Um autor pode escrever vários livros, e uma categoria pode classificar vários livros.
+
+---
+
+## Atualizando livros já existentes
+
+Depois de criar `id_categoria` e remover a coluna antiga `categoria`, os livros que já existiam precisam receber seus respectivos IDs.
+
+Exemplo:
+
+```sql
+UPDATE livros
+SET id_categoria = 2
+WHERE titulo = 'Inferno';
+```
+
+Aqui:
+
+```text
+2 → Suspense
+```
+
+Então `Inferno` passa a apontar para a categoria `Suspense`.
+
+Da mesma forma, os demais livros podem receber seus IDs correspondentes.
+
+---
+
+## Referência rápida — Biblioteca
+
+| Comando / conceito | Função |
+|---|---|
+| `CREATE TABLE` | Cria uma tabela |
+| `ALTER TABLE` | Modifica a estrutura de uma tabela existente |
+| `ADD COLUMN` | Adiciona uma coluna |
+| `DROP COLUMN` | Remove uma coluna |
+| `PRIMARY KEY` | Identifica exclusivamente cada registro |
+| `FOREIGN KEY` | Cria uma ligação entre tabelas |
+| `REFERENCES` | Indica a tabela e a coluna referenciadas |
+| `CONSTRAINT` | Define uma restrição com um nome |
+| `AUTO_INCREMENT` | Gera IDs automaticamente |
+| `JOIN` | Permite consultar informações de tabelas relacionadas |
+
+### Resumo final
+
+O principal aprendizado dessa atividade é entender que uma **chave estrangeira conecta tabelas**.
+
+Em vez de repetir informações:
+
+```text
+Livro → "Suspense"
+Livro → "Suspense"
+Livro → "Suspense"
+```
+
+podemos armazenar uma referência:
+
+```text
+Livro → id_categoria = 2
+              ↓
+        Categoria → Suspense
+```
+
+Da mesma forma:
+
+```text
+Livro → id_autor = 2
+           ↓
+        Autor → Dan Brown
+```
+
+Ou seja, as tabelas armazenam as informações separadamente e as chaves estrangeiras permitem relacioná-las.
+
+---
+
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
