@@ -1,8 +1,3 @@
-
-
-Wiki javascript v2 · MD
-# ⚡ JavaScript — Curso Técnico de Informática | Senac Tatuapé
- 
 > Introdução ao JavaScript: sintaxe, variáveis, tipos de dados, operadores e primeiros programas.
  
 ---
@@ -23,6 +18,8 @@ Wiki javascript v2 · MD
 - [Configurando o Ambiente](#configurando-o-ambiente)
 - [Entrada de Dados pelo Usuário (readline)](#entrada-de-dados-pelo-usuário-readline)
 - [HTML e JavaScript — Integração Básica](#html-e-javascript--integração-básica)
+- [Operadores e Estruturas Condicionais](#operadores-e-estruturas-condicionais)
+
 ---
  
 ## O que é JavaScript?
@@ -1024,81 +1021,696 @@ for (var cont = 1; cont <= 3; cont++) {
 | `null` | Ausência intencional de valor |
  
 ---
- 
+
+---
+
+## Operadores e Estruturas Condicionais
+
+Nesta parte foram estudados os **operadores comparativos, aritméticos e lógicos**, além das principais **estruturas condicionais** do JavaScript.
+
+Esses conceitos permitem que o programa compare valores, faça cálculos e tome decisões de acordo com determinadas condições.
+
+---
+
+### Operadores Comparativos na Prática
+
+Os **operadores comparativos** servem para comparar dois valores.
+
+O resultado de uma comparação é um valor booleano:
+
+```text
+true  → verdadeiro
+false → falso
+```
+
+Exemplo:
+
+```javascript
+1 == 1   // true
+1 == 2   // false
+```
+
+#### Arquivo `comparativos.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Operadores comparativos</title>
+</head>
+<body>
+
+    <h1>Operadores comparativos</h1>
+
+    <p id="teste1">O valor de a é: </p>
+    <p id="teste2">O valor de a é: </p>
+    <p id="teste3">O valor de a é: </p>
+    <p id="teste4">O valor de a é: </p>
+    <p id="teste5">O valor de a é: </p>
+    <p id="teste6">O valor de a é: </p>
+
+    <script>
+        var a = 1;
+        var b = 1;
+        var c = '1';
+        var d = 2;
+
+        document.getElementById('teste1').innerHTML += a == b;
+        document.getElementById('teste2').innerHTML += a === c;
+        document.getElementById('teste3').innerHTML += a === b;
+        document.getElementById('teste4').innerHTML += a >= b;
+        document.getElementById('teste5').innerHTML += a >= d;
+        document.getElementById('teste6').innerHTML += a <= c;
+    </script>
+
+</body>
+</html>
+```
+
+Os elementos `<p>` possuem IDs diferentes para que o JavaScript possa mostrar cada resultado em um local específico da página.
+
+#### Variáveis utilizadas
+
+| Variável | Valor | Tipo |
+|---|---:|---|
+| `a` | `1` | Number |
+| `b` | `1` | Number |
+| `c` | `'1'` | String |
+| `d` | `2` | Number |
+
+Apesar de `1` e `'1'` parecerem iguais visualmente, são tipos diferentes.
+
+#### `==` — igualdade simples
+
+```javascript
+1 == '1'   // true
+```
+
+O `==` compara os valores e pode realizar **conversão de tipo** durante a comparação.
+
+#### `===` — igualdade estrita
+
+```javascript
+1 === '1'   // false
+```
+
+O `===` compara **valor e tipo**.
+
+```text
+==  → compara valor
+=== → compara valor + tipo
+```
+
+> 💡 Em JavaScript moderno, prefira `===` quando quiser evitar conversões automáticas de tipo.
+
+#### Principais operadores comparativos
+
+| Operador | Significado |
+|---|---|
+| `==` | Igual em valor |
+| `===` | Igual em valor e tipo |
+| `!=` | Diferente em valor |
+| `!==` | Diferente em valor ou tipo |
+| `>` | Maior que |
+| `<` | Menor que |
+| `>=` | Maior ou igual |
+| `<=` | Menor ou igual |
+
+---
+
+### Operadores Aritméticos na Prática
+
+Os **operadores aritméticos** são utilizados para realizar cálculos.
+
+Neste exercício, também foi observado que o operador `+` pode representar **adição** ou **concatenação**, dependendo dos tipos envolvidos.
+
+#### Arquivo `aritmeticos.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Operadores aritméticos</title>
+</head>
+<body>
+
+    <h1>Operadores aritméticos</h1>
+
+    <script>
+        // Número + número = adição
+        var resposta = 1 + 2;
+        document.write(resposta + '<br>');
+
+        // Booleano + número = adição
+        resposta = true + 1;
+        document.write(resposta + '<br>');
+
+        // Booleano + Booleano = adição
+        var resposta1 = false + false;
+        var resposta2 = false + true;
+        var resposta3 = true + true;
+
+        document.write(resposta1 + '<br>');
+        document.write(resposta2 + '<br>');
+        document.write(resposta3 + '<br>');
+
+        // Número + String = concatenação
+        resposta = 5 + 'Senac';
+        document.write(resposta + '<br>');
+
+        // String + String = concatenação
+        resposta = 'Senac' + 'JavaScript';
+        document.write(resposta + '<br>');
+
+        // String + Booleano = concatenação
+        resposta = 'Senac ' + false;
+        document.write(resposta + '<br>');
+    </script>
+
+</body>
+</html>
+```
+
+O `<br>` cria uma **quebra de linha** no HTML.
+
+#### Conversões observadas
+
+Em operações numéricas:
+
+```text
+true  → 1
+false → 0
+```
+
+Exemplos:
+
+| Expressão | Resultado | Explicação |
+|---|---|---|
+| `1 + 2` | `3` | Adição de números |
+| `true + 1` | `2` | `true` é convertido para `1` |
+| `false + false` | `0` | `0 + 0` |
+| `false + true` | `1` | `0 + 1` |
+| `true + true` | `2` | `1 + 1` |
+| `5 + 'Senac'` | `'5Senac'` | Concatenação |
+| `'Senac' + 'JavaScript'` | `'SenacJavaScript'` | Concatenação |
+| `'Senac ' + false` | `'Senac false'` | Concatenação |
+
+> 💡 Quando o operador `+` envolve uma `String`, o JavaScript pode transformar os outros valores em texto e realizar concatenação.
+
+---
+
+### Operadores Lógicos na Prática
+
+Os operadores lógicos trabalham com condições e valores que podem ser interpretados como verdadeiros ou falsos.
+
+| Operador | Nome | Significado |
+|---|---|---|
+| `&&` | AND | E |
+| `||` | OR | OU |
+| `!` | NOT | NÃO |
+
+#### `&&` — E
+
+O `&&` exige que as condições sejam verdadeiras para que o resultado lógico seja verdadeiro.
+
+```javascript
+true && true    // true
+false && true   // false
+```
+
+| A | B | A `&&` B |
+|---|---|---|
+| `true` | `true` | `true` |
+| `true` | `false` | `false` |
+| `false` | `true` | `false` |
+| `false` | `false` | `false` |
+
+O `&&` também pode trabalhar com outros valores:
+
+```javascript
+'Senac' && 'JavaScript';   // 'JavaScript'
+false && 'Senac';          // false
+```
+
+Nesse caso, o operador não precisa retornar apenas `true` ou `false`: ele pode retornar um dos próprios valores da expressão.
+
+#### Valores truthy e falsy
+
+JavaScript possui valores tratados como verdadeiros ou falsos em contextos lógicos.
+
+```text
+true        → truthy
+'Senac'     → truthy
+1           → truthy
+
+false       → falsy
+''          → falsy
+0           → falsy
+null        → falsy
+undefined   → falsy
+NaN         → falsy
+```
+
+> 💡 `truthy` e `falsy` não são novos tipos de dados. São formas de descrever como um valor se comporta quando usado em uma condição.
+
+#### `||` — OU
+
+O `||` precisa que pelo menos uma condição seja verdadeira.
+
+```javascript
+true || false    // true
+false || false   // false
+```
+
+| A | B | A `||` B |
+|---|---|---|
+| `true` | `true` | `true` |
+| `true` | `false` | `true` |
+| `false` | `true` | `true` |
+| `false` | `false` | `false` |
+
+Com Strings:
+
+```javascript
+'Senac' || 'JavaScript';   // 'Senac'
+```
+
+Uma forma simples de lembrar:
+
+```text
+&& → procura um valor falsy
+|| → procura um valor truthy
+```
+
+#### `!` — NÃO
+
+O operador `!` inverte o valor lógico.
+
+```javascript
+!true       // false
+!false      // true
+!'Senac'    // false
+```
+
+---
+
+### Estruturas Condicionais
+
+As estruturas condicionais permitem que o programa **tome decisões**.
+
+A ideia básica é:
+
+```text
+Se uma condição for verdadeira:
+    execute determinada ação
+```
+
+---
+
+### Condicional Simples — `if`
+
+O `if` significa **se**.
+
+A estrutura básica é:
+
+```javascript
+if (condicao) {
+    // código executado se a condição for verdadeira
+}
+```
+
+#### Exemplo — aprovado
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estrutura condicional simples</title>
+</head>
+<body>
+
+    <h1>Estrutura condicional simples</h1>
+
+    <p id="teste"></p>
+
+    <script>
+        var media = 7;
+        var resposta = '';
+
+        if (media >= 7) {
+            resposta = 'Aprovado(a)';
+        }
+
+        document.getElementById('teste').innerHTML = resposta;
+    </script>
+
+</body>
+</html>
+```
+
+A condição:
+
+```javascript
+media >= 7
+```
+
+pode ser lida como:
+
+> **Se** a média for maior ou igual a 7...
+
+Se a condição for verdadeira, o bloco entre `{ }` será executado.
+
+---
+
+### Condicional Composta — `if...else`
+
+A condicional composta possui dois caminhos:
+
+```text
+SE for verdadeiro → execute uma ação
+SENÃO             → execute outra
+```
+
+```javascript
+var media = 6;
+var resposta = '';
+
+if (media >= 7) {
+    resposta = 'Aprovado(a)';
+} else {
+    resposta = 'Reprovado(a)';
+}
+```
+
+Como `media = 6`, a condição `media >= 7` é falsa e o `else` será executado.
+
+#### `if...else if...else`
+
+Quando existem mais de duas possibilidades, podemos utilizar `else if`.
+
+```javascript
+var media = 6;
+var resposta = '';
+
+if (media >= 7) {
+    resposta = 'Aprovado(a)';
+} else if (media >= 6) {
+    resposta = 'Recuperação';
+} else {
+    resposta = 'Reprovado(a)';
+}
+```
+
+O JavaScript verifica as condições **de cima para baixo** e para quando encontra uma condição verdadeira.
+
+```text
+7 ou mais          → Aprovado(a)
+6 até menos de 7   → Recuperação
+menos de 6         → Reprovado(a)
+```
+
+---
+
+### Condicional Ternário
+
+O **operador ternário** permite escrever uma condição simples de forma mais curta.
+
+Estrutura:
+
+```javascript
+condicao ? valorSeVerdadeiro : valorSeFalso;
+```
+
+Exemplo:
+
+```javascript
+var media = 7;
+var resultado = '';
+
+resultado = (media >= 7)
+    ? 'Aprovado(a)'
+    : 'Reprovado(a)';
+```
+
+Podemos interpretar:
+
+```text
+media >= 7 ?
+    SIM → Aprovado(a)
+    NÃO → Reprovado(a)
+```
+
+Também é possível aninhar ternários:
+
+```javascript
+var media = 6;
+var resultado = '';
+
+resultado = (media >= 7)
+    ? 'Aprovado(a)'
+    : (media >= 6)
+        ? 'Recuperação'
+        : 'Reprovado(a)';
+```
+
+> ⚠️ O ternário aninhado funciona, mas quando existem muitas condições, `if...else if...else` normalmente fica mais fácil de ler.
+
+---
+
+### Condicional de Escolha — `switch`
+
+O `switch` é utilizado quando precisamos escolher entre vários valores específicos.
+
+Neste exercício, o programa recebe um número de `1` a `7` e mostra o respectivo dia da semana.
+
+```javascript
+var dia = 0;
+var resposta = '';
+
+dia = parseInt(prompt('Digite um número entre 1 e 7', ''));
+```
+
+#### `prompt()`
+
+O `prompt()` abre uma caixa de diálogo no navegador e solicita uma informação ao usuário.
+
+Por padrão, o valor recebido é uma `String`.
+
+Por isso foi utilizado:
+
+```javascript
+parseInt('5');   // 5
+```
+
+para converter o valor em número inteiro.
+
+> 💡 `prompt()` é um recurso do navegador. Ele não está disponível diretamente em programas executados apenas pelo Node.js.
+
+#### Estrutura do `switch`
+
+```javascript
+switch (dia) {
+    case 1:
+        resposta = 'Domingo';
+        break;
+
+    case 2:
+        resposta = 'Segunda-Feira';
+        break;
+
+    case 3:
+        resposta = 'Terça-Feira';
+        break;
+
+    case 4:
+        resposta = 'Quarta-Feira';
+        break;
+
+    case 5:
+        resposta = 'Quinta-Feira';
+        break;
+
+    case 6:
+        resposta = 'Sexta-Feira';
+        break;
+
+    case 7:
+        resposta = 'Sábado';
+        break;
+
+    default:
+        resposta = 'Dia da semana não existe.';
+}
+```
+
+#### `case`
+
+Cada `case` representa um valor possível.
+
+```javascript
+case 1:
+    resposta = 'Domingo';
+    break;
+```
+
+#### `break`
+
+O `break` interrompe o `switch` depois que o caso correspondente foi executado.
+
+> ⚠️ Sem o `break`, o JavaScript pode continuar executando os próximos `case`.
+
+#### `default`
+
+O `default` é executado quando nenhum `case` corresponde ao valor informado.
+
+```javascript
+default:
+    resposta = 'Dia da semana não existe.';
+```
+
+#### Código completo
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estrutura condicional escolha</title>
+</head>
+<body>
+
+    <h1>Estrutura condicional escolha</h1>
+
+    <p id="teste"></p>
+
+    <script>
+        var dia = 0;
+        var resposta = '';
+
+        dia = parseInt(prompt('Digite um número entre 1 e 7', ''));
+
+        switch (dia) {
+            case 1:
+                resposta = 'Domingo';
+                break;
+
+            case 2:
+                resposta = 'Segunda-Feira';
+                break;
+
+            case 3:
+                resposta = 'Terça-Feira';
+                break;
+
+            case 4:
+                resposta = 'Quarta-Feira';
+                break;
+
+            case 5:
+                resposta = 'Quinta-Feira';
+                break;
+
+            case 6:
+                resposta = 'Sexta-Feira';
+                break;
+
+            case 7:
+                resposta = 'Sábado';
+                break;
+
+            default:
+                resposta = 'Dia da semana não existe.';
+        }
+
+        document.getElementById('teste').innerHTML = resposta;
+    </script>
+
+</body>
+</html>
+```
+
+---
+
+### Comparando as Estruturas Condicionais
+
+| Estrutura | Quando usar |
+|---|---|
+| `if` | Quando precisamos verificar uma condição |
+| `if...else` | Quando existem dois caminhos |
+| `if...else if...else` | Quando existem várias condições |
+| Ternário | Para decisões simples e curtas |
+| `switch` | Quando existem vários valores específicos para comparar |
+
+---
+
+### Fluxo Mental para Resolver Exercícios
+
+```text
+1. Quais são os dados?
+        ↓
+2. Quais são os tipos desses dados?
+        ↓
+3. Preciso fazer algum cálculo?
+        ↓
+4. Preciso comparar valores?
+        ↓
+5. Preciso tomar uma decisão?
+        ↓
+6. Tenho duas possibilidades ou várias?
+        ↓
+7. Escolho a estrutura adequada:
+   if / else / else if / ternário / switch
+        ↓
+8. Exibo o resultado
+```
+
+Esse processo ajuda a transformar um problema escrito em linguagem natural em código.
+
+---
+
+### Referência rápida — Operadores e Condicionais
+
+| Conceito | Função |
+|---|---|
+| `==` | Compara valores com possível conversão de tipo |
+| `===` | Compara valor e tipo |
+| `>`, `<`, `>=`, `<=` | Fazem comparações |
+| `+` | Soma números ou concatena valores |
+| `&&` | Operador lógico E |
+| `||` | Operador lógico OU |
+| `!` | Inverte um valor lógico |
+| `if` | Executa um bloco quando a condição é verdadeira |
+| `else` | Executa outro bloco quando a condição é falsa |
+| `else if` | Adiciona novas condições |
+| `? :` | Operador ternário |
+| `switch` | Escolhe entre vários valores específicos |
+| `case` | Define uma opção dentro do `switch` |
+| `break` | Interrompe a execução do `switch` |
+| `default` | Executa quando nenhum `case` corresponde |
+| `prompt()` | Solicita um valor ao usuário no navegador |
+| `parseInt()` | Converte um valor para número inteiro |
+
+---
+
+### Resumo Relâmpago
+
+1. **Operadores comparativos** comparam valores e produzem resultados lógicos.
+2. `==` compara valores com possível conversão de tipo, enquanto `===` compara **valor e tipo**.
+3. O `+` pode fazer **adição** ou **concatenação**, dependendo dos valores envolvidos.
+4. Em operações numéricas, `true` pode ser convertido para `1` e `false` para `0`.
+5. `&&` significa **E**, `||` significa **OU** e `!` significa **NÃO**.
+6. Valores também podem se comportar como `truthy` ou `falsy` em condições.
+7. `if`, `else if` e `else` permitem criar decisões.
+8. O ternário é uma forma curta de representar decisões simples.
+9. `switch`, `case`, `break` e `default` permitem escolher uma ação entre vários valores possíveis.
+
+---
+
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
