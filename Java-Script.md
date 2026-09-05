@@ -1699,7 +1699,7 @@ Esse processo ajuda a transformar um problema escrito em linguagem natural em c�
 
 ---
 
-### Relâmpago
+### Resumo
 
 1. **Operadores comparativos** comparam valores e produzem resultados lógicos.
 2. `==` compara valores com possível conversão de tipo, enquanto `===` compara **valor e tipo**.
