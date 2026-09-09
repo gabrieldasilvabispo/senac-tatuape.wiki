@@ -1723,9 +1723,9 @@ Nesta parte da aula foram estudados os **laços de repetição** e as **vari�
 
 Os principais laços estudados foram:
 
-- **`for`**
-- **`while`**
-- **`do...while`**
+- ⭐ **`for`** — repetição com início, condição e incremento definidos;
+- ⭐ **`while`** — verifica a condição antes de executar;
+- ⭐ **`do...while`** — executa primeiro e verifica depois.
 
 Também foi praticado o uso de:
 
@@ -2474,6 +2474,8 @@ Agora o contador avança até a condição ficar falsa.
 ---
 
 ### Comparação dos três laços
+
+> ⭐ **Resumo visual:** `for` e `while` verificam antes; `do...while` executa primeiro e verifica depois.
 
 
 | Laço | Verifica a condição | Estrutura | Executa pelo menos uma vez? |
