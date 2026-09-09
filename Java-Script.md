@@ -60,7 +60,7 @@ var Nome = "João";   // variável DIFERENTE de 'nome'
  
 console.log(nome);   // Gabriel
 console.log(Nome);   // João
-```javascript
+```
  
 > ⚠️ `console.log()` com `console` em **minúsculas** — escrever `Console.log()` resulta em erro.
  
@@ -69,7 +69,7 @@ console.log(Nome);   // João
 ```javascript
 var mensagem = "Olá Mundo";   // instrução 1
 console.log(mensagem);         // instrução 2
-```javascript
+```
  
 **Execução:** as instruções são executadas de **cima para baixo**, em ordem.
  
@@ -92,7 +92,7 @@ console.log("Olá Mundo!");
    Este é um comentário
    de várias linhas.
 */
-```javascript
+```
  
 ---
  
@@ -108,7 +108,7 @@ Exibe informações no console do navegador ou terminal — ferramenta principal
 console.log("Olá Mundo!");        // texto
 console.log(42);                   // número
 console.log("Resultado:", 10 + 5); // múltiplos valores
-```javascript
+```
  
 ### document.write()
  
@@ -116,7 +116,7 @@ Escreve conteúdo diretamente no documento HTML.
  
 ```javascript
 document.write("Esta frase foi escrita em JavaScript");
-```javascript
+```
  
 > ⚠️ Usar `document.write()` após a página já ter sido carregada **substitui todo o conteúdo** do documento. Em aplicações reais, existem formas mais adequadas de modificar a página.
  
@@ -128,14 +128,14 @@ Localiza um elemento HTML pelo atributo `id` e permite modificá-lo.
 ```html
 <p id="teste">Olá mundo!</p>
 <button onclick="mudaTexto()">Mudar texto</button>
-```text
+```
  
 **JavaScript:**
 ```javascript
 function mudaTexto() {
     document.getElementById("teste").innerHTML = "JavaScript";
 }
-```javascript
+```
  
 | Parte | O que faz |
 |---|---|
@@ -156,7 +156,7 @@ Uma variável é um espaço nomeado na memória para armazenar um valor.
 │   mensagem    │  ← nome da variável
 │  "Olá Mundo"  │  ← valor armazenado
 └───────────────┘
-```javascript
+```
  
 ### As três formas de declarar
  
@@ -174,7 +174,7 @@ idade = 19;              // válido — let permite reatribuição
  
 const PI = 3.14;
 // PI = 3;              // ERRO — const não permite reatribuição
-```javascript
+```
  
 > 💡 **Regra prática moderna:** prefira `const` por padrão. Use `let` quando souber que o valor vai mudar. Evite `var` em código novo — seu escopo menos previsível pode causar bugs difíceis de encontrar.
  
@@ -192,7 +192,7 @@ JavaScript é uma linguagem de **tipagem dinâmica** — a variável não tem ti
 let nome = "Gabriel";
 let cidade = 'São Paulo';   // aspas simples também funcionam
 let frase = `Olá, ${nome}`; // template literal (crase) — insere variáveis no texto
-```javascript
+```
  
 ### Number — Números
  
@@ -202,14 +202,14 @@ No JavaScript, números inteiros e decimais são do **mesmo tipo** — não exis
 let idade = 18;
 let altura = 1.65;
 let temperatura = -5;
-```text
+```
  
 ### Boolean — Verdadeiro ou Falso
  
 ```javascript
 let maiorDeIdade = true;
 let logado = false;
-```text
+```
  
 Muito usado em condições e decisões.
  
@@ -221,14 +221,14 @@ let frutas = ["Maçã", "Pera", "Laranja"];
 // Acessar pelo índice (começa em 0):
 console.log(frutas[0]);   // Maçã
 console.log(frutas[1]);   // Pera
-```text
+```
  
 ```
 frutas
  ├── [0] Maçã
  ├── [1] Pera
  └── [2] Laranja
-```text
+```
  
 ### Object — Dados organizados em propriedades
  
@@ -240,13 +240,13 @@ let pessoa = {
  
 console.log(pessoa.nome);   // Pedro
 console.log(pessoa.idade);  // 35
-```text
+```
  
 ```
 pessoa
 ├── nome  → "Pedro"
 └── idade → 35
-```javascript
+```
  
 ### Tabela comparativa
  
@@ -309,7 +309,7 @@ var y = 10;
  
 console.log(++y);  // exibe 11 (incrementa primeiro, depois usa)
 console.log(y);    // exibe 11
-```javascript
+```
  
 > 💡 **Como memorizar:**
 > - `x++` → usa → aumenta
@@ -337,7 +337,7 @@ Retornam sempre um valor **booleano** (`true` ou `false`).
 ```javascript
 console.log(5 == "5");    // true  — JavaScript converte "5" para número antes de comparar
 console.log(5 === "5");   // false — tipos diferentes: Number vs String
-```javascript
+```
  
 > 💡 **Regra prática:** prefira sempre `===` (igualdade estrita) em JavaScript moderno — evita comportamentos inesperados causados pela conversão automática de tipos do `==`.
  
@@ -366,7 +366,7 @@ console.log(idade >= 18 || idade == 15); // true || false → true
 // NOT — inverte
 let logado = true;
 console.log(!logado);                    // !true → false
-```javascript
+```
  
 > ⚠️ **`||` vs `|`:** para OU lógico, use sempre `||` (dois pipes). O `|` é um operador bit a bit — diferente e raramente usado no dia a dia.
  
@@ -383,7 +383,7 @@ var mensagem = "Olá Mundo";
 // Mostrando o conteúdo no console
 console.log(mensagem);
 // Saída: Olá Mundo
-```text
+```
  
 ### Duas variáveis e operações
  
@@ -394,7 +394,7 @@ console.log(a);          // 10
 console.log(b);          // 5
 console.log(a + b);      // 15
 console.log("O resultado de a+b é:", a + b); // O resultado de a+b é: 15
-```text
+```
  
 ### Todos os operadores aritméticos
  
@@ -407,7 +407,7 @@ console.log(a * b);   // 50
 console.log(a / b);   // 2
 console.log(a % b);   // 0
 console.log(a ** b);  // 100000
-```text
+```
  
 ### Calculando uma média
  
@@ -421,7 +421,7 @@ const media = (num1 + num2 + num3 + num4) / 4;
  
 console.log("A média é:", media);
 // Saída: A média é: 4
-```text
+```
  
 > 💡 Os parênteses em `(num1 + num2 + num3 + num4) / 4` garantem que a soma aconteça **antes** da divisão — sem eles, apenas `num4` seria dividido por 4 (regra de precedência de operadores).
  
@@ -435,7 +435,7 @@ var frutas = ["Maçã", "Pera", "Laranja"];  // Array
 var pessoa = { nome: "Pedro", idade: 35 }; // Object
  
 console.log(nome, idade, ativo, frutas, pessoa);
-```text
+```
  
 ### Como tudo se conecta
  
@@ -449,7 +449,7 @@ OPERADORES → fazem cálculos e comparações
 RESULTADOS → true / false / números / textos
      ↓
 (próximo passo) ESTRUTURAS DE DECISÃO → if / else
-```javascript
+```
  
 ---
  
@@ -468,7 +468,7 @@ RESULTADOS → true / false / números / textos
 2. Salvar como: olamundo.js  (extensão .js obrigatória)
 3. Escrever o código
 4. Executar: botão ▶️ Run Code  ou  Ctrl + Alt + N
-```javascript
+```
  
 > 💡 **Dica:** abra a **pasta do projeto** no VS Code (`File → Open Folder`) em vez de apenas o arquivo. Isso faz o VS Code tratar a pasta como workspace, facilitando a organização e execução dos arquivos.
  
@@ -505,7 +505,7 @@ Até aqui, os valores ficavam escritos diretamente no código (`let a = 10`). Co
  
 ```
 Programa → pergunta → Usuário digita → Programa recebe → processa → exibe resultado
-```javascript
+```
  
 ---
  
@@ -531,7 +531,7 @@ rl.question('Pergunta: ', (resposta) => {
     // 8. Fechar a interface
     rl.close();
 });
-```javascript
+```
  
 ### Entendendo cada parte
  
@@ -557,7 +557,7 @@ Dados recebidos via `rl.question()` são sempre `String` — mesmo que o usuári
  
 "10" + "5"           // → "105"  (concatenação de strings)
 Number("10") + Number("5")  // → 15    (soma numérica)
-```javascript
+```
  
 > 💡 Sempre use `Number(valor)` antes de fazer cálculos com valores recebidos do usuário. Sem a conversão, o operador `+` concatena strings em vez de somar números.
  
@@ -567,7 +567,7 @@ Number("10") + Number("5")  // → 15    (soma numérica)
  
 ```bash
 node nomearquivo.js
-```javascript
+```
  
 No VS Code, abra o terminal integrado com `Ctrl + J`.
  
@@ -587,7 +587,7 @@ rl.question('Digite o seu nome: ', (nome) => {
     console.log(`Nome: ${nome}`);
     rl.close();
 });
-```javascript
+```
  
 ---
  
@@ -614,7 +614,7 @@ rl.question('Digite o seu nome: ', (nome) => {
         });
     });
 });
-```javascript
+```
  
 > 💡 Múltiplas perguntas são feitas **aninhando callbacks** — cada `rl.question()` fica dentro do callback do anterior. Isso garante que as perguntas apareçam em sequência, uma após a outra.
  
@@ -647,7 +647,7 @@ rl.question('Digite o primeiro valor: ', (valor1) => {
         rl.close();
     });
 });
-```javascript
+```
  
 ---
  
@@ -661,7 +661,7 @@ rl.question('Digite o lado: ', (l) => {
     console.log(`A área do quadrado é: ${area} m²`);
     rl.close();
 });
-```javascript
+```
  
 #### Área do retângulo (`A = base × altura`)
  
@@ -673,7 +673,7 @@ rl.question('Digite a base: ', (b) => {
         rl.close();
     });
 });
-```javascript
+```
  
 #### Área do triângulo (`A = (base × altura) / 2`)
  
@@ -685,7 +685,7 @@ rl.question('Digite a base: ', (b) => {
         rl.close();
     });
 });
-```javascript
+```
  
 **Exemplo:** base = 10, altura = 5 → `(10 × 5) / 2 = 25 m²`
  
@@ -701,7 +701,7 @@ rl.question('Digite a base maior: ', (B) => {
         });
     });
 });
-```javascript
+```
  
 **Exemplo:** B = 10, b = 6, h = 5 → `((10 + 6) × 5) / 2 = 40 m²`
  
@@ -715,7 +715,7 @@ rl.question('Digite a diagonal maior: ', (D) => {
         rl.close();
     });
 });
-```javascript
+```
  
 **Exemplo:** D = 10, d = 6 → `(10 × 6) / 2 = 30 m²`
  
@@ -740,7 +740,7 @@ rl.question('Capital: ', (c) => {
         });
     });
 });
-```javascript
+```
  
 > 💡 A taxa é informada em porcentagem (ex: `2` para 2%). A divisão por 100 converte para decimal antes do cálculo: `Number(i) / 100`.
  
@@ -763,7 +763,7 @@ rl.question('Capital: ', (c) => {
         });
     });
 });
-```javascript
+```
  
 | | Juros Simples | Juros Compostos |
 |---|---|---|
@@ -829,7 +829,7 @@ Até aqui o JavaScript rodava no terminal (Node.js). Agora começa a rodar **den
 </body>
  
 </html>
-```html
+```
  
 #### Explicação das tags e atributos
  
@@ -859,7 +859,7 @@ Até aqui o JavaScript rodava no terminal (Node.js). Agora começa a rodar **den
     document.getElementById('texto').innerHTML =
         'Segundo texto em JavaScript';
 </script>
-```javascript
+```
  
 | Método | O que faz |
 |---|---|
@@ -880,7 +880,7 @@ JavaScript localiza: document.getElementById("texto")
 JavaScript modifica: .innerHTML = "novo conteúdo"
                     ↓
 Resultado na página: <p id="texto">novo conteúdo</p>
-```javascript
+```
  
 ---
  
@@ -904,7 +904,7 @@ Resultado na página: <p id="texto">novo conteúdo</p>
     document.getElementById("teste6").innerHTML += f;      // false
     document.getElementById("teste7").innerHTML += g;      // null
 </script>
-```javascript
+```
  
 #### undefined vs null
  
@@ -922,7 +922,7 @@ c = [1, 2, 3, 4, 5]
      0  1  2  3  4   ← índices (começam em 0)
  
 c[2] → 3   (terceira posição, mas índice 2)
-```javascript
+```
  
 ---
  
@@ -941,7 +941,7 @@ document.getElementById('dados').innerHTML +=
     meuCarro.cor     + ' - ' +
     meuCarro.ano;
 // Resultado: Volkswagen - Jetta - Azul - 2026
-```javascript
+```
  
 > 💡 A mesma estrutura pode ser criada de forma mais compacta com a notação literal de objeto: `var meuCarro = { fabrica: 'Volkswagen', modelo: 'Jetta', cor: 'Azul', ano: 2026 };` — ambas são equivalentes.
  
@@ -955,7 +955,7 @@ O `for` repete um bloco enquanto uma condição for verdadeira. Possui três par
 for (var cont = 1; cont <= 3; cont++) {
     c = c + cont;
 }
-```javascript
+```
  
 | Parte | Código | Função |
 |---|---|---|
@@ -983,7 +983,7 @@ var b = 1;
 a = ++a;   // pré: incrementa ANTES de atribuir → a = 2
 b = b++;   // pós: b++ retorna 1 (valor antigo), depois incrementaria,
            // mas a atribuição sobrescreve → b = 1 (não muda!)
-```javascript
+```
  
 > ⚠️ `b = b++` é uma armadilha clássica — o pós-incremento retorna o valor **antes** do incremento, e a atribuição sobrescreve o resultado. Para simplesmente incrementar, use `b++` sem atribuição.
  
@@ -1001,7 +1001,7 @@ for (var cont = 1; cont <= 3; cont++) {
 }
  
 // Resultados: a=2, b=1, c=7, d=4
-```html
+```
  
 ---
  
@@ -1042,14 +1042,14 @@ O resultado de uma comparação é um valor booleano:
 ```text
 true  → verdadeiro
 false → falso
-```text
+```
 
 Exemplo:
 
 ```javascript
 1 == 1   // true
 1 == 2   // false
-```text
+```
 
 #### Arquivo `comparativos.html`
 
@@ -1088,7 +1088,7 @@ Exemplo:
 
 </body>
 </html>
-```html
+```
 
 Os elementos `<p>` possuem IDs diferentes para que o JavaScript possa mostrar cada resultado em um local específico da página.
 
@@ -1107,7 +1107,7 @@ Apesar de `1` e `'1'` parecerem iguais visualmente, são tipos diferentes.
 
 ```javascript
 1 == '1'   // true
-```javascript
+```
 
 O `==` compara os valores e pode realizar **conversão de tipo** durante a comparação.
 
@@ -1115,14 +1115,14 @@ O `==` compara os valores e pode realizar **conversão de tipo** durante a compa
 
 ```javascript
 1 === '1'   // false
-```javascript
+```
 
 O `===` compara **valor e tipo**.
 
 ```text
 ==  → compara valor
 === → compara valor + tipo
-```javascript
+```
 
 > 💡 Em JavaScript moderno, prefira `===` quando quiser evitar conversões automáticas de tipo.
 
@@ -1194,7 +1194,7 @@ Neste exercício, também foi observado que o operador `+` pode representar **ad
 
 </body>
 </html>
-```text
+```
 
 O `<br>` cria uma **quebra de linha** no HTML.
 
@@ -1205,7 +1205,7 @@ Em operações numéricas:
 ```text
 true  → 1
 false → 0
-```javascript
+```
 
 Exemplos:
 
@@ -1241,7 +1241,7 @@ O `&&` exige que as condições sejam verdadeiras para que o resultado lógico s
 ```javascript
 true && true    // true
 false && true   // false
-```javascript
+```
 
 | A | B | A `&&` B |
 |---|---|---|
@@ -1255,7 +1255,7 @@ O `&&` também pode trabalhar com outros valores:
 ```javascript
 'Senac' && 'JavaScript';   // 'JavaScript'
 false && 'Senac';          // false
-```text
+```
 
 Nesse caso, o operador não precisa retornar apenas `true` ou `false`: ele pode retornar um dos próprios valores da expressão.
 
@@ -1274,7 +1274,7 @@ false       → falsy
 null        → falsy
 undefined   → falsy
 NaN         → falsy
-```javascript
+```
 
 > 💡 `truthy` e `falsy` não são novos tipos de dados. São formas de descrever como um valor se comporta quando usado em uma condição.
 
@@ -1285,7 +1285,7 @@ O `||` precisa que pelo menos uma condição seja verdadeira.
 ```javascript
 true || false    // true
 false || false   // false
-```javascript
+```
 
 | A | B | A `||` B |
 |---|---|---|
@@ -1298,14 +1298,14 @@ Com Strings:
 
 ```javascript
 'Senac' || 'JavaScript';   // 'Senac'
-```text
+```
 
 Uma forma simples de lembrar:
 
 ```text
 && → procura um valor falsy
 || → procura um valor truthy
-```text
+```
 
 #### `!` — NÃO
 
@@ -1315,7 +1315,7 @@ O operador `!` inverte o valor lógico.
 !true       // false
 !false      // true
 !'Senac'    // false
-```javascript
+```
 
 ---
 
@@ -1328,7 +1328,7 @@ A ideia básica é:
 ```text
 Se uma condição for verdadeira:
     execute determinada ação
-```javascript
+```
 
 ---
 
@@ -1342,7 +1342,7 @@ A estrutura básica é:
 if (condicao) {
     // código executado se a condição for verdadeira
 }
-```text
+```
 
 #### Exemplo — aprovado
 
@@ -1373,13 +1373,13 @@ if (condicao) {
 
 </body>
 </html>
-```text
+```
 
 A condição:
 
 ```javascript
 media >= 7
-```javascript
+```
 
 pode ser lida como:
 
@@ -1396,7 +1396,7 @@ A condicional composta possui dois caminhos:
 ```text
 SE for verdadeiro → execute uma ação
 SENÃO             → execute outra
-```text
+```
 
 ```javascript
 var media = 6;
@@ -1407,7 +1407,7 @@ if (media >= 7) {
 } else {
     resposta = 'Reprovado(a)';
 }
-```javascript
+```
 
 Como `media = 6`, a condição `media >= 7` é falsa e o `else` será executado.
 
@@ -1426,7 +1426,7 @@ if (media >= 7) {
 } else {
     resposta = 'Reprovado(a)';
 }
-```text
+```
 
 O JavaScript verifica as condições **de cima para baixo** e para quando encontra uma condição verdadeira.
 
@@ -1434,7 +1434,7 @@ O JavaScript verifica as condições **de cima para baixo** e para quando encont
 7 ou mais          → Aprovado(a)
 6 até menos de 7   → Recuperação
 menos de 6         → Reprovado(a)
-```javascript
+```
 
 ---
 
@@ -1446,7 +1446,7 @@ Estrutura:
 
 ```javascript
 condicao ? valorSeVerdadeiro : valorSeFalso;
-```text
+```
 
 Exemplo:
 
@@ -1457,7 +1457,7 @@ var resultado = '';
 resultado = (media >= 7)
     ? 'Aprovado(a)'
     : 'Reprovado(a)';
-```text
+```
 
 Podemos interpretar:
 
@@ -1465,7 +1465,7 @@ Podemos interpretar:
 media >= 7 ?
     SIM → Aprovado(a)
     NÃO → Reprovado(a)
-```text
+```
 
 Também é possível aninhar ternários:
 
@@ -1478,7 +1478,7 @@ resultado = (media >= 7)
     : (media >= 6)
         ? 'Recuperação'
         : 'Reprovado(a)';
-```javascript
+```
 
 > ⚠️ O ternário aninhado funciona, mas quando existem muitas condições, `if...else if...else` normalmente fica mais fácil de ler.
 
@@ -1495,7 +1495,7 @@ var dia = 0;
 var resposta = '';
 
 dia = parseInt(prompt('Digite um número entre 1 e 7', ''));
-```javascript
+```
 
 #### `prompt()`
 
@@ -1507,7 +1507,7 @@ Por isso foi utilizado:
 
 ```javascript
 parseInt('5');   // 5
-```javascript
+```
 
 para converter o valor em número inteiro.
 
@@ -1548,7 +1548,7 @@ switch (dia) {
     default:
         resposta = 'Dia da semana não existe.';
 }
-```javascript
+```
 
 #### `case`
 
@@ -1558,7 +1558,7 @@ Cada `case` representa um valor possível.
 case 1:
     resposta = 'Domingo';
     break;
-```javascript
+```
 
 #### `break`
 
@@ -1573,7 +1573,7 @@ O `default` é executado quando nenhum `case` corresponde ao valor informado.
 ```javascript
 default:
     resposta = 'Dia da semana não existe.';
-```text
+```
 
 #### Código completo
 
@@ -1635,7 +1635,7 @@ default:
 
 </body>
 </html>
-```javascript
+```
 
 ---
 
@@ -1670,7 +1670,7 @@ default:
    if / else / else if / ternário / switch
         ↓
 8. Exibo o resultado
-```javascript
+```
 
 Esse processo ajuda a transformar um problema escrito em linguagem natural em código.
 
@@ -1750,13 +1750,13 @@ Imagine que precisamos mostrar os números de `1` até `50`.
 
 Sem um laço, seria necessário escrever:
 
-```
+```javascript
 document.write(1);
 document.write(2);
 document.write(3);
 // ...
 document.write(50);
-```javascript
+```
 
 
 Isso seria trabalhoso e pouco eficiente.
@@ -1782,16 +1782,16 @@ O `for` é utilizado quando normalmente sabemos ou conseguimos definir clarame
 
 A estrutura básica é:
 
-```
+```javascript
 for (início; condição; incremento) {
     // código que será repetido
 }
-```text
+```
 
 
 Podemos imaginar:
 
-```
+```text
 INÍCIO
    ↓
 VERIFICA CONDIÇÃO
@@ -1802,7 +1802,7 @@ Incrementa
    ↓
 Volta para a condição
 
-```javascript
+```
 
 
 ---
@@ -1812,15 +1812,15 @@ Volta para a condição
 
 Foi criado o arquivo:
 
-```
+```javascript
 laco-for.html
 
-```text
+```
 
 
 Estrutura inicial:
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -1839,7 +1839,7 @@ Estrutura inicial:
 
 </body>
 </html>
-```javascript
+```
 
 
 ---
@@ -1847,7 +1847,7 @@ Estrutura inicial:
 #### Código completo
 
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -1880,7 +1880,7 @@ Estrutura inicial:
 
 </body>
 </html>
-```javascript
+```
 
 
 ---
@@ -1889,18 +1889,18 @@ Estrutura inicial:
 
 A parte mais importante é:
 
-```
+```javascript
 for (cont = 1; cont <= 10; cont++) {
-```text
+```
 
 
 Essa única linha possui três partes.
 
 **Primeira parte — início**
 
-```
+```text
 cont = 1
-```javascript
+```
 
 
 O contador começa com `1`.
@@ -1909,16 +1909,16 @@ O contador começa com `1`.
 
 **Segunda parte — condição**
 
-```
-cont <= 10
 ```javascript
+cont <= 10
+```
 
 
 Enquanto essa condição for verdadeira, o código será executado.
 
 Ou seja:
 
-```
+```text
 cont = 1 → executa
 cont = 2 → executa
 cont = 3 → executa
@@ -1926,25 +1926,25 @@ cont = 3 → executa
 cont = 10 → executa
 cont = 11 → para
 
-```javascript
+```
 
 
 ---
 
 **Terceira parte — incremento**
 
-```
+```javascript
 cont++
-```text
+```
 
 
 Depois de cada repetição, o contador aumenta em 1.
 
 É equivalente a:
 
-```
+```text
 cont = cont + 1;
-```javascript
+```
 
 
 ---
@@ -1953,59 +1953,59 @@ cont = cont + 1;
 
 Dentro do `for` temos:
 
-```
+```javascript
 resposta += num + ' x ' + cont + ' = ' + (num * cont) + '<br>';
-```text
+```
 
 
 A variável:
 
-```
-num
 ```text
+num
+```
 
 
 vale:
 
-```
+```text
 5
 
-```text
+```
 
 
 Enquanto:
 
-```
-cont
 ```text
+cont
+```
 
 
 vai de `1` até `10`.
 
 Na primeira repetição:
 
-```
+```text
 5 x 1 = 5
 
-```text
+```
 
 
 Na segunda:
 
-```
+```text
 5 x 2 = 10
 
-```text
+```
 
 
 E assim por diante.
 
 No final:
 
-```
+```text
 5 x 10 = 50
 
-```javascript
+```
 
 
 A variável `resposta` vai acumulando todas essas linhas.
@@ -2016,36 +2016,36 @@ A variável `resposta` vai acumulando todas essas linhas.
 
 Aqui:
 
-```
+```javascript
 resposta += ...
-```text
+```
 
 
 estamos adicionando um novo conteúdo ao que já existe na variável.
 
 É equivalente a:
 
-```
-resposta = resposta + ...
 ```text
+resposta = resposta + ...
+```
 
 
 - **Por exemplo:**
 
-```
+```javascript
 var texto = '';
 
 texto += 'Olá';
 texto += ' mundo';
-```text
+```
 
 
 Resultado:
 
-```
+```text
 Olá mundo
 
-```javascript
+```
 
 
 Portanto, `+=` é muito útil quando precisamos **acumular informações** durante um laço.
@@ -2056,9 +2056,9 @@ Portanto, `+=` é muito útil quando precisamos **acumular informações** d
 
 Depois que o laço termina:
 
-```
-document.getElementById('tabuada').innerHTML = resposta;
 ```javascript
+document.getElementById('tabuada').innerHTML = resposta;
+```
 
 
 O JavaScript:
@@ -2076,10 +2076,10 @@ Como `resposta` contém várias linhas com `<br>`, a tabuada aparece organiza
 
 Foi criado o arquivo:
 
-```
+```javascript
 laco-do.html
 
-```javascript
+```
 
 
 O `do...while` possui uma característica muito importante:
@@ -2088,16 +2088,16 @@ O `do...while` possui uma característica muito importante:
 
 Sua estrutura é:
 
-```
+```javascript
 do {
     // código
 } while (condição);
-```text
+```
 
 
 A ordem é:
 
-```
+```text
 Executa o código
        ↓
 Verifica a condição
@@ -2106,7 +2106,7 @@ Verdadeira? → repete
        ↓
 Falsa? → encerra
 
-```javascript
+```
 
 
 ---
@@ -2114,7 +2114,7 @@ Falsa? → encerra
 #### Tabuada utilizando `do...while`
 
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -2147,7 +2147,7 @@ Falsa? → encerra
 
 </body>
 </html>
-```javascript
+```
 
 
 ---
@@ -2156,21 +2156,21 @@ Falsa? → encerra
 
 No `for`, normalmente colocamos início, condição e incremento na mesma linha:
 
-```
+```javascript
 for (cont = 1; cont <= 10; cont++) {
     // código
 }
-```javascript
+```
 
 
 No `do...while`, essas partes ficam separadas:
 
-```
+```javascript
 do {
     // código
     cont++;
 } while (cont <= 10);
-```javascript
+```
 
 
 A principal diferença é **quando a condição é verificada**.
@@ -2179,20 +2179,20 @@ A principal diferença é **quando a condição é verificada**.
 
 Primeiro verifica a condição:
 
-```
+```text
 Verifica → executa → incrementa
 
-```javascript
+```
 
 
 **`do...while`**
 
 Primeiro executa:
 
-```
+```text
 Executa → incrementa → verifica
 
-```javascript
+```
 
 
 ---
@@ -2201,43 +2201,43 @@ Executa → incrementa → verifica
 
 Considere:
 
-```
+```javascript
 var cont = 11;
 
 for (cont; cont <= 10; cont++) {
     console.log('Executando: ' + cont);
 }
-```text
+```
 
 
 A condição:
 
-```
+```javascript
 cont <= 10
-```text
+```
 
 
 é:
 
-```
+```javascript
 11 <= 10
 
-```text
+```
 
 
 Resultado:
 
-```
+```text
 false
 
-```javascript
+```
 
 
 Então o `for` não executa nenhuma vez.
 
 Agora:
 
-```
+```javascript
 var cont = 11;
 
 do {
@@ -2245,30 +2245,30 @@ do {
 
     cont++;
 } while (cont <= 10);
-```javascript
+```
 
 
 O `do` executa primeiro:
 
-```
+```text
 Executando: 11
 
-```text
+```
 
 
 Somente depois o JavaScript verifica:
 
-```
+```javascript
 12 <= 10
 
-```text
+```
 
 
 Como é falso, o laço termina.
 
 **Regra para memorizar**
 
-```
+```text
 FOR
 → verifica antes de executar.
 
@@ -2278,7 +2278,7 @@ WHILE
 DO...WHILE
 → executa antes de verificar.
 
-```javascript
+```
 
 
 ---
@@ -2289,11 +2289,11 @@ O `do...while` é especialmente útil quando precisamos que uma ação aconte�
 
 Um exemplo clássico é solicitar uma informação ao usuário.
 
-```
+```javascript
 do {
     // pede uma informação
 } while (informação inválida);
-```javascript
+```
 
 
 Nesse caso, o usuário precisa receber a primeira solicitação antes que o programa possa verificar se a informação está correta.
@@ -2305,10 +2305,10 @@ Nesse caso, o usuário precisa receber a primeira solicitação antes que o prog
 
 Foi criado o arquivo:
 
-```
+```javascript
 laco-while.html
 
-```javascript
+```
 
 
 O `while` significa:
@@ -2317,11 +2317,11 @@ O `while` significa:
 
 Sua estrutura é:
 
-```
+```javascript
 while (condição) {
     // código repetido
 }
-```javascript
+```
 
 
 A condição é verificada **antes** da execução.
@@ -2331,7 +2331,7 @@ A condição é verificada **antes** da execução.
 #### Tabuada utilizando `while`
 
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -2364,7 +2364,7 @@ A condição é verificada **antes** da execução.
 
 </body>
 </html>
-```javascript
+```
 
 
 ---
@@ -2373,9 +2373,9 @@ A condição é verificada **antes** da execução.
 
 A linha:
 
-```
-while (cont <= 10) {
 ```javascript
+while (cont <= 10) {
+```
 
 
 significa:
@@ -2384,34 +2384,34 @@ significa:
 
 Dentro do bloco:
 
-```
+```javascript
 cont++;
-```text
+```
 
 
 é fundamental.
 
 Isso faz o contador aumentar:
 
-```
+```text
 1 → 2 → 3 → 4 → ... → 10 → 11
 
-```text
+```
 
 
 Quando chegar em `11`:
 
-```
+```javascript
 11 <= 10
-```text
+```
 
 
 será:
 
-```
+```text
 false
 
-```javascript
+```
 
 
 e o laço terminará.
@@ -2424,13 +2424,13 @@ e o laço terminará.
 
 - **Por exemplo:**
 
-```
+```javascript
 var cont = 1;
 
 while (cont <= 10) {
     console.log(cont);
 }
-```text
+```
 
 
 Esse código possui um problema.
@@ -2439,18 +2439,18 @@ Esse código possui um problema.
 
 Ela continua sendo:
 
-```
+```text
 1
 
-```text
+```
 
 
 Então:
 
-```
+```javascript
 1 <= 10
 
-```text
+```
 
 
 continua sendo verdadeiro para sempre.
@@ -2459,14 +2459,14 @@ Resultado: **loop infinito**.
 
 O correto seria:
 
-```
+```javascript
 var cont = 1;
 
 while (cont <= 10) {
     console.log(cont);
     cont++;
 }
-```javascript
+```
 
 
 Agora o contador avança até a condição ficar falsa.
@@ -2486,7 +2486,7 @@ Os três laços possuem a mesma finalidade geral, mas a **ordem de verificação
 
 Uma forma simples de lembrar:
 
-```
+```javascript
 FOR
 "Sei a estrutura da repetição."
 
@@ -2496,7 +2496,7 @@ WHILE
 DO...WHILE
 "Faça primeiro; depois veja se continua."
 
-```javascript
+```
 
 
 ---
@@ -2510,7 +2510,7 @@ A proposta foi:
 
 Código corrigido:
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -2542,7 +2542,7 @@ Código corrigido:
 
 </body>
 </html>
-```javascript
+```
 
 
 ---
@@ -2551,39 +2551,39 @@ Código corrigido:
 
 O `for` começa:
 
-```
-cont = 1
 ```text
+cont = 1
+```
 
 
 Depois verifica:
 
-```
-cont <= 50
 ```javascript
+cont <= 50
+```
 
 
 Enquanto for verdadeiro:
 
-```
+```javascript
 num += cont + '<br>';
-```text
+```
 
 
 adiciona o número à String.
 
 Depois:
 
-```
+```javascript
 cont++;
-```text
+```
 
 
 aumenta o contador.
 
 O resultado será:
 
-```
+```text
 1
 2
 3
@@ -2592,7 +2592,7 @@ O resultado será:
 ...
 50
 
-```javascript
+```
 
 
 ---
@@ -2602,7 +2602,7 @@ O resultado será:
 
 Código:
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -2635,16 +2635,16 @@ Código:
 
 </body>
 </html>
-```text
+```
 
 
 A diferença está na estrutura:
 
-```
+```javascript
 do {
     // executa primeiro
 } while (condição);
-```javascript
+```
 
 
 ---
@@ -2654,7 +2654,7 @@ do {
 
 Código:
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -2687,7 +2687,7 @@ Código:
 
 </body>
 </html>
-```javascript
+```
 
 
 ---
@@ -2703,55 +2703,55 @@ Uma variável acumuladora é utilizada para guardar e atualizar um resultado dur
 
 - **Por exemplo, queremos somar:**
 
-```
+```text
 1 + 2 + 3 + 4 + 5
 
-```text
+```
 
 
 Podemos começar com:
 
-```
+```javascript
 var total = 0;
-```text
+```
 
 
 Depois:
 
-```
-total = total + 1;
 ```text
+total = total + 1;
+```
 
 
 Agora:
 
-```
+```text
 total = 1
 
-```text
+```
 
 
 Depois:
 
-```
-total = total + 2;
 ```text
+total = total + 2;
+```
 
 
 Agora:
 
-```
+```text
 total = 3
 
-```text
+```
 
 
 Depois:
 
-```
+```text
 3 + 3 = 6
 
-```javascript
+```
 
 
 E assim por diante.
@@ -2769,49 +2769,49 @@ E assim por diante.
 
 Normalmente serve para controlar quantas vezes o laço foi executado.
 
-```
+```javascript
 cont++;
-```text
+```
 
 
 - **Exemplo:**
 
-```
+```text
 1 → 2 → 3 → 4 → 5
 
-```text
+```
 
 
 **Acumulador**
 
 Serve para acumular um resultado.
 
-```
-total = total + numero;
 ```text
+total = total + numero;
+```
 
 
 - **Exemplo:**
 
-```
+```text
 0
 0 + 5 = 5
 5 + 3 = 8
 8 + 7 = 15
 
-```text
+```
 
 
 **Resumindo**
 
-```
+```text
 CONTADOR
 → conta.
 
 ACUMULADOR
 → soma/acumula.
 
-```javascript
+```
 
 
 ---
@@ -2821,15 +2821,15 @@ ACUMULADOR
 
 Foi criado o arquivo:
 
-```
+```text
 acumuladora.html
 
-```text
+```
 
 
 Estrutura:
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -2848,7 +2848,7 @@ Estrutura:
 
 </body>
 </html>
-```javascript
+```
 
 
 ---
@@ -2856,7 +2856,7 @@ Estrutura:
 #### Código completo
 
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -2899,7 +2899,7 @@ Estrutura:
 
 </body>
 </html>
-```javascript
+```
 
 
 ---
@@ -2908,32 +2908,32 @@ Estrutura:
 
 **Contador**
 
-```
-var cont = 1;
 ```javascript
+var cont = 1;
+```
 
 
 Controla o número da repetição.
 
 O `for` fará:
 
-```
+```text
 1ª repetição
 2ª repetição
 3ª repetição
 ...
 10ª repetição
 
-```javascript
+```
 
 
 ---
 
 **Acumulador**
 
-```
-var total = 0;
 ```javascript
+var total = 0;
+```
 
 
 Começamos com zero porque ainda não existe nenhum número somado.
@@ -2942,9 +2942,9 @@ Começamos com zero porque ainda não existe nenhum número somado.
 
 **Variável temporária**
 
-```
+```javascript
 var numero = 0;
-```text
+```
 
 
 Essa variável guarda o número digitado na repetição atual.
@@ -2953,11 +2953,11 @@ Ela não é o acumulador.
 
 - **Por exemplo:**
 
-```
+```text
 numero = 10
 total = 25
 
-```javascript
+```
 
 
 O `numero` representa apenas o valor atual.
@@ -2968,9 +2968,9 @@ O `total` representa tudo que já foi acumulado.
 
 **`alert()`**
 
-```
-alert('Digite 10 números aleatórios');
 ```javascript
+alert('Digite 10 números aleatórios');
+```
 
 
 Mostra uma caixa de alerta no navegador.
@@ -2981,23 +2981,23 @@ Serve para informar ao usuário o que ele deve fazer.
 
 **`prompt()`**
 
-```
+```javascript
 prompt('Digite o ' + cont + 'º número', '')
-```text
+```
 
 
 Abre uma caixa para o usuário digitar um valor.
 
 Como `cont` muda a cada repetição, a mensagem também muda:
 
-```
+```text
 Digite o 1º número
 Digite o 2º número
 Digite o 3º número
 ...
 Digite o 10º número
 
-```javascript
+```
 
 
 ---
@@ -3008,26 +3008,26 @@ O valor recebido pelo `prompt()` é uma String.
 
 Por isso utilizamos:
 
-```
+```javascript
 parseInt(...)
-```text
+```
 
 
 para transformar o texto em um número inteiro.
 
 - **Exemplo:**
 
-```
+```javascript
 parseInt('25')
-```text
+```
 
 
 resulta em:
 
-```
+```text
 25
 
-```javascript
+```
 
 
 ---
@@ -3036,24 +3036,24 @@ resulta em:
 
 A linha principal é:
 
-```
-total = total + numero;
 ```text
+total = total + numero;
+```
 
 
 Imagine que o usuário digite:
 
-```
+```text
 10
 20
 5
 
-```text
+```
 
 
 O programa fará:
 
-```
+```text
 total = 0
 
 total = 0 + 10
@@ -3065,7 +3065,7 @@ total = 30
 total = 30 + 5
 total = 35
 
-```javascript
+```
 
 
 Esse processo continua até os 10 números serem digitados.
@@ -3076,18 +3076,18 @@ Esse processo continua até os 10 números serem digitados.
 
 Depois que o `for` termina:
 
-```
+```javascript
 document.getElementById('teste').innerHTML += total;
-```text
+```
 
 
 O valor final de `total` é colocado no parágrafo:
 
-```
+```html
 <p id="teste">
     A soma de todos os números é:
 </p>
-```javascript
+```
 
 
 O `+=` é utilizado porque queremos **manter o texto que já existe** e acrescentar o resultado.
@@ -3111,7 +3111,7 @@ O programa deverá:
 #### Código completo
 
 
-```
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -3167,7 +3167,7 @@ O programa deverá:
 
 </body>
 </html>
-```javascript
+```
 
 
 ---
@@ -3176,12 +3176,12 @@ O programa deverá:
 
 Aqui temos quatro variáveis:
 
-```
+```javascript
 var cont = 1;
 var total = 0;
 var venda = 0;
 var fim = 0;
-```javascript
+```
 
 
 Cada uma possui uma função diferente.
@@ -3197,27 +3197,27 @@ Cada uma possui uma função diferente.
 
 **Quantidade de vendas**
 
-```
+```javascript
 fim = parseInt(
     prompt('Digite a quantidade de vendas', '')
 );
-```text
+```
 
 
 O usuário informa, por exemplo:
 
-```
+```text
 3
 
-```text
+```
 
 
 Então:
 
-```
+```text
 fim = 3
 
-```javascript
+```
 
 
 O `for` será executado três vezes.
@@ -3228,23 +3228,23 @@ O `for` será executado três vezes.
 
 Dentro do `for`:
 
-```
+```javascript
 venda = parseFloat(
     prompt('Digite o valor da ' + cont + 'ª venda', '')
 );
-```javascript
+```
 
 
 Aqui usamos `parseFloat()` porque uma venda pode possuir casas decimais.
 
 - **Exemplo:**
 
-```
+```text
 25.50
 10.75
 8.90
 
-```javascript
+```
 
 
 `parseFloat()` converte o texto recebido para um número decimal.
@@ -3257,18 +3257,18 @@ Aqui usamos `parseFloat()` porque uma venda pode possuir casas decimais.
 
 - **Exemplo:**
 
-```
-parseInt('25')
 ```javascript
+parseInt('25')
+```
 
 
 → `25`
 
 Já `parseFloat()` permite valores com casas decimais:
 
-```
-parseFloat('25.50')
 ```javascript
+parseFloat('25.50')
+```
 
 
 → `25.50`
@@ -3281,19 +3281,19 @@ Por isso `parseFloat()` é mais adequado para valores monetários nesse exerc�
 
 Suponha que o usuário informe:
 
-```
+```text
 Quantidade de vendas: 3
 
 Venda 1: 10.50
 Venda 2: 20.00
 Venda 3: 5.50
 
-```text
+```
 
 
 O programa fará:
 
-```
+```text
 total = 0
 
 total = 0 + 10.50
@@ -3305,15 +3305,15 @@ total = 30.50
 total = 30.50 + 5.50
 total = 36.00
 
-```text
+```
 
 
 Resultado:
 
-```
+```text
 O total de vendas foi: 36
 
-```javascript
+```
 
 
 ---
@@ -3322,34 +3322,34 @@ O total de vendas foi: 36
 
 Um padrão muito importante é:
 
-```
+```javascript
 var total = 0;
 
 for (...) {
     total = total + valor;
 }
-```text
+```
 
 
 Também podemos escrever:
 
-```
+```javascript
 total += valor;
-```text
+```
 
 
 As duas formas representam a mesma ideia:
 
-```
-total = total + valor;
 ```text
+total = total + valor;
+```
 
 
 e:
 
-```
-total += valor;
 ```javascript
+total += valor;
+```
 
 
 ---
@@ -3362,43 +3362,43 @@ Quando um exercício pedir para repetir alguma ação, procurar estas quatro per
 
 Normalmente será o **contador**:
 
-```
+```javascript
 var cont = 1;
-```text
+```
 
 
 **2. Até quando repetir?**
 
 É a **condição**:
 
-```
+```javascript
 cont <= 10
-```text
+```
 
 
 **3. O que será feito em cada repetição?**
 
 - **Por exemplo:**
 
-```
+```javascript
 numero = parseInt(prompt(...));
-```text
+```
 
 
 **4. Preciso guardar/acumular algum resultado?**
 
 Se sim, criar um **acumulador**:
 
-```
+```javascript
 var total = 0;
-```text
+```
 
 
 e atualizar:
 
-```
-total += numero;
 ```javascript
+total += numero;
+```
 
 
 ---
@@ -3407,19 +3407,19 @@ total += numero;
 
 É muito comum os dois aparecerem no mesmo programa:
 
-```
+```javascript
 var cont = 1;
 var total = 0;
 
 for (cont = 1; cont <= 10; cont++) {
     total += numero;
 }
-```text
+```
 
 
 Nesse caso:
 
-```
+```text
 cont
 ↓
 controla quantas vezes o código executa
@@ -3428,7 +3428,7 @@ total
 ↓
 guarda o resultado acumulado
 
-```javascript
+```
 
 
 Essa combinação aparece constantemente em exercícios de programação.
@@ -3440,11 +3440,11 @@ Essa combinação aparece constantemente em exercícios de programação.
 
 **`for`**
 
-```
+```javascript
 for (cont = 1; cont <= 10; cont++) {
     // código
 }
-```javascript
+```
 
 
 Ideal quando a estrutura do contador já está bem definida.
@@ -3453,11 +3453,11 @@ Ideal quando a estrutura do contador já está bem definida.
 
 **`while`**
 
-```
+```javascript
 while (condicao) {
     // código
 }
-```javascript
+```
 
 
 Verifica a condição **antes** de executar.
@@ -3468,7 +3468,7 @@ Pode executar zero vezes.
 
 **`do...while`**
 
-```
+```javascript
 do {
     // código
 } while (condicao);
