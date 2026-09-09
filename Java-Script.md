@@ -1695,7 +1695,7 @@ Esse processo ajuda a transformar um problema escrito em linguagem natural em c�
 | `case` | Define uma opção dentro do `switch` |
 | `break` | Interrompe a execução do `switch` |
 | `default` | Executa quando nenhum `case` corresponde |
-| `prompt()` | Solicita um valor ao usuário no navegador |
+| **`prompt()`** | Solicita um valor ao usuário no navegador |
 | `parseInt()` | Converte um valor para número inteiro |
 
 ---
@@ -1723,9 +1723,9 @@ Nesta parte da aula foram estudados os **laços de repetição** e as **vari�
 
 Os principais laços estudados foram:
 
-- ⭐ **`for`** — repetição com início, condição e incremento definidos;
-- ⭐ **`while`** — verifica a condição antes de executar;
-- ⭐ **`do...while`** — executa primeiro e verifica depois.
+- **`for`** — início, condição e incremento definidos;
+- **`while`** — verifica a condição antes de executar;
+- **`do...while`** — executa primeiro e verifica depois.
 
 Também foi praticado o uso de:
 
@@ -2475,14 +2475,14 @@ Agora o contador avança até a condição ficar falsa.
 
 ### Comparação dos três laços
 
-> ⭐ **Resumo visual:** `for` e `while` verificam antes; `do...while` executa primeiro e verifica depois.
+Os três laços possuem a mesma finalidade geral, mas a **ordem de verificação da condição** muda entre eles.
 
 
 | Laço | Verifica a condição | Estrutura | Executa pelo menos uma vez? |
 |---|---|---|---|
-| `for` | Antes | Início + condição + incremento | ❌ Não |
-| `while` | Antes | Condição separada | ❌ Não |
-| `do...while` | Depois | Código + condição | ✅ Sim |
+| **`for`** | Antes | Início + condição + incremento | ❌ Não |
+| **`while`** | Antes | Condição separada | ❌ Não |
+| **`do...while`** | Depois | Código + condição | ✅ Sim |
 
 Uma forma simples de lembrar:
 
@@ -3188,9 +3188,9 @@ Cada uma possui uma função diferente.
 
 | Variável | Função |
 |---|---|
-| `cont` | Controla as repetições |
-| `total` | Acumula os valores das vendas |
-| `venda` | Guarda a venda atual |
+| **`cont`** | Controla as repetições |
+| **`total`** | Acumula os valores das vendas |
+| **`venda`** | Guarda a venda atual |
 | `fim` | Informa quantas vendas existem |
 
 ---
