@@ -1894,9 +1894,9 @@ for (cont = 1; cont <= 10; cont++) {
 ```
 
 
-Essa única linha possui três partes.
+Essa linha possui **três partes principais**:
 
-**Primeira parte — início**
+#### Primeira parte — Início
 
 ```text
 cont = 1
@@ -1907,14 +1907,14 @@ O contador começa com `1`.
 
 ---
 
-**Segunda parte — condição**
+#### Segunda parte — Condição
 
 ```javascript
 cont <= 10
 ```
 
 
-Enquanto essa condição for verdadeira, o código será executado.
+Enquanto essa **condição** for verdadeira, o bloco de código será executado.
 
 Ou seja:
 
@@ -1931,14 +1931,14 @@ cont = 11 → para
 
 ---
 
-**Terceira parte — incremento**
+#### Terceira parte — Incremento
 
 ```javascript
 cont++
 ```
 
 
-Depois de cada repetição, o contador aumenta em 1.
+Depois de cada repetição, o **contador aumenta em 1**.
 
 É equivalente a:
 
@@ -1949,7 +1949,7 @@ cont = cont + 1;
 
 ---
 
-**Gerando a tabuada**
+#### Gerando a tabuada
 
 Dentro do `for` temos:
 
@@ -2052,7 +2052,7 @@ Portanto, `+=` é muito útil quando precisamos **acumular informações** d
 
 ---
 
-**Exibindo o resultado**
+#### Exibindo o resultado
 
 Depois que o laço termina:
 
@@ -2197,7 +2197,7 @@ Executa → incrementa → verifica
 
 ---
 
-**Uma diferença muito importante**
+#### Uma diferença importante
 
 Considere:
 
@@ -2418,9 +2418,9 @@ e o laço terminará.
 
 ---
 
-**Cuidado com o loop infinito**
+#### Cuidado com o loop infinito
 
-É muito importante alterar a variável utilizada na condição.
+É muito importante **alterar a variável utilizada na condição** para que o laço consiga terminar.
 
 - **Por exemplo:**
 
@@ -2699,7 +2699,7 @@ Agora foi introduzido um conceito muito importante:
 
 > **Variável acumuladora.**
 
-Uma variável acumuladora é utilizada para guardar e atualizar um resultado durante várias repetições.
+Uma **variável acumuladora** é utilizada para guardar e atualizar um resultado ao longo de várias repetições.
 
 - **Por exemplo, queremos somar:**
 
@@ -2763,9 +2763,9 @@ E assim por diante.
 ### Acumulador x contador
 
 
-É importante não confundir os dois.
+É importante não confundir **contador** e **acumulador**.
 
-**Contador**
+#### Contador
 
 Normalmente serve para controlar quantas vezes o laço foi executado.
 
@@ -2782,7 +2782,7 @@ cont++;
 ```
 
 
-**Acumulador**
+#### Acumulador
 
 Serve para acumular um resultado.
 
@@ -2906,14 +2906,14 @@ Estrutura:
 
 **Entendendo o programa passo a passo**
 
-**Contador**
+#### Contador
 
 ```javascript
 var cont = 1;
 ```
 
 
-Controla o número da repetição.
+O **contador** controla o número da repetição.
 
 O `for` fará:
 
@@ -2929,25 +2929,25 @@ O `for` fará:
 
 ---
 
-**Acumulador**
+#### Acumulador
 
 ```javascript
 var total = 0;
 ```
 
 
-Começamos com zero porque ainda não existe nenhum número somado.
+O **acumulador** começa com `0` porque ainda não existe nenhum número somado.
 
 ---
 
-**Variável temporária**
+#### Variável temporária
 
 ```javascript
 var numero = 0;
 ```
 
 
-Essa variável guarda o número digitado na repetição atual.
+Essa variável guarda apenas o **número digitado na repetição atual**.
 
 Ela não é o acumulador.
 
@@ -2966,7 +2966,7 @@ O `total` representa tudo que já foi acumulado.
 
 ---
 
-**`alert()`**
+#### `alert()`
 
 ```javascript
 alert('Digite 10 números aleatórios');
@@ -2979,7 +2979,7 @@ Serve para informar ao usuário o que ele deve fazer.
 
 ---
 
-**`prompt()`**
+#### `prompt()`
 
 ```javascript
 prompt('Digite o ' + cont + 'º número', '')
@@ -3002,7 +3002,7 @@ Digite o 10º número
 
 ---
 
-**`parseInt()`**
+#### `parseInt()`
 
 O valor recebido pelo `prompt()` é uma String.
 
@@ -3013,7 +3013,7 @@ parseInt(...)
 ```
 
 
-para transformar o texto em um número inteiro.
+para transformar o texto recebido em um **número inteiro**.
 
 - **Exemplo:**
 
@@ -3032,7 +3032,7 @@ resulta em:
 
 ---
 
-**Acumulando a soma**
+#### Acumulando a soma
 
 A linha principal é:
 
@@ -3072,7 +3072,7 @@ Esse processo continua até os 10 números serem digitados.
 
 ---
 
-**Exibindo o resultado**
+#### Exibindo o resultado
 
 Depois que o `for` termina:
 
@@ -3172,7 +3172,7 @@ O programa deverá:
 
 ---
 
-**Entendendo o exercício de vendas**
+#### Entendendo o exercício de vendas
 
 Aqui temos quatro variáveis:
 
@@ -3195,7 +3195,7 @@ Cada uma possui uma função diferente.
 
 ---
 
-**Quantidade de vendas**
+#### Quantidade de vendas
 
 ```javascript
 fim = parseInt(
@@ -3224,7 +3224,7 @@ O `for` será executado três vezes.
 
 ---
 
-**Valor de cada venda**
+#### Valor de cada venda
 
 Dentro do `for`:
 
@@ -3277,7 +3277,7 @@ Por isso `parseFloat()` é mais adequado para valores monetários nesse exerc�
 
 ---
 
-**Acumulando as vendas**
+#### Acumulando as vendas
 
 Suponha que o usuário informe:
 
@@ -3318,9 +3318,9 @@ O total de vendas foi: 36
 
 ---
 
-**Estrutura geral de um acumulador**
+#### Estrutura geral de um acumulador
 
-Um padrão muito importante é:
+Um **padrão importante de acumulador** é:
 
 ```javascript
 var total = 0;
@@ -3354,7 +3354,7 @@ total += valor;
 
 ---
 
-**Padrão mental para exercícios com repetição**
+#### Padrão mental para exercícios com repetição
 
 Quando um exercício pedir para repetir alguma ação, procurar estas quatro perguntas:
 
@@ -3403,7 +3403,7 @@ total += numero;
 
 ---
 
-**Contador e acumulador juntos**
+#### Contador e acumulador juntos
 
 É muito comum os dois aparecerem no mesmo programa:
 
@@ -3431,7 +3431,7 @@ guarda o resultado acumulado
 ```
 
 
-Essa combinação aparece constantemente em exercícios de programação.
+Essa combinação de **contador + acumulador** aparece constantemente em exercícios de programação.
 
 ---
 
