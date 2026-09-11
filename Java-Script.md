@@ -1030,15 +1030,28 @@ for (var cont = 1; cont <= 3; cont++) {
 
 Nesta parte foram estudados os **operadores comparativos, aritméticos e lógicos**, além das principais **estruturas condicionais** do JavaScript.
 
-Esses conceitos permitem que o programa compare valores, faça cálculos e tome decisões de acordo com determinadas condições.
+Esses recursos permitem comparar valores, realizar cálculos e fazer o programa **tomar decisões** de acordo com determinadas condições.
+
+### Visão Geral
+
+| Tema | Para que serve |
+|---|---|
+| **Operadores Comparativos** | Comparam valores |
+| **Operadores Aritméticos** | Realizam cálculos |
+| **Operadores Lógicos** | Combinam ou invertem condições |
+| **`if`** | Executa um bloco quando uma condição é verdadeira |
+| **`if...else`** | Cria dois caminhos possíveis |
+| **`else if`** | Permite testar várias condições |
+| **Ternário `? :`** | Forma curta de escrever uma decisão simples |
+| **`switch`** | Escolhe entre vários valores específicos |
 
 ---
 
-### Operadores Comparativos na Prática
+### Operadores Comparativos
 
 Os **operadores comparativos** servem para comparar dois valores.
 
-O resultado de uma comparação é um valor booleano:
+O resultado de uma comparação pode ser:
 
 ```text
 true  → verdadeiro
@@ -1048,8 +1061,8 @@ false → falso
 Exemplo:
 
 ```javascript
-1 == 1   // true
-1 == 2   // false
+1 == 1;  // true
+1 == 2;  // false
 ```
 
 #### Arquivo `comparativos.html`
@@ -1091,54 +1104,52 @@ Exemplo:
 </html>
 ```
 
-Os elementos `<p>` possuem IDs diferentes para que o JavaScript possa mostrar cada resultado em um local específico da página.
-
 #### Variáveis utilizadas
 
 | Variável | Valor | Tipo |
 |---|---:|---|
-| `a` | `1` | Number |
-| `b` | `1` | Number |
-| `c` | `'1'` | String |
-| `d` | `2` | Number |
+| **`a`** | `1` | Number |
+| **`b`** | `1` | Number |
+| **`c`** | `'1'` | String |
+| **`d`** | `2` | Number |
 
-Apesar de `1` e `'1'` parecerem iguais visualmente, são tipos diferentes.
+Apesar de `1` e `'1'` parecerem iguais visualmente, são valores de **tipos diferentes**.
 
-#### `==` — igualdade simples
+#### `==` — Igualdade simples
 
 ```javascript
-1 == '1'   // true
+1 == '1'; // true
 ```
 
-O `==` compara os valores e pode realizar **conversão de tipo** durante a comparação.
+O `==` compara os valores e pode realizar **conversão automática de tipo**.
 
-#### `===` — igualdade estrita
+#### `===` — Igualdade estrita
 
 ```javascript
-1 === '1'   // false
+1 === '1'; // false
 ```
 
 O `===` compara **valor e tipo**.
 
 ```text
-==  → compara valor
-=== → compara valor + tipo
+==  → compara o valor
+=== → compara o valor + o tipo
 ```
 
-> 💡 Em JavaScript moderno, prefira `===` quando quiser evitar conversões automáticas de tipo.
+> 💡 Quando for importante evitar conversões automáticas, o `===` deixa a comparação mais explícita.
 
 #### Principais operadores comparativos
 
 | Operador | Significado |
 |---|---|
-| `==` | Igual em valor |
-| `===` | Igual em valor e tipo |
-| `!=` | Diferente em valor |
-| `!==` | Diferente em valor ou tipo |
-| `>` | Maior que |
-| `<` | Menor que |
-| `>=` | Maior ou igual |
-| `<=` | Menor ou igual |
+| **`==`** | Igual em valor |
+| **`===`** | Igual em valor e tipo |
+| **`!=`** | Diferente em valor |
+| **`!==`** | Diferente em valor ou tipo |
+| **`>`** | Maior que |
+| **`<`** | Menor que |
+| **`>=`** | Maior ou igual |
+| **`<=`** | Menor ou igual |
 
 ---
 
@@ -1146,7 +1157,7 @@ O `===` compara **valor e tipo**.
 
 Os **operadores aritméticos** são utilizados para realizar cálculos.
 
-Neste exercício, também foi observado que o operador `+` pode representar **adição** ou **concatenação**, dependendo dos tipos envolvidos.
+Neste exercício também foi observado que o operador `+` pode representar **adição** ou **concatenação**, dependendo dos tipos envolvidos.
 
 #### Arquivo `aritmeticos.html`
 
@@ -1208,40 +1219,38 @@ true  → 1
 false → 0
 ```
 
-Exemplos:
-
 | Expressão | Resultado | Explicação |
 |---|---|---|
-| `1 + 2` | `3` | Adição de números |
-| `true + 1` | `2` | `true` é convertido para `1` |
-| `false + false` | `0` | `0 + 0` |
-| `false + true` | `1` | `0 + 1` |
-| `true + true` | `2` | `1 + 1` |
-| `5 + 'Senac'` | `'5Senac'` | Concatenação |
-| `'Senac' + 'JavaScript'` | `'SenacJavaScript'` | Concatenação |
-| `'Senac ' + false` | `'Senac false'` | Concatenação |
+| **`1 + 2`** | `3` | Adição de números |
+| **`true + 1`** | `2` | `true` é convertido para `1` |
+| **`false + false`** | `0` | `0 + 0` |
+| **`false + true`** | `1` | `0 + 1` |
+| **`true + true`** | `2` | `1 + 1` |
+| **`5 + 'Senac'`** | `'5Senac'` | Concatenação |
+| **`'Senac' + 'JavaScript'`** | `'SenacJavaScript'` | Concatenação |
+| **`'Senac ' + false`** | `'Senac false'` | Concatenação |
 
-> 💡 Quando o operador `+` envolve uma `String`, o JavaScript pode transformar os outros valores em texto e realizar concatenação.
+> 💡 Quando o operador `+` envolve uma `String`, o JavaScript pode converter os outros valores em texto e realizar concatenação.
 
 ---
 
-### Operadores Lógicos na Prática
+### Operadores Lógicos
 
-Os operadores lógicos trabalham com condições e valores que podem ser interpretados como verdadeiros ou falsos.
+Os operadores lógicos trabalham com condições e valores interpretados como verdadeiros ou falsos.
 
 | Operador | Nome | Significado |
 |---|---|---|
-| `&&` | AND | E |
-| `||` | OR | OU |
-| `!` | NOT | NÃO |
+| **`&&`** | AND | E |
+| **`||`** | OR | OU |
+| **`!`** | NOT | NÃO |
 
 #### `&&` — E
 
 O `&&` exige que as condições sejam verdadeiras para que o resultado lógico seja verdadeiro.
 
 ```javascript
-true && true    // true
-false && true   // false
+true && true;   // true
+false && true;  // false
 ```
 
 | A | B | A `&&` B |
@@ -1254,15 +1263,15 @@ false && true   // false
 O `&&` também pode trabalhar com outros valores:
 
 ```javascript
-'Senac' && 'JavaScript';   // 'JavaScript'
-false && 'Senac';          // false
+'Senac' && 'JavaScript'; // 'JavaScript'
+false && 'Senac';        // false
 ```
 
-Nesse caso, o operador não precisa retornar apenas `true` ou `false`: ele pode retornar um dos próprios valores da expressão.
+Nesse caso, o operador pode retornar um dos próprios valores da expressão.
 
-#### Valores truthy e falsy
+#### Valores `truthy` e `falsy`
 
-JavaScript possui valores tratados como verdadeiros ou falsos em contextos lógicos.
+Alguns valores são interpretados como verdadeiros ou falsos quando usados em condições.
 
 ```text
 true        → truthy
@@ -1277,15 +1286,15 @@ undefined   → falsy
 NaN         → falsy
 ```
 
-> 💡 `truthy` e `falsy` não são novos tipos de dados. São formas de descrever como um valor se comporta quando usado em uma condição.
+> 💡 `truthy` e `falsy` não são novos tipos de dados. Eles descrevem como um valor se comporta em uma condição.
 
 #### `||` — OU
 
 O `||` precisa que pelo menos uma condição seja verdadeira.
 
 ```javascript
-true || false    // true
-false || false   // false
+true || false;   // true
+false || false;  // false
 ```
 
 | A | B | A `||` B |
@@ -1298,7 +1307,7 @@ false || false   // false
 Com Strings:
 
 ```javascript
-'Senac' || 'JavaScript';   // 'Senac'
+'Senac' || 'JavaScript'; // 'Senac'
 ```
 
 Uma forma simples de lembrar:
@@ -1313,22 +1322,25 @@ Uma forma simples de lembrar:
 O operador `!` inverte o valor lógico.
 
 ```javascript
-!true       // false
-!false      // true
-!'Senac'    // false
+!true;      // false
+!false;     // true
+!'Senac';   // false
 ```
 
 ---
 
 ### Estruturas Condicionais
 
-As estruturas condicionais permitem que o programa **tome decisões**.
+As **estruturas condicionais** permitem que o programa tome decisões.
 
 A ideia básica é:
 
 ```text
-Se uma condição for verdadeira:
-    execute determinada ação
+CONDIÇÃO
+   ↓
+verdadeira?
+   ├── sim → executa uma ação
+   └── não → segue outro caminho
 ```
 
 ---
@@ -1337,7 +1349,7 @@ Se uma condição for verdadeira:
 
 O `if` significa **se**.
 
-A estrutura básica é:
+Estrutura:
 
 ```javascript
 if (condicao) {
@@ -1345,7 +1357,7 @@ if (condicao) {
 }
 ```
 
-#### Exemplo — aprovado
+#### Exemplo — Aprovado
 
 ```html
 <!DOCTYPE html>
@@ -1384,9 +1396,7 @@ media >= 7
 
 pode ser lida como:
 
-> **Se** a média for maior ou igual a 7...
-
-Se a condição for verdadeira, o bloco entre `{ }` será executado.
+> **Se** a média for maior ou igual a `7`, execute o bloco.
 
 ---
 
@@ -1432,14 +1442,14 @@ if (media >= 7) {
 O JavaScript verifica as condições **de cima para baixo** e para quando encontra uma condição verdadeira.
 
 ```text
-7 ou mais          → Aprovado(a)
-6 até menos de 7   → Recuperação
-menos de 6         → Reprovado(a)
+7 ou mais        → Aprovado(a)
+6 até menos de 7 → Recuperação
+menos de 6       → Reprovado(a)
 ```
 
 ---
 
-### Condicional Ternário
+### Operador Ternário
 
 O **operador ternário** permite escrever uma condição simples de forma mais curta.
 
@@ -1460,7 +1470,7 @@ resultado = (media >= 7)
     : 'Reprovado(a)';
 ```
 
-Podemos interpretar:
+Podemos interpretar assim:
 
 ```text
 media >= 7 ?
@@ -1481,15 +1491,17 @@ resultado = (media >= 7)
         : 'Reprovado(a)';
 ```
 
-> ⚠️ O ternário aninhado funciona, mas quando existem muitas condições, `if...else if...else` normalmente fica mais fácil de ler.
+> ⚠️ O ternário aninhado funciona, mas quando existem muitas condições, `if...else if...else` costuma ficar mais fácil de ler.
 
 ---
 
 ### Condicional de Escolha — `switch`
 
-O `switch` é utilizado quando precisamos escolher entre vários valores específicos.
+O `switch` é utilizado quando precisamos escolher entre **vários valores específicos**.
 
-Neste exercício, o programa recebe um número de `1` a `7` e mostra o respectivo dia da semana.
+Neste exercício, o programa recebe um número de `1` a `7` e mostra o dia da semana correspondente.
+
+#### Entrada do usuário
 
 ```javascript
 var dia = 0;
@@ -1504,15 +1516,15 @@ O `prompt()` abre uma caixa de diálogo no navegador e solicita uma informação
 
 Por padrão, o valor recebido é uma `String`.
 
-Por isso foi utilizado:
+#### `parseInt()`
+
+O `parseInt()` converte o valor recebido para número inteiro.
 
 ```javascript
-parseInt('5');   // 5
+parseInt('5'); // 5
 ```
 
-para converter o valor em número inteiro.
-
-> 💡 `prompt()` é um recurso do navegador. Ele não está disponível diretamente em programas executados apenas pelo Node.js.
+> 💡 `prompt()` é um recurso do navegador e não está disponível diretamente em programas executados apenas pelo Node.js.
 
 #### Estrutura do `switch`
 
@@ -1551,30 +1563,14 @@ switch (dia) {
 }
 ```
 
-#### `case`
-
-Cada `case` representa um valor possível.
-
-```javascript
-case 1:
-    resposta = 'Domingo';
-    break;
-```
-
-#### `break`
-
-O `break` interrompe o `switch` depois que o caso correspondente foi executado.
+| Palavra | Função |
+|---|---|
+| **`switch`** | Analisa o valor informado |
+| **`case`** | Representa uma opção possível |
+| **`break`** | Interrompe o `switch` após executar o caso |
+| **`default`** | Executa quando nenhum `case` corresponde |
 
 > ⚠️ Sem o `break`, o JavaScript pode continuar executando os próximos `case`.
-
-#### `default`
-
-O `default` é executado quando nenhum `case` corresponde ao valor informado.
-
-```javascript
-default:
-    resposta = 'Dia da semana não existe.';
-```
 
 #### Código completo
 
@@ -1644,11 +1640,11 @@ default:
 
 | Estrutura | Quando usar |
 |---|---|
-| `if` | Quando precisamos verificar uma condição |
-| `if...else` | Quando existem dois caminhos |
-| `if...else if...else` | Quando existem várias condições |
-| Ternário | Para decisões simples e curtas |
-| `switch` | Quando existem vários valores específicos para comparar |
+| **`if`** | Quando precisamos verificar uma condição |
+| **`if...else`** | Quando existem dois caminhos |
+| **`if...else if...else`** | Quando existem várias condições |
+| **Ternário `? :`** | Para decisões simples e curtas |
+| **`switch`** | Quando existem vários valores específicos |
 
 ---
 
@@ -1673,83 +1669,76 @@ default:
 8. Exibo o resultado
 ```
 
-Esse processo ajuda a transformar um problema escrito em linguagem natural em código.
-
 ---
 
-### Referência rápida — Operadores e Condicionais
+### Referência Rápida — Operadores e Condicionais
 
 | Conceito | Função |
 |---|---|
-| `==` | Compara valores com possível conversão de tipo |
-| `===` | Compara valor e tipo |
-| `>`, `<`, `>=`, `<=` | Fazem comparações |
-| `+` | Soma números ou concatena valores |
-| `&&` | Operador lógico E |
-| `||` | Operador lógico OU |
-| `!` | Inverte um valor lógico |
-| `if` | Executa um bloco quando a condição é verdadeira |
-| `else` | Executa outro bloco quando a condição é falsa |
-| `else if` | Adiciona novas condições |
-| `? :` | Operador ternário |
-| `switch` | Escolhe entre vários valores específicos |
-| `case` | Define uma opção dentro do `switch` |
-| `break` | Interrompe a execução do `switch` |
-| `default` | Executa quando nenhum `case` corresponde |
+| **`==`** | Compara valores com possível conversão de tipo |
+| **`===`** | Compara valor e tipo |
+| **`>`, `<`, `>=`, `<=`** | Fazem comparações |
+| **`+`** | Soma números ou concatena valores |
+| **`&&`** | Operador lógico E |
+| **`||`** | Operador lógico OU |
+| **`!`** | Inverte um valor lógico |
+| **`if`** | Executa um bloco quando a condição é verdadeira |
+| **`else`** | Executa outro bloco quando a condição é falsa |
+| **`else if`** | Adiciona novas condições |
+| **`? :`** | Operador ternário |
+| **`switch`** | Escolhe entre vários valores específicos |
+| **`case`** | Define uma opção dentro do `switch` |
+| **`break`** | Interrompe a execução do `switch` |
+| **`default`** | Executa quando nenhum `case` corresponde |
 | **`prompt()`** | Solicita um valor ao usuário no navegador |
-| `parseInt()` | Converte um valor para número inteiro |
+| **`parseInt()`** | Converte um valor para número inteiro |
 
 ---
 
 ### Resumo Relâmpago
 
-1. **Operadores comparativos** comparam valores e produzem resultados lógicos.
+1. **Operadores comparativos** comparam valores.
 2. `==` compara valores com possível conversão de tipo, enquanto `===` compara **valor e tipo**.
-3. O `+` pode fazer **adição** ou **concatenação**, dependendo dos valores envolvidos.
+3. O `+` pode realizar **adição** ou **concatenação**.
 4. Em operações numéricas, `true` pode ser convertido para `1` e `false` para `0`.
 5. `&&` significa **E**, `||` significa **OU** e `!` significa **NÃO**.
-6. Valores também podem se comportar como `truthy` ou `falsy` em condições.
+6. Valores podem se comportar como `truthy` ou `falsy`.
 7. `if`, `else if` e `else` permitem criar decisões.
 8. O ternário é uma forma curta de representar decisões simples.
 9. `switch`, `case`, `break` e `default` permitem escolher uma ação entre vários valores possíveis.
 
 ---
 
----
-
 ## Laços de Repetição e Variáveis Acumuladoras
 
+Nesta parte da aula foram estudados os **laços de repetição** e as **variáveis acumuladoras**.
 
-Nesta parte da aula foram estudados os **laços de repetição** e as **variáveis acumuladoras**.
+Os laços permitem executar um bloco de código várias vezes, enquanto os acumuladores guardam e atualizam resultados durante essas repetições.
 
-Os principais laços estudados foram:
+### Visão Geral
 
-- **`for`** — início, condição e incremento definidos;
-- **`while`** — verifica a condição antes de executar;
-- **`do...while`** — executa primeiro e verifica depois.
-
-Também foi praticado o uso de:
-
-- contador;
-- acumulador;
-- `prompt()`;
-- `parseInt()`;
-- `parseFloat()`;
-- `alert()`;
-- `innerHTML`;
-- repetição para gerar tabuadas;
-- repetição para somar valores digitados pelo usuário.
+| Conceito | Função |
+|---|---|
+| **`for`** | Repetição com início, condição e incremento definidos |
+| **`while`** | Repete enquanto a condição for verdadeira |
+| **`do...while`** | Executa primeiro e verifica a condição depois |
+| **Contador** | Controla quantas vezes o laço será executado |
+| **Acumulador** | Guarda e atualiza um resultado |
+| **`+=`** | Acrescenta um valor ao conteúdo existente |
+| **`prompt()`** | Solicita uma entrada ao usuário |
+| **`parseInt()`** | Converte para número inteiro |
+| **`parseFloat()`** | Converte para número decimal |
+| **`alert()`** | Exibe uma mensagem no navegador |
 
 ---
 
-### Laços de repetição
+### O que é um Laço de Repetição?
 
+Um **laço de repetição** permite executar o mesmo bloco de código várias vezes sem precisar escrever as mesmas instruções repetidamente.
 
-Um **laço de repetição** permite executar o mesmo bloco de código várias vezes sem precisar escrever o código repetidamente.
+Imagine que precisamos mostrar os números de `1` até `50`.
 
-Imagine que precisamos mostrar os números de `1` até `50`.
-
-Sem um laço, seria necessário escrever:
+Sem um laço:
 
 ```javascript
 document.write(1);
@@ -1759,67 +1748,75 @@ document.write(3);
 document.write(50);
 ```
 
+Com um laço, definimos uma regra para que o JavaScript faça as repetições automaticamente.
 
-Isso seria trabalhoso e pouco eficiente.
-
-Com um laço, podemos dizer:
-
-> "Comece no 1 e continue enquanto não chegar ao 50."
-
-O JavaScript fará as repetições automaticamente.
-
-Os três principais laços estudados possuem a mesma finalidade geral, mas funcionam de maneiras diferentes.
+```text
+INÍCIO
+  ↓
+VERIFICA A CONDIÇÃO
+  ↓
+EXECUTA O CÓDIGO
+  ↓
+ALTERA O CONTADOR
+  ↓
+VOLTA PARA A CONDIÇÃO
+```
 
 ---
 
-### Laço `for`
+### Laço `for`
 
-
-O `for` é utilizado quando normalmente sabemos ou conseguimos definir claramente:
+O `for` é utilizado quando conseguimos definir claramente:
 
 - onde a repetição começa;
 - qual é a condição para continuar;
 - como o contador será alterado.
 
-A estrutura básica é:
+Estrutura:
 
 ```javascript
-for (início; condição; incremento) {
+for (inicio; condicao; incremento) {
     // código que será repetido
 }
 ```
 
+#### As três partes do `for`
 
-Podemos imaginar:
-
-```text
-INÍCIO
-   ↓
-VERIFICA CONDIÇÃO
-   ↓
-Executa o código
-   ↓
-Incrementa
-   ↓
-Volta para a condição
-
+```javascript
+for (cont = 1; cont <= 10; cont++) {
 ```
 
+| Parte | Código | Função |
+|---|---|---|
+| **Início** | `cont = 1` | Define o valor inicial |
+| **Condição** | `cont <= 10` | Define até quando repetir |
+| **Incremento** | `cont++` | Aumenta o contador em `1` |
+
+O contador percorre:
+
+```text
+1 → 2 → 3 → ... → 10 → 11
+```
+
+Quando `cont` chegar a `11`:
+
+```javascript
+11 <= 10; // false
+```
+
+o laço termina.
 
 ---
 
-### Exemplo: tabuada utilizando `for`
+### Exemplo — Tabuada utilizando `for`
 
+Arquivo utilizado:
 
-Foi criado o arquivo:
-
-```javascript
+```text
 laco-for.html
-
 ```
 
-
-Estrutura inicial:
+#### Estrutura inicial
 
 ```html
 <!DOCTYPE html>
@@ -1842,11 +1839,7 @@ Estrutura inicial:
 </html>
 ```
 
-
----
-
 #### Código completo
-
 
 ```html
 <!DOCTYPE html>
@@ -1870,8 +1863,6 @@ Estrutura inicial:
 
         // Criando a tabuada
         for (cont = 1; cont <= 10; cont++) {
-
-            // Esse laço repete de 1 até 10
             resposta += num + ' x ' + cont + ' = ' + (num * cont) + '<br>';
         }
 
@@ -1883,155 +1874,50 @@ Estrutura inicial:
 </html>
 ```
 
-
----
-
-**Entendendo o ****`for`**
-
-A parte mais importante é:
-
-```javascript
-for (cont = 1; cont <= 10; cont++) {
-```
-
-
-Essa linha possui **três partes principais**:
-
-#### Primeira parte — Início
-
-```text
-cont = 1
-```
-
-
-O contador começa com `1`.
-
----
-
-#### Segunda parte — Condição
-
-```javascript
-cont <= 10
-```
-
-
-Enquanto essa **condição** for verdadeira, o bloco de código será executado.
-
-Ou seja:
-
-```text
-cont = 1 → executa
-cont = 2 → executa
-cont = 3 → executa
-...
-cont = 10 → executa
-cont = 11 → para
-
-```
-
-
----
-
-#### Terceira parte — Incremento
-
-```javascript
-cont++
-```
-
-
-Depois de cada repetição, o **contador aumenta em 1**.
-
-É equivalente a:
-
-```text
-cont = cont + 1;
-```
-
-
----
-
 #### Gerando a tabuada
 
-Dentro do `for` temos:
+A linha principal é:
 
 ```javascript
 resposta += num + ' x ' + cont + ' = ' + (num * cont) + '<br>';
 ```
 
-
-A variável:
-
-```text
-num
-```
-
-
-vale:
+Neste exemplo:
 
 ```text
-5
-
+num  → 5
+cont → varia de 1 até 10
 ```
 
-
-Enquanto:
-
-```text
-cont
-```
-
-
-vai de `1` até `10`.
-
-Na primeira repetição:
+Resultado:
 
 ```text
 5 x 1 = 5
-
-```
-
-
-Na segunda:
-
-```text
 5 x 2 = 10
-
-```
-
-
-E assim por diante.
-
-No final:
-
-```text
+5 x 3 = 15
+...
 5 x 10 = 50
-
 ```
 
-
-A variável `resposta` vai acumulando todas essas linhas.
+A variável `resposta` vai acumulando todas as linhas.
 
 ---
 
-**O operador ****`+=`**
+### Operador `+=`
 
-Aqui:
+O operador `+=` adiciona um novo valor ao conteúdo que já existe na variável.
 
 ```javascript
-resposta += ...
+resposta += 'novo conteúdo';
 ```
-
-
-estamos adicionando um novo conteúdo ao que já existe na variável.
 
 É equivalente a:
 
-```text
-resposta = resposta + ...
+```javascript
+resposta = resposta + 'novo conteúdo';
 ```
 
-
-- **Por exemplo:**
+Exemplo:
 
 ```javascript
 var texto = '';
@@ -2040,20 +1926,17 @@ texto += 'Olá';
 texto += ' mundo';
 ```
 
-
 Resultado:
 
 ```text
 Olá mundo
-
 ```
 
-
-Portanto, `+=` é muito útil quando precisamos **acumular informações** durante um laço.
+> 💡 O `+=` pode acumular tanto números quanto textos, dependendo do tipo de valor utilizado.
 
 ---
 
-#### Exibindo o resultado
+### Exibindo o Resultado com `innerHTML`
 
 Depois que o laço termina:
 
@@ -2061,59 +1944,50 @@ Depois que o laço termina:
 document.getElementById('tabuada').innerHTML = resposta;
 ```
 
-
 O JavaScript:
 
-1. procura o elemento que possui `id="tabuada"`;
-2. acessa seu `innerHTML`;
-3. coloca dentro dele todo o conteúdo armazenado em `resposta`.
+1. localiza o elemento com `id="tabuada"`;
+2. acessa seu `innerHTML`;
+3. coloca dentro dele todo o conteúdo armazenado em `resposta`.
 
-Como `resposta` contém várias linhas com `<br>`, a tabuada aparece organizada na página.
+Como `resposta` contém `<br>`, a tabuada aparece organizada em linhas.
 
 ---
 
-### Laço `do...while`
+### Laço `do...while`
 
+O `do...while` possui uma característica importante:
 
-Foi criado o arquivo:
+> **O bloco é executado pelo menos uma vez.**
 
-```javascript
-laco-do.html
-
-```
-
-
-O `do...while` possui uma característica muito importante:
-
-> **O código dentro do `do` é executado pelo menos uma vez.**
-
-Sua estrutura é:
+Estrutura:
 
 ```javascript
 do {
     // código
-} while (condição);
+} while (condicao);
 ```
 
-
-A ordem é:
+Fluxo:
 
 ```text
-Executa o código
-       ↓
-Verifica a condição
-       ↓
-Verdadeira? → repete
-       ↓
-Falsa? → encerra
-
+EXECUTA O CÓDIGO
+      ↓
+ALTERA O CONTADOR
+      ↓
+VERIFICA A CONDIÇÃO
+      ↓
+verdadeira → repete
+falsa      → encerra
 ```
 
+#### Tabuada utilizando `do...while`
 
----
+Arquivo utilizado:
 
-#### Tabuada utilizando `do...while`
-
+```text
+laco-do.html
+```
 
 ```html
 <!DOCTYPE html>
@@ -2130,19 +2004,15 @@ Falsa? → encerra
     <p id="tabuada"></p>
 
     <script>
-        // Criando as variáveis
-        var num = 5;       // Número da tabuada
-        var cont = 1;      // Contador do loop
-        var resposta = ''; // String que vai armazenar o resultado
+        var num = 5;
+        var cont = 1;
+        var resposta = '';
 
-        // Criando a tabuada
         do {
             resposta += num + ' x ' + cont + ' = ' + (num * cont) + '<br>';
-
             cont++;
         } while (cont <= 10);
 
-        // Exibir a tabuada
         document.getElementById('tabuada').innerHTML = resposta;
     </script>
 
@@ -2150,57 +2020,32 @@ Falsa? → encerra
 </html>
 ```
 
-
 ---
 
-**Diferença entre **`for` e ****`do...while`**
+### Diferença entre `for`, `while` e `do...while`
 
-No `for`, normalmente colocamos início, condição e incremento na mesma linha:
+A principal diferença é **quando a condição é verificada**.
 
-```javascript
-for (cont = 1; cont <= 10; cont++) {
-    // código
-}
-```
-
-
-No `do...while`, essas partes ficam separadas:
-
-```javascript
-do {
-    // código
-    cont++;
-} while (cont <= 10);
-```
-
-
-A principal diferença é **quando a condição é verificada**.
-
-**`for`**
-
-Primeiro verifica a condição:
+| Laço | Verifica a condição | Executa pelo menos uma vez? |
+|---|---|---|
+| **`for`** | Antes | ❌ Não |
+| **`while`** | Antes | ❌ Não |
+| **`do...while`** | Depois | ✅ Sim |
 
 ```text
-Verifica → executa → incrementa
+FOR
+→ verifica → executa → incrementa
 
+WHILE
+→ verifica → executa → incrementa
+
+DO...WHILE
+→ executa → incrementa → verifica
 ```
 
+#### Exemplo com contador iniciando em `11`
 
-**`do...while`**
-
-Primeiro executa:
-
-```text
-Executa → incrementa → verifica
-
-```
-
-
----
-
-#### Uma diferença importante
-
-Considere:
+Com `for`:
 
 ```javascript
 var cont = 11;
@@ -2210,127 +2055,78 @@ for (cont; cont <= 10; cont++) {
 }
 ```
 
-
-A condição:
-
-```javascript
-cont <= 10
-```
-
-
-é:
+A condição inicial já é falsa:
 
 ```javascript
-11 <= 10
-
+11 <= 10; // false
 ```
 
+Por isso, o bloco não executa nenhuma vez.
 
-Resultado:
-
-```text
-false
-
-```
-
-
-Então o `for` não executa nenhuma vez.
-
-Agora:
+Com `do...while`:
 
 ```javascript
 var cont = 11;
 
 do {
     console.log('Executando: ' + cont);
-
     cont++;
 } while (cont <= 10);
 ```
 
-
-O `do` executa primeiro:
+Resultado:
 
 ```text
 Executando: 11
-
 ```
 
-
-Somente depois o JavaScript verifica:
+Depois:
 
 ```javascript
-12 <= 10
-
+12 <= 10; // false
 ```
 
-
-Como é falso, o laço termina.
-
-**Regra para memorizar**
-
-```text
-FOR
-→ verifica antes de executar.
-
-WHILE
-→ verifica antes de executar.
-
-DO...WHILE
-→ executa antes de verificar.
-
-```
-
+e o laço termina.
 
 ---
 
 ### Quando utilizar `do...while`?
 
-O `do...while` é especialmente útil quando precisamos que uma ação aconteça **pelo menos uma vez**.
+O `do...while` é útil quando uma ação precisa acontecer **pelo menos uma vez**.
 
-Um exemplo clássico é solicitar uma informação ao usuário.
+Exemplo:
 
 ```javascript
 do {
     // pede uma informação
-} while (informação inválida);
+} while (informacaoInvalida);
 ```
 
-
-Nesse caso, o usuário precisa receber a primeira solicitação antes que o programa possa verificar se a informação está correta.
+A primeira solicitação acontece antes da verificação da condição.
 
 ---
 
-### Laço `while`
+### Laço `while`
 
+O `while` significa **enquanto**.
 
-Foi criado o arquivo:
-
-```javascript
-laco-while.html
-
-```
-
-
-O `while` significa:
-
-> **enquanto**
-
-Sua estrutura é:
+Estrutura:
 
 ```javascript
-while (condição) {
+while (condicao) {
     // código repetido
 }
 ```
 
+A condição é verificada **antes** da execução.
 
-A condição é verificada **antes** da execução.
+#### Tabuada utilizando `while`
 
----
+Arquivo utilizado:
 
-#### Tabuada utilizando `while`
-
+```text
+laco-while.html
+```
 
 ```html
 <!DOCTYPE html>
@@ -2347,19 +2143,15 @@ A condição é verificada **antes** da execução.
     <p id="tabuada"></p>
 
     <script>
-        // Criando as variáveis
-        var num = 5;       // Número da tabuada
-        var cont = 1;      // Contador do loop
-        var resposta = ''; // String que vai armazenar o resultado
+        var num = 5;
+        var cont = 1;
+        var resposta = '';
 
         while (cont <= 10) {
-
             resposta += num + ' x ' + cont + ' = ' + (num * cont) + '<br>';
-
             cont++;
         }
 
-        // Mostrar o resultado
         document.getElementById('tabuada').innerHTML = resposta;
     </script>
 
@@ -2367,63 +2159,43 @@ A condição é verificada **antes** da execução.
 </html>
 ```
 
-
----
-
-**Entendendo o ****`while`**
-
-A linha:
+#### Como funciona
 
 ```javascript
 while (cont <= 10) {
 ```
 
-
 significa:
 
-> Enquanto `cont` for menor ou igual a `10`, execute o código.
+> Enquanto `cont` for menor ou igual a `10`, execute o bloco.
 
-Dentro do bloco:
+Dentro do laço:
 
 ```javascript
 cont++;
 ```
 
-
-é fundamental.
-
-Isso faz o contador aumentar:
+faz o contador avançar:
 
 ```text
-1 → 2 → 3 → 4 → ... → 10 → 11
-
+1 → 2 → 3 → ... → 10 → 11
 ```
 
-
-Quando chegar em `11`:
+Ao chegar em `11`:
 
 ```javascript
-11 <= 10
+11 <= 10; // false
 ```
 
-
-será:
-
-```text
-false
-
-```
-
-
-e o laço terminará.
+o laço termina.
 
 ---
 
-#### Cuidado com o loop infinito
+### Cuidado com o Loop Infinito
 
-É muito importante **alterar a variável utilizada na condição** para que o laço consiga terminar.
+Um **loop infinito** acontece quando a condição nunca deixa de ser verdadeira.
 
-- **Por exemplo:**
+Exemplo incorreto:
 
 ```javascript
 var cont = 1;
@@ -2433,32 +2205,15 @@ while (cont <= 10) {
 }
 ```
 
-
-Esse código possui um problema.
-
-`cont` nunca muda.
-
-Ela continua sendo:
-
-```text
-1
-
-```
-
-
-Então:
+Nesse caso, `cont` nunca muda.
 
 ```javascript
-1 <= 10
-
+1 <= 10; // sempre true
 ```
 
+Resultado: o laço continua executando indefinidamente.
 
-continua sendo verdadeiro para sempre.
-
-Resultado: **loop infinito**.
-
-O correto seria:
+Forma correta:
 
 ```javascript
 var cont = 1;
@@ -2469,47 +2224,15 @@ while (cont <= 10) {
 }
 ```
 
-
-Agora o contador avança até a condição ficar falsa.
-
----
-
-### Comparação dos três laços
-
-Os três laços possuem a mesma finalidade geral, mas a **ordem de verificação da condição** muda entre eles.
-
-
-| Laço | Verifica a condição | Estrutura | Executa pelo menos uma vez? |
-|---|---|---|---|
-| **`for`** | Antes | Início + condição + incremento | ❌ Não |
-| **`while`** | Antes | Condição separada | ❌ Não |
-| **`do...while`** | Depois | Código + condição | ✅ Sim |
-
-Uma forma simples de lembrar:
-
-```javascript
-FOR
-"Sei a estrutura da repetição."
-
-WHILE
-"Enquanto isso for verdadeiro, continue."
-
-DO...WHILE
-"Faça primeiro; depois veja se continua."
-
-```
-
+> ⚠️ Sempre verifique se a variável utilizada na condição está sendo atualizada corretamente.
 
 ---
 
-#### Atividade 1 — Mostrar números de 1 até 50 com `for`
+### Atividade 1 — Mostrar Números de 1 até 50 com `for`
 
+Proposta:
 
-A proposta foi:
-
-> Fazer um algoritmo em JavaScript para exibir os números de 1 até 50 utilizando `for`.
-
-Código corrigido:
+> Fazer um algoritmo em JavaScript para exibir os números de `1` até `50` utilizando `for`.
 
 ```html
 <!DOCTYPE html>
@@ -2526,11 +2249,6 @@ Código corrigido:
     <p id="repetir"></p>
 
     <script>
-        /*
-            Faça um algoritmo em JavaScript para exibir
-            os números de 1 até 50 usando for.
-        */
-
         var cont = 1;
         var num = '';
 
@@ -2545,44 +2263,7 @@ Código corrigido:
 </html>
 ```
 
-
----
-
-**Como funciona**
-
-O `for` começa:
-
-```text
-cont = 1
-```
-
-
-Depois verifica:
-
-```javascript
-cont <= 50
-```
-
-
-Enquanto for verdadeiro:
-
-```javascript
-num += cont + '<br>';
-```
-
-
-adiciona o número à String.
-
-Depois:
-
-```javascript
-cont++;
-```
-
-
-aumenta o contador.
-
-O resultado será:
+Resultado:
 
 ```text
 1
@@ -2592,16 +2273,11 @@ O resultado será:
 5
 ...
 50
-
 ```
-
 
 ---
 
-#### Atividade 2 — Mostrar números de 1 até 50 com `do...while`
-
-
-Código:
+### Atividade 2 — Mostrar Números de 1 até 50 com `do...while`
 
 ```html
 <!DOCTYPE html>
@@ -2618,11 +2294,6 @@ Código:
     <p id="repetir"></p>
 
     <script>
-        /*
-            Faça um algoritmo em JavaScript para exibir
-            os números de 1 até 50 usando do...while.
-        */
-
         var cont = 1;
         var num = '';
 
@@ -2638,22 +2309,9 @@ Código:
 </html>
 ```
 
-
-A diferença está na estrutura:
-
-```javascript
-do {
-    // executa primeiro
-} while (condição);
-```
-
-
 ---
 
-#### Atividade 3 — Mostrar números de 1 até 50 com `while`
-
-
-Código:
+### Atividade 3 — Mostrar Números de 1 até 50 com `while`
 
 ```html
 <!DOCTYPE html>
@@ -2670,11 +2328,6 @@ Código:
     <p id="repetir"></p>
 
     <script>
-        /*
-            Faça um algoritmo em JavaScript para exibir
-            os números de 1 até 50 usando while.
-        */
-
         var cont = 1;
         var num = '';
 
@@ -2690,145 +2343,63 @@ Código:
 </html>
 ```
 
-
 ---
 
-### Variável acumuladora
+### Variável Acumuladora
 
+Uma **variável acumuladora** guarda e atualiza um resultado ao longo das repetições.
 
-Agora foi introduzido um conceito muito importante:
-
-> **Variável acumuladora.**
-
-Uma **variável acumuladora** é utilizada para guardar e atualizar um resultado ao longo de várias repetições.
-
-- **Por exemplo, queremos somar:**
+Exemplo:
 
 ```text
 1 + 2 + 3 + 4 + 5
-
 ```
 
-
-Podemos começar com:
+Começamos com:
 
 ```javascript
 var total = 0;
 ```
 
-
 Depois:
 
 ```text
-total = total + 1;
+total = 0 + 1 → 1
+total = 1 + 2 → 3
+total = 3 + 3 → 6
+...
 ```
 
-
-Agora:
-
-```text
-total = 1
-
-```
-
-
-Depois:
-
-```text
-total = total + 2;
-```
-
-
-Agora:
-
-```text
-total = 3
-
-```
-
-
-Depois:
-
-```text
-3 + 3 = 6
-
-```
-
-
-E assim por diante.
-
-É como uma **caixa** onde vamos colocando os resultados anteriores junto com o próximo valor.
+É como uma caixa que guarda o resultado anterior e recebe um novo valor a cada repetição.
 
 ---
 
-### Acumulador x contador
+### Contador x Acumulador
 
-
-É importante não confundir **contador** e **acumulador**.
-
-#### Contador
-
-Normalmente serve para controlar quantas vezes o laço foi executado.
-
-```javascript
-cont++;
-```
-
-
-- **Exemplo:**
-
-```text
-1 → 2 → 3 → 4 → 5
-
-```
-
-
-#### Acumulador
-
-Serve para acumular um resultado.
-
-```text
-total = total + numero;
-```
-
-
-- **Exemplo:**
-
-```text
-0
-0 + 5 = 5
-5 + 3 = 8
-8 + 7 = 15
-
-```
-
-
-**Resumindo**
+| Conceito | Função | Exemplo |
+|---|---|---|
+| **Contador** | Controla a quantidade de repetições | `cont++` |
+| **Acumulador** | Guarda e atualiza um resultado | `total += numero` |
 
 ```text
 CONTADOR
-→ conta.
+→ controla as repetições
 
 ACUMULADOR
-→ soma/acumula.
-
+→ guarda o resultado acumulado
 ```
-
 
 ---
 
-### Atividade — Somar 10 números
+### Atividade — Somar 10 Números
 
-
-Foi criado o arquivo:
+Arquivo utilizado:
 
 ```text
 acumuladora.html
-
 ```
 
-
-Estrutura:
+#### Estrutura inicial
 
 ```html
 <!DOCTYPE html>
@@ -2851,11 +2422,7 @@ Estrutura:
 </html>
 ```
 
-
----
-
 #### Código completo
-
 
 ```html
 <!DOCTYPE html>
@@ -2872,21 +2439,13 @@ Estrutura:
     <p id="teste">A soma de todos os números é: </p>
 
     <script>
-        // Contador do loop
         var cont = 1;
-
-        // Acumulador da soma
         var total = 0;
-
-        // Variável para armazenar cada número digitado
         var numero = 0;
 
-        // Informar ao usuário o que ele precisa fazer
         alert('Digite 10 números aleatórios');
 
-        // Criando o laço de repetição
         for (cont = 1; cont <= 10; cont++) {
-
             numero = parseInt(
                 prompt('Digite o ' + cont + 'º número', '')
             );
@@ -2894,7 +2453,6 @@ Estrutura:
             total = total + numero;
         }
 
-        // Mostrando o resultado
         document.getElementById('teste').innerHTML += total;
     </script>
 
@@ -2902,70 +2460,24 @@ Estrutura:
 </html>
 ```
 
+#### Entendendo as variáveis
 
----
+| Variável | Função |
+|---|---|
+| **`cont`** | Controla o número da repetição |
+| **`total`** | Acumula a soma |
+| **`numero`** | Guarda o valor digitado na repetição atual |
 
-**Entendendo o programa passo a passo**
-
-#### Contador
-
-```javascript
-var cont = 1;
-```
-
-
-O **contador** controla o número da repetição.
-
-O `for` fará:
-
-```text
-1ª repetição
-2ª repetição
-3ª repetição
-...
-10ª repetição
-
-```
-
-
----
-
-#### Acumulador
-
-```javascript
-var total = 0;
-```
-
-
-O **acumulador** começa com `0` porque ainda não existe nenhum número somado.
-
----
-
-#### Variável temporária
-
-```javascript
-var numero = 0;
-```
-
-
-Essa variável guarda apenas o **número digitado na repetição atual**.
-
-Ela não é o acumulador.
-
-- **Por exemplo:**
+Exemplo:
 
 ```text
 numero = 10
-total = 25
-
+total  = 25
 ```
 
+`numero` representa apenas o valor atual.
 
-O `numero` representa apenas o valor atual.
-
-O `total` representa tudo que já foi acumulado.
-
----
+`total` representa tudo que já foi acumulado.
 
 #### `alert()`
 
@@ -2973,23 +2485,15 @@ O `total` representa tudo que já foi acumulado.
 alert('Digite 10 números aleatórios');
 ```
 
-
-Mostra uma caixa de alerta no navegador.
-
-Serve para informar ao usuário o que ele deve fazer.
-
----
+Exibe uma mensagem para orientar o usuário.
 
 #### `prompt()`
 
 ```javascript
-prompt('Digite o ' + cont + 'º número', '')
+prompt('Digite o ' + cont + 'º número', '');
 ```
 
-
-Abre uma caixa para o usuário digitar um valor.
-
-Como `cont` muda a cada repetição, a mensagem também muda:
+A mensagem muda a cada repetição:
 
 ```text
 Digite o 1º número
@@ -2997,120 +2501,70 @@ Digite o 2º número
 Digite o 3º número
 ...
 Digite o 10º número
-
 ```
-
-
----
 
 #### `parseInt()`
 
-O valor recebido pelo `prompt()` é uma String.
-
-Por isso utilizamos:
+O valor recebido pelo `prompt()` é uma `String`.
 
 ```javascript
-parseInt(...)
+parseInt('25'); // 25
 ```
 
-
-para transformar o texto recebido em um **número inteiro**.
-
-- **Exemplo:**
-
-```javascript
-parseInt('25')
-```
-
-
-resulta em:
-
-```text
-25
-
-```
-
-
----
+O `parseInt()` converte o texto para número inteiro.
 
 #### Acumulando a soma
 
 A linha principal é:
 
-```text
+```javascript
 total = total + numero;
 ```
 
+Também pode ser escrita como:
 
-Imagine que o usuário digite:
-
-```text
-10
-20
-5
-
+```javascript
+total += numero;
 ```
 
-
-O programa fará:
+Exemplo:
 
 ```text
 total = 0
 
+usuário digita 10
 total = 0 + 10
 total = 10
 
+usuário digita 20
 total = 10 + 20
 total = 30
 
+usuário digita 5
 total = 30 + 5
 total = 35
-
 ```
 
-
-Esse processo continua até os 10 números serem digitados.
-
----
-
 #### Exibindo o resultado
-
-Depois que o `for` termina:
 
 ```javascript
 document.getElementById('teste').innerHTML += total;
 ```
 
-
-O valor final de `total` é colocado no parágrafo:
-
-```html
-<p id="teste">
-    A soma de todos os números é:
-</p>
-```
-
-
-O `+=` é utilizado porque queremos **manter o texto que já existe** e acrescentar o resultado.
+O `+=` mantém o texto existente e acrescenta o valor final.
 
 ---
 
-### Segundo exercício — Total de vendas
+### Segundo Exercício — Total de Vendas
 
-
-Agora o conceito de acumulador foi aplicado a uma situação mais próxima de um problema real.
-
-O programa deverá:
+O programa deve:
 
 1. perguntar quantas vendas foram feitas;
 2. pedir o valor de cada venda;
 3. somar todas as vendas;
 4. mostrar o total.
 
----
-
 #### Código completo
-
 
 ```html
 <!DOCTYPE html>
@@ -3127,34 +2581,16 @@ O programa deverá:
     <p id="teste">O total de vendas foi: </p>
 
     <script>
-        /*
-            Código exemplo de controle de quantidade de entradas.
-
-            O usuário informa quantas vendas foram feitas no dia.
-            Depois digita os valores de cada venda,
-            e o programa calcula o total das vendas.
-        */
-
-        // Contador do loop
         var cont = 1;
-
-        // Acumulador das vendas
         var total = 0;
-
-        // Valor de cada venda
         var venda = 0;
-
-        // Quantidade de vendas
         var fim = 0;
 
-        // Solicitar ao usuário a quantidade de vendas do dia
         fim = parseInt(
             prompt('Digite a quantidade de vendas', '')
         );
 
-        // Criando o laço de repetição
         for (cont = 1; cont <= fim; cont++) {
-
             venda = parseFloat(
                 prompt('Digite o valor da ' + cont + 'ª venda', '')
             );
@@ -3162,7 +2598,6 @@ O programa deverá:
             total = total + venda;
         }
 
-        // Exibir o resultado
         document.getElementById('teste').innerHTML += total;
     </script>
 
@@ -3170,31 +2605,14 @@ O programa deverá:
 </html>
 ```
 
-
----
-
-#### Entendendo o exercício de vendas
-
-Aqui temos quatro variáveis:
-
-```javascript
-var cont = 1;
-var total = 0;
-var venda = 0;
-var fim = 0;
-```
-
-
-Cada uma possui uma função diferente.
+#### Função de cada variável
 
 | Variável | Função |
 |---|---|
 | **`cont`** | Controla as repetições |
 | **`total`** | Acumula os valores das vendas |
-| **`venda`** | Guarda a venda atual |
-| `fim` | Informa quantas vendas existem |
-
----
+| **`venda`** | Guarda o valor da venda atual |
+| **`fim`** | Guarda a quantidade de vendas |
 
 #### Quantidade de vendas
 
@@ -3204,30 +2622,15 @@ fim = parseInt(
 );
 ```
 
-
-O usuário informa, por exemplo:
+Se o usuário informar:
 
 ```text
 3
-
 ```
 
-
-Então:
-
-```text
-fim = 3
-
-```
-
-
-O `for` será executado três vezes.
-
----
+o `for` será executado três vezes.
 
 #### Valor de cada venda
-
-Dentro do `for`:
 
 ```javascript
 venda = parseFloat(
@@ -3235,52 +2638,31 @@ venda = parseFloat(
 );
 ```
 
+Foi utilizado `parseFloat()` porque uma venda pode possuir casas decimais.
 
-Aqui usamos `parseFloat()` porque uma venda pode possuir casas decimais.
-
-- **Exemplo:**
+Exemplo:
 
 ```text
 25.50
 10.75
 8.90
-
 ```
 
+#### `parseInt()` x `parseFloat()`
 
-`parseFloat()` converte o texto recebido para um número decimal.
-
----
-
-**Por que **`parseFloat()` e não **`parseInt()`?**
-
-`parseInt()` trabalha com números inteiros.
-
-- **Exemplo:**
+| Função | Uso |
+|---|---|
+| **`parseInt()`** | Números inteiros |
+| **`parseFloat()`** | Números com casas decimais |
 
 ```javascript
-parseInt('25')
+parseInt('25');      // 25
+parseFloat('25.50'); // 25.5
 ```
-
-
-→ `25`
-
-Já `parseFloat()` permite valores com casas decimais:
-
-```javascript
-parseFloat('25.50')
-```
-
-
-→ `25.50`
-
-Por isso `parseFloat()` é mais adequado para valores monetários nesse exercício.
-
----
 
 #### Acumulando as vendas
 
-Suponha que o usuário informe:
+Suponha:
 
 ```text
 Quantidade de vendas: 3
@@ -3288,40 +2670,28 @@ Quantidade de vendas: 3
 Venda 1: 10.50
 Venda 2: 20.00
 Venda 3: 5.50
-
 ```
 
-
-O programa fará:
+O acumulador fará:
 
 ```text
 total = 0
-
-total = 0 + 10.50
-total = 10.50
-
-total = 10.50 + 20.00
-total = 30.50
-
-total = 30.50 + 5.50
-total = 36.00
-
+total = 0 + 10.50  → 10.50
+total = 10.50 + 20 → 30.50
+total = 30.50 + 5.50 → 36.00
 ```
-
 
 Resultado:
 
 ```text
 O total de vendas foi: 36
-
 ```
-
 
 ---
 
-#### Estrutura geral de um acumulador
+### Estrutura Geral de um Acumulador
 
-Um **padrão importante de acumulador** é:
+Um padrão muito comum é:
 
 ```javascript
 var total = 0;
@@ -3331,82 +2701,39 @@ for (...) {
 }
 ```
 
-
-Também podemos escrever:
-
-```javascript
-total += valor;
-```
-
-
-As duas formas representam a mesma ideia:
-
-```text
-total = total + valor;
-```
-
-
-e:
-
-```javascript
-total += valor;
-```
-
-
----
-
-#### Padrão mental para exercícios com repetição
-
-Quando um exercício pedir para repetir alguma ação, procurar estas quatro perguntas:
-
-**1. O que controla a repetição?**
-
-Normalmente será o **contador**:
-
-```javascript
-var cont = 1;
-```
-
-
-**2. Até quando repetir?**
-
-É a **condição**:
-
-```javascript
-cont <= 10
-```
-
-
-**3. O que será feito em cada repetição?**
-
-- **Por exemplo:**
-
-```javascript
-numero = parseInt(prompt(...));
-```
-
-
-**4. Preciso guardar/acumular algum resultado?**
-
-Se sim, criar um **acumulador**:
+Forma reduzida:
 
 ```javascript
 var total = 0;
+
+for (...) {
+    total += valor;
+}
 ```
 
-
-e atualizar:
-
-```javascript
-total += numero;
-```
-
+As duas formas representam a mesma ideia.
 
 ---
 
-#### Contador e acumulador juntos
+### Padrão Mental para Exercícios com Repetição
 
-É muito comum os dois aparecerem no mesmo programa:
+Ao resolver um exercício, procure responder:
+
+```text
+1. O que controla a repetição?
+   → contador
+
+2. Até quando repetir?
+   → condição
+
+3. O que será feito em cada repetição?
+   → ação
+
+4. Preciso guardar algum resultado?
+   → acumulador
+```
+
+Exemplo:
 
 ```javascript
 var cont = 1;
@@ -3417,9 +2744,6 @@ for (cont = 1; cont <= 10; cont++) {
 }
 ```
 
-
-Nesse caso:
-
 ```text
 cont
 ↓
@@ -3428,188 +2752,254 @@ controla quantas vezes o código executa
 total
 ↓
 guarda o resultado acumulado
-
 ```
 
+---
 
-Essa combinação de **contador + acumulador** aparece constantemente em exercícios de programação.
+### Referência Rápida — Laços e Acumuladores
+
+| Conceito | Função |
+|---|---|
+| **`for`** | Repete com início, condição e incremento definidos |
+| **`while`** | Repete enquanto uma condição for verdadeira |
+| **`do...while`** | Executa primeiro e verifica depois |
+| **`cont++`** | Incrementa o contador em `1` |
+| **`+=`** | Acrescenta ao valor existente |
+| **Contador** | Controla as repetições |
+| **Acumulador** | Guarda e atualiza o resultado |
+| **`prompt()`** | Solicita um valor ao usuário |
+| **`alert()`** | Exibe uma mensagem |
+| **`parseInt()`** | Converte para número inteiro |
+| **`parseFloat()`** | Converte para número decimal |
+| **`innerHTML`** | Insere ou altera conteúdo HTML |
 
 ---
 
-### `for`, `while` e `do...while` — visão final
+### Resumo Relâmpago
 
-
-**`for`**
-
-```javascript
-for (cont = 1; cont <= 10; cont++) {
-    // código
-}
-```
-
-
-Ideal quando a estrutura do contador já está bem definida.
-
----
-
-**`while`**
-
-```javascript
-while (condicao) {
-    // código
-}
-```
-
-
-Verifica a condição **antes** de executar.
-
-Pode executar zero vezes.
-
----
-
-**`do...while`**
-
-```javascript
-do {
-    // código
-} while (condicao);
-```
-
-
-Executa primeiro e verifica depois.
-
-Executa **pelo menos uma vez**.
-
----
-
-**Resumo Relâmpago**
-
-1. **Laços de repetição** permitem executar um bloco de código várias vezes.
-2. `for` reúne início, condição e incremento na mesma estrutura.
-3. `while` verifica a condição antes de executar o bloco.
-4. `do...while` executa o bloco primeiro e verifica a condição depois.
-5. Por isso, `do...while` sempre executa pelo menos uma vez.
-6. Um **contador** controla quantas vezes o laço será executado.
-7. Um **acumulador** guarda e atualiza um resultado durante as repetições.
-8. `+=` pode ser usado para acumular valores ou textos.
-9. `parseInt()` converte entradas para números inteiros e `parseFloat()` permite números decimais.
-10. O padrão **contador + condição + acumulador** é uma das bases para resolver exercícios de repetição.
-
----
+1. **Laços de repetição** executam um bloco de código várias vezes.
+2. `for` reúne início, condição e incremento na mesma estrutura.
+3. `while` verifica a condição antes de executar.
+4. `do...while` executa primeiro e verifica depois.
+5. Por isso, `do...while` executa pelo menos uma vez.
+6. Um **contador** controla quantas vezes o laço será executado.
+7. Um **acumulador** guarda e atualiza um resultado.
+8. `+=` pode acumular valores ou textos.
+9. `parseInt()` converte para número inteiro.
+10. `parseFloat()` permite valores com casas decimais.
+11. O padrão **contador + condição + acumulador** é uma base importante para exercícios de repetição.
 
 ---
 
 ## Vetores (Arrays) — Manipulação, Iteração e Métodos Principais
 
+Os **Vetores (Arrays)** permitem armazenar vários valores dentro de uma única variável.
 
----
+Nesta aula foram estudados a criação de Arrays, acesso por índice, propriedade `.length`, percurso com `for` e os métodos `.concat()`, `.unshift()` e `.push()`.
 
 ### Visão Geral
 
-Nesta aula, entrei em um dos tópicos mais fundamentais de toda a ciência da computação: os **Vetores (Arrays)**. Aprendi como armazenar múltiplos valores dentro de uma única variável e como utilizar métodos nativos do JavaScript para manipular essas listas.
+| Conceito | Explicação |
+|---|---|
+| **Array / Vetor** | Estrutura que armazena vários valores em uma única variável |
+| **Elemento** | Cada valor armazenado dentro do Array |
+| **Índice** | Posição de um elemento dentro do Array |
+| **`.length`** | Quantidade total de elementos |
+| **Primeiro índice** | Sempre começa em `0` |
+| **Último índice** | Sempre será `array.length - 1` |
 
-- **O que é:** Um Vetor (ou Array) é uma estrutura de dados linear que permite guardar uma coleção ordenada de elementos (textos, números, booleanos, objetos ou até outros arrays) sob um único nome de variável.
-- **Para que serve:** Evita a necessidade de criar dezenas de variáveis isoladas para guardar dados do mesmo tipo. Em vez de ter `cor1`, `cor2`, `cor3`, agrupamos tudo em um único vetor `cores`.
-- **Por que é importante:** Na vida real, os sistemas tratam dados em listas: listas de produtos no carrinho, lista de usuários cadastrados, lista de mensagens de um chat. O domínio de vetores é importante para trabalhar com listas e coleções de dados.
-- **Ideia principal da aula:** Aprender a criar vetores (com sintaxe literal e construtores), acessar posições específicas via índice, utilizar a propriedade `.length`, percorrer vetores dinamicamente com laços `for` para montar estruturas HTML e utilizar os métodos `.concat()`, `.unshift()` e `.push()`.
+> 💡 Arrays são muito utilizados em sistemas reais para armazenar listas de produtos, usuários, mensagens, cores, números e diversos outros conjuntos de dados.
 
 ---
 
 ### Entendendo o Conceito
 
-Pense em um vetor como uma **caixa organizadora com várias divisórias numeradas**.
+Pense em um Array como uma **caixa organizadora com várias divisórias numeradas**.
 
 ```text
-Vetor 'cores':
- Index:    [ 0 ]       [ 1 ]       [ 2 ]       [ 3 ]
-        ┌───────────┬───────────┬───────────┬───────────┐
-Valor:  │ 'Verde'   │ 'Amarelo' │  'Azul'   │ 'Branco'  │
-        └───────────┴───────────┴───────────┴───────────┘
+Vetor 'cores'
 
-
+Índice:    [ 0 ]       [ 1 ]       [ 2 ]       [ 3 ]
+         ┌───────────┬───────────┬───────────┬───────────┐
+Valor:   │ 'Verde'   │ 'Amarelo' │ 'Azul'    │ 'Branco'  │
+         └───────────┴───────────┴───────────┴───────────┘
 ```
 
+Nesse exemplo:
 
-1. **O Nome do Vetor:** É a etiqueta colada na caixa inteira (`cores`).
-2. **Os Elementos:** São os itens guardados dentro de cada divisória (`'Verde'`, `'Amarelo'`).
-3. **O Índice (Index):** É o número impresso em cima de cada divisória. **No JavaScript, a contagem de índices sempre começa no número 0**.
-4. **O Tamanho (****`length`****):** É a quantidade total de divisórias existentes na caixa (neste exemplo, 4).
+| Parte | Significado |
+|---|---|
+| **Nome do vetor** | `cores` |
+| **Elementos** | `'Verde'`, `'Amarelo'`, `'Azul'`, `'Branco'` |
+| **Índices** | `0`, `1`, `2`, `3` |
+| **Tamanho** | `4` elementos |
 
-#### Analogia do Cotidiano
+> ⚠️ **Importante:** no JavaScript, o índice de um Array sempre começa em `0`.
 
-Imagine um **porta-comprimidos semanal**:
+#### Analogia do cotidiano
 
-- A caixa inteira é o **Array**.
-- Cada gavetinha é uma **posição do vetor**.
-- A primeira gavetinha é a posição `0` (Domingo), a segunda é a posição `1` (Segunda), e assim por diante.
-- Se você quer tomar o remédio da terça-feira (3º dia), você abre a gaveta de **índice 2**.
+Imagine um **porta-comprimidos semanal**:
+
+- a caixa inteira representa o **Array**;
+- cada gaveta representa uma **posição**;
+- a primeira gaveta possui índice `0`;
+- a segunda possui índice `1`;
+- a terceira possui índice `2`.
+
+Por isso, mesmo sendo o terceiro item, ele está no **índice `2`**.
 
 ---
 
-### Conceitos Fundamentais
+### Formas de Criar um Array
 
+Existem duas formas estudadas para criar um Array.
 
-**A. Formas de Criar um Vetor**
+#### Sintaxe literal `[]`
 
-Existem duas maneiras de declarar um array em JavaScript:
-
-1. **Sintaxe Literal (Recomendada):** Utiliza colchetes `[]`. É a forma mais simples, limpa e performática.
+É a forma mais simples e recomendada.
 
 ```javascript
-   let cores = ['Verde', 'Amarelo', 'Azul'];
-
+let cores = ['Verde', 'Amarelo', 'Azul'];
 ```
 
+#### Construtor `new Array()`
 
-2. **Sintaxe Construtora:** Utiliza a instrução `new Array()`.
+Também é possível utilizar o construtor `Array`.
 
 ```javascript
-   let cores = new Array('Verde', 'Amarelo', 'Azul');
-
+let cores = new Array('Verde', 'Amarelo', 'Azul');
 ```
 
+| Forma | Exemplo | Recomendação |
+|---|---|---|
+| **Literal `[]`** | `let a = [1, 2, 3];` | ✅ Recomendada |
+| **`new Array()`** | `let a = new Array(1, 2, 3);` | ⚠️ Usar com atenção |
+
+> 💡 A sintaxe literal `[]` é mais simples e evita ambiguidades como `new Array(5)`, que cria um Array com **5 posições vazias**, e não um Array contendo o número `5`.
 
 ---
 
-**B. Acessando Elementos e a Propriedade ****`.length`**
+### Acessando Elementos pelo Índice
 
-Para acessar um item individual do vetor, passamos o índice desejado dentro de colchetes ao lado do nome do vetor:
+Para acessar um elemento específico, usamos o nome do Array seguido do índice entre colchetes.
 
-- **Primeiro elemento:** Sempre estará no índice `0` (`cores[0]`).
-- **Tamanho total:** A propriedade `.length` informa quantos itens o vetor contém.
-- **Último elemento:** Como o índice começa em `0`, o último elemento sempre estará na posição **`tamanho - 1`** (`cores[cores.length - 1]`).
+```javascript
+let cores = ['Verde', 'Amarelo', 'Azul', 'Branco'];
+
+cores[0]; // Verde
+cores[1]; // Amarelo
+cores[2]; // Azul
+cores[3]; // Branco
+```
+
+#### Primeiro elemento
+
+O primeiro elemento sempre está no índice `0`.
+
+```javascript
+cores[0];
+```
+
+#### Propriedade `.length`
+
+A propriedade `.length` informa a **quantidade total de elementos** do Array.
+
+```javascript
+cores.length;
+```
+
+Resultado:
+
+```text
+4
+```
+
+#### Último elemento
+
+Como os índices começam em `0`, o último elemento está sempre em:
+
+```javascript
+cores[cores.length - 1];
+```
+
+Se `cores.length` for `4`:
+
+```text
+4 - 1 = 3
+```
+
+Portanto:
+
+```javascript
+cores[3]; // Branco
+```
 
 ---
 
-**C. Métodos Principais de Manipulação de Vetores**
+### Métodos Principais de Manipulação
 
-**1. ****`.concat()`**** — Unindo Vetores (Imutável)**
+#### `.concat()` — Unindo Arrays
 
-O método `.concat()` junta dois ou mais vetores em uma nova lista.
+O método `.concat()` une dois ou mais Arrays e retorna um **novo Array**.
 
-- **Importante:** Ele **não altera** os arrays originais; ele retorna um **novo** array resultante da fusão.
+```javascript
+let vetor1 = [1, 2, 3];
+let vetor2 = [4, 5, 6];
 
-**2. ****`.unshift()`**** — Adicionando no Início (Mutável)**
+let resultado = vetor1.concat(vetor2);
+```
 
-O método `.unshift()` insere um ou mais elementos no **começo** (índice 0) do vetor.
+> 💡 O `.concat()` **não altera os Arrays originais**.
 
-- **Efeito colateral:** Ele reindexa todos os elementos antigos para a direita (o que era 0 vira 1, o que era 1 vira 2, etc.) e **modifica o vetor original**.
+#### `.unshift()` — Adicionando no Início
 
-**3. ****`.push()`**** — Adicionando no Final (Mutável)**
+O método `.unshift()` adiciona um ou mais elementos no **início** do Array.
 
-O método `.push()` insere um ou mais elementos no **final** do vetor.
+```javascript
+let vetor = [2, 3, 4];
 
-- **Efeito colateral:** Aumenta o tamanho do vetor adicionando os itens após o último elemento existente e **modifica o vetor original**.
+vetor.unshift(0, 1);
+```
+
+Resultado:
+
+```text
+0, 1, 2, 3, 4
+```
+
+Como os novos valores entram no início, os índices antigos são deslocados para a direita.
+
+#### `.push()` — Adicionando no Final
+
+O método `.push()` adiciona um ou mais elementos no **final** do Array.
+
+```javascript
+let vetor = [1, 2, 3];
+
+vetor.push(4, 5);
+```
+
+Resultado:
+
+```text
+1, 2, 3, 4, 5
+```
+
+#### Comparativo dos métodos
+
+| Método | O que faz | Altera o Array original? | Retorno |
+|---|---|---|---|
+| **`.concat()`** | Une Arrays | ❌ Não | Novo Array |
+| **`.unshift()`** | Adiciona no início | ✅ Sim | Novo `.length` |
+| **`.push()`** | Adiciona no final | ✅ Sim | Novo `.length` |
 
 ---
 
-### Código / Exemplos Práticos
+### Exemplos Práticos
 
+#### Exemplo 1 — Declaração e Acesso por Índice
 
-#### Exemplo 1: Declaração e Acesso Direto por Índice
-
-
-Demonstração das duas formas de declaração e acesso individual a posições do vetor.
+Demonstra as duas formas de declaração e o acesso a posições específicas.
 
 ```html
 <!DOCTYPE html>
@@ -3620,38 +3010,46 @@ Demonstração das duas formas de declaração e acesso individual a posições 
     <title>Exemplo de Vetor - Declaração e Acesso</title>
 </head>
 <body>
+
     <h1>Exemplo de Vetor</h1>
+
     <p id="teste1">Conteúdo do vetor 1: </p>
     <p id="teste2">Conteúdo do vetor 2: </p>
     <p id="teste3">Segunda posição do vetor 1 (índice 1): </p>
     <p id="teste4">Terceira posição do vetor 2 (índice 2): </p>
 
     <script>
-        // Criando vetor com a sintaxe literal (colchetes)
+        // Criando vetor com a sintaxe literal
         let cores1 = ['Verde', 'Amarelo', 'Azul', 'Branco'];
 
         // Criando vetor com o construtor new Array()
         let cores2 = new Array('Laranja', 'Vermelho', 'Preto', 'Cinza');
 
-        // Exibindo todo o conteúdo do vetor (JavaScript converte para texto separado por vírgulas)
+        // Exibindo todo o conteúdo dos vetores
         document.getElementById('teste1').innerHTML += cores1;
         document.getElementById('teste2').innerHTML += cores2;
 
-        // Acessando posições específicas via índice [i]
-        document.getElementById('teste3').innerHTML += cores1[1]; // Exibe: Amarelo (2º item)
-        document.getElementById('teste4').innerHTML += cores2[2]; // Exibe: Preto (3º item)
+        // Acessando posições específicas
+        document.getElementById('teste3').innerHTML += cores1[1];
+        document.getElementById('teste4').innerHTML += cores2[2];
     </script>
+
 </body>
 </html>
 ```
 
+**Resultados principais:**
+
+```text
+cores1[1] → Amarelo
+cores2[2] → Preto
+```
 
 ---
 
-#### Exemplo 2: Descobrindo o Tamanho e Acessando Limites (`.length`)
+#### Exemplo 2 — `.length`, Primeiro e Último Elemento
 
-
-Como calcular dinamicamente o total de itens e acessar o primeiro e o último elemento sem saber o tamanho fixo do array.
+Este exemplo utiliza `.length` para descobrir o tamanho do Array e acessar seus limites.
 
 ```html
 <!DOCTYPE html>
@@ -3662,7 +3060,9 @@ Como calcular dinamicamente o total de itens e acessar o primeiro e o último el
     <title>Exemplo de Vetor - Propriedade Length</title>
 </head>
 <body>
+
     <h1>Exemplo de Vetor - Propriedades</h1>
+
     <p id="teste1">Quantidade de itens do vetor: </p>
     <p id="teste2">Primeiro item do vetor: </p>
     <p id="teste3">Último item do vetor: </p>
@@ -3670,26 +3070,31 @@ Como calcular dinamicamente o total de itens e acessar o primeiro e o último el
     <script>
         let cores = ['Verde', 'Amarelo', 'Azul', 'Branco'];
 
-        // Exibindo o tamanho total (quantidade de itens)
-        document.getElementById('teste1').innerHTML += cores.length; // Exibe: 4
+        // Quantidade total de elementos
+        document.getElementById('teste1').innerHTML += cores.length;
 
-        // Primeiro item (sempre índice 0)
-        document.getElementById('teste2').innerHTML += cores[0]; // Exibe: Verde
+        // Primeiro elemento
+        document.getElementById('teste2').innerHTML += cores[0];
 
-        // Último item (tamanho - 1 = índice 3)
-        document.getElementById('teste3').innerHTML += cores[cores.length - 1]; // Exibe: Branco
+        // Último elemento
+        document.getElementById('teste3').innerHTML += cores[cores.length - 1];
     </script>
+
 </body>
 </html>
 ```
 
+| Expressão | Resultado |
+|---|---|
+| `cores.length` | `4` |
+| `cores[0]` | `Verde` |
+| `cores[cores.length - 1]` | `Branco` |
 
 ---
 
-#### Exemplo 3: Percorrendo Vetores com `for` para Gerar HTML Dinâmico
+#### Exemplo 3 — Percorrendo um Array com `for`
 
-
-Uso do laço de repetição `for` para varrer todos os elementos de um vetor e montar uma lista não ordenada (`<ul><li>...</li></ul>`).
+O laço `for` pode percorrer todas as posições de um Array.
 
 ```html
 <!DOCTYPE html>
@@ -3700,35 +3105,49 @@ Uso do laço de repetição `for` para varrer todos os elementos de um vetor e
     <title>Exemplo de Vetor - Iteração com For</title>
 </head>
 <body>
+
     <h1>Lista Dinâmica de Cores</h1>
+
     <div id="teste"></div>
 
     <script>
         let cores = ['Verde', 'Amarelo', 'Azul', 'Branco'];
-        let fim = cores.length; // Armazena a quantidade de elementos (4)
-        let resultado = '<ul>';  // Abre a tag da lista HTML
+        let fim = cores.length;
+        let resultado = '<ul>';
 
-        // O laço inicia em 0 e roda enquanto cont for menor que o tamanho (0, 1, 2, 3)
         for (let cont = 0; cont < fim; cont++) {
             resultado += '<li>' + cores[cont] + '</li>';
         }
 
-        resultado += '</ul>'; // Fecha a tag da lista HTML
+        resultado += '</ul>';
 
-        // Injeta a estrutura completa de uma só vez no DOM
         document.getElementById('teste').innerHTML = resultado;
     </script>
+
 </body>
 </html>
 ```
 
+A parte principal é:
+
+```javascript
+for (let cont = 0; cont < fim; cont++) {
+    resultado += '<li>' + cores[cont] + '</li>';
+}
+```
+
+| Parte | Função |
+|---|---|
+| **`let cont = 0`** | Começa no primeiro índice |
+| **`cont < fim`** | Continua enquanto existir uma posição válida |
+| **`cont++`** | Avança para o próximo índice |
+| **`cores[cont]`** | Acessa o elemento da posição atual |
+
+> ⚠️ Ao percorrer um Array usando `.length`, normalmente utilizamos **`<` e não `<=`**, pois o último índice é `length - 1`.
 
 ---
 
-#### Exemplo 4: Unindo Vetores com `.concat()`
-
-
-Unificação de três vetores distintos em um novo vetor sem alterar as variáveis originais.
+#### Exemplo 4 — Unindo Arrays com `.concat()`
 
 ```html
 <!DOCTYPE html>
@@ -3739,7 +3158,9 @@ Unificação de três vetores distintos em um novo vetor sem alterar as variáve
     <title>Exemplo de Vetor - Método Concat</title>
 </head>
 <body>
+
     <h1>Unindo Vetores com concat()</h1>
+
     <p id="teste"></p>
 
     <script>
@@ -3747,23 +3168,27 @@ Unificação de três vetores distintos em um novo vetor sem alterar as variáve
         let vetor2 = [4, 5, 6];
         let vetor3 = [7, 8, 9];
 
-        // Cria um NOVO array unindo vetor1, vetor2 e vetor3
+        // Cria um novo Array
         let resultado = vetor1.concat(vetor2, vetor3);
 
-        // Exibe: 1,2,3,4,5,6,7,8,9
         document.getElementById('teste').innerHTML = resultado;
     </script>
+
 </body>
 </html>
 ```
 
+Resultado:
+
+```text
+1,2,3,4,5,6,7,8,9
+```
+
+Os Arrays `vetor1`, `vetor2` e `vetor3` continuam intactos.
 
 ---
 
-#### Exemplo 5: Adicionando Elementos no Início com `.unshift()`
-
-
-Inserção de novos elementos no começo do vetor, alterando a estrutura do array original.
+#### Exemplo 5 — Adicionando Elementos no Início com `.unshift()`
 
 ```html
 <!DOCTYPE html>
@@ -3774,31 +3199,35 @@ Inserção de novos elementos no começo do vetor, alterando a estrutura do arra
     <title>Exemplo de Vetor - Método Unshift</title>
 </head>
 <body>
+
     <h1>Adicionando Elementos no Início (unshift)</h1>
+
     <p id="teste1">Vetor original: </p>
     <p id="teste2">Vetor após unshift: </p>
 
     <script>
         let vetor = [2, 3, 4, 5, 6];
 
-        document.getElementById('teste1').innerHTML += vetor; // Exibe: 2,3,4,5,6
+        document.getElementById('teste1').innerHTML += vetor;
 
-        // Adiciona 0 e 1 no início do array
+        // Adiciona 0 e 1 no início
         vetor.unshift(0, 1);
 
-        document.getElementById('teste2').innerHTML += vetor; // Exibe: 0,1,2,3,4,5,6
+        document.getElementById('teste2').innerHTML += vetor;
     </script>
+
 </body>
 </html>
 ```
 
+```text
+Antes  → 2,3,4,5,6
+Depois → 0,1,2,3,4,5,6
+```
 
 ---
 
-#### Exemplo 6: Adicionando Elementos no Final com `.push()`
-
-
-Inserção de novos elementos no final do vetor.
+#### Exemplo 6 — Adicionando Elementos no Final com `.push()`
 
 ```html
 <!DOCTYPE html>
@@ -3809,31 +3238,37 @@ Inserção de novos elementos no final do vetor.
     <title>Exemplo de Vetor - Método Push</title>
 </head>
 <body>
+
     <h1>Adicionando Elementos no Final (push)</h1>
+
     <p id="teste1">Vetor original: </p>
     <p id="teste2">Vetor após push: </p>
 
     <script>
         let vetor = [1, 2, 3, 4, 5];
 
-        document.getElementById('teste1').innerHTML += vetor; // Exibe: 1,2,3,4,5
+        document.getElementById('teste1').innerHTML += vetor;
 
-        // Adiciona 6 e 7 no final do array
+        // Adiciona 6 e 7 no final
         vetor.push(6, 7);
 
-        document.getElementById('teste2').innerHTML += vetor; // Exibe: 1,2,3,4,5,6,7
+        document.getElementById('teste2').innerHTML += vetor;
     </script>
+
 </body>
 </html>
 ```
 
+```text
+Antes  → 1,2,3,4,5
+Depois → 1,2,3,4,5,6,7
+```
 
 ---
 
-#### Exemplo 7: Atividade Prática — Gerenciador de Times de Futebol
+#### Exemplo 7 — Atividade Prática: Times de Futebol
 
-
-Exercício integrando a declaração de vetores e a aplicação combinada dos métodos `.unshift()` e `.push()`.
+Este exercício combina `.unshift()` e `.push()`.
 
 ```html
 <!DOCTYPE html>
@@ -3844,44 +3279,97 @@ Exercício integrando a declaração de vetores e a aplicação combinada dos m�
     <title>Atividade Prática - Manipulação de Times</title>
 </head>
 <body>
+
     <h1>Atividade Prática - Vetores (unshift e push)</h1>
+
     <p id="timesi">Times iniciais: </p>
     <p id="timec">Times após inserção no começo: </p>
     <p id="timef">Times após inserção no final: </p>
 
     <script>
-        // 1. Criar vetor inicial com 4 times de futebol
+        // Vetor inicial com 4 times
         let times = ['Corinthians', 'Palmeiras', 'Grêmio', 'Vasco'];
         document.getElementById('timesi').innerHTML += times.join(', ');
 
-        // 2. Inserir 2 times no início do vetor
+        // Inserindo 2 times no início
         times.unshift('Flamengo', 'Ceará');
         document.getElementById('timec').innerHTML += times.join(', ');
 
-        // 3. Inserir 2 times no final do vetor
+        // Inserindo 2 times no final
         times.push('Fortaleza', 'Internacional');
         document.getElementById('timef').innerHTML += times.join(', ');
     </script>
+
 </body>
 </html>
 ```
 
+O método `.join(', ')` foi utilizado apenas para deixar a exibição dos nomes mais organizada:
+
+```text
+Corinthians, Palmeiras, Grêmio, Vasco
+```
 
 ---
 
-### Desmontando o Código
+### Entendendo os Pontos Principais
 
-**A. Desmontando a Fórmula do Último Elemento: ****`cores[cores.length - 1]`**
+#### Último elemento — `cores[cores.length - 1]`
 
-1. Suponha que o vetor `cores` possua 4 elementos: `['Verde', 'Amarelo', 'Azul', 'Branco']`.
-2. A propriedade `cores.length` retorna **`4`** (quantidade total de itens).
-3. As posições válidas dos índices são: `0`, `1`, `2` e `3`.
-4. Se tentássemos acessar `cores[4]`, o JavaScript retornaria `undefined`, pois a posição 4 não existe!
-5. Subtraindo `1` do tamanho total (`4 - 1`), obtemos o índice exato **`3`**, que corresponde à última posição (`'Branco'`).
+Suponha:
+
+```javascript
+let cores = ['Verde', 'Amarelo', 'Azul', 'Branco'];
+```
+
+O Array possui `4` elementos:
+
+```javascript
+cores.length; // 4
+```
+
+Mas os índices válidos são:
+
+```text
+0, 1, 2, 3
+```
+
+Por isso:
+
+```javascript
+cores[cores.length - 1];
+```
+
+é equivalente a:
+
+```javascript
+cores[4 - 1];
+cores[3];
+```
+
+Resultado:
+
+```text
+Branco
+```
+
+Se tentarmos acessar:
+
+```javascript
+cores[4];
+```
+
+o resultado será:
+
+```text
+undefined
+```
+
+porque o índice `4` não existe nesse Array.
 
 ---
 
-**B. Desmontando a Iteração do Laço ****`for`**** com Array:**
+#### Percorrendo o Array com `for`
 
 ```javascript
 for (let cont = 0; cont < fim; cont++) {
@@ -3889,203 +3377,368 @@ for (let cont = 0; cont < fim; cont++) {
 }
 ```
 
+**Como funciona:**
 
-- **`let cont = 0`**: O contador começa obrigatoriamente em `0`, porque o primeiro índice de um array é `0`.
-- **`cont < fim`**: A condição usa o operador estritamente menor `<` (e não `<=`). Se `fim = 4`, o laço vai rodar para `cont` valendo `0`, `1`, `2` e `3`. Quando `cont` virar `4`, o teste `4 < 4` resulta em `false` e o laço para, evitando acessar um índice inexistente.
-- **`cores[cont]`**: A cada volta, a variável `cont` assume o valor do índice atual, resgatando a cor daquela posição exata.
+1. `let cont = 0` → começa no primeiro índice;
+2. `cont < fim` → verifica se ainda existe uma posição válida;
+3. `cores[cont]` → acessa o elemento atual;
+4. `cont++` → passa para o próximo índice.
 
----
+Se `fim = 4`, o contador percorre:
 
-**C. Desmontando a diferença entre ****`.concat()`****, ****`.unshift()`**** e ****`.push()`****:**
-
-- `let novo = v1.concat(v2)` ➔ Preserva `v1` e `v2` intactos. Cria uma terceira variável `novo` na memória RAM.
-- `v1.unshift('X')` ➔ Pega o vetor `v1` existente, empurra todos os itens uma casa para a direita e grava `'X'` no índice `0`.
-- `v1.push('Y')` ➔ Pega o vetor `v1` existente e pendura `'Y'` logo após o último item.
-
----
-
-### Passo a Passo: Construindo uma Lista HTML a partir de um Array
-
-
-```javascript
-1. Declarar o Vetor:
-   Crie o vetor com os dados brutos (ex: let produtos = ['Arroz', 'Feijão', 'Batata']).
-
-2. Criar a Variável Acumuladora de HTML:
-   Inicialize uma string com a tag de abertura da lista: let html = '<ul>';
-
-3. Medir o Tamanho do Vetor:
-   Armazene o tamanho em uma variável para evitar reavaliar a propriedade a cada volta: let total = produtos.length;
-
-4. Percorrer o Vetor com o Laço For:
-   Crie um laço que vai de index = 0 até index < total.
-   A cada volta, concatene a tag <li>: html += `<li>${produtos[index]}</li>`;
-
-5. Fechar a Tag da Lista:
-   Após a saída do laço, adicione a tag de fechamento: html += '</ul>';
-
-6. Injetar no DOM:
-   Use document.getElementById('id').innerHTML = html para renderizar a lista na tela de uma só vez.
-
-
+```text
+0 → 1 → 2 → 3
 ```
 
+Quando chegar em `4`:
+
+```javascript
+4 < 4 // false
+```
+
+o laço termina.
 
 ---
 
-### Tabelas Comparativas
+#### `.concat()` x `.unshift()` x `.push()`
 
+```javascript
+let novo = v1.concat(v2);
+```
 
-#### Comparativo de Métodos de Arrays
+Cria um **novo Array** e mantém `v1` e `v2` intactos.
 
-| Método | Onde adiciona / une? | Altera o Array original? | O que retorna? |
-|---|---|---|---|
-| **`.concat()`** | Une múltiplos Arrays | ❌ **Não** | Um **novo Array** |
-| **`.unshift()`** | Adiciona no **início** | ✅ **Sim** | O novo `length` |
-| **`.push()`** | Adiciona no **final** | ✅ **Sim** | O novo `length` | Adiciona no **final**             | ✅ **Sim** (Mutável)  | Retorna o **novo tamanho** (`length`) do array. |
+```javascript
+v1.unshift('X');
+```
+
+Adiciona `'X'` no **índice `0`** e desloca os outros elementos.
+
+```javascript
+v1.push('Y');
+```
+
+Adiciona `'Y'` **após o último elemento**.
 
 ---
 
-#### Formas de Declaração de Vetores
+### Passo a Passo — Criando uma Lista HTML a partir de um Array
 
-| **SintaxeExemploRecomendaçãoMotivo** |                               |                             |                                                                                                       |
-| ------------------------------------ | ----------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------- |
-| \*\*Literal `[]**`                   | `let a = [1, 2, 3];`          | ⭐ **Altamente Recomendado** | Sintaxe mais rápida, enxuta e padrão da indústria.                                                    |
-| \*\*Construtor `new Array()**`       | `let a = new Array(1, 2, 3);` | ⚠️ **Evitar**               | Mais verboso e pode gerar comportamentos confusos se passado apenas um número inteiro `new Array(5)`. |
+#### 1. Criar o Array
+
+```javascript
+let produtos = ['Arroz', 'Feijão', 'Batata'];
+```
+
+#### 2. Criar a variável acumuladora de HTML
+
+```javascript
+let html = '<ul>';
+```
+
+#### 3. Descobrir o tamanho do Array
+
+```javascript
+let total = produtos.length;
+```
+
+#### 4. Percorrer os elementos
+
+```javascript
+for (let index = 0; index < total; index++) {
+    html += '<li>' + produtos[index] + '</li>';
+}
+```
+
+#### 5. Fechar a lista
+
+```javascript
+html += '</ul>';
+```
+
+#### 6. Exibir no HTML
+
+```javascript
+document.getElementById('id').innerHTML = html;
+```
+
+Fluxo completo:
+
+```text
+ARRAY
+  ↓
+.length
+  ↓
+for
+  ↓
+acessa array[index]
+  ↓
+monta <li>
+  ↓
+innerHTML
+  ↓
+lista exibida na página
+```
 
 ---
 
 ### Erros Comuns e Cuidados
 
+#### 1. Usar `array[array.length]` para acessar o último elemento
 
-**1. Tentar Acessar o Último Elemento Usando ****`array[array.length]`**
-
-- **Incorreto:** `let ultimo = cores[cores.length];`
-- **Resultado:** Retorna `undefined`.
-- **Motivo:** Se um array tem 4 elementos, seus índices são `0, 1, 2, 3`. A propriedade `.length` vale `4`. Tentar acessar `cores[4]` busca uma posição que não existe.
-- **Correto:** `let ultimo = cores[cores.length - 1];`
-
-**2. Acreditar que ****`.concat()`**** Altera o Vetor Original**
-
-- **Incorreto:**
+**Incorreto:**
 
 ```javascript
-  let v1 = [1, 2];
-  let v2 = [3, 4];
-  v1.concat(v2); // Tenta concatenar sem guardar a resposta
-  console.log(v1); // Exibe [1, 2] - O vetor não mudou!
-
+let ultimo = cores[cores.length];
 ```
 
+Resultado:
 
-- **Correto:**
+```text
+undefined
+```
+
+**Motivo:** se o Array possui `4` elementos, os índices válidos são `0`, `1`, `2` e `3`.
+
+**Correto:**
 
 ```javascript
-  let resultado = v1.concat(v2); // O retorno precisa ser armazenado numa variável
-
+let ultimo = cores[cores.length - 1];
 ```
-
-
-**3. Usar ****`<=`**** no Laço ****`for`**** com ****`.length`**
-
-- **Incorreto:** `for (let i = 0; i <= cores.length; i++)`
-- **Sintoma:** O laço tenta dar uma volta a mais do que a quantidade de itens, gerando uma tag `<li>undefined</li>` no final da lista.
-- **Correto:** Usar obrigatoriamente `<` (`i < cores.length`) ou subtrair 1 (`i <= cores.length - 1`).
 
 ---
 
-### Correções Técnicas das Anotações
+#### 2. Acreditar que `.concat()` altera o Array original
 
-Foram feitas as seguintes correções diretas nos trechos fornecidos do rascunho original:
+**Incorreto:**
 
-1. **Ortografia de Nomes de Times e Variáveis:** Corrigida a grafia de `'Corinthias'` para `'Corinthians'` na Atividade 4 e separados todos os nomes de variáveis colados (`varcores`, `varvetor`, `varresultado`).
-2. **Uso de ****`.join(', ')`**** na Exibição:** Ao exibir o array no DOM em tarefas textuais, é boa prática utilizar o método `.join(', ')` para adicionar espaço entre as vírgulas, melhorando a legibilidade na tela do navegador (ex: `Corinthians, Palmeiras` em vez de `Corinthians,Palmeiras`).
-3. **Comentário sobre ****`new Array()`****:** Na anotação original constava que `new Array` *"pode ser sobrescrito"*. A explicação foi ajustada tecnicamente: o método construtor cria uma instância da classe `Array`, mas pode apresentar comportamentos ambíguos quando invocado com um único argumento numérico `new Array(5)` (que cria um array vazio de 5 posições, e não um array com o número 5).
-4. **Substituição de ****`var`**** por ****`let`****:** Todas as declarações de vetores foram atualizadas para a sintaxe moderna `let` / `const`.
+```javascript
+let v1 = [1, 2];
+let v2 = [3, 4];
+
+v1.concat(v2);
+
+console.log(v1); // [1, 2]
+```
+
+O Array `v1` continua igual.
+
+**Correto:**
+
+```javascript
+let resultado = v1.concat(v2);
+```
+
+O retorno precisa ser armazenado em uma variável.
+
+---
+
+#### 3. Usar `<=` no `for` com `.length`
+
+**Incorreto:**
+
+```javascript
+for (let i = 0; i <= cores.length; i++) {
+    // ...
+}
+```
+
+Esse laço executa uma vez além do último índice válido e pode gerar:
+
+```html
+<li>undefined</li>
+```
+
+**Correto:**
+
+```javascript
+for (let i = 0; i < cores.length; i++) {
+    // ...
+}
+```
+
+Outra possibilidade:
+
+```javascript
+for (let i = 0; i <= cores.length - 1; i++) {
+    // ...
+}
+```
+
+> 💡 A forma `i < cores.length` é mais simples e comum.
+
+---
+
+### Observações e Correções Técnicas das Anotações
+
+Durante a organização das anotações, foram mantidos os exemplos originais e ajustados alguns detalhes técnicos e de escrita.
+
+| Ajuste | Explicação |
+|---|---|
+| **Nome do time** | A grafia `Corinthias` foi corrigida para `Corinthians` |
+| **Nomes de variáveis** | Variáveis que estavam coladas no rascunho foram separadas corretamente |
+| **`.join(', ')`** | Utilizado para mostrar os elementos com espaço após a vírgula |
+| **`new Array()`** | A explicação foi ajustada para mostrar o comportamento de `new Array(5)` |
+| **`let` / `const`** | As declarações foram organizadas usando a sintaxe moderna mostrada nas anotações |
+
+#### `new Array(5)`
+
+```javascript
+let exemplo = new Array(5);
+```
+
+Esse código cria um Array com **5 posições vazias**.
+
+Ele não cria:
+
+```javascript
+[5]
+```
 
 ---
 
 ### Aprofundamento e Boas Práticas
 
-**A. O Método Moderno ****`.at()`**** para Índices Negativos**
+#### Método `.at()` — Índices Negativos
 
-No JavaScript moderno (ES2022+), existe um método alternativo para acessar o último elemento sem precisar escrever `array[array.length - 1]`. É o método **`.at()`**:
+No JavaScript moderno, `.at()` permite acessar elementos usando índices negativos.
 
 ```javascript
 let cores = ['Verde', 'Amarelo', 'Azul', 'Branco'];
 
-// Acessa o último elemento passando índice negativo
-console.log(cores.at(-1)); // Exibe: 'Branco'
-console.log(cores.at(-2)); // Exibe: 'Azul' (penúltimo)
+console.log(cores.at(-1)); // Branco
+console.log(cores.at(-2)); // Azul
 ```
 
+| Expressão | Resultado |
+|---|---|
+| `cores.at(-1)` | Último elemento |
+| `cores.at(-2)` | Penúltimo elemento |
 
-**B. O Operador Spread (****`...`****) como alternativa ao ****`.concat()`**** e ****`.push()`**
+Assim, o último elemento também pode ser acessado com:
 
-Em projetos modernos com ES6+, costuma-se usar o **Operador Spread (****`...`****)** para unificar vetores. Ele "desempacota" os itens de um array dentro de outro:
+```javascript
+cores.at(-1);
+```
+
+em vez de:
+
+```javascript
+cores[cores.length - 1];
+```
+
+---
+
+#### Operador Spread `...`
+
+O **Spread Operator** desempacota os elementos de um Array.
 
 ```javascript
 let v1 = [1, 2, 3];
 let v2 = [4, 5, 6];
 
-// Unindo vetores com Spread operator
-let juncao = [...v1, ...v2]; // Resulta em [1, 2, 3, 4, 5, 6]
-
-// Adicionando item no início sem unshift
-let novoInicio = ['Zero', ...v1]; // Resulta em ['Zero', 1, 2, 3]
+let juncao = [...v1, ...v2];
 ```
 
+Resultado:
+
+```text
+1, 2, 3, 4, 5, 6
+```
+
+Também pode ser utilizado para adicionar elementos:
+
+```javascript
+let novoInicio = ['Zero', ...v1];
+```
+
+Resultado:
+
+```text
+Zero, 1, 2, 3
+```
+
+O Spread pode ser utilizado como alternativa moderna em algumas situações envolvendo `.concat()` e manipulação de Arrays.
+
+---
+
+### Referência Rápida — Arrays
+
+| Conceito / Método | Função |
+|---|---|
+| **`[]`** | Cria um Array usando sintaxe literal |
+| **Índice** | Identifica a posição de um elemento |
+| **`array[0]`** | Acessa o primeiro elemento |
+| **`.length`** | Retorna a quantidade de elementos |
+| **`array[array.length - 1]`** | Acessa o último elemento |
+| **`.at(-1)`** | Acessa o último elemento com índice negativo |
+| **`.concat()`** | Une Arrays e retorna um novo |
+| **`.unshift()`** | Adiciona elementos no início |
+| **`.push()`** | Adiciona elementos no final |
+| **`.join(', ')`** | Junta os elementos em uma String |
+| **`for`** | Percorre os índices do Array |
+| **`...`** | Spread Operator — expande os elementos |
 
 ---
 
 ### Resumo Relâmpago
 
-1. Vetores (Arrays) armazenam múltiplos valores organizados sob um único nome de variável.
-2. A criação de vetores deve ser feita preferencialmente pela sintaxe literal de colchetes `[]`.
-3. A contagem de índices no JavaScript sempre inicia na posição `0`.
-4. A propriedade `.length` retorna a quantidade total de elementos presentes no vetor.
-5. O último elemento do vetor é acessado dinamicamente através da fórmula `array[array.length - 1]`.
-6. Para percorrer um vetor com laços `for`, a condição de parada deve ser `índice < array.length`.
-7. O método `.concat()` une dois ou mais vetores em um novo array sem alterar os originais.
-8. O método `.unshift()` insere elementos no início do vetor e altera o array original.
-9. O método `.push()` insere elementos no final do vetor e altera o array original.
-10. Injetar o HTML gerado pelo laço `for` de uma só vez no DOM evita lentidão na página web.
+1. **Arrays** armazenam vários valores em uma única variável.
+2. A sintaxe literal `[]` é a forma mais simples de criar um Array.
+3. Os índices começam sempre em `0`.
+4. `.length` retorna a quantidade total de elementos.
+5. O último elemento pode ser acessado com `array[array.length - 1]`.
+6. Ao percorrer um Array com `for`, normalmente usamos `indice < array.length`.
+7. `.concat()` une Arrays sem alterar os originais.
+8. `.unshift()` adiciona elementos no início.
+9. `.push()` adiciona elementos no final.
+10. `.join(', ')` melhora a exibição dos elementos em formato de texto.
+11. `.at(-1)` permite acessar o último elemento de forma direta.
+12. O Spread Operator `...` pode ser utilizado para expandir e unir Arrays.
 
 ---
-
----
-
-### Referência rápida — Arrays
-
-| Conceito / Método | Função |
-|---|---|
-| **Array `[]`** | Armazena vários valores em uma única variável |
-| **Índice** | Identifica a posição de um elemento; começa em `0` |
-| **`.length`** | Retorna a quantidade de elementos |
-| **`array[array.length - 1]`** | Acessa o último elemento |
-| **`.concat()`** | Une Arrays sem alterar os originais |
-| **`.unshift()`** | Adiciona elementos no início |
-| **`.push()`** | Adiciona elementos no final |
-| **`.at(-1)`** | Acessa o último elemento usando índice negativo |
-| **`for`** | Percorre os elementos do Array |
-| **Spread `...`** | Expande os elementos de um Array |
 
 ### Guia Rápido de Memorização
 
-
-- **Criar Array:** `let lista = ['A', 'B', 'C'];`
-- **Primeiro Item:** `lista[0]`
-- **Último Item:** `lista[lista.length - 1]` ou `lista.at(-1)`
-- **Tamanho do Array:** `lista.length`
-- **Adicionar no Início (Começo):** `lista.unshift('Item')`
-- **Adicionar no Final (Fim):** `lista.push('Item')`
-- **Juntar dois Arrays:** `let novo = array1.concat(array2)`
-- **Estrutura para Percorrer Array:**
-
 ```javascript
-  for (let i = 0; i < array.length; i++) {
-      console.log(array[i]);
-  }
+// Criar Array
+let lista = ['A', 'B', 'C'];
+
+// Primeiro elemento
+lista[0];
+
+// Último elemento
+lista[lista.length - 1];
+
+// Último elemento com .at()
+lista.at(-1);
+
+// Tamanho
+lista.length;
+
+// Adicionar no início
+lista.unshift('Item');
+
+// Adicionar no final
+lista.push('Item');
+
+// Unir Arrays
+let novo = array1.concat(array2);
+
+// Percorrer Array
+for (let i = 0; i < lista.length; i++) {
+    console.log(lista[i]);
+}
+```
+
+```text
+ARRAY
+├── índice começa em 0
+├── .length → quantidade de elementos
+├── .concat() → une Arrays
+├── .unshift() → adiciona no início
+├── .push() → adiciona no final
+└── for → percorre os elementos
 ```
 
 ---
