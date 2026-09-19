@@ -53,6 +53,8 @@
   - [Referência rápida — Biblioteca](#referência-rápida--biblioteca)
 
 
+- [JAPDV — Fornecedores, Produtos e Estoque](#japdv--fornecedores-produtos-e-estoque)
+- [JAPDV — Vendas, Itens da Venda e Agregação](#japdv--vendas-itens-da-venda-e-agregação)
 ---
  
 ## O que é um Banco de Dados?
@@ -2844,6 +2846,609 @@ Livro → id_autor = 2
 ```
 
 Ou seja, as tabelas armazenam as informações separadamente e as chaves estrangeiras permitem relacioná-las.
+
+---
+
+---
+
+## JAPDV — Fornecedores, Produtos e Estoque
+
+Nesta prática, foi iniciada a construção do banco `japdv`, voltado para um **Sistema de Ponto de Venda (PDV)** e para o controle de estoque de uma loja. A atividade trabalhou o relacionamento **1:N (um para muitos)** entre `fornecedores` e `produtos`, os tipos de dados, as restrições e uma consulta com `INNER JOIN`.
+
+### Visão geral
+
+| Conceito | Aplicação no JAPDV |
+|---|---|
+| **`fornecedores`** | Tabela pai: armazena os dados de quem fornece os produtos |
+| **`produtos`** | Tabela filha: armazena os produtos e a referência ao fornecedor |
+| **`DECIMAL(8,2)`** | Armazena preços com duas casas decimais |
+| **`UNIQUE`** | Evita a repetição de códigos de barras não nulos |
+| **`FOREIGN KEY`** | Relaciona o produto a um fornecedor cadastrado |
+| **`ORDER BY nome`** | Ordena os fornecedores pelo nome |
+| **`INNER JOIN`** | Exibe informações de produtos junto aos fornecedores relacionados |
+
+---
+
+### Entendendo o relacionamento 1:N
+
+Em uma loja, os produtos vendidos no caixa precisam estar associados aos fornecedores.
+
+```text
+FORNECEDORES (tabela pai)
+       1
+       │
+       │ fornece
+       │
+       N
+PRODUTOS (tabela filha)
+```
+
+**Um fornecedor pode fornecer vários produtos**, enquanto, neste modelo, cada produto tem espaço para indicar **um fornecedor principal**.
+
+A coluna `produtos.idFornecedor` referencia a chave primária `fornecedores.idFornecedor`.
+
+> 💡 A chave estrangeira exige um fornecedor existente quando um ID é informado. No script da aula, `idFornecedor` não possui `NOT NULL`; portanto, o banco também permite produtos sem fornecedor informado (`NULL`).
+
+---
+
+### `DECIMAL(8,2)` — Preços com precisão decimal
+
+Tipos como `FLOAT` e `DOUBLE` utilizam ponto flutuante e podem apresentar pequenas diferenças de representação. Por exemplo, em JavaScript e em outros contextos de ponto flutuante:
+
+```text
+0.1 + 0.2 → 0.30000000000000004
+```
+
+Para os preços desta atividade, foi escolhido **`DECIMAL(8,2)`**, um tipo decimal exato dentro de sua precisão declarada.
+
+| Parte | Significado |
+|---|---|
+| **`8`** | Quantidade total de dígitos |
+| **`2`** | Quantidade de casas decimais |
+| **Maior valor positivo** | `999999.99`, sem considerar outros atributos da coluna |
+
+```sql
+precoCusto DECIMAL(8,2) NOT NULL,
+precoVenda DECIMAL(8,2) NOT NULL
+```
+
+> 💡 Para esta modelagem, `DECIMAL` é adequado para armazenar preços em centavos. A precisão decimal não substitui regras de arredondamento, validação e cálculo do sistema.
+
+---
+
+### `UNIQUE` — Evitando códigos de barras duplicados
+
+A restrição **`UNIQUE`** impede que um código de barras já registrado seja repetido em outro produto.
+
+```sql
+codigoBarras VARCHAR(100) UNIQUE
+```
+
+Se o código `'7891234567890'` já estiver cadastrado, tentar inseri-lo novamente gera erro de duplicidade.
+
+| Restrição | Finalidade |
+|---|---|
+| **`PRIMARY KEY`** | Identifica unicamente cada registro; não aceita `NULL` |
+| **`UNIQUE`** | Impede valores duplicados nas colunas restringidas |
+
+> ⚠️ O campo `codigoBarras` do exemplo permite `NULL`, pois não recebeu `NOT NULL`. No MySQL, uma coluna `UNIQUE` pode ter múltiplos registros com `NULL`. Para exigir código de barras em todo produto, seria necessário acrescentar `NOT NULL`.
+
+---
+
+### Conceitos fundamentais
+
+| Comando / conceito | Função |
+|---|---|
+| **`DECIMAL(P,D)`** | `P`: total de dígitos; `D`: casas decimais |
+| **`UNIQUE`** | Impede a repetição de valores não nulos |
+| **`FOREIGN KEY`** | Cria o vínculo entre a tabela filha e a tabela pai |
+| **`ORDER BY nome`** | Ordena por `nome` em ordem crescente, por padrão |
+| **`INNER JOIN`** | Retorna as combinações de registros que atendem à condição de junção |
+| **`AS fornecedor`** | Define o nome da coluna exibida no resultado da consulta |
+
+---
+
+### Script da aula — Criação, inserção e consulta
+
+O código abaixo mantém as instruções e os dados da atividade: criação do banco `japdv`, cadastro de **3 fornecedores**, cadastro de **6 produtos** e consulta relacionando as duas tabelas.
+
+```sql
+-- 1. Criação e seleção do banco de dados JAPDV
+CREATE DATABASE japdv
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+
+USE japdv;
+
+-- 2. Criação da Tabela Pai: FORNECEDORES
+CREATE TABLE fornecedores (
+    idFornecedor INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    fone VARCHAR(50),
+    email VARCHAR(100),
+    PRIMARY KEY (idFornecedor)
+) DEFAULT CHARSET = utf8;
+
+-- Inserção de fornecedores para o sistema
+INSERT INTO fornecedores
+(idFornecedor, nome, fone, email)
+VALUES
+(DEFAULT, 'Tech Supplies LTDA', '(11) 987654321', 'contato@techsupplies.com.br'),
+(DEFAULT, 'Distribuidora Silva S/A', '(21) 34567890', 'vendas@distribuidorasilva.com'),
+(DEFAULT, 'Comércio de Embalagens Brasil', '(31) 991234567', 'atendimento@embalagensbrasil.com.br');
+
+-- Listagem de fornecedores ordenada alfabeticamente
+SELECT * FROM fornecedores
+ORDER BY nome;
+
+-- 3. Criação da Tabela Filho: PRODUTOS (com UNIQUE e FOREIGN KEY)
+CREATE TABLE produtos (
+    idProduto INT NOT NULL AUTO_INCREMENT,
+    codigoBarras VARCHAR(100) UNIQUE,
+    descricao TEXT NOT NULL,
+    categoria VARCHAR(100),
+    precoCusto DECIMAL(8,2) NOT NULL,
+    precoVenda DECIMAL(8,2) NOT NULL,
+    quantidade INT NOT NULL,
+    estoqueMinimo INT NOT NULL,
+    idFornecedor INT,
+    FOREIGN KEY (idFornecedor) REFERENCES fornecedores(idFornecedor),
+    PRIMARY KEY (idProduto)
+) DEFAULT CHARSET = utf8;
+
+-- Inserção de produtos vinculados aos seus fornecedores (IDs 1, 2 e 3)
+INSERT INTO produtos
+(idProduto, codigoBarras, descricao, categoria, precoCusto, precoVenda, quantidade, estoqueMinimo, idFornecedor)
+VALUES
+(DEFAULT, '7891234567890', 'Mouse Sem Fio óptico', 'Periféricos', 25.00, 49.90, 20, 5, 1),
+(DEFAULT, '7891234567891', 'Teclado Mecânico RGB', 'Periféricos', 110.00, 199.90, 12, 3, 1),
+(DEFAULT, '7891234567892', 'Suporte Ergonomico para Notebook', 'Acessórios', 35.00, 69.90, 15, 4, 2),
+(DEFAULT, '7891234567893', 'Cabo HDMI 2.0 2 Metros', 'Cabos', 12.00, 29.90, 50, 10, 2),
+(DEFAULT, '7891234567894', 'Caixa de Papelão 30x30x30 (10 Unid)', 'Embalagens', 18.00, 35.00, 100, 20, 3),
+(DEFAULT, '7891234567895', 'Fita Adesiva Transparente 45mm x 45m', 'Embalagens', 4.50, 12.00, 80, 15, 3);
+
+-- 4. Consulta Relatório de Estoque com INNER JOIN
+SELECT 
+    produtos.idProduto, 
+    produtos.descricao, 
+    produtos.categoria, 
+    produtos.precoVenda, 
+    produtos.quantidade, 
+    produtos.estoqueMinimo, 
+    fornecedores.nome AS fornecedor
+FROM produtos
+INNER JOIN fornecedores
+ON fornecedores.idFornecedor = produtos.idFornecedor;
+```
+
+> 💡 Os códigos de barras foram armazenados em `VARCHAR`, e não em um tipo numérico: isso evita tratar um identificador como número e permite preservar zeros à esquerda quando existirem.
+
+---
+
+### Desmontando o código
+
+#### `codigoBarras VARCHAR(100) UNIQUE`
+
+Cria a coluna de código de barras e aplica a restrição de unicidade. Um segundo produto com o mesmo código não nulo gera erro de chave duplicada.
+
+#### `precoCusto DECIMAL(8,2) NOT NULL`
+
+Define o custo como decimal com **até oito dígitos**, dos quais **dois são casas decimais**. `NOT NULL` exige que um valor seja informado.
+
+#### `FOREIGN KEY (idFornecedor) REFERENCES fornecedores(idFornecedor)`
+
+Relaciona `produtos.idFornecedor` com `fornecedores.idFornecedor`, impedindo referências a IDs inexistentes.
+
+```text
+fornecedores.idFornecedor (PK)
+              ↑
+produtos.idFornecedor (FK)
+```
+
+#### `fornecedores.nome AS fornecedor`
+
+**`AS` cria um apelido para a coluna no resultado**, sem renomeá-la na tabela original.
+
+```sql
+SELECT fornecedores.nome AS fornecedor
+FROM fornecedores;
+```
+
+| Expressão | Significado |
+|---|---|
+| **`fornecedores.nome`** | Coluna `nome` da tabela `fornecedores` |
+| **`AS fornecedor`** | Mostra essa coluna com o título `fornecedor` no resultado |
+
+Na consulta completa, o `INNER JOIN` encontra o fornecedor ligado a cada produto por meio da igualdade entre as duas colunas `idFornecedor`.
+
+---
+
+### Comparação — `PRIMARY KEY` x `UNIQUE`
+
+| Característica | `PRIMARY KEY` | `UNIQUE` |
+|---|---|---|
+| **Função** | Identificador principal do registro | Impede duplicidade de valores |
+| **Quantidade por tabela** | Uma chave primária (que pode conter várias colunas) | Várias restrições são permitidas |
+| **Aceita `NULL`?** | Não | Sim, se a coluna permitir `NULL` |
+| **Exemplo no JAPDV** | `idProduto` | `codigoBarras` |
+
+### Comparação — Tipos numéricos
+
+| Tipo | Representação | Uso na atividade / exemplos |
+|---|---|---|
+| **`FLOAT` / `DOUBLE`** | Aproximada, em ponto flutuante | Medições como peso, altura e coordenadas |
+| **`DECIMAL(M,D)`** | Decimal exata dentro da precisão declarada | Preços, valores monetários e saldos |
+| **`INT`** | Inteiros | Quantidades em estoque, IDs e contadores |
+
+---
+
+### Erros comuns e cuidados
+
+#### Usar `FLOAT` para guardar preços
+
+O ponto flutuante pode apresentar pequenas diferenças de representação, que exigem cuidado em operações financeiras. Nesta aula, a escolha foi **`DECIMAL(8,2)`** para os campos de preço.
+
+#### Tentar inserir um código de barras duplicado
+
+Exemplo ilustrativo da tentativa incorreta — os `...` são marcadores de campos omitidos, **não um comando SQL pronto para executar**:
+
+```sql
+-- Exemplo esquemático: faltam os nomes de colunas e valores omitidos.
+INSERT INTO produtos (codigoBarras, descricao, ...)
+VALUES ('7891234567890', 'Mouse Gamer', ...);
+```
+
+**Motivo:** `UNIQUE` não permite cadastrar novamente o mesmo código de barras não nulo. O MySQL pode retornar o erro **1062 — Duplicate entry**.
+
+---
+
+### Referência rápida — JAPDV: fornecedores e produtos
+
+| Objetivo | Comando / conceito |
+|---|---|
+| **Criar o banco** | `CREATE DATABASE japdv` |
+| **Selecionar o banco** | `USE japdv;` |
+| **Preço decimal** | `DECIMAL(8,2) NOT NULL` |
+| **Código de barras único** | `codigoBarras VARCHAR(100) UNIQUE` |
+| **Relacionar produtos e fornecedores** | `FOREIGN KEY (idFornecedor) REFERENCES fornecedores(idFornecedor)` |
+| **Ordenar fornecedores** | `ORDER BY nome` |
+| **Consultar as duas tabelas** | `INNER JOIN ... ON fornecedores.idFornecedor = produtos.idFornecedor` |
+| **Dar nome à coluna exibida** | `AS fornecedor` |
+
+### Resumo relâmpago
+
+1. O banco **`japdv`** representa um sistema de ponto de venda e estoque.
+2. **`fornecedores`** é a tabela pai e **`produtos`** é a tabela filha, em um relacionamento **1:N**.
+3. A consulta de fornecedores utiliza **`ORDER BY nome`** para ordenação alfabética.
+4. Os preços utilizam **`DECIMAL(8,2)`** para representação decimal exata dentro da precisão definida.
+5. **`UNIQUE`** evita cadastrar códigos de barras repetidos quando não nulos.
+6. A chave estrangeira **`idFornecedor`** relaciona os produtos aos fornecedores cadastrados.
+7. O script inclui **3 fornecedores e 6 produtos**.
+8. **`INNER JOIN`** combina os registros das duas tabelas por meio da condição `ON`.
+9. **`AS fornecedor`** melhora o nome exibido na consulta sem alterar a tabela original.
+
+---
+
+## JAPDV — Vendas, Itens da Venda e Agregação
+
+Na continuação do banco `japdv`, a aula abordou o registro de vendas com o modelo **mestre/detalhe**, data e hora automáticas, **`ON DELETE CASCADE`**, armazenamento do preço unitário da venda e consultas com **`COUNT()`**. Foram registrados exemplos de **5 vendas** e seus respectivos itens.
+
+### Visão geral
+
+| Conceito | Função no sistema |
+|---|---|
+| **`vendas`** | Cabeçalho da transação: ID, data/hora e total |
+| **`itens_venda`** | Detalhes: produto, quantidade e preço unitário |
+| **`CURRENT_TIMESTAMP`** | Preenche automaticamente a data/hora na inserção |
+| **`ON DELETE CASCADE`** | Exclui itens vinculados quando uma venda é excluída |
+| **`precoUnitario`** | Preserva o preço utilizado no momento da compra |
+| **`COUNT()`** | Conta registros em consultas SQL |
+
+---
+
+### Estrutura mestre/detalhe — Vendas e itens
+
+Em um PDV ou comércio eletrônico, a venda é organizada em duas tabelas:
+
+- **`vendas` (mestre / cabeçalho):** número da venda, data/hora e valor total registrado.
+- **`itens_venda` (detalhes):** produtos comprados, quantidades e preços unitários praticados.
+
+```text
+VENDAS (cabeçalho)
+ idVenda (PK)
+       1
+       │
+       N
+ITENS_VENDA (detalhes)
+ idVenda (FK) ── idProduto (FK) ──> PRODUTOS
+```
+
+A tabela `itens_venda` conecta vendas e produtos, representando o relacionamento **N:N (muitos para muitos)** entre essas duas entidades por meio de registros de itens.
+
+> 💡 **Analogia — Cupom fiscal:** a parte superior traz número da venda, data e total (`vendas`); cada linha do cupom representa um item (`itens_venda`).
+
+---
+
+### Data e hora automáticas — `CURRENT_TIMESTAMP`
+
+```sql
+dataVenda DATETIME DEFAULT CURRENT_TIMESTAMP
+```
+
+O MySQL preenche `dataVenda` com a data e a hora atuais quando a inserção não informa esse campo.
+
+Isso evita exigir que o operador de caixa digite a data e a hora de cada venda.
+
+> 💡 O horário registrado depende da configuração de data/hora e fuso utilizados pelo servidor ou sessão do banco. O valor padrão atua quando a coluna é omitida ou quando se utiliza `DEFAULT`.
+
+---
+
+### Exclusão em cascata — `ON DELETE CASCADE`
+
+```sql
+FOREIGN KEY (idVenda)
+REFERENCES vendas(idVenda)
+ON DELETE CASCADE
+```
+
+Ao excluir uma venda da tabela `vendas`, o banco também remove automaticamente seus registros dependentes em `itens_venda`.
+
+```text
+DELETE da venda 1
+       ↓
+ON DELETE CASCADE
+       ↓
+Exclusão dos itens ligados à venda 1
+```
+
+Sem a regra de cascata, uma chave estrangeira com comportamento restritivo pode bloquear a exclusão de uma venda que possua itens.
+
+> ⚠️ **Cuidado:** excluir uma venda em cascata também elimina seus itens. Em sistemas reais, cancelamento, estorno ou inativação podem ser preferíveis à exclusão física quando é necessário preservar o histórico fiscal e financeiro.
+
+---
+
+### Preço congelado — `precoUnitario`
+
+```sql
+precoUnitario DECIMAL(10,2) NOT NULL
+```
+
+O campo guarda o preço efetivamente registrado **naquela venda**. Se o cadastro do produto for alterado depois, o valor histórico dos itens já vendidos permanece o mesmo.
+
+```text
+Cadastro do produto hoje → R$ 49,90
+Item vendido anteriormente → preço da venda armazenado em itens_venda
+```
+
+> 💡 O preço do item e a quantidade precisam ser consistentes com o total registrado em `vendas`; a estrutura apresentada na aula **não automatiza essa conferência**.
+
+---
+
+### `COUNT()` — Contando registros
+
+A função de agregação **`COUNT()`** conta linhas ou valores de uma consulta.
+
+```sql
+SELECT COUNT(*) FROM produtos;
+```
+
+Conta todos os produtos cadastrados.
+
+```sql
+SELECT COUNT(*) FROM produtos
+WHERE quantidade = 0;
+```
+
+Conta apenas os produtos cujo estoque está zerado.
+
+| Expressão | O que conta |
+|---|---|
+| **`COUNT(*)`** | Todas as linhas retornadas pela consulta |
+| **`COUNT(coluna)`** | Valores não nulos da coluna |
+| **`COUNT(DISTINCT coluna)`** | Valores distintos e não nulos da coluna |
+
+---
+
+### Script da aula — Vendas, itens e consultas
+
+O código abaixo preserva os **valores e comandos da atividade**, incluindo as cinco vendas, seus itens e as duas consultas de contagem.
+
+```sql
+USE japdv;
+
+-- 1. Criação da Tabela de Vendas (Cabeçalho da Transação)
+CREATE TABLE vendas (
+    idVenda INT NOT NULL AUTO_INCREMENT,
+    dataVenda DATETIME DEFAULT CURRENT_TIMESTAMP,
+    total DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY(idVenda)
+) DEFAULT CHARSET = utf8;
+
+-- 2. Criação da Tabela de Itens da Venda (com Exclusão em Cascata)
+CREATE TABLE itens_venda (
+    idItem INT NOT NULL AUTO_INCREMENT,
+    idVenda INT NOT NULL,
+    FOREIGN KEY (idVenda) REFERENCES vendas(idVenda) ON DELETE CASCADE,
+    idProduto INT NOT NULL,
+    FOREIGN KEY (idProduto) REFERENCES produtos(idProduto),
+    quantidade INT NOT NULL,
+    precoUnitario DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY(idItem)
+) DEFAULT CHARSET = utf8;
+
+-- 3. Registro das Transações de Venda (DML)
+
+-- Venda 1
+INSERT INTO vendas (total) VALUES (16.00);
+
+INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
+(1, 1, 2, 3.00),
+(1, 4, 1, 10.00);
+
+-- Venda 2
+INSERT INTO vendas (total) VALUES (199.90);
+
+INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
+(2, 2, 1, 199.90);
+
+-- Venda 3
+INSERT INTO vendas (total) VALUES (165.70);
+
+INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
+(3, 1, 2, 49.90),
+(3, 4, 1, 29.90),
+(3, 6, 3, 12.00);
+
+-- Venda 4
+INSERT INTO vendas (total) VALUES (139.90);
+
+INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
+(4, 3, 1, 69.90),
+(4, 5, 2, 35.00);
+
+-- Venda 5
+INSERT INTO vendas (total) VALUES (60.00);
+
+INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
+(5, 6, 5, 12.00);
+
+-- Validação das vendas realizadas
+SELECT * FROM vendas;
+
+-- 4. Consultas de Agregação e Estoque (DQL)
+
+-- Total de produtos cadastrados no sistema
+SELECT COUNT(*) FROM produtos;
+
+-- Total de produtos que estão com estoque zerado
+SELECT COUNT(*) FROM produtos
+WHERE quantidade = 0;
+```
+
+> ⚠️ **Observação sobre os dados de exemplo:** na venda 1, os preços unitários dos itens (`3.00` para o produto 1 e `10.00` para o produto 4) são diferentes dos preços de venda registrados anteriormente no cadastro desses produtos (`49.90` e `29.90`). Mantive os valores originais da aula. Isso ilustra a diferença entre **preço cadastrado** e **preço registrado em uma transação**, mas o motivo concreto dessa diferença não foi informado nas anotações.
+
+---
+
+### Desmontando o código
+
+#### `dataVenda DATETIME DEFAULT CURRENT_TIMESTAMP`
+
+Cria a coluna de data/hora e atribui a data e a hora atuais como padrão quando o campo não é informado no `INSERT`.
+
+#### `ON DELETE CASCADE`
+
+Define a exclusão automática dos itens relacionados quando seu registro pai na tabela `vendas` é excluído.
+
+#### `precoUnitario DECIMAL(10,2) NOT NULL`
+
+Armazena, em cada item, o preço registrado no momento da venda. O campo tem **10 dígitos no total e 2 casas decimais**.
+
+#### `SELECT COUNT(*) FROM produtos;`
+
+Conta todas as linhas existentes na tabela `produtos`.
+
+#### `SELECT COUNT(*) FROM produtos WHERE quantidade = 0;`
+
+Aplica o filtro `WHERE` e retorna apenas a quantidade de produtos sem estoque.
+
+---
+
+### Comparação — Comportamentos de exclusão
+
+| Opção | Ao excluir o registro pai | Exemplo de aplicação |
+|---|---|---|
+| **`RESTRICT` / `NO ACTION`** | Impede exclusão quando há registros filhos que dependem dele | Produtos, clientes e fornecedores |
+| **`ON DELETE CASCADE`** | Exclui automaticamente os filhos vinculados | Itens de venda quando a exclusão da venda é permitida |
+| **`ON DELETE SET NULL`** | Mantém o filho e coloca `NULL` na chave estrangeira | Vínculos opcionais, se a coluna aceitar `NULL` |
+
+> ⚠️ `ON DELETE SET NULL` requer que a coluna da chave estrangeira possa receber `NULL`. Já `ON DELETE CASCADE` só deve ser adotado quando a exclusão dos dados dependentes fizer sentido para o negócio.
+
+---
+
+### Erros comuns e cuidados
+
+#### Não guardar o preço unitário da venda
+
+Se a consulta histórica buscar sempre o preço atual da tabela `produtos`, uma alteração posterior no cadastro poderá modificar indevidamente o valor exibido para vendas antigas.
+
+**Nesta modelagem, o preço histórico fica em `itens_venda.precoUnitario`.**
+
+#### Aplicar `ON DELETE CASCADE` à referência de produtos
+
+Se a chave estrangeira `itens_venda.idProduto` usasse cascata, a exclusão de um produto poderia apagar itens de vendas antigas.
+
+Na aula, a referência a `produtos(idProduto)` foi criada **sem cascata**. Uma alternativa de negócio para preservar histórico é manter produtos antigos cadastrados e marcá-los como inativos quando necessário.
+
+#### Conferir o total informado para cada venda
+
+Os totais são preenchidos manualmente no script da aula. A verificação abaixo calcula o total dos itens de cada venda com `SUM()` e permite compará-lo com `vendas.total`:
+
+```sql
+SELECT
+    v.idVenda,
+    v.total AS totalRegistrado,
+    SUM(iv.quantidade * iv.precoUnitario) AS totalCalculado
+FROM vendas AS v
+INNER JOIN itens_venda AS iv
+    ON iv.idVenda = v.idVenda
+GROUP BY v.idVenda, v.total;
+```
+
+> 💡 Essa consulta é **complementar**. O script original apresenta `COUNT()` e uma consulta de subtotais, mas não automatiza a manutenção do total das vendas.
+
+---
+
+### Consulta complementar — Detalhes de uma venda
+
+A consulta abaixo, presente nas anotações como exemplo de aprofundamento, lista os itens da venda `1` com o subtotal de cada linha:
+
+```sql
+SELECT
+    v.idVenda,
+    v.dataVenda,
+    p.descricao AS produto,
+    iv.quantidade,
+    iv.precoUnitario,
+    (iv.quantidade * iv.precoUnitario) AS subtotal
+FROM vendas AS v
+INNER JOIN itens_venda AS iv
+    ON v.idVenda = iv.idVenda
+INNER JOIN produtos AS p
+    ON p.idProduto = iv.idProduto
+WHERE v.idVenda = 1;
+```
+
+A expressão **`quantidade * precoUnitario AS subtotal`** calcula o valor de cada item e nomeia a coluna exibida como `subtotal`.
+
+> 💡 **Diferença importante:** essa consulta mostra **um subtotal por item**. Para obter o total somado de todos os itens de uma venda, é necessário utilizar `SUM(iv.quantidade * iv.precoUnitario)`.
+
+---
+
+### Referência rápida — JAPDV: vendas e agregação
+
+| Objetivo | Comando / conceito |
+|---|---|
+| **Registrar data/hora automática** | `DATETIME DEFAULT CURRENT_TIMESTAMP` |
+| **Apagar itens ao excluir uma venda** | `ON DELETE CASCADE` |
+| **Preservar o preço histórico** | `precoUnitario DECIMAL(10,2) NOT NULL` |
+| **Contar produtos cadastrados** | `SELECT COUNT(*) FROM produtos;` |
+| **Contar produtos sem estoque** | `SELECT COUNT(*) FROM produtos WHERE quantidade = 0;` |
+| **Contar valores não nulos** | `COUNT(coluna)` |
+| **Contar valores distintos** | `COUNT(DISTINCT coluna)` |
+| **Calcular subtotal do item** | `quantidade * precoUnitario` |
+| **Somar os itens da venda** | `SUM(quantidade * precoUnitario)` |
+
+### Resumo relâmpago
+
+1. O modelo **mestre/detalhe** separa `vendas` (cabeçalho) de `itens_venda` (detalhes).
+2. **`CURRENT_TIMESTAMP`** preenche a data e a hora automaticamente na inserção, quando a coluna não é informada.
+3. **`ON DELETE CASCADE`** remove os itens quando a venda relacionada é excluída.
+4. A tabela **`itens_venda`** conecta vendas e produtos no relacionamento **N:N**.
+5. **`precoUnitario`** mantém o preço histórico da transação.
+6. O script registra **5 vendas** e seus itens de exemplo.
+7. **`COUNT(*)`** conta as linhas da consulta; o filtro `WHERE quantidade = 0` seleciona produtos sem estoque.
+8. **`DECIMAL(10,2)`** é usado no valor total da venda e no preço unitário dos itens.
+9. A consulta de detalhes mostra os subtotais; **`SUM()`** permite verificar o total calculado a partir dos itens.
 
 ---
 
