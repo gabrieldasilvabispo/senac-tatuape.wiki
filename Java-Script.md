@@ -21,6 +21,7 @@
 - [Operadores e Estruturas Condicionais](#operadores-e-estruturas-condicionais)
 - [Laços de Repetição e Variáveis Acumuladoras](#laços-de-repetição-e-variáveis-acumuladoras)
 - [Vetores (Arrays) — Manipulação, Iteração e Métodos Principais](#vetores-arrays--manipulação-iteração-e-métodos-principais)
+- [Controle de Fluxo (`break` / `continue`), Funções e Modularização](#controle-de-fluxo-break--continue-funções-e-modularização)
 
 ---
  
@@ -3743,9 +3744,11 @@ ARRAY
 
 ---
 
+---
+
 ## Controle de Fluxo (`break` / `continue`), Funções e Modularização
 
-Nesta aula foram estudados três pontos importantes do JavaScript:
+Nesta aula foram estudados três pontos importantes da lógica e da organização de código em JavaScript:
 
 - **controle de fluxo em laços**, utilizando `break` e `continue`;
 - **funções**, com e sem parâmetros;
@@ -3764,7 +3767,9 @@ Nesta aula foram estudados três pontos importantes do JavaScript:
 | **Script externo** | Arquivo `.js` separado do HTML |
 | **`src`** | Indica qual arquivo JavaScript será carregado pelo HTML |
 
-> 💡 A ideia principal da aula foi controlar melhor os laços, reaproveitar código com funções e organizar o projeto separando a estrutura HTML da lógica JavaScript.
+> 💡 A ideia principal da aula foi controlar melhor os laços, reutilizar código com funções e organizar o projeto separando a estrutura HTML da lógica JavaScript.
+
+Esse reaproveitamento segue a ideia de **DRY — Don't Repeat Yourself**, ou seja, evitar repetir o mesmo código desnecessariamente.
 
 ---
 
@@ -4537,6 +4542,8 @@ Ctrl + clique no caminho do arquivo
 → Create File
 → cria rapidamente o .js no VS Code
 ```
+
+---
 
 ---
 
