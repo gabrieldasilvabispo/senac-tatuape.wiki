@@ -3743,4 +3743,801 @@ ARRAY
 
 ---
 
+## Controle de Fluxo (`break` / `continue`), Funções e Modularização
+
+Nesta aula foram estudados três pontos importantes do JavaScript:
+
+- **controle de fluxo em laços**, utilizando `break` e `continue`;
+- **funções**, com e sem parâmetros;
+- **modularização**, separando o JavaScript do HTML em arquivos `.js`.
+
+### Visão Geral
+
+| Conceito | Função |
+|---|---|
+| **`break`** | Interrompe e encerra um laço imediatamente |
+| **`continue`** | Pula somente a iteração atual e segue para a próxima |
+| **Função** | Bloco de código reutilizável criado para executar uma tarefa |
+| **Parâmetro** | Dado recebido pela função |
+| **Argumento** | Valor enviado no momento em que a função é chamada |
+| **`return`** | Devolve um resultado e encerra a função |
+| **Script externo** | Arquivo `.js` separado do HTML |
+| **`src`** | Indica qual arquivo JavaScript será carregado pelo HTML |
+
+> 💡 A ideia principal da aula foi controlar melhor os laços, reaproveitar código com funções e organizar o projeto separando a estrutura HTML da lógica JavaScript.
+
+---
+
+### Controle de Fluxo em Laços
+
+Normalmente, um laço `for` ou `while` executa todas as repetições até que sua condição de parada seja atingida.
+
+Os comandos `break` e `continue` permitem alterar esse fluxo.
+
+#### `break` — Interrompendo o Laço
+
+O `break` encerra o laço imediatamente.
+
+```javascript
+for (let cont = 0; cont <= 10; cont++) {
+    if (cont === 8) {
+        break;
+    }
+}
+```
+
+Neste exemplo, quando `cont` chegar a `8`, o laço será encerrado.
+
+```text
+0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → break
+```
+
+Nada depois do `break` será executado naquela repetição, e o laço não continuará para `9` e `10`.
+
+#### `continue` — Pulando uma Iteração
+
+O `continue` não encerra o laço inteiro. Ele apenas pula o restante da iteração atual e passa para a próxima.
+
+```javascript
+for (let cont = 0; cont <= 10; cont++) {
+    if (cont === 8) {
+        continue;
+    }
+}
+```
+
+Resultado:
+
+```text
+0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → pula o 8 → 9 → 10
+```
+
+#### `break` x `continue`
+
+| Característica | `break` | `continue` |
+|---|---|---|
+| **Ação** | Encerra o laço | Pula somente a iteração atual |
+| **Laço continua?** | ❌ Não | ✅ Sim |
+| **Uso comum** | Parar uma busca quando algo é encontrado | Ignorar um valor e continuar o processamento |
+
+---
+
+### Exemplo 1 — Interrompendo o Laço com `break`
+
+Arquivo:
+
+```text
+break.html
+```
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Controle de Fluxo - break</title>
+</head>
+<body>
+
+    <h1>Controle de Fluxo - break</h1>
+
+    <p id="teste"></p>
+
+    <script>
+        let resposta = '';
+
+        for (let cont = 0; cont <= 10; cont++) {
+
+            // Quando a variável atinge 8, o laço é encerrado
+            if (cont === 8) {
+                break;
+            }
+
+            resposta += 'Valor da variável é: ' + cont + '<br/>';
+        }
+
+        // Exibe os valores de 0 até 7
+        document.getElementById('teste').innerHTML = resposta;
+    </script>
+
+</body>
+</html>
+```
+
+#### Como funciona
+
+```text
+cont = 0
+   ↓
+executa normalmente
+   ↓
+cont aumenta
+   ↓
+chega em 8
+   ↓
+if (cont === 8) → true
+   ↓
+break
+   ↓
+laço encerrado
+```
+
+O valor `8` não é acrescentado à variável `resposta`, porque o `break` acontece antes dessa linha:
+
+```javascript
+resposta += 'Valor da variável é: ' + cont + '<br/>';
+```
+
+---
+
+### Exemplo 2 — Pulando uma Iteração com `continue`
+
+Arquivo:
+
+```text
+continue.html
+```
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Controle de Fluxo - continue</title>
+</head>
+<body>
+
+    <h1>Controle de Fluxo - continue</h1>
+
+    <p id="teste"></p>
+
+    <script>
+        let resposta = '';
+
+        for (let cont = 0; cont <= 10; cont++) {
+
+            // Quando cont é 8, pula essa iteração
+            if (cont === 8) {
+                continue;
+            }
+
+            resposta += 'Valor da variável é: ' + cont + '<br/>';
+        }
+
+        // O valor 8 é omitido
+        document.getElementById('teste').innerHTML = resposta;
+    </script>
+
+</body>
+</html>
+```
+
+Resultado:
+
+```text
+0
+1
+2
+3
+4
+5
+6
+7
+9
+10
+```
+
+O laço continua normalmente depois que o valor `8` é ignorado.
+
+---
+
+### Funções em JavaScript
+
+Uma **função** é um bloco de código reutilizável criado para realizar uma tarefa específica.
+
+Ela pode:
+
+- receber dados;
+- processar esses dados;
+- devolver um resultado.
+
+Fluxo:
+
+```text
+ENTRADA / PARÂMETROS
+        ↓
+┌─────────────────────┐
+│       FUNÇÃO        │
+│  processa a lógica  │
+└─────────────────────┘
+        ↓
+   SAÍDA / RETURN
+```
+
+#### Analogia do Micro-ondas
+
+Imagine um micro-ondas:
+
+| Parte | Na função |
+|---|---|
+| **Micro-ondas** | A própria função |
+| **Alimento e tempo** | Parâmetros |
+| **Processo de aquecimento** | Corpo da função |
+| **Resultado final** | `return` |
+
+---
+
+### Anatomia de uma Função
+
+Estrutura básica:
+
+```javascript
+function nomeDaFuncao(parametro1, parametro2) {
+    let resultado = parametro1 + parametro2;
+
+    return resultado;
+}
+```
+
+| Parte | Função |
+|---|---|
+| **`function`** | Palavra-chave usada para declarar a função |
+| **`nomeDaFuncao`** | Nome utilizado para identificar e chamar a função |
+| **Parâmetros** | Variáveis que recebem os dados de entrada |
+| **Corpo da função** | Código executado pela função |
+| **`return`** | Devolve o resultado |
+
+> 💡 Se uma função não utilizar `return`, ela executa suas instruções e retorna `undefined` por padrão.
+
+---
+
+### Parâmetros x Argumentos
+
+Os dois conceitos são relacionados, mas não são a mesma coisa.
+
+```javascript
+function Soma(a, b) {
+    return a + b;
+}
+
+Soma(num1, num2);
+```
+
+| Conceito | Exemplo | Significado |
+|---|---|---|
+| **Parâmetros** | `a`, `b` | Variáveis declaradas na definição da função |
+| **Argumentos** | `num1`, `num2` | Valores enviados quando a função é chamada |
+
+---
+
+### Exemplo 3 — Função sem Parâmetros
+
+Arquivo:
+
+```text
+funcao-sem-parametro.html
+```
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Função sem Parâmetro</title>
+</head>
+<body>
+
+    <h1>Função sem Parâmetro</h1>
+
+    <p id="teste"></p>
+
+    <button type="button" onclick="mostraTexto();">
+        Mostrar Dados
+    </button>
+
+    <script>
+        function mostraTexto() {
+            let texto = 'Linguagem JavaScript<br/>';
+            let media = ((2 + 5 + 8) / 3) + '<br/>';
+            let resposta = true;
+
+            document.getElementById('teste').innerHTML =
+                texto + media + resposta;
+        }
+    </script>
+
+</body>
+</html>
+```
+
+A função:
+
+```javascript
+mostraTexto();
+```
+
+não recebe nenhum parâmetro.
+
+Ela executa sempre a mesma rotina quando o botão é clicado.
+
+---
+
+### Modularização — HTML e JavaScript Separados
+
+Em vez de manter todo o código JavaScript dentro da tag `<script>` no HTML, podemos criar um arquivo `.js` separado.
+
+No HTML:
+
+```html
+<script src="02-funcao-com-parametros.js"></script>
+```
+
+Estrutura do projeto:
+
+```text
+projeto/
+├── funcao-com-parametros.html
+└── 02-funcao-com-parametros.js
+```
+
+> ⚠️ Arquivos `.js` devem conter apenas código JavaScript. Não coloque as tags `<script>` e `</script>` dentro deles.
+
+#### Criando o Arquivo `.js` pelo VS Code
+
+1. Escreva a tag com o caminho do arquivo:
+
+```html
+<script src="nomeDoArquivo.js"></script>
+```
+
+2. Segure `Ctrl`.
+3. Clique sobre `nomeDoArquivo.js`.
+4. Escolha **Create File**.
+5. O arquivo será criado e aberto para edição.
+
+---
+
+### Exemplo 4 — Função com Parâmetros e JavaScript Externo
+
+#### Arquivo HTML — `funcao-com-parametros.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Função com Parâmetros</title>
+</head>
+<body>
+
+    <h1>Função com Parâmetros</h1>
+
+    <p id="teste">A soma dos números é: </p>
+
+    <script src="02-funcao-com-parametros.js"></script>
+
+</body>
+</html>
+```
+
+#### Arquivo JavaScript — `02-funcao-com-parametros.js`
+
+```javascript
+function Soma(a, b) {
+    return a + b;
+}
+
+let num1 = 0;
+let num2 = 0;
+
+num1 = parseInt(prompt('Digite o 1º número:', '0')) || 0;
+num2 = parseInt(prompt('Digite o 2º número:', '0')) || 0;
+
+document.getElementById('teste').innerHTML += Soma(num1, num2);
+```
+
+Fluxo:
+
+```text
+usuário digita os números
+        ↓
+prompt()
+        ↓
+parseInt()
+        ↓
+num1 e num2
+        ↓
+Soma(num1, num2)
+        ↓
+return
+        ↓
+resultado exibido no HTML
+```
+
+---
+
+### Exemplo 5 — Calculadora com Funções e Botões
+
+Neste exemplo foram criadas quatro funções:
+
+```text
+Soma()
+Sub()
+Mult()
+Div()
+```
+
+#### Arquivo HTML — `calculadora-botoes.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora com Funções e Botões</title>
+</head>
+<body>
+
+    <h1>Calculadora com Funções e Parâmetros</h1>
+
+    <p id="teste1">A soma dos números é: </p>
+    <p id="teste2">A subtração dos números é: </p>
+    <p id="teste3">A multiplicação dos números é: </p>
+    <p id="teste4">A divisão dos números é: </p>
+
+    <button type="button"
+        onclick="document.getElementById('teste1').innerHTML += Soma(num1, num2);">
+        Soma
+    </button>
+
+    <button type="button"
+        onclick="document.getElementById('teste2').innerHTML += Sub(num1, num2);">
+        Subtração
+    </button>
+
+    <button type="button"
+        onclick="document.getElementById('teste3').innerHTML += Mult(num1, num2);">
+        Multiplicação
+    </button>
+
+    <button type="button"
+        onclick="document.getElementById('teste4').innerHTML += Div(num1, num2);">
+        Divisão
+    </button>
+
+    <script src="03-funcao-com-parametros.js"></script>
+
+</body>
+</html>
+```
+
+#### Arquivo JavaScript — `03-funcao-com-parametros.js`
+
+```javascript
+function Soma(a, b) {
+    return a + b;
+}
+
+function Sub(a, b) {
+    return a - b;
+}
+
+function Mult(a, b) {
+    return a * b;
+}
+
+function Div(a, b) {
+    return a / b;
+}
+
+let num1 = 0;
+let num2 = 0;
+
+num1 = parseInt(prompt('Digite o 1º número:', '0')) || 0;
+num2 = parseInt(prompt('Digite o 2º número:', '0')) || 0;
+```
+
+Cada botão chama uma função diferente e exibe o valor retornado no respectivo elemento HTML.
+
+---
+
+### Exemplo 6 — Sistema de Média Escolar
+
+A função `Media()` recebe quatro notas e retorna a média aritmética.
+
+#### Arquivo HTML — `media-aluno.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cálculo de Média do Aluno</title>
+</head>
+<body>
+
+    <h1>Cálculo de Média Escolar</h1>
+
+    <p id="teste">A média do(a) aluno(a) é: </p>
+
+    <script src="04-funcao-com-parametros.js"></script>
+
+</body>
+</html>
+```
+
+#### Arquivo JavaScript — `04-funcao-com-parametros.js`
+
+```javascript
+function Media(a, b, c, d) {
+    return (a + b + c + d) / 4;
+}
+
+let nota1 = 0;
+let nota2 = 0;
+let nota3 = 0;
+let nota4 = 0;
+
+alert('Informe as 4 notas do(a) aluno(a)');
+
+nota1 = parseFloat(prompt('Digite a 1ª nota:', '0')) || 0;
+nota2 = parseFloat(prompt('Digite a 2ª nota:', '0')) || 0;
+nota3 = parseFloat(prompt('Digite a 3ª nota:', '0')) || 0;
+nota4 = parseFloat(prompt('Digite a 4ª nota:', '0')) || 0;
+
+document.getElementById('teste').innerHTML +=
+    Media(nota1, nota2, nota3, nota4).toFixed(1);
+```
+
+#### Entendendo `Media(nota1, nota2, nota3, nota4)`
+
+Suponha que sejam digitadas as notas:
+
+```text
+8
+7
+6
+9
+```
+
+A chamada será:
+
+```javascript
+Media(8, 7, 6, 9);
+```
+
+Os valores são associados aos parâmetros:
+
+```text
+a = 8
+b = 7
+c = 6
+d = 9
+```
+
+A função calcula:
+
+```text
+(8 + 7 + 6 + 9) / 4
+30 / 4
+7.5
+```
+
+Depois:
+
+```javascript
+return 7.5;
+```
+
+devolve o resultado para o ponto onde a função foi chamada.
+
+---
+
+### Função sem Parâmetro x Função com Parâmetros
+
+| Tipo | Recebe dados externos? | Flexibilidade | Exemplo |
+|---|---|---|---|
+| **Sem parâmetro** | ❌ Não | Menor | Exibir um texto fixo |
+| **Com parâmetros** | ✅ Sim | Maior | Somar números ou calcular médias |
+
+---
+
+### Script Interno x Script Externo
+
+| Abordagem | Onde fica o JavaScript? | Vantagem | Cuidado |
+|---|---|---|---|
+| **Script interno** | Dentro de `<script>` no HTML | Simples para exemplos pequenos | Pode deixar o HTML extenso |
+| **Script externo** | Arquivo `.js` separado | Organização e reutilização | O caminho em `src` precisa estar correto |
+
+---
+
+### Erros Comuns e Cuidados
+
+#### Colocar `<script>` dentro de um Arquivo `.js`
+
+**Incorreto:**
+
+```javascript
+<script>
+    let x = 10;
+</script>
+```
+
+Arquivos `.js` devem conter apenas:
+
+```javascript
+let x = 10;
+```
+
+#### Confundir Parâmetros e Argumentos
+
+```javascript
+function Soma(a, b) {
+    return a + b;
+}
+
+Soma(num1, num2);
+```
+
+```text
+a e b       → parâmetros
+num1 e num2 → argumentos
+```
+
+#### Nome de Arquivo com Dupla Extensão
+
+Exemplo de erro:
+
+```text
+funcao.html.html
+```
+
+Verifique sempre a extensão exibida pelo VS Code.
+
+---
+
+### Funções Puras e Separação de Responsabilidades
+
+Nas funções de cálculo:
+
+```javascript
+function Soma(a, b) {
+    return a + b;
+}
+```
+
+a função apenas realiza o cálculo e devolve o resultado.
+
+Ela não altera diretamente o HTML.
+
+Fluxo:
+
+```text
+FUNÇÃO
+→ calcula
+→ retorna o valor
+
+QUEM CHAMOU
+→ decide o que fazer com o resultado
+```
+
+Isso permite reutilizar a mesma função em diferentes partes do sistema.
+
+---
+
+### Arrow Functions
+
+Outra forma de escrever funções é utilizando a sintaxe de **Arrow Function**.
+
+Função tradicional:
+
+```javascript
+function Soma(a, b) {
+    return a + b;
+}
+```
+
+Arrow Function equivalente:
+
+```javascript
+const Soma = (a, b) => a + b;
+```
+
+Para funções simples de uma linha, essa sintaxe permite escrever o mesmo comportamento de forma mais curta.
+
+---
+
+### Referência Rápida — Funções e Controle de Fluxo
+
+| Conceito | Função |
+|---|---|
+| **`break`** | Encerra o laço |
+| **`continue`** | Pula a iteração atual |
+| **`function`** | Declara uma função |
+| **Parâmetro** | Variável que recebe um valor na função |
+| **Argumento** | Valor enviado ao chamar a função |
+| **`return`** | Devolve o resultado |
+| **`onclick`** | Executa código quando o botão é clicado |
+| **`src`** | Liga o HTML ao arquivo JavaScript |
+| **`.js`** | Extensão de um arquivo JavaScript |
+| **`parseInt()`** | Converte para número inteiro |
+| **`parseFloat()`** | Converte para número decimal |
+| **`.toFixed(1)`** | Exibe o número com uma casa decimal |
+| **Arrow Function** | Forma alternativa de declarar funções |
+
+---
+
+### Resumo Relâmpago
+
+1. `break` encerra um laço imediatamente.
+2. `continue` ignora o restante da iteração atual e segue para a próxima.
+3. **Funções** são blocos reutilizáveis criados para realizar tarefas específicas.
+4. Funções podem existir **com ou sem parâmetros**.
+5. **Parâmetros** recebem valores; **argumentos** são os valores enviados na chamada.
+6. `return` devolve um resultado e encerra a função.
+7. JavaScript pode ficar em um arquivo `.js` separado do HTML.
+8. O atributo `src` liga o arquivo HTML ao arquivo JavaScript.
+9. Arquivos `.js` não devem conter tags `<script>`.
+10. Funções que apenas calculam e retornam valores podem ser reutilizadas em diferentes partes do sistema.
+11. Arrow Functions oferecem uma forma alternativa e mais curta de declarar algumas funções.
+
+---
+
+### Guia Rápido de Memorização
+
+```javascript
+// Declarar função
+function nome(p1, p2) {
+    return p1 + p2;
+}
+
+// Chamar função
+let resultado = nome(valor1, valor2);
+
+// Interromper laço
+break;
+
+// Pular iteração
+continue;
+```
+
+```html
+<!-- Ligar arquivo JavaScript externo -->
+<script src="script.js"></script>
+```
+
+```text
+Ctrl + clique no caminho do arquivo
+→ Create File
+→ cria rapidamente o .js no VS Code
+```
+
+---
+
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
