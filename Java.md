@@ -1,215 +1,359 @@
-# Introdução ao Java: História, Configuração do Ambiente e Fundamentos da Linguagem
 
 
+Wiki java v2 · MD
+# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
+ 
+> Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
+ 
+---
+ 
 ## Sumário
-
-- [Visão Geral](#visão-geral)
-- [Entendendo o Conceito](#entendendo-o-conceito)
-- [Conceitos Fundamentais](#conceitos-fundamentais)
+ 
+- [História do Java](#história-do-java)
+- [Onde o Java é Usado Hoje](#onde-o-java-é-usado-hoje)
+- [A Arquitetura do Java e a JVM](#a-arquitetura-do-java-e-a-jvm)
+- [JDK vs JRE vs JVM](#jdk-vs-jre-vs-jvm)
 - [Variáveis e Tipos de Dados](#variáveis-e-tipos-de-dados)
-- [Regras para Nomear Variáveis](#regras-para-nomear-variáveis-boas-práticas-e-clean-code)
-- [Códigos / Exemplos Práticos](#códigos--exemplos-práticos)
-- [Desmontando o Código](#desmontando-o-código)
-- [Passo a Passo](#passo-a-passo)
-- [Tabelas Comparativas](#tabelas-comparativas)
-- [Erros Comuns e Cuidados](#erros-comuns-e-cuidados)
-- [Conteúdo Complementar e Aprofundamento](#conteúdo-complementar-e-aprofundamento)
-- [Resumo Relâmpago](#resumo-relâmpago)
-- [Guia Rápido de Memorização](#guia-rápido-de-memorização)
-
+- [Regras para Nomear Variáveis](#regras-para-nomear-variáveis)
+- [Estrutura de um Programa Java](#estrutura-de-um-programa-java)
+- [Compilando e Executando pelo Terminal](#compilando-e-executando-pelo-terminal)
+- [Criando um Projeto no Eclipse](#criando-um-projeto-no-eclipse)
+- [Operadores](#operadores)
+- [Exemplos Práticos](#exemplos-práticos)
+- [Erros Comuns](#erros-comuns)
+- [Referência Rápida](#referência-rápida)
 ---
-
-## Visão Geral
-
-Nesta aula, iniciei meus estudos em **Java**, uma das linguagens de programação mais populares, robustas e utilizadas no mercado de tecnologia em todo o mundo.
-
-A linguagem nasceu na década de 1990, dentro da empresa *Sun Microsystems*, criada por uma equipe liderada por James Gosling (conhecida como *Green Team*). Curiosamente, a ideia inicial era desenvolver um dispositivo portátil sem fio com tela sensível ao toque para controlar eletrodomésticos e eletrônicos (o projeto *Star7*). Como essa tecnologia estava muito à frente do seu tempo e o mercado não comprou a ideia, a equipe retrabalhou o projeto em 1995 para voltá-lo à recém-nascida **Internet**, criando o navegador **HotJava**, capaz de executar pequenos programas (Applets) diretamente na web.
-
-Anos mais tarde, a *Sun Microsystems* foi adquirida pela **Oracle**, que é a responsável pelo desenvolvimento e manutenção do Java até hoje.
-
-O grande diferencial do Java é o seu slogan **WORA** (*"Write Once, Run Anywhere"* — "Escreva uma vez, execute em qualquer lugar"). Isso significa que um programa escrito em Java pode rodar em praticamente qualquer sistema operacional sem precisar ter seu código reescrito.
-
-### Onde o Java é utilizado hoje?
-
-- **Back-end de Aplicações Web:** Muito forte no mercado corporativo e bancário (usando frameworks modernos e tecnologias tradicionais como Servlets e JSP).
-- **Desenvolvimento Android:** Linguagem base nativa para criação de aplicativos móveis para Android.
-- **Sistemas Desktop:** Softwares locais corporativos (como o programa oficial de declaração do Imposto de Renda no Brasil).
-- **Games:** Jogos de grande porte (o exemplo mais famoso feito em Java é o *Minecraft*).
-- **Dispositivos Embarcados e Robótica:** Utilizado em cartões inteligentes (*Smartcards*), robôs, sistemas de som e até em sondas espaciais da NASA.
-
+ 
+## História do Java
+ 
+O Java nasceu na década de 1990 dentro da **Sun Microsystems**, criado por uma equipe liderada por **James Gosling** (o "Green Team").
+ 
+> 💡 **Curiosidade:** a ideia inicial não era uma linguagem de programação para a web — era um dispositivo portátil sem fio com tela sensível ao toque para controlar eletrodomésticos (o projeto **Star7**). Como o mercado não estava pronto para essa tecnologia, a equipe reaproveitou o trabalho em 1995 para a internet recém-nascida, criando o navegador **HotJava**, capaz de rodar pequenos programas (**Applets**) diretamente na web.
+ 
+Anos depois, a Sun Microsystems foi adquirida pela **Oracle**, que mantém e desenvolve o Java até hoje.
+ 
+### O slogan WORA
+ 
+> **"Write Once, Run Anywhere"** — Escreva uma vez, execute em qualquer lugar.
+ 
+Um programa Java pode rodar em praticamente qualquer sistema operacional sem precisar ser reescrito — essa portabilidade é o maior diferencial histórico da linguagem.
+ 
 ---
-
-## Entendendo o Conceito
-
-### A Arquitetura do Java e a JVM
-
-
-Entendi que o grande segredo do slogan *WORA* está na camada intermediária que o Java utiliza entre o nosso código e o sistema operacional: a **JVM (Java Virtual Machine — Máquina Virtual Java)**.
-
-Em linguagens como C ou C++, o código é compilado diretamente para o "idioma" do processador da máquina (código de máquina específico para Windows, Linux ou Mac). Se você mudar de sistema, precisa recompilar tudo.
-
-No Java, o processo funciona em duas etapas:
-
-1. **Compilação (`javac`):** O nosso código-fonte (arquivo `.java`) é traduzido pelo compilador para uma linguagem intermediária universal chamada **Bytecode** (arquivo `.class`).
-2. **Execução (`java`):** A **JVM** lê esse arquivo `.class` e o traduz em tempo de execução para os comandos específicos do Sistema Operacional em que ela está instalada.
-
-```text
-+---------------------+        +--------------------+        +------------------+        +----------------------+
-| Aplicação Java      | -----> | Compilador (javac) | -----> | Bytecode (.class)| -----> | JVM (Virtual Machine)|
-| (Arquivo .java)     |        +--------------------+        +------------------+        +----------------------+
-+---------------------+                                                                         |
-                                                                                                v
-                                                                                     +----------------------+
-                                                                                     | Sistema Operacional  |
-                                                                                     | (Windows/Linux/Mac)  |
-                                                                                     +----------------------+
-
-
+ 
+## Onde o Java é Usado Hoje
+ 
+| Área | Aplicação |
+|---|---|
+| **Back-end Web** | Forte no mercado corporativo e bancário (Servlets, JSP e frameworks modernos) |
+| **Android** | Linguagem base nativa para apps móveis |
+| **Sistemas Desktop** | Softwares corporativos (ex: programa da Declaração de Imposto de Renda no Brasil) |
+| **Games** | Jogos de grande porte — o exemplo mais famoso é o **Minecraft** |
+| **Embarcados e Robótica** | Smartcards, robôs, sistemas de som, até sondas espaciais da NASA |
+ 
+---
+ 
+## A Arquitetura do Java e a JVM
+ 
+O segredo por trás do WORA está na **JVM** (*Java Virtual Machine*) — uma camada intermediária entre o código e o sistema operacional.
+ 
+### Compilação em duas etapas
+ 
+Em C ou C++, o código é compilado direto para o código de máquina de um sistema específico — mudar de sistema exige recompilar tudo. Em Java, o processo é diferente:
+ 
 ```
-
-
-> Analogia do Tradutor Universal:
-
-Imagine que você escreve um livro em um idioma neutro universal (o *Bytecode*). Em vez de reescrever o livro para o espanhol, francês ou japonês, você apenas contrata um tradutor nativo de cada país (a *JVM* de cada Sistema Operacional) para ler aquele livro universal para a plateia local. O seu texto original nunca precisa mudar.
-
+Código-fonte (.java)
+        ↓
+  javac (compilador)
+        ↓
+  Bytecode (.class)  ← linguagem intermediária universal
+        ↓
+      JVM             ← traduz para o sistema operacional específico
+        ↓
+Sistema Operacional (Windows / Linux / Mac)
+```
+ 
+| Etapa | Comando | O que faz |
+|---|---|---|
+| **Compilação** | `javac` | Traduz `.java` (código-fonte humano) para `.class` (bytecode universal) |
+| **Execução** | `java` | A JVM lê o `.class` e traduz em tempo real para o SO onde está instalada |
+ 
+> **Analogia do tradutor universal:** você escreve um livro em um idioma neutro (o Bytecode). Em vez de reescrever o livro para cada país, você contrata um tradutor nativo (a JVM de cada sistema operacional) para lê-lo à plateia local. O texto original nunca muda.
+ 
 ---
-
-## Conceitos Fundamentais
-
-
-### JDK vs. JVM vs. IDE
-
-Para começar a programar em Java, preciso entender a diferença entre as ferramentas do ecossistema:
-
-- **JDK (Java Development Kit):** É o kit de ferramentas completo do desenvolvedor. Ele contém o compilador (`javac`), utilitários e a própria JVM. **Se vou programar, preciso baixar o JDK.**
-- **JVM (Java Virtual Machine):** É a máquina virtual que roda o bytecode. Ela vem embutida dentro do JDK.
-- **IDE (Integrated Development Environment):** É o programa onde escrevemos o código. Ele facilita a nossa vida oferecendo editor de texto com destaques coloridos, auto-completar, gerenciamento de projetos e botões para compilar e rodar com um clique. Exemplos: **Eclipse**, **NetBeans**, **IntelliJ IDEA** (ou editores de código como o **VS Code**).
-
+ 
+## JDK vs JRE vs JVM
+ 
+Os três componentes formam uma relação de "bonecas russas" — cada um contém o anterior:
+ 
+```
+JDK = JRE + Ferramentas de desenvolvimento (javac, depuradores...)
+JRE = JVM + Bibliotecas padrão (Java API)
+JVM = motor que executa o bytecode
+```
+ 
+| Componente | O que é | Quem precisa |
+|---|---|---|
+| **JVM** | Máquina virtual — só executa bytecode | Está embutida no JRE/JDK |
+| **JRE** | JVM + bibliotecas padrão | Usuário final que só quer **rodar** programas Java |
+| **JDK** | JRE + ferramentas de desenvolvimento (`javac`, debugger) | Desenvolvedor que vai **programar** em Java |
+ 
+> 💡 Para programar em Java, é preciso baixar o **JDK** — ele já inclui tudo (JVM e JRE) necessário tanto para escrever quanto para rodar o código.
+ 
+### IDE — Integrated Development Environment
+ 
+O programa onde o código é escrito — oferece editor com destaque de sintaxe, autocompletar, gerenciamento de projetos e botões para compilar/rodar com um clique.
+ 
+**Exemplos:** Eclipse, NetBeans, IntelliJ IDEA, ou editores como VS Code.
+ 
 ---
-
+ 
 ## Variáveis e Tipos de Dados
-
-
-Em Java, uma **variável** é um espaço reservado na memória RAM do computador para armazenar uma informação que pode mudar durante a execução do programa.
-
-Como o Java é uma linguagem **fortemente tipada**, sou obrigado a declarar o **tipo exato** de dado que uma variável vai guardar antes de usá-la, e ela só aceitará valores daquele tipo.
-
-### Tipos de Dados em Java
-
-
-1. **Tipos Primitivos:** Tipos nativos da linguagem que guardam valores simples diretamente na memória.
-2. **Tipos Não Primitivos (Tipos de Referência):** Objetos e estruturas mais complexas (como texto estruturado).
-
-### Tabela Completa de Tipos de Dados
-
-
-| Grupo | Tipo | Tamanho na Memória | Faixa de Valores / Descrição | Exemplo de Uso |
-|---|---|---:|---|---|
-| **Inteiros** | `byte` | 1 byte | -128 até 127 | `byte idade = 25;` |
-| **Inteiros** | `short` | 2 bytes | -32.768 até 32.767 | `short ano = 2026;` |
-| **Inteiros** | `int` | 4 bytes | -2.147.483.648 até 2.147.483.647 *(mais comum)* | `int populacao = 50000;` |
-| **Inteiros** | `long` | 8 bytes | Valores inteiros gigantescos; exige sufixo `L` | `long distancia = 999999999L;` |
-| **Decimais (Flutuantes)** | `float` | 4 bytes | Precisão simples; exige sufixo `f` | `float nota = 8.5f;` |
-| **Decimais (Flutuantes)** | `double` | 8 bytes | Precisão dupla *(mais comum para decimais)* | `double preco = 29.90;` |
-| **Booleano** | `boolean` | 1 byte | Apenas `true` ou `false` | `boolean ativo = true;` |
-| **Caractere** | `char` | 2 bytes | Um único caractere Unicode entre aspas simples | `char sexo = 'M';` |
-| **Não Primitivo** | `String` | Variável | Cadeia de texto/caracteres entre aspas duplas | `String nome = "Bruss";` |
-
+ 
+Uma variável em Java é um espaço na memória RAM para armazenar um valor que pode mudar durante a execução.
+ 
+> ⚠️ Java é **fortemente tipado** — é obrigatório declarar o tipo exato de cada variável antes de usá-la, e ela só aceita valores daquele tipo. Diferente do JavaScript, não é possível trocar o tipo de uma variável depois de declarada.
+ 
+### Tipos Primitivos vs Não Primitivos
+ 
+| Grupo | O que é |
+|---|---|
+| **Primitivos** | Tipos nativos da linguagem — guardam valores simples diretamente na memória |
+| **Não Primitivos (Referência)** | Objetos e estruturas mais complexas, como `String` |
+ 
+### Tabela completa de tipos
+ 
+| Grupo | Tipo | Tamanho | Faixa / Descrição | Exemplo |
+|---|---|---|---|---|
+| Inteiro | `byte` | 1 byte | -128 a 127 | `byte idade = 25;` |
+| Inteiro | `short` | 2 bytes | -32.768 a 32.767 | `short ano = 2026;` |
+| Inteiro | `int` | 4 bytes | ±2,1 bilhões (mais comum) | `int populacao = 50000;` |
+| Inteiro | `long` | 8 bytes | Inteiros gigantescos (exige sufixo `L`) | `long distancia = 999999999L;` |
+| Decimal | `float` | 4 bytes | Precisão simples (exige sufixo `f`) | `float nota = 8.5f;` |
+| Decimal | `double` | 8 bytes | Precisão dupla (mais comum) | `double preco = 29.90;` |
+| Lógico | `boolean` | 1 byte | Apenas `true` ou `false` | `boolean ativo = true;` |
+| Caractere | `char` | 2 bytes | Um único caractere (aspas **simples**) | `char sexo = 'M';` |
+| Não primitivo | `String` | Variável | Texto (aspas **duplas**) | `String nome = "Gabriel";` |
+ 
+> 💡 **Por que `int` e `double` são os mais usados?** `int` cobre a grande maioria dos casos de números inteiros do dia a dia sem desperdiçar memória como `long`. `double` tem precisão suficiente para praticamente qualquer cálculo decimal comum — `float` só é preferido quando memória é extremamente limitada (embarcados, por exemplo).
+ 
+> ⚠️ **Uma variável precisa ser inicializada antes de ser usada** — declarar `int idade;` sem atribuir um valor e tentar usá-la gera erro de compilação.
+ 
 ---
-
-## Regras para Nomear Variáveis (Boas Práticas e Clean Code)
-
-
-Para evitar erros de compilação e manter o código legível:
-
-1. **Deve começar com letra minúscula.**
-2. **Não pode conter espaços nem caracteres especiais** (como acentos, `~`, `@`, `-`), exceto `$` e `_`.
-3. **Não pode usar palavras reservadas** da linguagem (como `public`, `class`, `static`, `int`, `double`).
-4. **Usar o padrão `camelCase`:** Se o nome da variável tiver mais de uma palavra, a primeira palavra fica toda em minúsculas e as palavras seguintes começam com a primeira letra maiúscula (exemplo: `temperaturaAmbiente`, `arCondicionado`).
-5. **Anotação Importante:** Em Java, uma variável **não pode ser utilizada sem antes ser inicializada** (ou seja, receber um valor inicial).
-
----
-
-## Códigos / Exemplos Práticos
-
-
-### Exemplo 1 — Primeiro Programa em Java (`Hello.java`)
-
+ 
+## Regras para Nomear Variáveis
+ 
+| Regra | Detalhe |
+|---|---|
+| Deve começar com letra minúscula | `idade`, não `Idade` |
+| Sem espaços ou caracteres especiais | Exceto `$` e `_` |
+| Não usar palavras reservadas | `public`, `class`, `static`, `int`... |
+| Usar **camelCase** | Primeira palavra minúscula, demais com inicial maiúscula |
+ 
+### Exemplos de camelCase
+ 
 ```java
-/**
- * Programa Hello World simples para testes de compilação manual.
- *
- * @author Bruss Loza
- */
+temperaturaAmbiente
+arCondicionado
+nomeCompleto
+```
+ 
+### Convenções gerais de nomenclatura
+ 
+| Elemento | Convenção | Exemplo |
+|---|---|---|
+| Classes | **PascalCase** (toda palavra com inicial maiúscula) | `MinhaClasse` |
+| Variáveis e métodos | **camelCase** | `meuNome` |
+| Pacotes | **lowercase** (tudo minúsculo, sem acento) | `meupacote` |
+ 
+---
+ 
+## Estrutura de um Programa Java
+ 
+### Hello World — desmontado
+ 
+```java
 public class Hello {
     public static void main(String[] args) {
         System.out.println("Hello World!");
     }
 }
 ```
-
-
----
-
-### Exemplo 2 — Estrutura Padrão com Pacote no Eclipse (`Hello.java`)
-
+ 
+#### `public class Hello`
+ 
+| Parte | Significado |
+|---|---|
+| `public` | Modificador de acesso — classe visível de qualquer parte do programa |
+| `class` | Palavra-chave obrigatória — tudo em Java vive dentro de uma classe |
+| `Hello` | Nome da classe |
+ 
+> ⚠️ **Regra de ouro:** o nome da classe `public` deve ser **idêntico** ao nome do arquivo (`Hello.java` → `class Hello`). Diferença de maiúscula/minúscula já impede a compilação.
+ 
+#### `public static void main(String[] args)`
+ 
+Este é o **ponto de entrada** (entry point) — é por onde a JVM começa a executar o programa.
+ 
+| Parte | Significado |
+|---|---|
+| `public` | Permite que a JVM acesse o método de fora |
+| `static` | Permite executar o método sem precisar criar um objeto da classe |
+| `void` | Não retorna nenhum valor |
+| `main` | Nome padronizado, reconhecido pela JVM como ponto de partida |
+| `String[] args` | Parâmetro para receber argumentos digitados no terminal (array de texto) |
+ 
+#### `System.out.println("Hello World!");`
+ 
+| Parte | Significado |
+|---|---|
+| `System` | Classe nativa que dá acesso a recursos do sistema |
+| `out` | Objeto de saída padrão (o console) |
+| `println` | *Print line* — imprime o texto e pula para a próxima linha |
+| `;` | Obrigatório ao final de toda instrução Java |
+ 
+### Estrutura com pacote (package)
+ 
 ```java
 package cursojava;
-
-/**
- * Exemplo de estrutura de classe Java utilizando pacote.
- *
- * @author Bruss Loza
- */
+ 
 public class Hello {
     public static void main(String[] args) {
         System.out.println("Hello World!");
     }
 }
 ```
-
-
+ 
+> 💡 `package` organiza as classes em pastas lógicas e evita conflitos de nomes entre classes de projetos diferentes. Por convenção, o nome do pacote é sempre em letras minúsculas.
+ 
 ---
-
-### Exemplo 3 — Variáveis de Texto e Atribuições (`Fundamentos.java`)
-
+ 
+## Compilando e Executando pelo Terminal
+ 
+Processo manual, sem depender da IDE, para entender o que acontece "por baixo dos panos":
+ 
+```
+1. Criar a pasta do projeto e abrir no VS Code
+2. Criar o arquivo Hello.java (nome idêntico ao da classe)
+3. Escrever o código e salvar
+4. Abrir o terminal (Ctrl + J no VS Code)
+5. Conferir o arquivo: dir (Windows) ou ls (Linux/Mac)
+6. Compilar: javac Hello.java
+   → gera o bytecode Hello.class
+7. Conferir novamente: dir / ls
+   → agora existem Hello.java E Hello.class
+8. Executar: java Hello
+   → a JVM lê o bytecode e roda o programa
+```
+ 
+> ⚠️ No comando `java Hello`, **não** se coloca a extensão `.class` — apenas o nome da classe.
+ 
+### Comandos essenciais
+ 
+| Comando | Função |
+|---|---|
+| `javac Arquivo.java` | Compila o código-fonte e gera `Arquivo.class` |
+| `java Arquivo` | Executa a classe compilada (sem extensão) |
+ 
+---
+ 
+## Criando um Projeto no Eclipse
+ 
+```
+1. Abrir o Eclipse e fechar a tela de Welcome
+ 
+2. Ajustar a perspectiva:
+   Window → Perspective → Open Perspective → Java
+ 
+3. Criar o projeto:
+   File → New → Java Project
+   Nome sem espaços (ex: CursoJava)
+   Desmarcar "Create module-info.java file"
+   → Finish
+ 
+4. Criar um pacote:
+   Botão direito em src → New → Package
+   Nome em minúsculas (ex: cursojava)
+ 
+5. Criar a classe:
+   Botão direito no pacote → New → Class
+   Nome (ex: Hello)
+   Marcar: public static void main(String[] args)
+   Marcar: Generate comments
+   → Finish
+ 
+6. Executar:
+   Botão ▶️ Play (ou Ctrl + F11)
+   Resultado aparece na aba Console
+```
+ 
+> 💡 **Por que criar um pacote?** Pacotes (packages) organizam as classes em pastas e evitam que duas classes com o mesmo nome entrem em conflito dentro de um projeto maior — o mesmo princípio de organização de pastas em qualquer sistema de arquivos.
+ 
+---
+ 
+## Operadores
+ 
+### Tipos de operadores
+ 
+| Categoria | Operadores | Função | Exemplo |
+|---|---|---|---|
+| Aritméticos | `+` `-` `*` `/` `%` | Cálculos matemáticos | `i + 5` / `i % 2` |
+| Atribuição combinada | `+=` `-=` `*=` `/=` | Executa a operação e já atualiza a variável | `i += 5` equivale a `i = i + 5` |
+| Incremento/Decremento | `++` `--` | Soma ou subtrai exatamente 1 | `i++` equivale a `i = i + 1` |
+| Comparativos | `>` `>=` `<` `<=` `==` `!=` | Compara valores, retorna booleano | `idade >= 18` |
+| Lógicos | `&&` `\|\|` `!` | Combina condições booleanas | `idade >= 18 && ativo` |
+ 
+### Tabela-verdade dos operadores lógicos
+ 
+| Condição 1 | Condição 2 | AND (`&&`) | OR (`\|\|`) | NOT (`!`) da Condição 1 |
+|---|---|---|---|---|
+| false | false | false | false | true |
+| false | true | false | true | true |
+| true | false | false | true | false |
+| true | true | true | true | false |
+ 
+| Operador | Nome | Regra |
+|---|---|---|
+| `&&` (AND) | E | `true` somente se **ambas** as condições forem verdadeiras |
+| `\|\|` (OR) | OU | `true` se **pelo menos uma** condição for verdadeira |
+| `!` (NOT) | NÃO | Inverte o valor booleano |
+ 
+---
+ 
+## Exemplos Práticos
+ 
+### Variáveis de texto
+ 
 ```java
 package cursojava;
-
+ 
 public class Fundamentos {
     public static void main(String[] args) {
-        // Declaração e inicialização direta na mesma linha
-        String nome = "Bruss Loza";
+        // Declaração e inicialização na mesma linha
+        String nome = "Gabriel Loza";
         System.out.println(nome);
-
-        // Declaração primeiro, atribuição de valor depois
+ 
+        // Declaração e atribuição separadas
         String nome1;
-        nome1 = "Bruss Loza Carrasco";
-
-        // Exibição com interpolação/concatenação de texto usando o operador '+'
+        nome1 = "Gabriel Loza Carrasco";
+ 
+        // Concatenação com o operador +
         System.out.println("Nome: " + nome1);
     }
 }
 ```
-
-
----
-
-### Exemplo 4 — Múltiplos Tipos de Dados (`FundamentosTipos.java`)
-
+ 
+### Múltiplos tipos de dados
+ 
 ```java
 package cursojava;
-
+ 
 public class FundamentosTipos {
     public static void main(String[] args) {
-        // Declaração de variáveis de diferentes tipos
-        String nome = "Bruss Loza";
+        String nome = "Gabriel Loza";
         int idade = 19;
         char sexo = 'M';
         double temperatura = 30.5;
         boolean arCondicionado = false;
-
-        // Impressão dos valores formatados no console
+ 
         System.out.println("Nome: " + nome);
         System.out.println("Idade: " + idade);
         System.out.println("Sexo: " + sexo);
@@ -218,305 +362,194 @@ public class FundamentosTipos {
     }
 }
 ```
-
-
----
-
-### Exemplo 5 — Operadores Aritméticos, Atribuição e Incremento (`Operadores.java`)
-
+ 
+### Operadores aritméticos e incremento
+ 
 ```java
 package cursojava;
-
+ 
 public class Operadores {
     public static void main(String[] args) {
         double i = 10;
-
-        System.out.println("Operadores Aritméticos e Atribuições\n");
-        System.out.println("Exemplos:\n");
-
-        System.out.println("i = " + i); // Exibe o valor inicial da variável
-
-        // Operações aritméticas diretamente no print (com parênteses para prioridade)
-        System.out.println(i + " + 5 | i = " + (i + 5)); // Soma (15.0)
-        System.out.println(i + " - 5 | i = " + (i - 5)); // Subtração (5.0)
-        System.out.println(i + " * 5 | i = " + (i * 5)); // Multiplicação (50.0)
-        System.out.println(i + " / 5 | i = " + (i / 5)); // Divisão (2.0)
-        System.out.println(i + " % 5 | i = " + (i % 5)); // Módulo / Resto da divisão (0.0)
-
-        System.out.println("------------------------");
-
-        // Operadores de atribuição cumulativa (modificam o valor de i)
-        System.out.println(i + " += 5 | i = " + (i += 5)); // i passa a ser 15.0
-        System.out.println(i + " -= 5 | i = " + (i -= 5)); // i passa a ser 10.0
-        System.out.println(i + " *= 5 | i = " + (i *= 5)); // i passa a ser 50.0
-        System.out.println(i + " /= 5 | i = " + (i /= 5)); // i passa a ser 10.0
-
-        System.out.println("------------------------");
-
-        // Operadores de incremento e decremento unitário
-        i++; // Incrementa 1 unidade (i = i + 1) -> i passa a ser 11.0
+ 
+        System.out.println("i = " + i);
+ 
+        System.out.println(i + " + 5 | i = " + (i + 5)); // 15.0
+        System.out.println(i + " - 5 | i = " + (i - 5)); // 5.0
+        System.out.println(i + " * 5 | i = " + (i * 5)); // 50.0
+        System.out.println(i + " / 5 | i = " + (i / 5)); // 2.0
+        System.out.println(i + " % 5 | i = " + (i % 5)); // 0.0
+ 
+        // Atribuição cumulativa — cada linha ALTERA i
+        System.out.println(i + " += 5 | i = " + (i += 5)); // i = 15.0
+        System.out.println(i + " -= 5 | i = " + (i -= 5)); // i = 10.0
+        System.out.println(i + " *= 5 | i = " + (i *= 5)); // i = 50.0
+        System.out.println(i + " /= 5 | i = " + (i /= 5)); // i = 10.0
+ 
+        // Incremento e decremento
+        i++; // i = 11.0
         System.out.println("i++ | " + i);
-
-        i--; // Decrementa 1 unidade (i = i - 1) -> i volta a ser 10.0
+ 
+        i--; // i = 10.0
         System.out.println("i-- | " + i);
     }
 }
 ```
-
-
+ 
+> 💡 Diferente dos operadores aritméticos simples (`i + 5`), que apenas calculam um resultado sem alterar `i`, os operadores de **atribuição cumulativa** (`i += 5`) alteram permanentemente o valor armazenado na variável.
+ 
 ---
-
-## Desmontando o Código
-
-Vamos entender por dentro como funciona o esqueleto básico do Java, desmontando a estrutura do `Hello World!`:
-
+ 
+## Erros Comuns
+ 
+### Palavras reservadas coladas
+ 
 ```java
-public class Hello {
-    public static void main(String[] args) {
-        System.out.println("Hello World!");
-    }
-}
-```
-
-
-1. **`public class Hello`**:
-
-- **`public`**: Modificador de acesso. Significa que esta classe é visível e pode ser acessada por qualquer outra parte do programa.
-- **`class`**: Palavra-chave obrigatória para definir uma classe. Tudo no Java deve estar dentro de uma classe.
-- **`Hello`**: O nome da classe. **Regra de Ouro:** O nome da classe `public` deve ser **rigorosamente idêntico** ao nome do arquivo (exemplo: `Hello.java`). Se mudar a letra maiúscula ou minúscula, o código não compila.
-
-2. **`public static void main(String[] args)`**:
-
-- Esta linha é o **ponto de entrada (entry point)** da aplicação. É por aqui que a JVM começa a ler e executar o programa.
-- **`public`**: Permite que a JVM acesse o método externamente para rodar o programa.
-- **`static`**: Permite que a JVM execute o método `main` sem precisar criar uma instância (objeto) da classe na memória.
-- **`void`**: Indica o tipo de retorno. Significa que esse método executa suas instruções e **não devolve nenhum valor** no final.
-- **`main`**: Nome padronizado do método principal reconhecido pelo Java.
-- **`String[] args`**: Parâmetro que permite receber argumentos via linha de comando no terminal em forma de um vetor (Array) de palavras (`String`).
-
-3. **`System.out.println("Hello World!");`**:
-
-- **`System`**: Uma classe nativa do Java que fornece acesso a recursos do sistema.
-- **`out`**: O objeto de saída padrão (o console/terminal).
-- **`println`**: Método (*print line*) que imprime o texto informado entre aspas na tela e pula automaticamente para a próxima linha.
-- **`;` (Ponto e Vírgula)**: Obrigatório ao final de cada instrução Java. Se esquecer, gera erro de sintaxe.
-
----
-
-## Passo a Passo
-
-### Passo a Passo 1 — Compilando e Executando Java Manualmente
-
-Para fixar como o Java funciona por baixo dos panos sem a "mágica" das IDEs, fiz o processo completo pelo terminal:
-
-1. **Criar a pasta do projeto e abrir o VS Code:**
-
-- Motivo: Organizar os arquivos de código em um diretório limpo.
-
-2. **Criar o arquivo `Hello.java`:**
-
-- Motivo: O arquivo de código-fonte precisa obrigatoriamente ter a extensão `.java` e o mesmo nome exato da classe interna.
-
-3. **Escrever o código estruturado e salvar.**
-4. **Abrir o Terminal (`Ctrl + J` no VS Code ou Prompt de Comando):**
-
-- Motivo: Executar os comandos do JDK.
-
-5. **Listar o conteúdo da pasta com o comando `dir` (Windows) ou `ls` (Linux/Mac):**
-
-- Motivo: Confirmar que o arquivo `Hello.java` está presente no diretório atual.
-
-6. **Compilar o arquivo digitando `javac Hello.java`:**
-
-- O que acontece: O compilador do Java lê o código humano (`.java`), verifica se há erros de sintaxe e cria o arquivo compilado em bytecode chamado `Hello.class`.
-
-7. **Digitar `dir` novamente:**
-
-- O que acontece: Agora observo que existem dois arquivos na pasta: `Hello.java` (código-fonte) e `Hello.class` (bytecode gerado).
-
-8. **Executar a aplicação digitando `java Hello`:**
-
-- O que acontece: A JVM é chamada, lê o bytecode `Hello.class` e executa o método `main`.
-- **Atenção:** No comando `java`, **não** adicionamos a extensão `.class`, apenas o nome da classe.
-
----
-
-### Passo a Passo 2 — Criando um Projeto Java no Eclipse
-
-1. **Abrir o Eclipse e fechar a tela de Welcome.**
-2. **Ajustar a perspectiva de trabalho:**
-
-- Ir em `Window` ➔ `Perspective` ➔ `Open Perspective` ➔ `Java`.
-- Motivo: Organizar os painéis do Eclipse com o layout ideal para desenvolvimento Java.
-
-3. **Criar o Projeto:**
-
-- Ir em `File` ➔ `New` ➔ `Java Project` (ou clicar em *Create a Java Project* na aba esquerda).
-- Definir o nome do projeto (ex: `CursoJava`).
-- **Atenção/Cuidados:** Nomes de projetos não devem conter espaços. Desmarcar a opção *Create module-info.java file* para evitar complicações com módulos em projetos simples. Clicar em *Finish*.
-
-4. **Criar um Pacote (Package):**
-
-- Clicar com o botão direito na pasta `src` ➔ `New` ➔ `Package`.
-- Nomear o pacote (ex: `cursojava`).
-- Motivo: Pacotes servem para organizar as classes em pastas e evitar conflitos de nomes no projeto. Convenção: usar sempre letras minúsculas.
-
-5. **Criar a Classe:**
-
-- Clicar com o botão direito no pacote criado ➔ `New` ➔ `Class`.
-- Nomear a classe (ex: `Hello`).
-- Marcar a opção `public static void main(String[] args)` e `Generate comments`.
-- Clicar em *Finish*.
-
-6. **Executar o Código:**
-
-- Clicar no botão verde de **Play** (ou pressionar `Ctrl + F11`). O resultado aparecerá na aba *Console* na parte inferior da tela.
-
----
-
-## Tabelas Comparativas
-
-
-### Tipos de Operadores em Java
-
-| Categoria | Operadores | Função Principal | Exemplo |
-|---|---|---|---|
-| **Aritméticos** | `+`, `-`, `*`, `/`, `%` | Realizar cálculos matemáticos básicos | `i + 5` / `i % 2` |
-| **Atribuição Combinada** | `+=`, `-=`, `*=`, `/=` | Executar a operação e atualizar a própria variável | `i += 5` |
-| **Incremento / Decremento** | `++`, `--` | Adicionar ou subtrair exatamente 1 unidade | `i++` |
-| **Comparativos** | `>`, `>=`, `<`, `<=`, `==`, `!=` | Comparar dois valores e retornar `true` ou `false` | `idade >= 18` |
-| **Lógicos** | AND, OR e NOT | Combinar ou inverter condições booleanas | `&&`, operador OR e `!` |
-
----
-
-### Tabela Verdade dos Operadores Lógicos
-
-Os operadores lógicos servem para tomar decisões baseadas em múltiplas condições:
-
-- **AND (`&&`) — "E":** Retorna `true` **apenas se AMBAS** as condições forem verdadeiras.
-- **OR (`||`) — "OU":** Retorna `true` se **PELO MENOS UMA** das condições for verdadeira.
-- **NOT (`!`) — "NÃO":** **Inverte** o valor booleano (o que é `true` vira `false`, o que é `false` vira `true`).
-
-| Condição 1 | Condição 2 | AND | OR | NOT da Condição 1 |
-|---|---|---|---|---|
-| `false` | `false` | `false` | `false` | `true` |
-| `false` | `true` | `false` | `true` | `true` |
-| `true` | `false` | `false` | `true` | `false` |
-| `true` | `true` | `true` | `true` | `false` |
-
-> **Operadores:** AND = `&&`, OR = duas barras verticais (`||`) e NOT = `!`.
-
----
-
-## Erros Comuns e Cuidados
-
-
-### Aglutinação de Palavras Reservadas
-
-Acontece quando esquecemos de dar espaço entre os comandos. O Java não consegue interpretar as palavras juntas.
-
-```java
-// ❌ Incorreto (Erro de compilação):
+// ❌ Incorreto — falta de espaço
 publicclass Operadores {
     publicstaticvoid main(String[] args) { ... }
 }
-
-// ✅ Correto:
+ 
+// ✅ Correto
 public class Operadores {
     public static void main(String[] args) { ... }
 }
 ```
-
-
----
-
-### Aspas Duplas x Aspas Simples
-
-- **Aspas Duplas (`" "`):** Usadas exclusivamente para cadeias de caracteres (`String`).
-- **Aspas Simples (`' '`):** Usadas exclusivamente para um único caractere primitivo (`char`).
-
+ 
+### Aspas simples vs duplas
+ 
+| Aspas | Uso exclusivo |
+|---|---|
+| `" "` (duplas) | `String` — texto |
+| `' '` (simples) | `char` — um único caractere |
+ 
 ```java
-// ❌ Incorreto:
-char sexo = "M";   // Tentar colocar String em char gera erro
-String nome = 'Bruss'; // Tentar colocar aspas simples em String gera erro
-
-// ✅ Correto:
+// ❌ Incorreto
+char sexo = "M";        // String em char gera erro
+String nome = 'Gabriel'; // aspas simples em String gera erro
+ 
+// ✅ Correto
 char sexo = 'M';
-String nome = "Bruss";
+String nome = "Gabriel";
 ```
-
-
----
-
-### Nome do Arquivo x Nome da Classe
-
-Se o seu arquivo se chama `Hello.java`, a classe pública dentro dele **deve** ser `public class Hello`.
-
+ 
+### Nome do arquivo diferente do nome da classe
+ 
 ```java
-// Se o arquivo salvo no disco for "Hello.java":
-
-// ❌ Incorreto:
-public class HelloWorld { ... } // Erro: Nome da classe difere do arquivo
-
-// ✅ Correto:
+// Arquivo salvo como "Hello.java":
+ 
+// ❌ Incorreto
+public class HelloWorld { ... }  // nome não bate com o arquivo
+ 
+// ✅ Correto
 public class Hello { ... }
 ```
-
-
+ 
 ---
-
-## Conteúdo Complementar e Aprofundamento
-
-
-### Diferença entre JDK, JRE e JVM
-
-Para nunca mais confundir os componentes do Java, vale a pena entender a relação de "bonecas russas" que existe entre eles:
-
-- **JVM (Java Virtual Machine):** É o motor. Apenas executa o bytecode.
-- **JRE (Java Runtime Environment):** É o ambiente de execução para o **usuário final**. Contém a JVM + as bibliotecas padrão do Java necessárias para rodar sistemas. *(Se o usuário só quer rodar um programa em Java, ele precisa apenas da JRE).*
-- **JDK (Java Development Kit):** É o pacote do **desenvolvedor**. Contém a JRE + Ferramentas de Desenvolvimento (como o compilador `javac`, depuradores e documentadores).
-
-```text
-JDK = JRE + Ferramentas de Desenvolvimento (javac)
-```
-
-```text
-JRE = JVM + Bibliotecas Padrão (Java API)
-```
-
+ 
+## Referência Rápida
+ 
+| Conceito | Função |
+|---|---|
+| `javac Arquivo.java` | Compila o código-fonte para bytecode (`.class`) |
+| `java Arquivo` | Executa a classe compilada (sem extensão) |
+| `JDK` | Kit completo do desenvolvedor (JRE + ferramentas) |
+| `JRE` | Ambiente de execução (JVM + bibliotecas) |
+| `JVM` | Máquina virtual que executa o bytecode |
+| `public static void main(String[] args)` | Ponto de entrada de todo programa Java |
+| `System.out.println()` | Imprime no console e pula linha |
+| `int`, `long`, `byte`, `short` | Tipos inteiros |
+| `double`, `float` | Tipos decimais |
+| `boolean` | Verdadeiro/falso |
+| `char` | Um caractere (aspas simples) |
+| `String` | Texto (aspas duplas, não primitivo) |
+| `+=`, `-=`, `*=`, `/=` | Atribuição cumulativa |
+| `++`, `--` | Incremento / decremento |
+| `&&`, `\|\|`, `!` | Operadores lógicos E, OU, NÃO |
+ 
 ---
-
-## Resumo Relâmpago
-
-1. O Java foi criado nos anos 90 pela Sun Microsystems e atualmente pertence à Oracle.
-2. Seu grande diferencial é o slogan WORA: *"Write Once, Run Anywhere"* (portabilidade total).
-3. A JVM (Java Virtual Machine) é quem lê o Bytecode universal (`.class`) e o traduz para o sistema operacional.
-4. O código-fonte (`.java`) é transformado em Bytecode (`.class`) pelo compilador `javac`.
-5. Para desenvolver em Java precisamos do JDK (que traz o `javac` e a JVM) e de uma IDE (como Eclipse).
-6. Toda aplicação Java inicia sua execução obrigatoriamente a partir do método `public static void main(String[] args)`.
-7. O Java é fortemente tipado: todas as variáveis precisam ter seu tipo declarado antes de serem usadas.
-8. Os tipos primitivos incluem inteiros (`int`, `byte`, `short`, `long`), decimais (`double`, `float`), lógicos (`boolean`) e caracteres (`char`).
-9. `String` não é um tipo primitivo, mas sim uma classe que representa uma cadeia de caracteres (texto).
-10. Operadores de atribuição cumulativa (`+=`, `-=`) e de incremento (`++`, `--`) modificam diretamente o valor armazenado na variável.
-
----
-
-## Guia Rápido de Memorização
+ 
+*Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
+ 
 
 
-### Comandos do Terminal
 
-- `javac Arquivo.java` ➔ Compila o código-fonte humano e gera o bytecode `Arquivo.class`.
-- `java Arquivo` ➔ Executa a classe no ambiente da JVM (sem a extensão `.class`).
 
-### Convenções de Nomenclatura
 
-- **Classes:** `PascalCase` (primeira letra de cada palavra maiúscula, ex: `MinhaClasse`).
-- **Variáveis e Métodos:** `camelCase` (primeira letra minúscula, próximas palavras maiúsculas, ex: `meuNome`).
-- **Pacotes:** `lowercase` (tudo minúsculo, sem acentos, ex: `meupacote`).
 
-### Atribuições e Incremento
 
-- `i = i + 1` ➔ `i += 1` ➔ `i++` (Aumenta 1 unidade)
-- `i = i - 1` ➔ `i -= 1` ➔ `i--` (Diminui 1 unidade)
-- `i = i * 5` ➔ `i *= 5` (Multiplica o valor atual por 5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
