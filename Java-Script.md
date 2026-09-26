@@ -22,6 +22,7 @@
 - [Laços de Repetição e Variáveis Acumuladoras](#laços-de-repetição-e-variáveis-acumuladoras)
 - [Vetores (Arrays) — Manipulação, Iteração e Métodos Principais](#vetores-arrays--manipulação-iteração-e-métodos-principais)
 - [Controle de Fluxo (`break` / `continue`), Funções e Modularização](#controle-de-fluxo-break--continue-funções-e-modularização)
+- [Funções com Lógica Condicional, Validação de Formulários no DOM e Objetos](#funções-com-lógica-condicional-validação-de-formulários-no-dom-e-objetos)
 
 ---
  
@@ -4924,6 +4925,1137 @@ PROCESSAMENTO
 RETURN
   ↓
 RESULTADO
+```
+
+---
+
+## Funções com Lógica Condicional, Validação de Formulários no DOM e Objetos
+
+Nesta aula foram estudados três pontos importantes para a construção de aplicações Web mais interativas e organizadas:
+
+- **funções com lógica condicional**, utilizando `if/else` para retornar resultados diferentes;
+- **validação de formulários no DOM**, verificando os dados antes do envio;
+- **objetos em JavaScript**, agrupando propriedades e métodos relacionados a uma mesma entidade.
+
+> 💡 A ideia principal da aula foi aprender a tomar decisões dentro de funções, impedir o envio de formulários inválidos e organizar informações relacionadas dentro de objetos.
+
+---
+
+### Visão Geral
+
+| Conceito | Função |
+|---|---|
+| **Função com condicional** | Processa dados e retorna respostas diferentes conforme uma regra |
+| **`if/else`** | Define caminhos diferentes de execução |
+| **`onsubmit`** | Evento disparado quando um formulário tenta ser enviado |
+| **`return false`** | Cancela o envio do formulário |
+| **`return true`** | Permite que o envio continue |
+| **`.focus()`** | Coloca o cursor no campo que precisa ser corrigido |
+| **`.checked`** | Verifica se Radio Buttons ou Checkboxes estão marcados |
+| **`.trim()`** | Remove espaços extras no início e no fim de um texto |
+| **Objeto** | Estrutura que agrupa propriedades e métodos |
+| **Propriedade** | Informação armazenada dentro do objeto |
+| **Método** | Função pertencente a um objeto |
+| **`this`** | Referência ao próprio formulário ou objeto, dependendo do contexto |
+
+---
+
+## Funções com Lógica Condicional
+
+Uma função pode utilizar estruturas condicionais internamente para decidir qual resultado deve ser devolvido.
+
+Exemplo:
+
+```javascript
+function Media(a, b, c, d) {
+
+    let media = (a + b + c + d) / 4;
+
+    if (media >= 7) {
+        return 'Aprovado(a) com a média: ' + media.toFixed(1);
+    } else {
+        return 'Reprovado(a) com a média: ' + media.toFixed(1);
+    }
+}
+```
+
+Fluxo:
+
+```text
+recebe as notas
+      ↓
+calcula a média
+      ↓
+media >= 7 ?
+   ├── sim → Aprovado(a)
+   └── não → Reprovado(a)
+      ↓
+return
+```
+
+> ⚠️ Assim que a execução encontra um `return`, a função é encerrada imediatamente.
+
+---
+
+### Exemplo 1 — Média com Situação do Aluno
+
+#### Arquivo HTML — `funcao-com-parametros.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Função com Parâmetros e Decisão</title>
+</head>
+<body>
+
+    <h1>Média e Situação do Aluno</h1>
+
+    <p id="teste">O resultado é: </p>
+
+    <script src="05-funcao-com-parametros.js"></script>
+
+</body>
+</html>
+```
+
+#### Arquivo JavaScript — `05-funcao-com-parametros.js`
+
+```javascript
+// Função com parâmetros e lógica condicional
+function Media(a, b, c, d) {
+
+    let media = (a + b + c + d) / 4;
+
+    if (media >= 7) {
+        return 'Aprovado(a) com a média: ' + media.toFixed(1);
+    } else {
+        return 'Reprovado(a) com a média: ' + media.toFixed(1);
+    }
+}
+
+// Declaração de variáveis
+let nome = '';
+
+let nota1 = 0;
+let nota2 = 0;
+let nota3 = 0;
+let nota4 = 0;
+
+// Entrada de dados
+nome = prompt('Digite o nome do(a) aluno(a):', '');
+
+alert('Informe as 4 notas do(a) aluno(a)');
+
+nota1 = parseFloat(prompt('Digite a primeira nota:', '0')) || 0;
+nota2 = parseFloat(prompt('Digite a segunda nota:', '0')) || 0;
+nota3 = parseFloat(prompt('Digite a terceira nota:', '0')) || 0;
+nota4 = parseFloat(prompt('Digite a quarta nota:', '0')) || 0;
+
+// Exibição do resultado
+document.getElementById('teste').innerHTML +=
+    'O(a) aluno(a) ' + nome + ' está ' +
+    Media(nota1, nota2, nota3, nota4);
+```
+
+### Como funciona
+
+```text
+Usuário informa o nome
+        ↓
+Informa as quatro notas
+        ↓
+parseFloat()
+        ↓
+Media(nota1, nota2, nota3, nota4)
+        ↓
+calcula a média
+        ↓
+if / else
+        ↓
+return
+        ↓
+resultado exibido no HTML
+```
+
+---
+
+## Validação de Formulários no DOM
+
+Quando o usuário envia um formulário, o navegador tenta executar o comportamento definido para aquele formulário.
+
+Com JavaScript, podemos interceptar esse momento utilizando o evento:
+
+```html
+onsubmit
+```
+
+Fluxo:
+
+```text
+Usuário clica em "Enviar"
+            ↓
+       onsubmit
+            ↓
+ VerificaForm(this)
+            ↓
+   ┌────────┴─────────┐
+   ↓                  ↓
+inválido            válido
+   ↓                  ↓
+alert()          return true
+focus()               ↓
+return false      formulário enviado
+   ↓
+envio bloqueado
+```
+
+---
+
+### `onsubmit="return VerificaForm(this);"`
+
+Exemplo:
+
+```html
+<form
+    name="form1"
+    action="#"
+    method="post"
+    onsubmit="return VerificaForm(this);">
+```
+
+| Parte | Função |
+|---|---|
+| **`onsubmit`** | Executa quando o formulário tenta ser enviado |
+| **`return`** | Usa o valor retornado pela função para decidir se o envio continua |
+| **`VerificaForm(...)`** | Função responsável pela validação |
+| **`this`** | Envia uma referência do próprio formulário para a função |
+
+---
+
+### `return false`
+
+```javascript
+return false;
+```
+
+Quando a função retorna `false`:
+
+```text
+validação encontrou erro
+        ↓
+return false
+        ↓
+onsubmit recebe false
+        ↓
+envio cancelado
+```
+
+A página não prossegue com o envio normal do formulário.
+
+### `return true`
+
+```javascript
+return true;
+```
+
+Quando todas as verificações são aprovadas, o formulário pode continuar seu fluxo normal de envio.
+
+---
+
+### `.focus()`
+
+O método:
+
+```javascript
+frm.nome.focus();
+```
+
+coloca o cursor diretamente no campo que precisa ser corrigido.
+
+Exemplo:
+
+```javascript
+if (frm.nome.value.trim() === '') {
+
+    alert('O campo Nome é obrigatório!');
+
+    frm.nome.focus();
+
+    return false;
+}
+```
+
+---
+
+### `.trim()`
+
+O método `.trim()` remove espaços em branco do início e do final de uma String.
+
+```javascript
+frm.nome.value.trim()
+```
+
+Isso evita que um campo preenchido apenas com espaços seja considerado válido.
+
+Exemplo:
+
+```text
+"      "
+```
+
+Depois de `.trim()`:
+
+```text
+""
+```
+
+---
+
+### Validando Radio Buttons
+
+Radio Buttons podem ser verificados pela propriedade:
+
+```javascript
+.checked
+```
+
+Exemplo:
+
+```javascript
+if (!frm.sexo[0].checked && !frm.sexo[1].checked) {
+
+    alert('Por favor, selecione o Sexo!');
+
+    return false;
+}
+```
+
+Nesse caso:
+
+```text
+frm.sexo[0] → primeira opção
+frm.sexo[1] → segunda opção
+```
+
+---
+
+### Validando Checkboxes
+
+Checkboxes também utilizam:
+
+```javascript
+.checked
+```
+
+Exemplo:
+
+```javascript
+if (
+    !frm.soft1.checked &&
+    !frm.soft2.checked &&
+    !frm.soft3.checked
+) {
+
+    alert('Selecione pelo menos um software que você conhece!');
+
+    return false;
+}
+```
+
+---
+
+### Validando `<select>`
+
+Para uma lista de seleção, podemos verificar o valor atual.
+
+```javascript
+if (frm.navegador.value === 'Selecione') {
+
+    alert('Selecione um navegador preferido!');
+
+    frm.navegador.focus();
+
+    return false;
+}
+```
+
+---
+
+### Exemplo 2 — Validação Completa de Formulário
+
+#### Arquivo HTML — `validacao-formulario.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Validação de Formulário</title>
+</head>
+<body>
+
+    <h1>Validação de Formulário com JavaScript</h1>
+
+    <form
+        name="form1"
+        action="#"
+        method="post"
+        onsubmit="return VerificaForm(this);">
+
+        <label for="nome">Nome:</label><br>
+        <input type="text" name="nome" id="nome"><br><br>
+
+        <label for="email">E-mail:</label><br>
+        <input type="email" name="email" id="email"><br><br>
+
+        <label for="fone">Fone:</label><br>
+        <input type="text" name="fone" id="fone"><br><br>
+
+        <label>Sexo:</label><br>
+
+        <input type="radio" name="sexo" value="masculino">
+        Masculino
+
+        <input type="radio" name="sexo" value="feminino">
+        Feminino
+
+        <br><br>
+
+        <label>Software que conhece:</label><br>
+
+        <input type="checkbox" name="soft1" value="Sublime">
+        Sublime<br>
+
+        <input type="checkbox" name="soft2" value="Brackets">
+        Brackets<br>
+
+        <input type="checkbox" name="soft3" value="Dreamweaver">
+        Dreamweaver<br><br>
+
+        <label for="navegador">Navegador preferido:</label><br>
+
+        <select name="navegador" id="navegador">
+
+            <option value="Selecione">Selecione</option>
+            <option value="IE">Internet Explorer</option>
+            <option value="Safari">Safari</option>
+            <option value="Firefox">Firefox</option>
+            <option value="Chrome">Chrome</option>
+
+        </select>
+
+        <br><br>
+
+        <label for="comentario">Comentário:</label><br>
+
+        <textarea
+            name="comentario"
+            id="comentario"
+            rows="5">
+        </textarea>
+
+        <br><br>
+
+        <input
+            type="submit"
+            name="enviar"
+            value="Enviar Dados">
+
+    </form>
+
+    <script src="06-funcao-com-parametros.js"></script>
+
+</body>
+</html>
+```
+
+#### Arquivo JavaScript — `06-funcao-com-parametros.js`
+
+```javascript
+function VerificaForm(frm) {
+
+    // 1. Campo Nome
+    if (frm.nome.value.trim() === '') {
+
+        alert('O campo Nome é obrigatório!');
+
+        frm.nome.focus();
+
+        return false;
+    }
+
+    // 2. Campo E-mail
+    if (frm.email.value.trim() === '') {
+
+        alert('O campo E-mail é obrigatório!');
+
+        frm.email.focus();
+
+        return false;
+    }
+
+    // 3. Campo Telefone
+    if (frm.fone.value.trim() === '') {
+
+        alert('O campo Telefone é obrigatório!');
+
+        frm.fone.focus();
+
+        return false;
+    }
+
+    // 4. Radio Buttons
+    if (!frm.sexo[0].checked && !frm.sexo[1].checked) {
+
+        alert('Por favor, selecione o Sexo!');
+
+        return false;
+    }
+
+    // 5. Checkboxes
+    if (
+        !frm.soft1.checked &&
+        !frm.soft2.checked &&
+        !frm.soft3.checked
+    ) {
+
+        alert(
+            'Selecione pelo menos um software que você conhece!'
+        );
+
+        return false;
+    }
+
+    // 6. Select
+    if (frm.navegador.value === 'Selecione') {
+
+        alert('Selecione um navegador preferido!');
+
+        frm.navegador.focus();
+
+        return false;
+    }
+
+    // 7. Textarea
+    if (frm.comentario.value.trim() === '') {
+
+        alert('O campo Comentário é obrigatório!');
+
+        frm.comentario.focus();
+
+        return false;
+    }
+
+    // Tudo preenchido corretamente
+    alert(
+        'Formulário preenchido com sucesso! Enviando dados...'
+    );
+
+    return true;
+}
+```
+
+---
+
+## Passo a Passo — Fluxo da Validação
+
+```text
+1. O usuário preenche o formulário.
+
+2. Clica no botão de envio.
+
+3. O evento onsubmit chama:
+   VerificaForm(this)
+
+4. O JavaScript verifica cada campo.
+
+5. Se encontrar erro:
+   → alert()
+   → focus()
+   → return false
+
+6. Se nenhum erro for encontrado:
+   → return true
+
+7. O navegador recebe true
+   e continua o envio.
+```
+
+---
+
+## Como Validar Cada Tipo de Campo
+
+| Tipo de Elemento | Como acessar | Como verificar |
+|---|---|---|
+| **Texto / Email / Textarea** | `frm.nomeCampo` | `frm.nomeCampo.value.trim() === ''` |
+| **Radio Button** | `frm.nomeGrupo[0]`, `[1]` | Verificar `.checked` |
+| **Checkbox** | `frm.nomeBox` | Verificar `.checked` |
+| **Select** | `frm.nomeSelect` | Comparar `.value` com a opção padrão |
+
+---
+
+## Objetos em JavaScript
+
+Em vez de manter várias variáveis relacionadas soltas no código, podemos agrupá-las dentro de uma única estrutura chamada **Objeto**.
+
+Exemplo conceitual:
+
+```text
+Objeto: pessoa
+│
+├── Propriedades
+│   ├── nome
+│   ├── sobrenome
+│   ├── idade
+│   ├── cidade
+│   └── telefone
+│
+└── Métodos
+    ├── nomeCompleto()
+    └── endCompleto()
+```
+
+### Propriedades
+
+As propriedades armazenam informações relacionadas ao objeto.
+
+Exemplo:
+
+```javascript
+nome: 'Jorge'
+```
+
+### Métodos
+
+Métodos são funções pertencentes ao objeto.
+
+Exemplo:
+
+```javascript
+nomeCompleto: function() {
+    return this.nome + ' ' + this.sobrenome;
+}
+```
+
+---
+
+### Analogia do Documento de Identidade
+
+Imagine um documento de identidade:
+
+| No documento | No objeto |
+|---|---|
+| **Documento completo** | Objeto |
+| **Nome** | Propriedade |
+| **Data de nascimento** | Propriedade |
+| **CPF** | Propriedade |
+| **Ações relacionadas aos dados** | Métodos |
+
+---
+
+## Objeto Literal
+
+Um objeto literal é criado utilizando:
+
+```javascript
+{}
+```
+
+Exemplo:
+
+```javascript
+let pessoa = {
+
+    nome: 'Jorge',
+
+    idade: 34,
+
+    cidade: 'São Paulo'
+};
+```
+
+A estrutura utiliza pares:
+
+```text
+chave: valor
+```
+
+---
+
+## A Palavra-Chave `this` em Objetos
+
+Dentro de um método de objeto, `this` faz referência ao próprio objeto.
+
+Exemplo:
+
+```javascript
+let pessoa = {
+
+    nome: 'Jorge',
+
+    sobrenome: 'Savarel',
+
+    nomeCompleto: function() {
+
+        return this.nome + ' ' + this.sobrenome;
+    }
+};
+```
+
+Nesse caso:
+
+```javascript
+this.nome
+```
+
+significa:
+
+```text
+nome pertencente ao próprio objeto pessoa
+```
+
+E:
+
+```javascript
+this.sobrenome
+```
+
+significa:
+
+```text
+sobrenome pertencente ao próprio objeto pessoa
+```
+
+---
+
+### Exemplo 3 — Objeto `pessoa`
+
+Arquivo:
+
+```text
+objeto.html
+```
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Objeto em JavaScript</title>
+</head>
+<body>
+
+    <h1>Objeto em JavaScript</h1>
+
+    <script>
+
+        let pessoa = {
+
+            nome: 'Jorge',
+
+            sobrenome: 'Savarel',
+
+            idade: 34,
+
+            olhos: 'Azul',
+
+            peso: 79,
+
+            altura: 1.81,
+
+            fone: '(11) 98765-4321',
+
+            endereco: 'Avenida Penha de França',
+
+            numero: 67,
+
+            cidade: 'São Paulo',
+
+            bairro: 'Penha',
+
+            estado: 'SP',
+
+            cep: '12345-678',
+
+            nomeCompleto: function() {
+
+                return this.nome + ' ' + this.sobrenome;
+            },
+
+            endCompleto: function() {
+
+                return this.endereco + ', ' + this.numero + '<br>' +
+                       this.bairro + '<br>' +
+                       this.cidade + ' - ' + this.estado + '<br>' +
+                       'CEP: ' + this.cep;
+            }
+        };
+
+        document.write(
+            '<strong>Nome Completo:</strong> ' +
+            pessoa.nomeCompleto() +
+            '<br/><br/>'
+        );
+
+        document.write(
+            '<strong>Endereço Completo:</strong><br/>' +
+            pessoa.endCompleto()
+        );
+
+    </script>
+
+</body>
+</html>
+```
+
+---
+
+## Propriedades vs Métodos
+
+| Conceito | O que é? | Sintaxe no Objeto | Como usar |
+|---|---|---|---|
+| **Propriedade** | Informação armazenada | `chave: valor` | `objeto.propriedade` |
+| **Método** | Função pertencente ao objeto | `chave: function() { ... }` | `objeto.metodo()` |
+
+Uma forma simples de lembrar:
+
+```text
+propriedade
+↓
+objeto.propriedade
+
+método
+↓
+objeto.metodo()
+```
+
+> ⚠️ Métodos precisam dos parênteses `()` para serem executados.
+
+---
+
+## Desmontando `onsubmit="return VerificaForm(this);"`
+
+```html
+onsubmit="return VerificaForm(this);"
+```
+
+### `onsubmit`
+
+É o evento executado quando o formulário tenta ser enviado.
+
+### `this`
+
+Nesse contexto, `this` representa o próprio elemento:
+
+```html
+<form>
+```
+
+Ele é enviado para a função e recebido no parâmetro:
+
+```javascript
+frm
+```
+
+### `return VerificaForm(this)`
+
+A função retorna:
+
+```text
+false
+```
+
+ou:
+
+```text
+true
+```
+
+Se retornar `false`:
+
+```text
+envio cancelado
+```
+
+Se retornar `true`:
+
+```text
+envio permitido
+```
+
+---
+
+## Desmontando `this` no Objeto `pessoa`
+
+```javascript
+nomeCompleto: function() {
+
+    return this.nome + ' ' + this.sobrenome;
+}
+```
+
+O JavaScript precisa saber de onde vêm:
+
+```text
+nome
+sobrenome
+```
+
+Com:
+
+```javascript
+this.nome
+```
+
+e:
+
+```javascript
+this.sobrenome
+```
+
+indicamos que essas propriedades pertencem ao próprio objeto.
+
+---
+
+## Erros Comuns e Cuidados
+
+### Esquecer `return` no `onsubmit`
+
+**Incorreto:**
+
+```html
+onsubmit="VerificaForm(this);"
+```
+
+Mesmo que a função retorne `false`, esse valor não será utilizado pelo evento.
+
+**Correto:**
+
+```html
+onsubmit="return VerificaForm(this);"
+```
+
+---
+
+### Usar `.value` para saber se Radio ou Checkbox está marcado
+
+**Incorreto:**
+
+```javascript
+if (frm.sexo[0].value === '') {
+}
+```
+
+A propriedade `.value` representa o valor configurado no HTML e não informa se o campo está marcado.
+
+**Correto:**
+
+```javascript
+if (!frm.sexo[0].checked) {
+}
+```
+
+---
+
+### Esquecer os Parênteses ao Chamar um Método
+
+**Incorreto:**
+
+```javascript
+document.write(pessoa.nomeCompleto);
+```
+
+Nesse caso, o método não é executado.
+
+**Correto:**
+
+```javascript
+document.write(pessoa.nomeCompleto());
+```
+
+---
+
+## Aprofundamento e Boas Práticas
+
+### Validação JavaScript vs Validação HTML5
+
+O HTML5 possui recursos nativos para validação.
+
+Exemplos:
+
+```html
+required
+```
+
+```html
+type="email"
+```
+
+```html
+minlength="3"
+```
+
+```html
+pattern=""
+```
+
+| Validação | Uso |
+|---|---|
+| **HTML5** | Regras simples diretamente no elemento HTML |
+| **JavaScript** | Regras mais específicas ou complexas |
+
+Exemplos de regras mais complexas:
+
+```text
+Confirmar Senha = Senha
+Validar CPF / CNPJ
+Verificar combinações de Checkboxes
+Aplicar regras específicas do sistema
+```
+
+> 💡 Uma boa prática é utilizar a validação nativa do HTML como primeira camada e JavaScript quando forem necessárias regras adicionais.
+
+---
+
+### Por que Evitar `document.write()`?
+
+No exercício do objeto `pessoa`, foi utilizado:
+
+```javascript
+document.write()
+```
+
+para exibir os resultados.
+
+Esse comando funciona para o exercício, porém pode causar problemas se utilizado após a página já ter sido carregada.
+
+Uma alternativa é trabalhar com elementos HTML existentes:
+
+```html
+<p id="resultado"></p>
+```
+
+e atualizar o conteúdo utilizando:
+
+```javascript
+document.getElementById('resultado').innerHTML = '...';
+```
+
+ou:
+
+```javascript
+document.getElementById('resultado').textContent = '...';
+```
+
+---
+
+## Referência Rápida — Validação e Objetos
+
+| Conceito | Função |
+|---|---|
+| **`if/else`** | Define respostas diferentes dentro da função |
+| **`onsubmit`** | Intercepta a tentativa de envio do formulário |
+| **`return false`** | Cancela o envio |
+| **`return true`** | Permite o envio |
+| **`this` no formulário** | Representa o próprio `<form>` |
+| **`.focus()`** | Coloca o cursor no campo |
+| **`.trim()`** | Remove espaços no começo e no fim |
+| **`.checked`** | Verifica se Radio ou Checkbox está marcado |
+| **`.value`** | Obtém o valor de um campo |
+| **Objeto `{}`** | Agrupa informações relacionadas |
+| **Propriedade** | Dado pertencente ao objeto |
+| **Método** | Função pertencente ao objeto |
+| **`this` no objeto** | Faz referência ao próprio objeto |
+| **`objeto.propriedade`** | Acessa uma propriedade |
+| **`objeto.metodo()`** | Executa um método |
+
+---
+
+## Resumo Relâmpago
+
+1. Funções podem utilizar `if/else` para retornar resultados diferentes.
+2. O `return` encerra a função e devolve um resultado.
+3. O evento `onsubmit` intercepta a tentativa de envio de um formulário.
+4. `return false` cancela o envio.
+5. `return true` permite que o envio continue.
+6. `this` dentro de `onsubmit="return fn(this)"` representa o próprio formulário.
+7. `.focus()` coloca o cursor no campo que precisa ser corrigido.
+8. `.trim()` ajuda a identificar campos preenchidos apenas com espaços.
+9. Radio Buttons e Checkboxes podem ser verificados com `.checked`.
+10. Campos `<select>` podem ser validados pela propriedade `.value`.
+11. Objetos agrupam propriedades e métodos relacionados.
+12. Propriedades armazenam informações.
+13. Métodos são funções pertencentes ao objeto.
+14. Dentro de métodos, `this` pode fazer referência ao próprio objeto.
+15. Métodos precisam ser chamados com parênteses.
+16. HTML5 também oferece recursos nativos para validação.
+17. JavaScript pode complementar a validação com regras mais complexas.
+18. `document.write()` funciona nos exercícios, mas existem alternativas mais adequadas para atualização do DOM.
+
+---
+
+## Guia Rápido de Memorização
+
+### Bloquear o envio
+
+```javascript
+return false;
+```
+
+### Permitir o envio
+
+```javascript
+return true;
+```
+
+### Colocar foco no campo
+
+```javascript
+frm.campo.focus();
+```
+
+### Remover espaços
+
+```javascript
+frm.campo.value.trim();
+```
+
+### Verificar Radio ou Checkbox
+
+```javascript
+if (!frm.campo.checked) {
+}
+```
+
+### Criar objeto literal
+
+```javascript
+let objeto = {
+
+    chave: 'valor',
+
+    metodo: function() {
+
+        return this.chave;
+    }
+};
+```
+
+### Acessar propriedade
+
+```javascript
+objeto.chave;
+```
+
+### Chamar método
+
+```javascript
+objeto.metodo();
 ```
 
 ---
