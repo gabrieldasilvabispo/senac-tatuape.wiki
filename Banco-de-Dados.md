@@ -1,3 +1,8 @@
+
+
+Wiki banco de dados v2 · MD
+# 🗄️ Banco de Dados (MySQL) — Curso Técnico de Informática | Senac Tatuapé
+ 
 > Fundamentos de banco de dados relacionais: criação de bancos, tabelas, registros, tipos de dados, chave primária e primeiros comandos SQL com XAMPP, phpMyAdmin e MySQL Workbench.
  
 ---
@@ -24,35 +29,8 @@
 - [GROUP BY e HAVING](#group-by-e-having)
 - [Modelo Relacional e Relacionamentos](#modelo-relacional-e-relacionamentos)
 - [JOIN — Relacionamento N:N na Prática](#join--relacionamento-nn-na-prática)
-  - [Continuação — Relacionamento entre Tabelas](#continuação--relacionamento-entre-tabelas)
-    - [Aula — 26/08/2026](#aula--26082026)
-    - [Adicionando uma coluna](#adicionando-uma-coluna)
-    - [Visualizando a estrutura das tabelas](#visualizando-a-estrutura-das-tabelas)
-    - [Adicionando a chave estrangeira](#adicionando-a-chave-estrangeira)
-    - [Relacionando o estudante ao curso](#relacionando-o-estudante-ao-curso)
-    - [Aula — 31/08/2026](#aula--31082026)
-    - [Vinculando o estudante 5 ao curso 2](#vinculando-o-estudante-5-ao-curso-2)
-    - [Consultando as tabelas](#consultando-as-tabelas)
-    - [Excluindo cursos](#excluindo-cursos)
-    - [Juntando as tabelas](#juntando-as-tabelas)
-    - [INNER JOIN](#inner-join)
-    - [Apelido para as tabelas](#apelido-para-as-tabelas)
-    - [LEFT JOIN](#left-join)
-    - [RIGHT JOIN](#right-join)
-    - [RIGHT OUTER JOIN](#right-outer-join)
-    - [Chave estrangeira e integridade](#chave-estrangeira-e-integridade)
-    - [Referência rápida — Relacionamento entre tabelas](#referência-rápida--relacionamento-entre-tabelas)
-- [Biblioteca — Chaves Estrangeiras e Relacionamentos](#biblioteca--chaves-estrangeiras-e-relacionamentos)
-  - [Selecionando o banco biblioteca](#selecionando-o-banco-biblioteca)
-  - [Criando a tabela autores](#criando-a-tabela-autores)
-  - [Relacionando livros e autores](#relacionando-livros-e-autores)
-  - [Criando a tabela categoria](#criando-a-tabela-categoria)
-  - [Relacionando livros e categorias](#relacionando-livros-e-categorias)
-  - [Estrutura final dos relacionamentos](#estrutura-final-dos-relacionamentos)
-  - [Atualizando livros já existentes](#atualizando-livros-já-existentes)
-  - [Referência rápida — Biblioteca](#referência-rápida--biblioteca)
-
-
+- [FK com CONSTRAINT e Tipos de JOIN](#fk-com-constraint-e-tipos-de-join)
+- [Banco Biblioteca — Relacionamentos na Prática](#banco-biblioteca--relacionamentos-na-prática)
 - [JAPDV — Fornecedores, Produtos e Estoque](#japdv--fornecedores-produtos-e-estoque)
 - [JAPDV — Vendas, Itens da Venda e Agregação](#japdv--vendas-itens-da-venda-e-agregação)
 ---
@@ -2062,905 +2040,557 @@ prefere.idpref (PK própria)
  
 ---
  
-
-
----
-
----
-
-# Continuação — Relacionamento entre Tabelas
-
-## Aula — 26/08/2026
-
-### Continuação das atividades e explicação de relacionamento
-
-Nesta aula foi dada continuidade às atividades e à explicação de **relacionamento entre tabelas**.
-
-### Adicionando uma coluna
-
+## FK com CONSTRAINT e Tipos de JOIN
+ 
+### Adicionando FK a uma tabela existente com ALTER TABLE
+ 
+Em vez de criar a coluna e a FK já na criação da tabela, é possível adicionar depois com `ALTER TABLE`:
+ 
 ```sql
+-- 1. Adiciona a coluna que vai receber o relacionamento
 ALTER TABLE estudantes
 ADD COLUMN cursoprefere INT;
-```
-
-O `ALTER TABLE` altera a estrutura de uma tabela existente.
-
-O `ADD COLUMN` adiciona uma nova coluna. Neste caso, foi criada a coluna `cursoprefere` com o tipo `INT`, que será usada para guardar o `idcurso` relacionado ao estudante.
-
----
-
-### Visualizando a estrutura das tabelas
-
-```sql
+ 
+-- 2. Confirma a estrutura
 DESC estudantes;
 DESC cursos;
-```
-
-O `DESC` mostra a estrutura da tabela, permitindo verificar suas colunas, tipos de dados, chaves e outras informações.
-
----
-
-### Adicionando a chave estrangeira
-
-```sql
+ 
+-- 3. Adiciona a chave estrangeira sobre a coluna criada
 ALTER TABLE estudantes
 ADD FOREIGN KEY (cursoprefere)
 REFERENCES cursos(idcurso);
 ```
-
-Aqui foi criada uma **chave estrangeira** na coluna `cursoprefere`.
-
-- `FOREIGN KEY (cursoprefere)` → define a coluna como chave estrangeira.
-- `REFERENCES cursos(idcurso)` → indica que ela se relaciona com `idcurso` da tabela `cursos`.
-
-O relacionamento fica:
-
-```text
-estudantes.cursoprefere → cursos.idcurso
-```
-
-> 💡 A chave estrangeira ajuda a manter a integridade do relacionamento entre as tabelas.
-
+ 
+| Passo | Comando | O que faz |
+|---|---|---|
+| 1 | `ADD COLUMN cursoprefere INT` | Cria a coluna que vai armazenar o ID do curso |
+| 2 | `DESC tabela` | Verifica se a estrutura ficou correta |
+| 3 | `ADD FOREIGN KEY ... REFERENCES` | Vincula a coluna à PK da outra tabela |
+ 
+> 💡 A coluna precisa existir **antes** de adicionar a FK sobre ela. Por isso o `ADD COLUMN` vem primeiro.
+ 
 ---
-
-### Relacionando o estudante ao curso
-
-```sql
-UPDATE estudantes
-SET cursoprefere = 1
-WHERE id = 20;
-```
-
-O `UPDATE` altera dados de registros existentes.
-
-Nesse caso, o estudante com `id = 20` recebe `1` em `cursoprefere`, ficando relacionado ao curso com `idcurso = 1`.
-
----
-
-## Aula — 31/08/2026
-
-### Selecionando o banco de dados
-
-```sql
-USE cadastro;
-```
-
-O `USE` seleciona o banco de dados que será utilizado nos próximos comandos.
-
----
-
-### Vinculando o estudante 5 ao curso 2
-
-```sql
-UPDATE estudantes
-SET cursoprefere = 2
-WHERE id = 5;
-```
-
-Aqui, o estudante com `id = 5` recebe `2` em `cursoprefere`, ficando relacionado ao curso com `idcurso = 2`.
-
----
-
-### Consultando as tabelas
-
-```sql
-SELECT * FROM estudantes;
-SELECT * FROM cursos;
-```
-
-O `SELECT` é usado para consultar dados.
-
-O `*` significa que todas as colunas da tabela serão exibidas.
-
-Também foram utilizadas consultas específicas:
-
-```sql
-SELECT nome, cursoprefere
-FROM estudantes;
-
-SELECT idcurso, nome, ano
-FROM cursos;
-```
-
-Nesse caso, apenas as colunas informadas no `SELECT` são apresentadas.
-
----
-
-### Excluindo cursos
-
-```sql
-DELETE FROM cursos
-WHERE idcurso = 2;
-
-DELETE FROM cursos
-WHERE idcurso = 30;
-```
-
-O `DELETE` exclui registros da tabela.
-
-O `WHERE` define qual registro será excluído.
-
-> ⚠️ O `WHERE` é importante no `DELETE`. Sem ele, todos os registros da tabela podem ser excluídos.
-
-Quando existe um relacionamento por chave estrangeira, a exclusão de um registro que está sendo utilizado pode ser impedida pelo banco de dados. Isso faz parte da **integridade referencial**.
-
----
-
-# Juntando as tabelas
-
-```sql
-SELECT estudantes.nome,
-       estudantes.cursoprefere,
-       cursos.idcurso,
-       cursos.nome,
-       cursos.ano
-FROM estudantes
-JOIN cursos
-ON cursos.idcurso = estudantes.cursoprefere;
-```
-
-O `JOIN` permite juntar informações de tabelas relacionadas.
-
-A condição:
-
-```sql
-ON cursos.idcurso = estudantes.cursoprefere;
-```
-
-define como as duas tabelas serão relacionadas.
-
-```text
-cursos.idcurso = estudantes.cursoprefere
-```
-
----
-
-# INNER JOIN
-
-### inner join só traz quem está ligado
-
-```sql
-SELECT estudantes.nome,
-       cursos.nome,
-       cursos.ano
-FROM estudantes
-INNER JOIN cursos
-ON cursos.idcurso = estudantes.cursoprefere;
-```
-
-O `INNER JOIN` traz **somente os registros que possuem relacionamento entre as tabelas**.
-
-Se um estudante não tiver um curso correspondente, ele não será apresentado.
-
-> 💡 **INNER JOIN → somente o que é relacionado.**
-
----
-
-# Apelido para as tabelas
-
-### cursos é `c` e estudantes é `e`
-
-Para facilitar a escrita, podemos criar apelidos para as tabelas usando `AS`.
-
-```sql
-SELECT e.nome,
-       c.nome,
-       c.ano
-FROM estudantes AS e
-INNER JOIN cursos AS c
-ON c.idcurso = e.cursoprefere
-ORDER BY e.nome;
-```
-
-Neste exemplo:
-
-```text
-estudantes → e
-cursos     → c
-```
-
-Assim, `e.nome` representa `estudantes.nome` e `c.nome` representa `cursos.nome`.
-
-### `ORDER BY`
-
-```sql
-ORDER BY e.nome;
-```
-
-O `ORDER BY` ordena os resultados. Neste caso, os nomes dos estudantes serão organizados em ordem crescente.
-
----
-
-# LEFT JOIN
-
-### left join lista também quem não faz cursos
-
-```sql
-SELECT e.nome,
-       c.nome,
-       c.ano
-FROM estudantes AS e
-LEFT JOIN cursos AS c
-ON c.idcurso = e.cursoprefere
-ORDER BY e.nome;
-```
-
-O `LEFT JOIN` traz **todos os registros da tabela da esquerda**, mesmo quando não existe um registro correspondente na tabela da direita.
-
-Neste caso, todos os estudantes serão listados. Se o estudante não tiver um curso relacionado, os dados do curso poderão aparecer como `NULL`.
-
-> 💡 **LEFT JOIN → mantém todos os registros da tabela da esquerda.**
-
----
-
-# RIGHT JOIN
-
-### right join lista também quem não possui estudante relacionado
-
-```sql
-SELECT e.nome,
-       c.nome,
-       c.ano
-FROM estudantes AS e
-RIGHT JOIN cursos AS c
-ON c.idcurso = e.cursoprefere
-ORDER BY e.nome;
-```
-
-O `RIGHT JOIN` traz **todos os registros da tabela da direita**, mesmo quando não existe um registro correspondente na tabela da esquerda.
-
-Neste caso, todos os cursos serão considerados.
-
-> 💡 **RIGHT JOIN → mantém todos os registros da tabela da direita.**
-
----
-
-# RIGHT OUTER JOIN
-
-Também foi utilizado:
-
-```sql
-SELECT e.nome,
-       c.nome,
-       c.ano
-FROM estudantes AS e
-RIGHT OUTER JOIN cursos AS c
-ON c.idcurso = e.cursoprefere
-ORDER BY e.nome;
-```
-
-`RIGHT JOIN` e `RIGHT OUTER JOIN` representam o mesmo tipo de junção.
-
-A palavra `OUTER` deixa explícita a ideia de manter também os registros sem correspondência.
-
----
-
-# Chave estrangeira e integridade
-
-Outro exemplo de relacionamento foi realizado entre as tabelas `livros` e `categorias`.
-
+ 
+### ADD CONSTRAINT — FK com nome personalizado
+ 
+O `CONSTRAINT` dá um **nome** à chave estrangeira — facilita remover ou referenciar a FK no futuro:
+ 
 ```sql
 ALTER TABLE livros
 ADD CONSTRAINT fk_livros_categorias
 FOREIGN KEY (id_categoria)
 REFERENCES categorias(id_categoria);
 ```
-
-### `CONSTRAINT`
-
-O `CONSTRAINT` define uma restrição. Neste caso, foi criado o nome:
-
-```text
-fk_livros_categorias
-```
-
-para a chave estrangeira.
-
-### `FOREIGN KEY`
-
-```sql
-FOREIGN KEY (id_categoria)
-```
-
-define `id_categoria` como chave estrangeira na tabela `livros`.
-
-### `REFERENCES`
-
-```sql
-REFERENCES categorias(id_categoria);
-```
-
-indica que `livros.id_categoria` faz referência a `categorias.id_categoria`.
-
-O relacionamento fica:
-
-```text
-livros.id_categoria → categorias.id_categoria
-```
-
-### Regra de integridade
-
-> **Proíbe de excluir quem está ligado, regra de integridade.**
-
-A chave estrangeira ajuda a impedir ações que quebrariam o relacionamento entre as tabelas. Por exemplo, uma categoria que está sendo utilizada por um livro pode não poder ser excluída enquanto esse relacionamento existir.
-
-> ⚠️ O comportamento da exclusão depende das regras configuradas na chave estrangeira.
-
----
-
-# Referência rápida — Relacionamento entre tabelas
-
-| Comando / conceito | Função |
+ 
+| Parte | Função |
 |---|---|
-| `ALTER TABLE` | Altera a estrutura de uma tabela |
-| `ADD COLUMN` | Adiciona uma coluna |
-| `DESC` | Mostra a estrutura da tabela |
-| `FOREIGN KEY` | Define uma chave estrangeira |
-| `REFERENCES` | Define a tabela e a coluna relacionadas |
-| `UPDATE` | Altera registros existentes |
-| `USE` | Seleciona o banco de dados |
-| `SELECT` | Consulta dados |
-| `DELETE` | Exclui registros |
-| `JOIN` | Junta dados de tabelas relacionadas |
-| `INNER JOIN` | Traz somente registros relacionados |
-| `AS` | Cria um apelido |
-| `ORDER BY` | Ordena os resultados |
-| `LEFT JOIN` | Mantém todos os registros da tabela da esquerda |
-| `RIGHT JOIN` | Mantém todos os registros da tabela da direita |
-| `CONSTRAINT` | Define uma restrição |
-| Integridade referencial | Mantém a consistência dos relacionamentos |
-
+| `ADD CONSTRAINT fk_livros_categorias` | Define um nome para a FK (convenção: `fk_tabela_referencia`) |
+| `FOREIGN KEY (id_categoria)` | Coluna da tabela atual que é a chave estrangeira |
+| `REFERENCES categorias(id_categoria)` | Tabela e coluna referenciadas (geralmente a PK) |
+ 
+> 💡 **Por que nomear a FK?** Com nome, é fácil removê-la depois: `ALTER TABLE livros DROP FOREIGN KEY fk_livros_categorias`. Sem nome, o MySQL gera um nome automático difícil de identificar.
+ 
+> ⚠️ A FK com `REFERENCES` **proíbe deletar** um registro referenciado enquanto houver linhas apontando para ele. Tentando `DELETE FROM cursos WHERE idcurso = 2` quando algum estudante tem `cursoprefere = 2`, o banco retorna erro de integridade referencial.
+ 
 ---
-
+ 
+### Vinculando estudantes a cursos com UPDATE
+ 
+```sql
+-- Vincula o estudante de id=20 ao curso de idcurso=1
+UPDATE estudantes SET cursoprefere = 1 WHERE id = 20;
+ 
+-- Vincula o estudante de id=5 ao curso de idcurso=2
+UPDATE estudantes SET cursoprefere = 2 WHERE id = 5;
+```
+ 
+> 💡 O valor inserido em `cursoprefere` precisa existir em `cursos.idcurso` — caso contrário a FK rejeita a operação. Isso é a integridade referencial funcionando.
+ 
 ---
-
-# Biblioteca — Chaves Estrangeiras e Relacionamentos
-
-Nesta atividade, pratiquei **chaves estrangeiras e relacionamentos** no banco `biblioteca`.
-
-Primeiro, relacionei a tabela `livros` com `autores`. Depois, criei uma tabela própria para `categoria` e substituí a categoria armazenada diretamente em `livros` por uma referência à nova tabela.
-
+ 
+### Tentando deletar cursos referenciados
+ 
+```sql
+-- Tenta excluir o curso de idcurso=2 (que tem estudantes vinculados)
+DELETE FROM cursos WHERE idcurso = 2;   -- ERRO se houver estudantes vinculados
+ 
+-- Tenta excluir um curso que não existe (não gera erro, afeta 0 linhas)
+DELETE FROM cursos WHERE idcurso = 30;
+```
+ 
+> ⚠️ Deletar um registro referenciado por FK **sem** tratar o relacionamento gera erro. As opções são: desvincular os estudantes primeiro (`UPDATE estudantes SET cursoprefere = NULL`), ou configurar `ON DELETE SET NULL` / `ON DELETE CASCADE` na FK.
+ 
 ---
-
-## Selecionando o banco biblioteca
-
+ 
+### Consultas para verificar os relacionamentos
+ 
+```sql
+-- Ver os estudantes e seus cursos (só colunas relevantes)
+SELECT nome, cursoprefere FROM estudantes;
+ 
+-- Ver os cursos disponíveis
+SELECT idcurso, nome, ano FROM cursos;
+```
+ 
+---
+ 
+### Tipos de JOIN
+ 
+O JOIN une tabelas, mas existem variações que controlam **quais linhas aparecem no resultado** quando não há correspondência entre as tabelas.
+ 
+#### Cenário de exemplo
+ 
+```
+estudantes              cursos
+-----------             --------
+id=1  cursoprefere=1    idcurso=1
+id=2  cursoprefere=2    idcurso=2
+id=3  cursoprefere=NULL idcurso=3  (sem estudante vinculado)
+id=4  cursoprefere=99   (curso 99 não existe)
+```
+ 
+---
+ 
+#### JOIN / INNER JOIN — somente o que está relacionado
+ 
+```sql
+-- JOIN simples (equivalente ao INNER JOIN)
+SELECT estudantes.nome, cursos.nome, cursos.ano
+FROM estudantes
+JOIN cursos
+ON cursos.idcurso = estudantes.cursoprefere;
+ 
+-- INNER JOIN (forma explícita — mesmo resultado)
+SELECT e.nome, c.nome, c.ano
+FROM estudantes AS e
+INNER JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+ 
+**Traz apenas** os registros que têm correspondência nos dois lados.
+ 
+```
+estudantes.cursoprefere = NULL  → não aparece
+cursos sem nenhum estudante     → não aparece
+```
+ 
+> 💡 `JOIN` e `INNER JOIN` são equivalentes — o `INNER` é apenas a forma explícita. Em projetos profissionais, prefira `INNER JOIN` para deixar claro que é uma junção interna.
+ 
+---
+ 
+#### LEFT JOIN — todos da esquerda, correspondência ou não
+ 
+```sql
+SELECT e.nome, c.nome, c.ano
+FROM estudantes AS e
+LEFT JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+ 
+**Traz todos os estudantes** — mesmo os que não têm curso vinculado. Para os sem curso, as colunas de `cursos` aparecem como `NULL`.
+ 
+```
+Estudante sem curso → aparece com c.nome = NULL, c.ano = NULL
+Cursos sem estudante → NÃO aparecem
+```
+ 
+> 💡 Use `LEFT JOIN` quando quiser **todos os registros da tabela principal** (esquerda), independente de terem correspondência.
+ 
+---
+ 
+#### RIGHT JOIN / RIGHT OUTER JOIN — todos da direita
+ 
+```sql
+SELECT e.nome, c.nome, c.ano
+FROM estudantes AS e
+RIGHT JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+ 
+-- RIGHT OUTER JOIN (equivalente ao RIGHT JOIN)
+SELECT e.nome, c.nome, c.ano
+FROM estudantes AS e
+RIGHT OUTER JOIN cursos AS c
+ON c.idcurso = e.cursoprefere
+ORDER BY e.nome;
+```
+ 
+**Traz todos os cursos** — mesmo os que não têm estudantes vinculados. Para os sem estudante, as colunas de `estudantes` aparecem como `NULL`.
+ 
+```
+Cursos sem estudante → aparecem com e.nome = NULL
+Estudantes sem curso → NÃO aparecem
+```
+ 
+> 💡 `RIGHT JOIN` e `RIGHT OUTER JOIN` são equivalentes — o `OUTER` é opcional.
+ 
+---
+ 
+### Comparativo dos tipos de JOIN
+ 
+| Tipo | O que traz | Quando usar |
+|---|---|---|
+| `INNER JOIN` | Somente registros com correspondência nos dois lados | Quero apenas os relacionados |
+| `LEFT JOIN` | Todos da tabela da esquerda + correspondências da direita (NULL se não houver) | Quero todos da tabela principal, mesmo sem par |
+| `RIGHT JOIN` | Todos da tabela da direita + correspondências da esquerda (NULL se não houver) | Quero todos da tabela secundária, mesmo sem par |
+ 
+```
+Tabela A    INNER JOIN    Tabela B  →  A ∩ B
+Tabela A    LEFT JOIN     Tabela B  →  A completo + correspondências de B
+Tabela A    RIGHT JOIN    Tabela B  →  B completo + correspondências de A
+```
+ 
+---
+ 
+### Referência rápida — novos comandos
+ 
+| Comando | Função |
+|---|---|
+| `ALTER TABLE t ADD FOREIGN KEY (col) REFERENCES t2(col)` | Adiciona FK a uma tabela existente |
+| `ADD CONSTRAINT nome FOREIGN KEY` | FK com nome personalizado |
+| `INNER JOIN` | Apenas registros relacionados nos dois lados |
+| `LEFT JOIN` | Todos da tabela esquerda + `NULL` onde não há par |
+| `RIGHT JOIN` | Todos da tabela direita + `NULL` onde não há par |
+| `RIGHT OUTER JOIN` | Sinônimo de `RIGHT JOIN` |
+ 
+---
+ 
+## Banco Biblioteca — Relacionamentos na Prática
+ 
+### Contexto
+ 
+Prática de chaves estrangeiras em um banco chamado `biblioteca`, relacionando livros com autores e com uma tabela própria de categorias — substituindo dados repetidos como texto por referências a outras tabelas.
+ 
 ```sql
 USE biblioteca;
 ```
-
-O comando `USE` define qual banco de dados será utilizado pelos próximos comandos.
-
-Neste caso:
-
-```text
-biblioteca
-```
-
-passa a ser o banco ativo.
-
-> 💡 Comandos como `CREATE TABLE`, `ALTER TABLE` e `INSERT` serão executados dentro do banco selecionado.
-
+ 
+`USE` define qual banco ficará ativo para os próximos comandos — sem ele, `CREATE TABLE`, `ALTER TABLE` e `INSERT` não saberiam em qual banco executar.
+ 
 ---
-
-## Criando a tabela autores
-
+ 
+### Criando a tabela autores
+ 
 ```sql
 CREATE TABLE autores (
-    id_autor INT NOT NULL AUTO_INCREMENT,
-    nome VARCHAR(100) NOT NULL,
-    nacionalidade VARCHAR(50),
+    id_autor        INT NOT NULL AUTO_INCREMENT,
+    nome            VARCHAR(100) NOT NULL,
+    nacionalidade   VARCHAR(50),
     data_nascimento DATE,
     PRIMARY KEY (id_autor)
 ) DEFAULT CHARSET = utf8;
 ```
-
-Essa tabela representa a entidade **Autor**.
-
-### Estrutura
-
-| Campo | Tipo | Função |
+ 
+| Campo | Tipo | Detalhe |
 |---|---|---|
-| `id_autor` | `INT` | Identificador do autor |
-| `nome` | `VARCHAR(100)` | Nome do autor |
-| `nacionalidade` | `VARCHAR(50)` | Nacionalidade |
+| `id_autor` | `INT AUTO_INCREMENT PRIMARY KEY` | Identificador único do autor — gerado automaticamente |
+| `nome` | `VARCHAR(100) NOT NULL` | Nome do autor — obrigatório |
+| `nacionalidade` | `VARCHAR(50)` | Nacionalidade — opcional |
 | `data_nascimento` | `DATE` | Data de nascimento |
-
-### `id_autor`
-
+ 
 ```sql
-id_autor INT NOT NULL AUTO_INCREMENT
+DESC autores;           -- verifica a estrutura da tabela
+SELECT * FROM autores;  -- verifica os registros existentes
 ```
-
-- `INT` → número inteiro;
-- `NOT NULL` → não pode ficar vazio;
-- `AUTO_INCREMENT` → o MySQL gera automaticamente o próximo número.
-
-E:
-
-```sql
-PRIMARY KEY (id_autor)
-```
-
-define `id_autor` como **chave primária**.
-
-Assim, cada autor possui um identificador único.
-
-### Verificando a tabela
-
-```sql
-DESC autores;
-```
-
-`DESC` é uma forma abreviada de `DESCRIBE` e mostra a estrutura da tabela.
-
-Já:
-
-```sql
-SELECT * FROM autores;
-```
-
-mostra os registros existentes.
-
+ 
 ---
-
-### Inserindo os autores
-
+ 
+### Inserindo autores
+ 
 ```sql
 INSERT INTO autores
 (id_autor, nome, nacionalidade, data_nascimento)
 VALUES
-(DEFAULT, 'J.K. Rowling', 'Britânica', '1965-07-31'),
-(DEFAULT, 'Dan Brown', 'Americana', '1964-06-22'),
-(DEFAULT, 'Markus Zusak', 'Australiana', '1975-06-23'),
-(DEFAULT, 'Stephenie Meyer', 'Americana', '1973-12-24'),
-(DEFAULT, 'Suzanne Collins', 'Americana', '1962-08-10'),
-(DEFAULT, 'Rick Riordan', 'Americana', '1964-06-05'),
-(DEFAULT, 'Patrick Rothfuss', 'Americana', '1973-06-06'),
-(DEFAULT, 'John Green', 'Americana', '1977-08-24'),
-(DEFAULT, 'R.J. Palacio', 'Americana', '1963-07-13'),
-(DEFAULT, 'Carlos Ruiz Zafón', 'Espanhola', '1964-09-25');
+(DEFAULT, 'J.K. Rowling',      'Britânica',    '1965-07-31'),
+(DEFAULT, 'Dan Brown',          'Americana',    '1964-06-22'),
+(DEFAULT, 'Markus Zusak',       'Australiana',  '1975-06-23'),
+(DEFAULT, 'Stephenie Meyer',    'Americana',    '1973-12-24'),
+(DEFAULT, 'Suzanne Collins',    'Americana',    '1962-08-10'),
+(DEFAULT, 'Rick Riordan',       'Americana',    '1964-06-05'),
+(DEFAULT, 'Patrick Rothfuss',   'Americana',    '1973-06-06'),
+(DEFAULT, 'John Green',         'Americana',    '1977-08-24'),
+(DEFAULT, 'R.J. Palacio',       'Americana',    '1963-07-13'),
+(DEFAULT, 'Carlos Ruiz Zafón',  'Espanhola',    '1964-09-25');
 ```
-
-Como `id_autor` é `AUTO_INCREMENT`, usamos `DEFAULT` para deixar o MySQL gerar os IDs.
-
-Esses IDs serão utilizados para relacionar cada livro ao seu autor.
-
+ 
+O `AUTO_INCREMENT` gera os IDs: `1 → J.K. Rowling`, `2 → Dan Brown`, ..., `10 → Carlos Ruiz Zafón`. Esses IDs serão usados para criar o relacionamento com livros.
+ 
 ---
-
-## Relacionando livros e autores
-
-Agora a tabela `livros` precisa ter uma coluna capaz de guardar qual autor escreveu cada livro.
-
-### Adicionando `id_autor`
-
+ 
+### Relacionando livros com autores
+ 
+#### Passo 1 — Adicionar a coluna
+ 
 ```sql
 ALTER TABLE livros
 ADD COLUMN id_autor INT;
 ```
-
-O `ALTER TABLE` modifica a estrutura de uma tabela existente.
-
-O `ADD COLUMN` adiciona a nova coluna `id_autor`.
-
-Inicialmente, ela é apenas uma coluna `INT`. Ainda falta definir o relacionamento.
-
-### Criando a chave estrangeira
-
+ 
+`ADD COLUMN` cria a coluna `id_autor` na tabela `livros`. Por enquanto é apenas uma coluna `INT` — ainda sem restrição de FK.
+ 
+#### Passo 2 — Criar a chave estrangeira
+ 
 ```sql
 ALTER TABLE livros
 ADD FOREIGN KEY (id_autor)
 REFERENCES autores(id_autor);
 ```
-
-A coluna `livros.id_autor` passa a fazer referência a `autores.id_autor`.
-
-```text
-autores.id_autor ← livros.id_autor
+ 
+A partir daqui, o banco garante que qualquer valor inserido em `livros.id_autor` precisa existir em `autores.id_autor` — caso contrário, a operação é rejeitada.
+ 
 ```
-
-Isso representa um relacionamento **1:N**:
-
-```text
-AUTORES 1 ───── N LIVROS
+AUTORES                    LIVROS
+id_autor (PK) ──── 1:N ──→ id_autor (FK)
 ```
-
-> 💡 Um autor pode ter vários livros, enquanto cada livro, nesse modelo, referencia um autor.
-
-### Inserindo livros com seus autores
-
+ 
+> 💡 **1:N:** um autor pode escrever vários livros, mas cada livro (neste modelo) referencia um único autor.
+ 
+#### Passo 3 — Inserir livros com o autor vinculado
+ 
 ```sql
 INSERT INTO livros
 (id_livro, titulo, editora, categoria, paginas, preco, estoque, lingua, ano, disponivel, id_autor)
 VALUES
-(DEFAULT, 'Inferno', 'Arqueiro', 'Suspense', 448, 54.90, 14, 'Português', 2013, DEFAULT, 2),
-(DEFAULT, 'O Mar de Monstros', 'Intrínseca', 'Fantasia', 304, 42.90, 16, 'Português', 2006, DEFAULT, 6),
-(DEFAULT, 'O Teorema Katherine', 'Intrínseca', 'Romance', 304, 39.90, 10, 'Português', 2006, DEFAULT, 8);
+(DEFAULT, 'Inferno',            'Arqueiro',    'Suspense', 448, 54.90, 14, 'Português', 2013, DEFAULT, 2),
+(DEFAULT, 'O Mar de Monstros',  'Intrínseca',  'Fantasia',  304, 42.90, 16, 'Português', 2006, DEFAULT, 6),
+(DEFAULT, 'O Teorema Katherine','Intrínseca',  'Romance',   304, 39.90, 10, 'Português', 2006, DEFAULT, 8);
 ```
-
-O último valor de cada registro representa o `id_autor`.
-
-```text
-Inferno              → id_autor = 2 → Dan Brown
-O Mar de Monstros    → id_autor = 6 → Rick Riordan
-O Teorema Katherine  → id_autor = 8 → John Green
-```
-
+ 
+O último valor de cada linha é o `id_autor`:
+ 
+| Livro | id_autor | Autor |
+|---|---|---|
+| Inferno | 2 | Dan Brown |
+| O Mar de Monstros | 6 | Rick Riordan |
+| O Teorema Katherine | 8 | John Green |
+ 
 ---
-
-## Criando a tabela categoria
-
-Na segunda parte da atividade, foi feita uma melhoria na estrutura do banco.
-
-Em vez de guardar diretamente o texto da categoria dentro de `livros`, foi criada uma tabela própria:
-
+ 
+### Criando a tabela categoria (normalização)
+ 
+Em vez de armazenar `categoria = "Fantasia"` diretamente em `livros` (repetindo o texto em cada linha), criamos uma tabela própria — evitando redundância e facilitando manutenção.
+ 
 ```sql
 CREATE TABLE categoria (
     id_categoria INT NOT NULL AUTO_INCREMENT,
-    nome VARCHAR(100) NOT NULL,
-    descricao TEXT,
+    nome         VARCHAR(100) NOT NULL,
+    descricao    TEXT,
     PRIMARY KEY (id_categoria)
 ) DEFAULT CHARSET = utf8;
 ```
-
-Agora existe uma tabela específica para armazenar as categorias.
-
-### Estrutura
-
-| Campo | Função |
-|---|---|
-| `id_categoria` | Identificador único da categoria |
-| `nome` | Nome da categoria |
-| `descricao` | Descrição da categoria |
-
-### Inserindo as categorias
-
+ 
+| Campo | Tipo | Detalhe |
+|---|---|---|
+| `id_categoria` | `INT AUTO_INCREMENT PRIMARY KEY` | Identificador único |
+| `nome` | `VARCHAR(100) NOT NULL` | Nome da categoria |
+| `descricao` | `TEXT` | Descrição detalhada — para textos longos |
+ 
 ```sql
 INSERT INTO categoria
 (id_categoria, nome, descricao)
 VALUES
-(DEFAULT, 'Fantasia', 'Livros que apresentam elementos mágicos, mundos imaginários e criaturas fantásticas.'),
-(DEFAULT, 'Suspense', 'Livros que apresentam mistério, tensão e situações que prendem a atenção do leitor.'),
-(DEFAULT, 'Drama', 'Livros que abordam conflitos emocionais, sociais ou pessoais dos personagens.'),
-(DEFAULT, 'Romance', 'Livros que têm relacionamentos amorosos e questões afetivas como parte importante da história.'),
-(DEFAULT, 'Ficção Científica', 'Livros que exploram ciência, tecnologia, futuro e conceitos científicos imaginários ou especulativos.'),
-(DEFAULT, 'Distopia', 'Livros que apresentam sociedades fictícias marcadas por controle, desigualdade ou condições sociais negativas.');
+(DEFAULT, 'Fantasia',          'Livros que apresentam elementos mágicos, mundos imaginários e criaturas fantásticas.'),
+(DEFAULT, 'Suspense',          'Livros que apresentam mistério, tensão e situações que prendem a atenção do leitor.'),
+(DEFAULT, 'Drama',             'Livros que abordam conflitos emocionais, sociais ou pessoais dos personagens.'),
+(DEFAULT, 'Romance',           'Livros que têm relacionamentos amorosos como parte importante da história.'),
+(DEFAULT, 'Ficção Científica', 'Livros que exploram ciência, tecnologia, futuro e conceitos científicos especulativos.'),
+(DEFAULT, 'Distopia',          'Livros que apresentam sociedades fictícias marcadas por controle ou desigualdade.');
 ```
-
-O `AUTO_INCREMENT` gera os IDs automaticamente:
-
-```text
-1 → Fantasia
-2 → Suspense
-3 → Drama
-4 → Romance
-5 → Ficção Científica
-6 → Distopia
-```
-
+ 
+IDs gerados: `1 = Fantasia`, `2 = Suspense`, `3 = Drama`, `4 = Romance`, `5 = Ficção Científica`, `6 = Distopia`.
+ 
 ---
-
-## Relacionando livros e categorias
-
-Agora precisamos substituir o campo antigo `categoria` por uma referência à tabela `categoria`.
-
-### Adicionando `id_categoria`
-
+ 
+### Migrando livros para usar id_categoria
+ 
+#### Passo 1 — Adicionar a nova coluna
+ 
 ```sql
 ALTER TABLE livros
 ADD COLUMN id_categoria INT;
 ```
-
-A coluna `id_categoria` armazenará o ID da categoria relacionada ao livro.
-
-### Removendo a coluna antiga
-
+ 
+#### Passo 2 — Remover a coluna antiga
+ 
 ```sql
 ALTER TABLE livros
 DROP COLUMN categoria;
 ```
-
-A antiga coluna textual `categoria` é removida.
-
-> 💡 Agora `livros` não guarda mais o nome da categoria diretamente. Guarda apenas sua referência.
-
-### Criando a chave estrangeira da categoria
-
+ 
+`DROP COLUMN` remove a coluna `categoria` (texto direto) e **todos os dados armazenados nela**. A partir daqui, `livros` guarda apenas a referência numérica.
+ 
+| Antes | Depois |
+|---|---|
+| `categoria = "Suspense"` | `id_categoria = 2` |
+| Texto repetido em cada livro | Referência a uma linha da tabela `categoria` |
+ 
+#### Passo 3 — Criar a FK com CONSTRAINT nomeada
+ 
 ```sql
 ALTER TABLE livros
 ADD CONSTRAINT fk_livros_categorias
 FOREIGN KEY (id_categoria)
 REFERENCES categoria(id_categoria);
 ```
-
-O `ADD CONSTRAINT` cria uma restrição com um nome específico.
-
-Neste caso:
-
-```text
-fk_livros_categorias
-```
-
-`fk` é uma abreviação muito utilizada para **Foreign Key**.
-
-O relacionamento fica:
-
-```text
-categoria.id_categoria ← livros.id_categoria
-```
-
-Uma categoria pode estar associada a vários livros.
-
----
-
-### O que mudou no banco?
-
-Antes, a categoria era armazenada diretamente como texto:
-
-```text
-Inferno → "Suspense"
-O Mar de Monstros → "Fantasia"
-```
-
-Agora, `livros` guarda apenas o ID:
-
-```text
-livros.id_categoria = 2
-          ↓
-categoria.id_categoria = 2
-          ↓
-categoria.nome = "Suspense"
-```
-
-Esse modelo evita repetir informações e facilita a manutenção do banco.
-
----
-
-## Estrutura final dos relacionamentos
-
-Ao final da atividade, temos três entidades relacionadas:
-
-```text
-AUTORES ───────< LIVROS >─────── CATEGORIA
-```
-
-Ou de forma mais detalhada:
-
-```text
-AUTORES
-┌─────────────┐
-│ id_autor PK │
-│ nome        │
-└──────┬──────┘
-       │ 1
-       │
-       │ N
-┌──────▼──────────────┐
-│       LIVROS        │
-├─────────────────────┤
-│ id_livro PK         │
-│ titulo              │
-│ id_autor FK         │
-│ id_categoria FK     │
-└──────────┬──────────┘
-           │ N
-           │
-           │ 1
-┌──────────▼──────────┐
-│      CATEGORIA      │
-├─────────────────────┤
-│ id_categoria PK     │
-│ nome                │
-│ descricao           │
-└─────────────────────┘
-```
-
-> 💡 Um autor pode escrever vários livros, e uma categoria pode classificar vários livros.
-
----
-
-## Atualizando livros já existentes
-
-Depois de criar `id_categoria` e remover a coluna antiga `categoria`, os livros que já existiam precisam receber seus respectivos IDs.
-
-Exemplo:
-
+ 
+| Parte | O que faz |
+|---|---|
+| `ADD CONSTRAINT fk_livros_categorias` | Cria a restrição com um nome personalizado |
+| `FOREIGN KEY (id_categoria)` | Define qual coluna de `livros` é a FK |
+| `REFERENCES categoria(id_categoria)` | Define qual tabela e coluna são referenciadas |
+ 
+> 💡 **Por que nomear a FK com `CONSTRAINT`?** Um nome personalizado (ex: `fk_livros_categorias`) facilita identificar e gerenciar a restrição depois — especialmente para removê-la (`DROP CONSTRAINT fk_livros_categorias`) ou para entender mensagens de erro que citam o nome da FK.
+ 
+#### Passo 4 — Atualizar os livros existentes
+ 
 ```sql
 UPDATE livros
 SET id_categoria = 2
 WHERE titulo = 'Inferno';
+-- Repita para os demais livros com seus respectivos id_categoria
 ```
-
-Aqui:
-
-```text
-2 → Suspense
+ 
+Após a migração, o banco resolve as informações via JOIN:
+ 
 ```
-
-Então `Inferno` passa a apontar para a categoria `Suspense`.
-
-Da mesma forma, os demais livros podem receber seus IDs correspondentes.
-
+livros.id_categoria = 2
+         ↓
+categoria.id_categoria = 2
+         ↓
+categoria.nome = "Suspense"
+```
+ 
 ---
-
-## Referência rápida — Biblioteca
-
-| Comando / conceito | Função |
+ 
+### Estrutura final das três entidades
+ 
+```
+AUTORES                LIVROS                 CATEGORIA
+-----------            -----------            -----------
+id_autor PK ──1:N──→  id_livro PK            id_categoria PK
+nome                   titulo           ←──N:1── id_categoria FK
+nacionalidade          id_autor FK
+data_nascimento        id_categoria FK
+                       preco
+                       ...
+```
+ 
+Um autor escreve vários livros. Uma categoria classifica vários livros. Cada livro referencia um autor e uma categoria.
+ 
+---
+ 
+### Comparativo — texto direto vs referência por FK
+ 
+| | Texto direto (`categoria = "Suspense"`) | FK (`id_categoria = 2`) |
+|---|---|---|
+| Armazenamento | Repete o texto em cada linha | Guarda apenas o número |
+| Manutenção | Mudar o nome exige UPDATE em todos os livros | Mudar só em `categoria.nome` — uma linha |
+| Consistência | Possível ter "Suspense", "suspense", "SUSPENSE" | Um único registro garante uniformidade |
+| Espaço | Mais bytes por linha | Apenas 4 bytes (INT) |
+ 
+---
+ 
+### Referência rápida — banco biblioteca
+ 
+| Comando | Função |
 |---|---|
-| `CREATE TABLE` | Cria uma tabela |
-| `ALTER TABLE` | Modifica a estrutura de uma tabela existente |
-| `ADD COLUMN` | Adiciona uma coluna |
-| `DROP COLUMN` | Remove uma coluna |
-| `PRIMARY KEY` | Identifica exclusivamente cada registro |
-| `FOREIGN KEY` | Cria uma ligação entre tabelas |
-| `REFERENCES` | Indica a tabela e a coluna referenciadas |
-| `CONSTRAINT` | Define uma restrição com um nome |
-| `AUTO_INCREMENT` | Gera IDs automaticamente |
-| `JOIN` | Permite consultar informações de tabelas relacionadas |
-
-### Resumo final
-
-O principal aprendizado dessa atividade é entender que uma **chave estrangeira conecta tabelas**.
-
-Em vez de repetir informações:
-
-```text
-Livro → "Suspense"
-Livro → "Suspense"
-Livro → "Suspense"
-```
-
-podemos armazenar uma referência:
-
-```text
-Livro → id_categoria = 2
-              ↓
-        Categoria → Suspense
-```
-
-Da mesma forma:
-
-```text
-Livro → id_autor = 2
-           ↓
-        Autor → Dan Brown
-```
-
-Ou seja, as tabelas armazenam as informações separadamente e as chaves estrangeiras permitem relacioná-las.
-
+| `USE banco` | Define o banco ativo |
+| `ALTER TABLE t ADD COLUMN col tipo` | Adiciona coluna |
+| `ALTER TABLE t DROP COLUMN col` | Remove coluna e seus dados |
+| `ALTER TABLE t ADD FOREIGN KEY (col) REFERENCES t2(col)` | Cria FK sem nome |
+| `ALTER TABLE t ADD CONSTRAINT nome FOREIGN KEY (col) REFERENCES t2(col)` | Cria FK com nome personalizado |
+| `UPDATE t SET col = val WHERE titulo = '...'` | Preenche FKs após migração |
+ 
 ---
-
----
-
+ 
 ## JAPDV — Fornecedores, Produtos e Estoque
-
-Nesta prática, foi iniciada a construção do banco `japdv`, voltado para um **Sistema de Ponto de Venda (PDV)** e para o controle de estoque de uma loja. A atividade trabalhou o relacionamento **1:N (um para muitos)** entre `fornecedores` e `produtos`, os tipos de dados, as restrições e uma consulta com `INNER JOIN`.
-
-### Visão geral
-
+ 
+### Contexto
+ 
+Início do banco `japdv`, voltado para um Sistema de Ponto de Venda (PDV) e controle de estoque. Esta prática trabalha o relacionamento **1:N** entre fornecedores e produtos, além de tipos de dados, restrições e `INNER JOIN`.
+ 
 | Conceito | Aplicação no JAPDV |
 |---|---|
-| **`fornecedores`** | Tabela pai: armazena os dados de quem fornece os produtos |
-| **`produtos`** | Tabela filha: armazena os produtos e a referência ao fornecedor |
-| **`DECIMAL(8,2)`** | Armazena preços com duas casas decimais |
-| **`UNIQUE`** | Evita a repetição de códigos de barras não nulos |
-| **`FOREIGN KEY`** | Relaciona o produto a um fornecedor cadastrado |
-| **`ORDER BY nome`** | Ordena os fornecedores pelo nome |
-| **`INNER JOIN`** | Exibe informações de produtos junto aos fornecedores relacionados |
-
+| `fornecedores` | Tabela pai — dados de quem fornece os produtos |
+| `produtos` | Tabela filha — produtos e referência ao fornecedor |
+| `DECIMAL(8,2)` | Preços com duas casas decimais |
+| `UNIQUE` | Evita repetição de códigos de barras não nulos |
+| `FOREIGN KEY` | Relaciona o produto a um fornecedor cadastrado |
+| `INNER JOIN` | Exibe produtos junto aos fornecedores relacionados |
+ 
 ---
-
-### Entendendo o relacionamento 1:N
-
-Em uma loja, os produtos vendidos no caixa precisam estar associados aos fornecedores.
-
-```text
-FORNECEDORES (tabela pai)
-       1
-       │
-       │ fornece
-       │
-       N
-PRODUTOS (tabela filha)
+ 
+### Relacionamento 1:N — Fornecedores e Produtos
+ 
 ```
-
-**Um fornecedor pode fornecer vários produtos**, enquanto, neste modelo, cada produto tem espaço para indicar **um fornecedor principal**.
-
-A coluna `produtos.idFornecedor` referencia a chave primária `fornecedores.idFornecedor`.
-
-> 💡 A chave estrangeira exige um fornecedor existente quando um ID é informado. No script da aula, `idFornecedor` não possui `NOT NULL`; portanto, o banco também permite produtos sem fornecedor informado (`NULL`).
-
+FORNECEDORES (pai)
+      1
+      │ fornece
+      N
+PRODUTOS (filha)
+```
+ 
+Um fornecedor pode fornecer vários produtos; cada produto tem espaço para indicar um fornecedor principal.
+ 
+> 💡 No script desta aula, `idFornecedor` **não tem `NOT NULL`** — o banco permite produtos sem fornecedor informado (`NULL`). A FK exige um fornecedor **existente** apenas quando um ID é de fato informado.
+ 
 ---
-
-### `DECIMAL(8,2)` — Preços com precisão decimal
-
-Tipos como `FLOAT` e `DOUBLE` utilizam ponto flutuante e podem apresentar pequenas diferenças de representação. Por exemplo, em JavaScript e em outros contextos de ponto flutuante:
-
-```text
-0.1 + 0.2 → 0.30000000000000004
+ 
+### DECIMAL(8,2) — Por que não usar FLOAT para preços
+ 
+`FLOAT` e `DOUBLE` usam ponto flutuante e podem gerar pequenas imprecisões de representação:
+ 
+```javascript
+0.1 + 0.2  // → 0.30000000000000004 (em contextos de ponto flutuante)
 ```
-
-Para os preços desta atividade, foi escolhido **`DECIMAL(8,2)`**, um tipo decimal exato dentro de sua precisão declarada.
-
-| Parte | Significado |
-|---|---|
-| **`8`** | Quantidade total de dígitos |
-| **`2`** | Quantidade de casas decimais |
-| **Maior valor positivo** | `999999.99`, sem considerar outros atributos da coluna |
-
+ 
+`DECIMAL` é exato dentro da precisão declarada — por isso é a escolha correta para dinheiro.
+ 
 ```sql
 precoCusto DECIMAL(8,2) NOT NULL,
 precoVenda DECIMAL(8,2) NOT NULL
 ```
-
-> 💡 Para esta modelagem, `DECIMAL` é adequado para armazenar preços em centavos. A precisão decimal não substitui regras de arredondamento, validação e cálculo do sistema.
-
+ 
+| Parte de `DECIMAL(8,2)` | Significado |
+|---|---|
+| `8` | Total de dígitos |
+| `2` | Casas decimais |
+| Maior valor possível | `999999.99` |
+ 
 ---
-
-### `UNIQUE` — Evitando códigos de barras duplicados
-
-A restrição **`UNIQUE`** impede que um código de barras já registrado seja repetido em outro produto.
-
+ 
+### UNIQUE — Evitando códigos de barras duplicados
+ 
 ```sql
 codigoBarras VARCHAR(100) UNIQUE
 ```
-
-Se o código `'7891234567890'` já estiver cadastrado, tentar inseri-lo novamente gera erro de duplicidade.
-
-| Restrição | Finalidade |
-|---|---|
-| **`PRIMARY KEY`** | Identifica unicamente cada registro; não aceita `NULL` |
-| **`UNIQUE`** | Impede valores duplicados nas colunas restringidas |
-
-> ⚠️ O campo `codigoBarras` do exemplo permite `NULL`, pois não recebeu `NOT NULL`. No MySQL, uma coluna `UNIQUE` pode ter múltiplos registros com `NULL`. Para exigir código de barras em todo produto, seria necessário acrescentar `NOT NULL`.
-
+ 
+Se `'7891234567890'` já existir, uma nova tentativa de inserção com o mesmo valor gera **erro de duplicidade**.
+ 
+| Restrição | Função | Aceita NULL? |
+|---|---|---|
+| `PRIMARY KEY` | Identificador principal — único na tabela | ❌ Nunca |
+| `UNIQUE` | Impede duplicidade de valores | ✅ Sim (múltiplos NULLs são permitidos) |
+ 
+> ⚠️ `codigoBarras` neste exemplo aceita `NULL` porque não tem `NOT NULL`. No MySQL, uma coluna `UNIQUE` pode ter **vários** registros `NULL` simultaneamente — a restrição de unicidade só se aplica a valores não nulos. Para exigir código de barras sempre, seria necessário adicionar `NOT NULL`.
+ 
+> 💡 O código de barras foi armazenado como `VARCHAR`, não como número — evita tratar um identificador como valor matemático e preserva zeros à esquerda, caso existam.
+ 
 ---
-
-### Conceitos fundamentais
-
-| Comando / conceito | Função |
-|---|---|
-| **`DECIMAL(P,D)`** | `P`: total de dígitos; `D`: casas decimais |
-| **`UNIQUE`** | Impede a repetição de valores não nulos |
-| **`FOREIGN KEY`** | Cria o vínculo entre a tabela filha e a tabela pai |
-| **`ORDER BY nome`** | Ordena por `nome` em ordem crescente, por padrão |
-| **`INNER JOIN`** | Retorna as combinações de registros que atendem à condição de junção |
-| **`AS fornecedor`** | Define o nome da coluna exibida no resultado da consulta |
-
----
-
-### Script da aula — Criação, inserção e consulta
-
-O código abaixo mantém as instruções e os dados da atividade: criação do banco `japdv`, cadastro de **3 fornecedores**, cadastro de **6 produtos** e consulta relacionando as duas tabelas.
-
+ 
+### Script completo — Criação, inserção e consulta
+ 
 ```sql
--- 1. Criação e seleção do banco de dados JAPDV
+-- 1. Criação e seleção do banco
 CREATE DATABASE japdv
 DEFAULT CHARACTER SET utf8
 DEFAULT COLLATE utf8_general_ci;
-
+ 
 USE japdv;
-
--- 2. Criação da Tabela Pai: FORNECEDORES
+ 
+-- 2. Tabela pai: FORNECEDORES
 CREATE TABLE fornecedores (
     idFornecedor INT NOT NULL AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -2968,421 +2598,313 @@ CREATE TABLE fornecedores (
     email VARCHAR(100),
     PRIMARY KEY (idFornecedor)
 ) DEFAULT CHARSET = utf8;
-
--- Inserção de fornecedores para o sistema
+ 
 INSERT INTO fornecedores
 (idFornecedor, nome, fone, email)
 VALUES
-(DEFAULT, 'Tech Supplies LTDA', '(11) 987654321', 'contato@techsupplies.com.br'),
-(DEFAULT, 'Distribuidora Silva S/A', '(21) 34567890', 'vendas@distribuidorasilva.com'),
-(DEFAULT, 'Comércio de Embalagens Brasil', '(31) 991234567', 'atendimento@embalagensbrasil.com.br');
-
--- Listagem de fornecedores ordenada alfabeticamente
+(DEFAULT, 'Tech Supplies LTDA',             '(11) 987654321', 'contato@techsupplies.com.br'),
+(DEFAULT, 'Distribuidora Silva S/A',         '(21) 34567890',  'vendas@distribuidorasilva.com'),
+(DEFAULT, 'Comércio de Embalagens Brasil',   '(31) 991234567', 'atendimento@embalagensbrasil.com.br');
+ 
 SELECT * FROM fornecedores
 ORDER BY nome;
-
--- 3. Criação da Tabela Filho: PRODUTOS (com UNIQUE e FOREIGN KEY)
+ 
+-- 3. Tabela filha: PRODUTOS (com UNIQUE e FOREIGN KEY)
 CREATE TABLE produtos (
-    idProduto INT NOT NULL AUTO_INCREMENT,
-    codigoBarras VARCHAR(100) UNIQUE,
-    descricao TEXT NOT NULL,
-    categoria VARCHAR(100),
-    precoCusto DECIMAL(8,2) NOT NULL,
-    precoVenda DECIMAL(8,2) NOT NULL,
-    quantidade INT NOT NULL,
+    idProduto     INT NOT NULL AUTO_INCREMENT,
+    codigoBarras  VARCHAR(100) UNIQUE,
+    descricao     TEXT NOT NULL,
+    categoria     VARCHAR(100),
+    precoCusto    DECIMAL(8,2) NOT NULL,
+    precoVenda    DECIMAL(8,2) NOT NULL,
+    quantidade    INT NOT NULL,
     estoqueMinimo INT NOT NULL,
-    idFornecedor INT,
+    idFornecedor  INT,
     FOREIGN KEY (idFornecedor) REFERENCES fornecedores(idFornecedor),
     PRIMARY KEY (idProduto)
 ) DEFAULT CHARSET = utf8;
-
--- Inserção de produtos vinculados aos seus fornecedores (IDs 1, 2 e 3)
+ 
 INSERT INTO produtos
 (idProduto, codigoBarras, descricao, categoria, precoCusto, precoVenda, quantidade, estoqueMinimo, idFornecedor)
 VALUES
-(DEFAULT, '7891234567890', 'Mouse Sem Fio óptico', 'Periféricos', 25.00, 49.90, 20, 5, 1),
-(DEFAULT, '7891234567891', 'Teclado Mecânico RGB', 'Periféricos', 110.00, 199.90, 12, 3, 1),
-(DEFAULT, '7891234567892', 'Suporte Ergonomico para Notebook', 'Acessórios', 35.00, 69.90, 15, 4, 2),
-(DEFAULT, '7891234567893', 'Cabo HDMI 2.0 2 Metros', 'Cabos', 12.00, 29.90, 50, 10, 2),
-(DEFAULT, '7891234567894', 'Caixa de Papelão 30x30x30 (10 Unid)', 'Embalagens', 18.00, 35.00, 100, 20, 3),
-(DEFAULT, '7891234567895', 'Fita Adesiva Transparente 45mm x 45m', 'Embalagens', 4.50, 12.00, 80, 15, 3);
-
--- 4. Consulta Relatório de Estoque com INNER JOIN
-SELECT 
-    produtos.idProduto, 
-    produtos.descricao, 
-    produtos.categoria, 
-    produtos.precoVenda, 
-    produtos.quantidade, 
-    produtos.estoqueMinimo, 
+(DEFAULT, '7891234567890', 'Mouse Sem Fio óptico',                  'Periféricos', 25.00, 49.90, 20, 5,  1),
+(DEFAULT, '7891234567891', 'Teclado Mecânico RGB',                  'Periféricos', 110.00, 199.90, 12, 3, 1),
+(DEFAULT, '7891234567892', 'Suporte Ergonômico para Notebook',      'Acessórios',  35.00, 69.90, 15, 4,  2),
+(DEFAULT, '7891234567893', 'Cabo HDMI 2.0 2 Metros',                'Cabos',       12.00, 29.90, 50, 10, 2),
+(DEFAULT, '7891234567894', 'Caixa de Papelão 30x30x30 (10 Unid)',   'Embalagens',  18.00, 35.00, 100, 20, 3),
+(DEFAULT, '7891234567895', 'Fita Adesiva Transparente 45mm x 45m',  'Embalagens',  4.50, 12.00, 80, 15,  3);
+ 
+-- 4. Relatório de estoque com INNER JOIN
+SELECT
+    produtos.idProduto,
+    produtos.descricao,
+    produtos.categoria,
+    produtos.precoVenda,
+    produtos.quantidade,
+    produtos.estoqueMinimo,
     fornecedores.nome AS fornecedor
 FROM produtos
 INNER JOIN fornecedores
 ON fornecedores.idFornecedor = produtos.idFornecedor;
 ```
-
-> 💡 Os códigos de barras foram armazenados em `VARCHAR`, e não em um tipo numérico: isso evita tratar um identificador como número e permite preservar zeros à esquerda quando existirem.
-
+ 
 ---
-
+ 
 ### Desmontando o código
-
-#### `codigoBarras VARCHAR(100) UNIQUE`
-
-Cria a coluna de código de barras e aplica a restrição de unicidade. Um segundo produto com o mesmo código não nulo gera erro de chave duplicada.
-
-#### `precoCusto DECIMAL(8,2) NOT NULL`
-
-Define o custo como decimal com **até oito dígitos**, dos quais **dois são casas decimais**. `NOT NULL` exige que um valor seja informado.
-
-#### `FOREIGN KEY (idFornecedor) REFERENCES fornecedores(idFornecedor)`
-
-Relaciona `produtos.idFornecedor` com `fornecedores.idFornecedor`, impedindo referências a IDs inexistentes.
-
-```text
-fornecedores.idFornecedor (PK)
-              ↑
-produtos.idFornecedor (FK)
-```
-
-#### `fornecedores.nome AS fornecedor`
-
-**`AS` cria um apelido para a coluna no resultado**, sem renomeá-la na tabela original.
-
+ 
+| Trecho | O que faz |
+|---|---|
+| `codigoBarras VARCHAR(100) UNIQUE` | Cria a coluna e aplica unicidade — duplicata não-nula gera erro |
+| `precoCusto DECIMAL(8,2) NOT NULL` | Decimal exato com até 8 dígitos (2 decimais), valor obrigatório |
+| `FOREIGN KEY (idFornecedor) REFERENCES fornecedores(idFornecedor)` | Relaciona `produtos.idFornecedor` a `fornecedores.idFornecedor` — impede referência a ID inexistente |
+| `fornecedores.nome AS fornecedor` | Cria um apelido só para o **resultado da consulta**, sem renomear a coluna original |
+ 
 ```sql
 SELECT fornecedores.nome AS fornecedor
 FROM fornecedores;
 ```
-
+ 
 | Expressão | Significado |
 |---|---|
-| **`fornecedores.nome`** | Coluna `nome` da tabela `fornecedores` |
-| **`AS fornecedor`** | Mostra essa coluna com o título `fornecedor` no resultado |
-
-Na consulta completa, o `INNER JOIN` encontra o fornecedor ligado a cada produto por meio da igualdade entre as duas colunas `idFornecedor`.
-
+| `fornecedores.nome` | Coluna `nome` da tabela `fornecedores` |
+| `AS fornecedor` | Título exibido no resultado: `fornecedor` |
+ 
 ---
-
-### Comparação — `PRIMARY KEY` x `UNIQUE`
-
-| Característica | `PRIMARY KEY` | `UNIQUE` |
+ 
+### PRIMARY KEY vs UNIQUE
+ 
+| Característica | PRIMARY KEY | UNIQUE |
 |---|---|---|
-| **Função** | Identificador principal do registro | Impede duplicidade de valores |
-| **Quantidade por tabela** | Uma chave primária (que pode conter várias colunas) | Várias restrições são permitidas |
-| **Aceita `NULL`?** | Não | Sim, se a coluna permitir `NULL` |
-| **Exemplo no JAPDV** | `idProduto` | `codigoBarras` |
-
-### Comparação — Tipos numéricos
-
-| Tipo | Representação | Uso na atividade / exemplos |
+| Função | Identificador principal do registro | Impede duplicidade de valores |
+| Quantidade por tabela | Uma (pode ter várias colunas) | Várias restrições permitidas |
+| Aceita NULL? | ❌ Não | ✅ Sim (se a coluna permitir) |
+| Exemplo no JAPDV | `idProduto` | `codigoBarras` |
+ 
+### Tipos numéricos — quando usar cada um
+ 
+| Tipo | Representação | Uso típico |
 |---|---|---|
-| **`FLOAT` / `DOUBLE`** | Aproximada, em ponto flutuante | Medições como peso, altura e coordenadas |
-| **`DECIMAL(M,D)`** | Decimal exata dentro da precisão declarada | Preços, valores monetários e saldos |
-| **`INT`** | Inteiros | Quantidades em estoque, IDs e contadores |
-
+| `FLOAT` / `DOUBLE` | Aproximada (ponto flutuante) | Medições — peso, altura, coordenadas |
+| `DECIMAL(M,D)` | Exata dentro da precisão declarada | Preços, valores monetários, saldos |
+| `INT` | Inteiros | Quantidades, IDs, contadores |
+ 
 ---
-
-### Erros comuns e cuidados
-
-#### Usar `FLOAT` para guardar preços
-
-O ponto flutuante pode apresentar pequenas diferenças de representação, que exigem cuidado em operações financeiras. Nesta aula, a escolha foi **`DECIMAL(8,2)`** para os campos de preço.
-
-#### Tentar inserir um código de barras duplicado
-
-Exemplo ilustrativo da tentativa incorreta — os `...` são marcadores de campos omitidos, **não um comando SQL pronto para executar**:
-
+ 
+### Erro comum — código de barras duplicado
+ 
 ```sql
--- Exemplo esquemático: faltam os nomes de colunas e valores omitidos.
+-- Exemplo esquemático (não executável como está)
 INSERT INTO produtos (codigoBarras, descricao, ...)
 VALUES ('7891234567890', 'Mouse Gamer', ...);
 ```
-
-**Motivo:** `UNIQUE` não permite cadastrar novamente o mesmo código de barras não nulo. O MySQL pode retornar o erro **1062 — Duplicate entry**.
-
+ 
+> ⚠️ `UNIQUE` rejeita cadastrar novamente o mesmo código de barras não nulo — o MySQL retorna o erro **1062 — Duplicate entry**.
+ 
 ---
-
-### Referência rápida — JAPDV: fornecedores e produtos
-
-| Objetivo | Comando / conceito |
+ 
+### Referência rápida — JAPDV fornecedores e produtos
+ 
+| Objetivo | Comando |
 |---|---|
-| **Criar o banco** | `CREATE DATABASE japdv` |
-| **Selecionar o banco** | `USE japdv;` |
-| **Preço decimal** | `DECIMAL(8,2) NOT NULL` |
-| **Código de barras único** | `codigoBarras VARCHAR(100) UNIQUE` |
-| **Relacionar produtos e fornecedores** | `FOREIGN KEY (idFornecedor) REFERENCES fornecedores(idFornecedor)` |
-| **Ordenar fornecedores** | `ORDER BY nome` |
-| **Consultar as duas tabelas** | `INNER JOIN ... ON fornecedores.idFornecedor = produtos.idFornecedor` |
-| **Dar nome à coluna exibida** | `AS fornecedor` |
-
-### Resumo relâmpago
-
-1. O banco **`japdv`** representa um sistema de ponto de venda e estoque.
-2. **`fornecedores`** é a tabela pai e **`produtos`** é a tabela filha, em um relacionamento **1:N**.
-3. A consulta de fornecedores utiliza **`ORDER BY nome`** para ordenação alfabética.
-4. Os preços utilizam **`DECIMAL(8,2)`** para representação decimal exata dentro da precisão definida.
-5. **`UNIQUE`** evita cadastrar códigos de barras repetidos quando não nulos.
-6. A chave estrangeira **`idFornecedor`** relaciona os produtos aos fornecedores cadastrados.
-7. O script inclui **3 fornecedores e 6 produtos**.
-8. **`INNER JOIN`** combina os registros das duas tabelas por meio da condição `ON`.
-9. **`AS fornecedor`** melhora o nome exibido na consulta sem alterar a tabela original.
-
+| Criar o banco | `CREATE DATABASE japdv` |
+| Selecionar o banco | `USE japdv;` |
+| Preço decimal exato | `DECIMAL(8,2) NOT NULL` |
+| Código de barras único | `codigoBarras VARCHAR(100) UNIQUE` |
+| Relacionar produto e fornecedor | `FOREIGN KEY (idFornecedor) REFERENCES fornecedores(idFornecedor)` |
+| Ordenar fornecedores | `ORDER BY nome` |
+| Consultar as duas tabelas | `INNER JOIN ... ON fornecedores.idFornecedor = produtos.idFornecedor` |
+| Apelidar coluna do resultado | `AS fornecedor` |
+ 
 ---
-
+ 
 ## JAPDV — Vendas, Itens da Venda e Agregação
-
-Na continuação do banco `japdv`, a aula abordou o registro de vendas com o modelo **mestre/detalhe**, data e hora automáticas, **`ON DELETE CASCADE`**, armazenamento do preço unitário da venda e consultas com **`COUNT()`**. Foram registrados exemplos de **5 vendas** e seus respectivos itens.
-
-### Visão geral
-
+ 
+### Contexto
+ 
+Continuação do banco `japdv` — registro de vendas com modelo **mestre/detalhe**, data/hora automática, `ON DELETE CASCADE`, preço histórico e consultas com `COUNT()`.
+ 
 | Conceito | Função no sistema |
 |---|---|
-| **`vendas`** | Cabeçalho da transação: ID, data/hora e total |
-| **`itens_venda`** | Detalhes: produto, quantidade e preço unitário |
-| **`CURRENT_TIMESTAMP`** | Preenche automaticamente a data/hora na inserção |
-| **`ON DELETE CASCADE`** | Exclui itens vinculados quando uma venda é excluída |
-| **`precoUnitario`** | Preserva o preço utilizado no momento da compra |
-| **`COUNT()`** | Conta registros em consultas SQL |
-
+| `vendas` | Cabeçalho da transação — ID, data/hora, total |
+| `itens_venda` | Detalhes — produto, quantidade, preço unitário |
+| `CURRENT_TIMESTAMP` | Preenche automaticamente a data/hora |
+| `ON DELETE CASCADE` | Exclui itens vinculados quando a venda é excluída |
+| `precoUnitario` | Preserva o preço usado no momento da compra |
+| `COUNT()` | Conta registros em consultas |
+ 
 ---
-
-### Estrutura mestre/detalhe — Vendas e itens
-
-Em um PDV ou comércio eletrônico, a venda é organizada em duas tabelas:
-
-- **`vendas` (mestre / cabeçalho):** número da venda, data/hora e valor total registrado.
-- **`itens_venda` (detalhes):** produtos comprados, quantidades e preços unitários praticados.
-
-```text
+ 
+### Estrutura Mestre/Detalhe
+ 
+```
 VENDAS (cabeçalho)
  idVenda (PK)
-       1
-       │
-       N
+      1
+      │
+      N
 ITENS_VENDA (detalhes)
  idVenda (FK) ── idProduto (FK) ──> PRODUTOS
 ```
-
-A tabela `itens_venda` conecta vendas e produtos, representando o relacionamento **N:N (muitos para muitos)** entre essas duas entidades por meio de registros de itens.
-
-> 💡 **Analogia — Cupom fiscal:** a parte superior traz número da venda, data e total (`vendas`); cada linha do cupom representa um item (`itens_venda`).
-
+ 
+> **Analogia — Cupom fiscal:** a parte superior do cupom traz número, data e total (`vendas`); cada linha do cupom é um item (`itens_venda`).
+ 
+A tabela `itens_venda` conecta `vendas` e `produtos`, representando um relacionamento **N:N** através de registros individuais de itens — o mesmo padrão de tabela associativa já visto na seção [JOIN — Relacionamento N:N na Prática](#join--relacionamento-nn-na-prática).
+ 
 ---
-
-### Data e hora automáticas — `CURRENT_TIMESTAMP`
-
+ 
+### CURRENT_TIMESTAMP — Data e hora automáticas
+ 
 ```sql
 dataVenda DATETIME DEFAULT CURRENT_TIMESTAMP
 ```
-
-O MySQL preenche `dataVenda` com a data e a hora atuais quando a inserção não informa esse campo.
-
-Isso evita exigir que o operador de caixa digite a data e a hora de cada venda.
-
-> 💡 O horário registrado depende da configuração de data/hora e fuso utilizados pelo servidor ou sessão do banco. O valor padrão atua quando a coluna é omitida ou quando se utiliza `DEFAULT`.
-
+ 
+O MySQL preenche `dataVenda` com a data/hora atuais quando o `INSERT` não informa esse campo — evita exigir que o operador digite manualmente.
+ 
+> 💡 O horário registrado depende da configuração de fuso do servidor/sessão do banco. O valor padrão só atua quando a coluna é omitida no `INSERT`.
+ 
 ---
-
-### Exclusão em cascata — `ON DELETE CASCADE`
-
+ 
+### ON DELETE CASCADE — Exclusão em cascata
+ 
 ```sql
 FOREIGN KEY (idVenda)
 REFERENCES vendas(idVenda)
 ON DELETE CASCADE
 ```
-
-Ao excluir uma venda da tabela `vendas`, o banco também remove automaticamente seus registros dependentes em `itens_venda`.
-
-```text
+ 
+```
 DELETE da venda 1
        ↓
 ON DELETE CASCADE
        ↓
-Exclusão dos itens ligados à venda 1
+Exclusão automática dos itens ligados à venda 1
 ```
-
-Sem a regra de cascata, uma chave estrangeira com comportamento restritivo pode bloquear a exclusão de uma venda que possua itens.
-
-> ⚠️ **Cuidado:** excluir uma venda em cascata também elimina seus itens. Em sistemas reais, cancelamento, estorno ou inativação podem ser preferíveis à exclusão física quando é necessário preservar o histórico fiscal e financeiro.
-
+ 
+Sem essa regra, uma FK com comportamento restritivo bloquearia a exclusão de uma venda que tenha itens associados.
+ 
+> ⚠️ Excluir uma venda em cascata **também elimina seus itens** permanentemente. Em sistemas reais, cancelamento, estorno ou inativação costumam ser preferíveis à exclusão física quando é necessário preservar o histórico fiscal.
+ 
 ---
-
-### Preço congelado — `precoUnitario`
-
+ 
+### Preço congelado — precoUnitario
+ 
 ```sql
 precoUnitario DECIMAL(10,2) NOT NULL
 ```
-
-O campo guarda o preço efetivamente registrado **naquela venda**. Se o cadastro do produto for alterado depois, o valor histórico dos itens já vendidos permanece o mesmo.
-
-```text
+ 
+Guarda o preço **efetivamente cobrado** naquela venda — se o preço do produto mudar depois no cadastro, o valor histórico do item já vendido permanece intacto.
+ 
+```
 Cadastro do produto hoje → R$ 49,90
-Item vendido anteriormente → preço da venda armazenado em itens_venda
+Item vendido anteriormente → preço da venda continua armazenado em itens_venda
 ```
-
-> 💡 O preço do item e a quantidade precisam ser consistentes com o total registrado em `vendas`; a estrutura apresentada na aula **não automatiza essa conferência**.
-
+ 
+> 💡 Sem esse campo, uma consulta que buscasse sempre o preço atual de `produtos` alteraria retroativamente o valor exibido para vendas antigas — um erro grave em sistemas financeiros.
+ 
 ---
-
-### `COUNT()` — Contando registros
-
-A função de agregação **`COUNT()`** conta linhas ou valores de uma consulta.
-
+ 
+### COUNT() — Contando registros
+ 
 ```sql
-SELECT COUNT(*) FROM produtos;
+SELECT COUNT(*) FROM produtos;                      -- total de produtos cadastrados
+SELECT COUNT(*) FROM produtos WHERE quantidade = 0;  -- produtos com estoque zerado
 ```
-
-Conta todos os produtos cadastrados.
-
-```sql
-SELECT COUNT(*) FROM produtos
-WHERE quantidade = 0;
-```
-
-Conta apenas os produtos cujo estoque está zerado.
-
+ 
 | Expressão | O que conta |
 |---|---|
-| **`COUNT(*)`** | Todas as linhas retornadas pela consulta |
-| **`COUNT(coluna)`** | Valores não nulos da coluna |
-| **`COUNT(DISTINCT coluna)`** | Valores distintos e não nulos da coluna |
-
+| `COUNT(*)` | Todas as linhas retornadas |
+| `COUNT(coluna)` | Valores não nulos da coluna |
+| `COUNT(DISTINCT coluna)` | Valores distintos e não nulos |
+ 
+> 💡 Revise a seção [DISTINCT e Funções de Agregação](#distinct-e-funções-de-agregação) para o funcionamento completo do `COUNT()`.
+ 
 ---
-
-### Script da aula — Vendas, itens e consultas
-
-O código abaixo preserva os **valores e comandos da atividade**, incluindo as cinco vendas, seus itens e as duas consultas de contagem.
-
+ 
+### Script completo — Vendas, itens e consultas
+ 
 ```sql
 USE japdv;
-
--- 1. Criação da Tabela de Vendas (Cabeçalho da Transação)
+ 
+-- 1. Tabela de Vendas (cabeçalho)
 CREATE TABLE vendas (
-    idVenda INT NOT NULL AUTO_INCREMENT,
+    idVenda   INT NOT NULL AUTO_INCREMENT,
     dataVenda DATETIME DEFAULT CURRENT_TIMESTAMP,
-    total DECIMAL(10,2) NOT NULL,
+    total     DECIMAL(10,2) NOT NULL,
     PRIMARY KEY(idVenda)
 ) DEFAULT CHARSET = utf8;
-
--- 2. Criação da Tabela de Itens da Venda (com Exclusão em Cascata)
+ 
+-- 2. Tabela de Itens da Venda (com exclusão em cascata)
 CREATE TABLE itens_venda (
-    idItem INT NOT NULL AUTO_INCREMENT,
-    idVenda INT NOT NULL,
+    idItem        INT NOT NULL AUTO_INCREMENT,
+    idVenda       INT NOT NULL,
     FOREIGN KEY (idVenda) REFERENCES vendas(idVenda) ON DELETE CASCADE,
-    idProduto INT NOT NULL,
+    idProduto     INT NOT NULL,
     FOREIGN KEY (idProduto) REFERENCES produtos(idProduto),
-    quantidade INT NOT NULL,
+    quantidade    INT NOT NULL,
     precoUnitario DECIMAL(10,2) NOT NULL,
     PRIMARY KEY(idItem)
 ) DEFAULT CHARSET = utf8;
-
--- 3. Registro das Transações de Venda (DML)
-
+ 
+-- 3. Registro das vendas
+ 
 -- Venda 1
 INSERT INTO vendas (total) VALUES (16.00);
-
 INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
 (1, 1, 2, 3.00),
 (1, 4, 1, 10.00);
-
+ 
 -- Venda 2
 INSERT INTO vendas (total) VALUES (199.90);
-
 INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
 (2, 2, 1, 199.90);
-
+ 
 -- Venda 3
 INSERT INTO vendas (total) VALUES (165.70);
-
 INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
 (3, 1, 2, 49.90),
 (3, 4, 1, 29.90),
 (3, 6, 3, 12.00);
-
+ 
 -- Venda 4
 INSERT INTO vendas (total) VALUES (139.90);
-
 INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
 (4, 3, 1, 69.90),
 (4, 5, 2, 35.00);
-
+ 
 -- Venda 5
 INSERT INTO vendas (total) VALUES (60.00);
-
 INSERT INTO itens_venda (idVenda, idProduto, quantidade, precoUnitario) VALUES
 (5, 6, 5, 12.00);
-
--- Validação das vendas realizadas
+ 
 SELECT * FROM vendas;
-
--- 4. Consultas de Agregação e Estoque (DQL)
-
--- Total de produtos cadastrados no sistema
+ 
+-- 4. Consultas de agregação
 SELECT COUNT(*) FROM produtos;
-
--- Total de produtos que estão com estoque zerado
+ 
 SELECT COUNT(*) FROM produtos
 WHERE quantidade = 0;
 ```
-
-> ⚠️ **Observação sobre os dados de exemplo:** na venda 1, os preços unitários dos itens (`3.00` para o produto 1 e `10.00` para o produto 4) são diferentes dos preços de venda registrados anteriormente no cadastro desses produtos (`49.90` e `29.90`). Mantive os valores originais da aula. Isso ilustra a diferença entre **preço cadastrado** e **preço registrado em uma transação**, mas o motivo concreto dessa diferença não foi informado nas anotações.
-
+ 
+> ⚠️ **Nota sobre os dados de exemplo:** na venda 1, os preços unitários usados (3.00 e 10.00) diferem dos preços de venda cadastrados anteriormente para os mesmos produtos (49.90 e 29.90). Isso ilustra a diferença entre o preço no cadastro e o preço registrado em uma transação específica — cada venda "congela" o preço praticado naquele momento, independente do que está no cadastro atual.
+ 
 ---
-
-### Desmontando o código
-
-#### `dataVenda DATETIME DEFAULT CURRENT_TIMESTAMP`
-
-Cria a coluna de data/hora e atribui a data e a hora atuais como padrão quando o campo não é informado no `INSERT`.
-
-#### `ON DELETE CASCADE`
-
-Define a exclusão automática dos itens relacionados quando seu registro pai na tabela `vendas` é excluído.
-
-#### `precoUnitario DECIMAL(10,2) NOT NULL`
-
-Armazena, em cada item, o preço registrado no momento da venda. O campo tem **10 dígitos no total e 2 casas decimais**.
-
-#### `SELECT COUNT(*) FROM produtos;`
-
-Conta todas as linhas existentes na tabela `produtos`.
-
-#### `SELECT COUNT(*) FROM produtos WHERE quantidade = 0;`
-
-Aplica o filtro `WHERE` e retorna apenas a quantidade de produtos sem estoque.
-
----
-
-### Comparação — Comportamentos de exclusão
-
-| Opção | Ao excluir o registro pai | Exemplo de aplicação |
+ 
+### Comportamentos de exclusão — RESTRICT vs CASCADE vs SET NULL
+ 
+| Opção | Ao excluir o registro pai | Exemplo de uso |
 |---|---|---|
-| **`RESTRICT` / `NO ACTION`** | Impede exclusão quando há registros filhos que dependem dele | Produtos, clientes e fornecedores |
-| **`ON DELETE CASCADE`** | Exclui automaticamente os filhos vinculados | Itens de venda quando a exclusão da venda é permitida |
-| **`ON DELETE SET NULL`** | Mantém o filho e coloca `NULL` na chave estrangeira | Vínculos opcionais, se a coluna aceitar `NULL` |
-
-> ⚠️ `ON DELETE SET NULL` requer que a coluna da chave estrangeira possa receber `NULL`. Já `ON DELETE CASCADE` só deve ser adotado quando a exclusão dos dados dependentes fizer sentido para o negócio.
-
+| `RESTRICT` / `NO ACTION` | Impede a exclusão se houver registros filhos dependentes | Produtos, clientes, fornecedores |
+| `ON DELETE CASCADE` | Exclui automaticamente os filhos vinculados | Itens de venda, quando excluir a venda é permitido |
+| `ON DELETE SET NULL` | Mantém o filho, mas zera a FK (`NULL`) | Vínculos opcionais — requer coluna que aceite NULL |
+ 
+> ⚠️ `ON DELETE SET NULL` exige que a coluna da FK aceite `NULL`. `ON DELETE CASCADE` só deve ser usado quando a exclusão dos dados dependentes realmente fizer sentido para o negócio — por isso, neste script, `itens_venda.idProduto` **não** usa cascata (excluir um produto não deveria apagar vendas antigas).
+ 
 ---
-
-### Erros comuns e cuidados
-
-#### Não guardar o preço unitário da venda
-
-Se a consulta histórica buscar sempre o preço atual da tabela `produtos`, uma alteração posterior no cadastro poderá modificar indevidamente o valor exibido para vendas antigas.
-
-**Nesta modelagem, o preço histórico fica em `itens_venda.precoUnitario`.**
-
-#### Aplicar `ON DELETE CASCADE` à referência de produtos
-
-Se a chave estrangeira `itens_venda.idProduto` usasse cascata, a exclusão de um produto poderia apagar itens de vendas antigas.
-
-Na aula, a referência a `produtos(idProduto)` foi criada **sem cascata**. Uma alternativa de negócio para preservar histórico é manter produtos antigos cadastrados e marcá-los como inativos quando necessário.
-
-#### Conferir o total informado para cada venda
-
-Os totais são preenchidos manualmente no script da aula. A verificação abaixo calcula o total dos itens de cada venda com `SUM()` e permite compará-lo com `vendas.total`:
-
+ 
+### Verificando a consistência dos totais
+ 
+Os totais em `vendas.total` são preenchidos manualmente no script. Uma consulta complementar permite conferir se batem com a soma real dos itens:
+ 
 ```sql
 SELECT
     v.idVenda,
@@ -3393,15 +2915,13 @@ INNER JOIN itens_venda AS iv
     ON iv.idVenda = v.idVenda
 GROUP BY v.idVenda, v.total;
 ```
-
-> 💡 Essa consulta é **complementar**. O script original apresenta `COUNT()` e uma consulta de subtotais, mas não automatiza a manutenção do total das vendas.
-
+ 
+> 💡 Essa consulta combina `INNER JOIN` com `GROUP BY` e `SUM()` — revise [GROUP BY e HAVING](#group-by-e-having) se precisar relembrar como agrupamento com agregação funciona.
+ 
 ---
-
-### Consulta complementar — Detalhes de uma venda
-
-A consulta abaixo, presente nas anotações como exemplo de aprofundamento, lista os itens da venda `1` com o subtotal de cada linha:
-
+ 
+### Consulta complementar — Detalhes de uma venda com subtotal por item
+ 
 ```sql
 SELECT
     v.idVenda,
@@ -3417,39 +2937,116 @@ INNER JOIN produtos AS p
     ON p.idProduto = iv.idProduto
 WHERE v.idVenda = 1;
 ```
-
-A expressão **`quantidade * precoUnitario AS subtotal`** calcula o valor de cada item e nomeia a coluna exibida como `subtotal`.
-
-> 💡 **Diferença importante:** essa consulta mostra **um subtotal por item**. Para obter o total somado de todos os itens de uma venda, é necessário utilizar `SUM(iv.quantidade * iv.precoUnitario)`.
-
----
-
-### Referência rápida — JAPDV: vendas e agregação
-
-| Objetivo | Comando / conceito |
+ 
+| Elemento | Função |
 |---|---|
-| **Registrar data/hora automática** | `DATETIME DEFAULT CURRENT_TIMESTAMP` |
-| **Apagar itens ao excluir uma venda** | `ON DELETE CASCADE` |
-| **Preservar o preço histórico** | `precoUnitario DECIMAL(10,2) NOT NULL` |
-| **Contar produtos cadastrados** | `SELECT COUNT(*) FROM produtos;` |
-| **Contar produtos sem estoque** | `SELECT COUNT(*) FROM produtos WHERE quantidade = 0;` |
-| **Contar valores não nulos** | `COUNT(coluna)` |
-| **Contar valores distintos** | `COUNT(DISTINCT coluna)` |
-| **Calcular subtotal do item** | `quantidade * precoUnitario` |
-| **Somar os itens da venda** | `SUM(quantidade * precoUnitario)` |
-
-### Resumo relâmpago
-
-1. O modelo **mestre/detalhe** separa `vendas` (cabeçalho) de `itens_venda` (detalhes).
-2. **`CURRENT_TIMESTAMP`** preenche a data e a hora automaticamente na inserção, quando a coluna não é informada.
-3. **`ON DELETE CASCADE`** remove os itens quando a venda relacionada é excluída.
-4. A tabela **`itens_venda`** conecta vendas e produtos no relacionamento **N:N**.
-5. **`precoUnitario`** mantém o preço histórico da transação.
-6. O script registra **5 vendas** e seus itens de exemplo.
-7. **`COUNT(*)`** conta as linhas da consulta; o filtro `WHERE quantidade = 0` seleciona produtos sem estoque.
-8. **`DECIMAL(10,2)`** é usado no valor total da venda e no preço unitário dos itens.
-9. A consulta de detalhes mostra os subtotais; **`SUM()`** permite verificar o total calculado a partir dos itens.
-
+| `(iv.quantidade * iv.precoUnitario) AS subtotal` | Calcula o valor de cada item e nomeia a coluna `subtotal` |
+| Dois `INNER JOIN` encadeados | Une três tabelas: vendas → itens_venda → produtos |
+ 
+> ⚠️ **Diferença importante:** essa consulta mostra o subtotal **por item** (uma linha por produto vendido). Para o total **somado** de todos os itens de uma venda, é necessário `SUM(iv.quantidade * iv.precoUnitario)`, como na consulta de verificação acima.
+ 
 ---
-
+ 
+### Referência rápida — JAPDV vendas e agregação
+ 
+| Objetivo | Comando |
+|---|---|
+| Data/hora automática | `DATETIME DEFAULT CURRENT_TIMESTAMP` |
+| Apagar itens ao excluir a venda | `ON DELETE CASCADE` |
+| Preservar preço histórico | `precoUnitario DECIMAL(10,2) NOT NULL` |
+| Contar produtos cadastrados | `SELECT COUNT(*) FROM produtos;` |
+| Contar produtos sem estoque | `SELECT COUNT(*) FROM produtos WHERE quantidade = 0;` |
+| Contar valores não nulos | `COUNT(coluna)` |
+| Contar valores distintos | `COUNT(DISTINCT coluna)` |
+| Subtotal de um item | `quantidade * precoUnitario` |
+| Total somado dos itens | `SUM(quantidade * precoUnitario)` |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
