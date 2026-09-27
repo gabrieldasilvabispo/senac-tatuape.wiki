@@ -328,7 +328,7 @@ public class Fundamentos {
  
         // Declaração e atribuição separadas
         String nome1;
-        nome1 = "Gabriel Loza Carrasco";
+        nome1 = "Gabriel Da Silva Bispo";
  
         // Concatenação com o operador +
         System.out.println("Nome: " + nome1);
@@ -343,7 +343,7 @@ package cursojava;
  
 public class FundamentosTipos {
     public static void main(String[] args) {
-        String nome = "Gabriel Loza";
+        String nome = "Gabriel Bispo";
         int idade = 19;
         char sexo = 'M';
         double temperatura = 30.5;
