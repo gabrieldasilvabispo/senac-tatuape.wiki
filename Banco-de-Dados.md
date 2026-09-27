@@ -1,8 +1,3 @@
-
-
-Wiki banco de dados v2 · MD
-# 🗄️ Banco de Dados (MySQL) — Curso Técnico de Informática | Senac Tatuapé
- 
 > Fundamentos de banco de dados relacionais: criação de bancos, tabelas, registros, tipos de dados, chave primária e primeiros comandos SQL com XAMPP, phpMyAdmin e MySQL Workbench.
  
 ---
