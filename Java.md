@@ -323,7 +323,7 @@ package cursojava;
 public class Fundamentos {
     public static void main(String[] args) {
         // Declaração e inicialização na mesma linha
-        String nome = "Gabriel Loza";
+        String nome = "Gabriel Bispo";
         System.out.println(nome);
  
         // Declaração e atribuição separadas
