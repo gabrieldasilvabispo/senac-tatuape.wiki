@@ -17,6 +17,8 @@
 - [Exemplos Práticos](#exemplos-práticos)
 - [Erros Comuns](#erros-comuns)
 - [Referência Rápida](#referência-rápida)
+- [Estruturas Condicionais e Laços de Repetição](#estruturas-condicionais-e-laços-de-repetição)
+- [Estruturas Condicionais e Laços de Repetição](#estruturas-condicionais-e-laços-de-repetição)
 ---
  
 ## História do Java
@@ -323,12 +325,12 @@ package cursojava;
 public class Fundamentos {
     public static void main(String[] args) {
         // Declaração e inicialização na mesma linha
-        String nome = "Gabriel Bispo";
+        String nome = "Gabriel Loza";
         System.out.println(nome);
  
         // Declaração e atribuição separadas
         String nome1;
-        nome1 = "Gabriel Da Silva Bispo";
+        nome1 = "Gabriel Loza Carrasco";
  
         // Concatenação com o operador +
         System.out.println("Nome: " + nome1);
@@ -343,7 +345,7 @@ package cursojava;
  
 public class FundamentosTipos {
     public static void main(String[] args) {
-        String nome = "Gabriel Bispo";
+        String nome = "Gabriel Loza";
         int idade = 19;
         char sexo = 'M';
         double temperatura = 30.5;
@@ -464,8 +466,362 @@ public class Hello { ... }
  
 ---
  
+## Estruturas Condicionais e Laços de Repetição
+ 
+### Ideia principal
+ 
+Até aqui, o código executava de forma estritamente sequencial — linha após linha. Com estruturas de controle, o programa ganha "inteligência" para:
+ 
+- **Tomar decisões** — executar um bloco apenas se uma condição for verdadeira (`if`, `else if`, `else`, `switch`)
+- **Repetir tarefas** — executar o mesmo bloco várias vezes sem duplicar código (`for`, `while`, `do-while`)
+> **Analogia da estrada (condicionais):** em uma bifurcação, uma placa diz "Se a carteira for categoria B, dobre à direita; caso contrário, siga em frente". A estrutura condicional faz exatamente essa checagem antes de decidir o caminho.
+ 
+> **Analogia da corrida (laços):** um treinador diz "Dê 10 voltas na pista" — o atleta conta 1, 2, 3... até a 10ª e para. Isso é o `for`. Já "continue correndo enquanto não estiver cansado" é o `while`.
+ 
+---
+ 
+### if / else if / else
+ 
+```java
+char sexo = 'M';
+int idade = 19;
+ 
+// if simples
+if (sexo == 'M') {
+    System.out.println("Alistamento militar obrigatório!");
+}
+ 
+// if-else
+if (idade < 18) {
+    System.out.println("Você é menor de idade!");
+} else {
+    System.out.println("Você é maior de idade");
+}
+ 
+// else-if — múltiplas condições
+if (idade < 16) {
+    System.out.println("Proibido votar!");
+} else if (idade >= 18 && idade <= 70) {
+    System.out.println("Obrigatório votar!");
+} else {
+    System.out.println("Voto facultativo!");
+}
+```
+ 
+| Estrutura | Comportamento |
+|---|---|
+| `if` | Avalia uma condição — executa o bloco se `true` |
+| `else if` | Testada apenas se o `if` anterior foi `false` |
+| `else` | Executado como recurso final, se nenhuma condição anterior foi verdadeira |
+ 
+---
+ 
+### switch-case
+ 
+Ideal para testar o **valor exato** de uma única variável — como um menu de opções.
+ 
+```java
+int opcao = 1;
+ 
+switch (opcao) {
+    case 1:
+        System.out.println("Clientes");
+        break;
+    case 2:
+        System.out.println("Usuários");
+        break;
+    case 3:
+        System.out.println("Relatórios");
+        break;
+    default:
+        System.out.println("Opção inválida!");
+        break;
+}
+```
+ 
+| Palavra-chave | Função |
+|---|---|
+| `case valor:` | Define uma opção possível |
+| `break` | Interrompe o `switch` — essencial após cada `case` |
+| `default` | Executado quando nenhum `case` corresponde |
+ 
+> ⚠️ **Efeito fall-through:** esquecer o `break` faz o Java continuar executando os `case` seguintes até encontrar um `break` ou o fim do bloco:
+> ```java
+> // ❌ Sem break: se opcao == 1, executa "Clientes" E "Usuários"
+> switch (opcao) {
+>     case 1:
+>         System.out.println("Clientes");  // falta o break aqui
+>     case 2:
+>         System.out.println("Usuários");
+>         break;
+> }
+> ```
+ 
+---
+ 
+### if-else vs switch-case
+ 
+| Recurso | if-else | switch-case |
+|---|---|---|
+| Tipo de avaliação | Intervalos, expressões complexas, operadores lógicos (`>`, `<`, `&&`) | Valor exato de uma variável |
+| Tipos suportados | Todos (booleanos, números, textos, objetos) | Inteiros, `char`, `String`, Enums |
+| Legibilidade | Pode ficar poluído com muitos `else if` aninhados | Limpo e organizado para menus/seleções |
+ 
+---
+ 
+### Laço for
+ 
+Ideal quando o número de repetições é conhecido previamente.
+ 
+```java
+// Contagem regressiva
+for (int i = 10; i > 0; i--) {
+    System.out.println("Hello, Gabriel");
+}
+ 
+// Contagem progressiva
+for (int j = 0; j <= 10; j++) {
+    System.out.println(j);
+}
+```
+ 
+#### For encadeado — tabuada completa
+ 
+```java
+for (int tab = 0; tab <= 10; tab++) {
+    System.out.println("");
+    for (int valor = 0; valor <= 10; valor++) {
+        System.out.println(tab + " x " + valor + " = " + (tab * valor));
+    }
+}
+```
+ 
+| Parte | Função |
+|---|---|
+| `for` externo (`tab`) | Controla qual tabuada está sendo calculada (0, 1, 2...) |
+| `for` interno (`valor`) | Para cada `tab`, executa as 11 repetições completas (0 a 10) |
+ 
+**Fluxo:** `tab=0` roda `valor` de 0 a 10 → termina o interno → `tab` vira 1 → `valor` roda de 0 a 10 de novo... até `tab=10`.
+ 
+> 💡 Esse é o padrão clássico de **laços aninhados** — o laço interno completa todas as suas voltas antes do laço externo avançar uma posição.
+ 
+---
+ 
+### Laço while
+ 
+Testa a condição **antes** de executar — pode rodar zero vezes.
+ 
+```java
+int cont = 1;
+while (cont <= 10) {
+    System.out.println(cont);
+    cont++; // fundamental para evitar loop infinito
+}
+```
+ 
+> ⚠️ **Loop infinito:** esquecer de atualizar a variável de controle dentro do `while` faz a condição permanecer sempre verdadeira, travando o programa:
+> ```java
+> // ❌ Loop infinito — cont nunca muda
+> while (cont <= 10) {
+>     System.out.println(cont);
+> }
+> ```
+ 
+---
+ 
+### Laço do-while
+ 
+Executa o bloco **pelo menos uma vez** e só depois testa a condição.
+ 
+```java
+char novoJogo = 'n';
+do {
+    System.out.println("Deseja jogar novamente [s/n]?");
+    novoJogo = 'n';
+} while (novoJogo == 's');
+System.out.println("Game Over");
+```
+ 
+#### Comparando Strings — .equals() vs ==
+ 
+```java
+String sinal = "verde";
+ 
+do {
+    System.out.println("O sinal está " + sinal);
+    sinal = "vermelho";
+} while (sinal.equals("verde"));  // compara o CONTEÚDO
+System.out.println("O sinal mudou. Pare!");
+```
+ 
+> ⚠️ **Nunca compare `String` com `==`** — em Java, `==` compara a **referência de memória** dos objetos, não o conteúdo do texto. Isso pode falhar dependendo de como a `String` foi criada:
+> ```java
+> // ❌ Não recomendado — pode falhar dependendo de como a String foi criada
+> while (sinal == "verde") { ... }
+>
+> // ✅ Correto — compara o conteúdo
+> while (sinal.equals("verde")) { ... }
+> ```
+ 
+---
+ 
+### Comparativo das estruturas de repetição
+ 
+| Estrutura | Teste da condição | Mínimo de execuções | Quando usar |
+|---|---|---|---|
+| `for` | No início | 0 vezes | Número de repetições conhecido de antemão |
+| `while` | No início | 0 vezes | Repetição depende de uma condição, quantidade desconhecida |
+| `do-while` | No final | 1 vez | O bloco precisa rodar obrigatoriamente ao menos uma vez |
+ 
+---
+ 
+### Exercícios Práticos
+ 
+#### Atividade 1 — Fahrenheit para Celsius
+ 
+**Fórmula:** `C = (5 × (F - 32)) / 9`
+ 
+```java
+double f = 100.0;
+double c = (5 * (f - 32)) / 9;
+ 
+System.out.println("Temperatura em Fahrenheit: " + f);
+System.out.printf("Temperatura em Celsius: %.2f%n", c);
+```
+ 
+#### Atividade 2 — Álcool vs Gasolina
+ 
+**Regra:** álcool é vantajoso se custar até 70% do preço da gasolina.
+ 
+```java
+double alcool = 3.50;
+double gasolina = 5.80;
+ 
+if (alcool < 0.7 * gasolina) {
+    System.out.println("Resultado: O Álcool é mais vantajoso!");
+} else {
+    System.out.println("Resultado: A Gasolina é mais vantajosa!");
+}
+```
+ 
+#### Atividade 3 — Cálculo e Classificação de IMC
+ 
+**Fórmula:** `IMC = Peso / (Altura × Altura)`
+ 
+```java
+double peso = 75.0;
+double altura = 1.75;
+String classificacao;
+ 
+double imc = peso / (altura * altura);
+ 
+if (imc < 18.5) {
+    classificacao = "Abaixo do peso";
+} else if (imc <= 24.9) {
+    classificacao = "Peso ideal";
+} else if (imc <= 29.9) {
+    classificacao = "Levemente acima do peso";
+} else if (imc <= 34.9) {
+    classificacao = "Obesidade grau I";
+} else if (imc <= 39.9) {
+    classificacao = "Obesidade grau II (severa)";
+} else {
+    classificacao = "Obesidade grau III (mórbida)";
+}
+ 
+System.out.println("Peso: " + peso + " kg");
+System.out.println("Altura: " + altura + " m");
+System.out.printf("IMC: %.2f%n", imc);
+System.out.println("Classificação: " + classificacao);
+```
+ 
+#### Por que a cadeia de else-if funciona sem repetir a condição
+ 
+```
+1. Testa imc < 18.5 → se falso, já sabemos que imc >= 18.5
+2. else if (imc <= 24.9) → não precisa testar >= 18.5 de novo, já é garantido
+3. ... e assim por diante
+4. else final → cobre automaticamente tudo que sobrou (imc > 39.9)
+```
+ 
+> 💡 Como o `else if` só é avaliado quando a condição anterior foi `false`, cada novo teste **já herda** a garantia de que os limites anteriores foram ultrapassados. Isso simplifica o código — não é necessário escrever `imc >= 18.5 && imc <= 24.9`, basta `imc <= 24.9`.
+ 
+---
+ 
+### Formatação com System.out.printf()
+ 
+Essencial para exibir valores financeiros ou científicos sem dízimas infinitas (ex: `21.11111111111111`).
+ 
+```java
+System.out.printf("Item: %s | Qtd: %d | Preço Un: R$ %.2f%n", produto, quantidade, preco);
+// Saída: Item: Caneta | Qtd: 5 | Preço Un: R$ 2,51
+```
+ 
+#### Especificadores de formato
+ 
+| Especificador | Substitui por |
+|---|---|
+| `%s` | Texto (`String`) |
+| `%d` | Número inteiro (`byte`, `short`, `int`, `long`) |
+| `%f` | Número decimal (`float`, `double`) |
+| `%.2f` | Decimal com 2 casas após a vírgula |
+| `%.1f` | Decimal com 1 casa após a vírgula |
+| `%n` | Quebra de linha — funciona em qualquer sistema operacional |
+ 
+> 💡 `%n` é preferível a `\n` em Java porque garante compatibilidade entre Windows, Linux e Mac — cada sistema tem sua própria convenção de quebra de linha internamente, e `%n` se adapta automaticamente.
+ 
+---
+ 
+### Erros Comuns
+ 
+| Erro | Correção |
+|---|---|
+| Esquecer `break` no `switch` | Sempre adicionar `break` ao final de cada `case` |
+| Comparar `String` com `==` | Usar `.equals()` para comparar conteúdo |
+| Esquecer de incrementar no `while` | Sempre atualizar a variável de controle dentro do laço |
+ 
+---
+ 
+### Referência rápida — Condicionais e Laços
+ 
+```java
+// Condicionais
+if (condicao1) { ... }
+else if (condicao2) { ... }
+else { ... }
+ 
+switch (variavel) {
+    case valor1: ...; break;
+    default: ...; break;
+}
+ 
+// Laços
+for (int i = 0; i < 10; i++) { ... }          // início; condição; incremento
+ 
+while (condicao) { ...; incremento; }          // checa no início
+ 
+do { ...; incremento; } while (condicao);      // checa no fim — roda ao menos 1x
+```
+ 
+| Conceito | Função |
+|---|---|
+| `if` / `else if` / `else` | Estruturas de decisão em cadeia |
+| `switch` / `case` / `break` / `default` | Escolha entre valores específicos |
+| `for` | Repetição com contagem conhecida |
+| `while` | Repetição condicionada, pode rodar 0 vezes |
+| `do-while` | Repetição que roda ao menos 1 vez |
+| `.equals()` | Compara o conteúdo de `String`s (nunca use `==`) |
+| `System.out.printf()` | Impressão formatada com casas decimais controladas |
+| `%.2f`, `%d`, `%s`, `%n` | Especificadores de formato do `printf` |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
 
 
 
