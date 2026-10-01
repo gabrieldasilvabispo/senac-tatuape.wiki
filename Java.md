@@ -1,3 +1,8 @@
+
+
+Wiki java v2 · MD
+# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
+ 
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
  
 ---
@@ -18,7 +23,7 @@
 - [Erros Comuns](#erros-comuns)
 - [Referência Rápida](#referência-rápida)
 - [Estruturas Condicionais e Laços de Repetição](#estruturas-condicionais-e-laços-de-repetição)
-- [Estruturas Condicionais e Laços de Repetição](#estruturas-condicionais-e-laços-de-repetição)
+- [POO — Abstração, Classes e Objetos](#poo--abstração-classes-e-objetos)
 ---
  
 ## História do Java
@@ -816,8 +821,329 @@ do { ...; incremento; } while (condicao);      // checa no fim — roda ao menos
  
 ---
  
+## POO — Abstração, Classes e Objetos
+ 
+### Ideia principal
+ 
+A **Programação Orientada a Objetos (POO)** é um paradigma que modela o software de forma mais próxima da vida real — em vez de pensar só em funções e sequências de comandos, o sistema é estruturado em **objetos** que têm características (dados) e comportamentos (ações).
+ 
+### Os 4 pilares da POO
+ 
+| Pilar | Foco |
+|---|---|
+| **Abstração** | Isolar apenas o essencial de uma entidade real (tema desta seção) |
+| **Encapsulamento** | Proteger dados e controlar o acesso a eles |
+| **Herança** | Reaproveitar características entre classes relacionadas |
+| **Polimorfismo** | Um mesmo método se comportar de formas diferentes |
+ 
+### Vantagens da POO
+ 
+| Vantagem | Benefício |
+|---|---|
+| Aproximação do mundo real | Facilita traduzir problemas do cotidiano em código |
+| Reutilização de código | Evita reescrever a mesma lógica várias vezes |
+| Organização e modularidade | Cada parte tem responsabilidade bem definida |
+| Escalabilidade | Permite projetos grandes com estrutura limpa |
+ 
+---
+ 
+### Abstração — Classe vs Objeto
+ 
+A **Abstração** consiste em isolar do mundo real apenas as características e comportamentos essenciais para o sistema, ignorando o que é irrelevante.
+ 
+| Elemento | O que é |
+|---|---|
+| **Classe** | O modelo (blueprint) — define como um objeto deve ser, mas não é o objeto em si |
+| **Objeto** | A instância concreta criada a partir do modelo da classe |
+ 
+```
+CLASSE (Modelo)
+public class Carro
+        │
+        │ Instanciação (new)
+        ▼
+OBJETO 1                    OBJETO 2
+ferrari (Roxo, 2026)        fusca (Amarelo, 1967)
+```
+ 
+> **Analogia da patente do LEGO:** a planta técnica de um bloco de LEGO descreve as dimensões e como os pinos se encaixam — mas você não brinca com a planta. A planta é a **Classe**. Quando a fábrica injeta plástico no molde e produz a peça física, cada pecinha gerada é um **Objeto**.
+ 
+---
+ 
+### Atributos e Métodos
+ 
+| Elemento | O que representa | Estrutura no código | Exemplo |
+|---|---|---|---|
+| **Atributo** | O que o objeto **é/tem** (estado) | Variável dentro da classe | `int ano;` |
+| **Método** | O que o objeto **faz** (comportamento) | Bloco de código com `()` | `void ligar() { ... }` |
+ 
+---
+ 
+### Classe Modelo — Carro.java
+ 
+```java
+package aula03poo;
+ 
+public class Carro {
+ 
+    // Atributos (variáveis da classe)
+    int ano;
+    String cor;
+ 
+    // Métodos (ações que o carro pode realizar)
+    void ligar() {
+        System.out.println("Engine ON..........");
+    }
+ 
+    void desligar() {
+        System.out.println("Engine OFF.........");
+    }
+ 
+    void acelerar() {
+        System.out.println("Vrummmmm...........");
+    }
+}
+```
+ 
+> ⚠️ Uma classe modelo **não precisa** (e geralmente não deve) ter o método `main`. Tentar executar `Carro.java` diretamente gera erro — o `main` fica em uma classe executável separada.
+ 
+---
+ 
+### Instanciando Objetos — Ferrari.java e Fusca.java
+ 
+```java
+package aula03poo;
+ 
+public class Ferrari {
+    public static void main(String[] args) {
+        Carro ferrari = new Carro();
+ 
+        ferrari.ano = 2026;
+        ferrari.cor = "Roxo";
+ 
+        System.out.println("Carro Ferrari");
+        System.out.println("Ano: " + ferrari.ano);
+        System.out.println("Cor: " + ferrari.cor);
+ 
+        ferrari.ligar();
+        ferrari.acelerar();
+    }
+}
+```
+ 
+```java
+package aula03poo;
+ 
+public class Fusca {
+    public static void main(String[] args) {
+        Carro fusca = new Carro();
+ 
+        fusca.ano = 1967;
+        fusca.cor = "Amarelo";
+ 
+        System.out.println("Carro Fusca");
+        System.out.println("Ano: " + fusca.ano);
+        System.out.println("Cor: " + fusca.cor);
+ 
+        fusca.ligar();
+        fusca.acelerar();
+        fusca.desligar();
+    }
+}
+```
+ 
+> 💡 `ferrari` e `fusca` são **dois objetos independentes**, ambos criados a partir da **mesma classe** `Carro`. Cada um guarda seus próprios valores de `ano` e `cor` — alterar um não afeta o outro.
+ 
+---
+ 
+### Segundo exemplo — Minecraft.java e Steve.java
+ 
+```java
+package aula03poo;
+ 
+public class Minecraft {
+    int resistencia;
+    String textura;
+ 
+    void construir() {
+        System.out.println("Construindo.......");
+    }
+ 
+    void minerar() {
+        System.out.println("Minerando........");
+    }
+ 
+    void craftar() {
+        System.out.println("Criando o item...");
+    }
+}
+```
+ 
+```java
+package aula03poo;
+ 
+public class Steve {
+    public static void main(String[] args) {
+        Minecraft steve = new Minecraft();
+ 
+        steve.resistencia = 1000000;
+        steve.textura = "Cúbica";
+ 
+        System.out.println("Personagem: Steve");
+        System.out.println("Resistência: " + steve.resistencia);
+        System.out.println("Textura: " + steve.textura);
+ 
+        steve.construir();
+        steve.minerar();
+        steve.craftar();
+    }
+}
+```
+ 
+---
+ 
+### Desmontando a linha de instanciação
+ 
+```java
+Carro ferrari = new Carro();
+```
+ 
+| Parte | Significado |
+|---|---|
+| `Carro` | Tipo de referência — diz que `ferrari` vai referenciar um objeto da classe `Carro` |
+| `ferrari` | Nome da variável que guarda o **endereço de memória** do objeto |
+| `=` | Atribuição — associa a variável ao objeto recém-criado |
+| `new` | Operador de instanciação — pede à JVM que reserve espaço na memória (Heap) |
+| `Carro()` | Construtor — inicializa o novo objeto |
+ 
+### Acessando membros com o operador ponto (.)
+ 
+```java
+ferrari.ano = 2026;    // acessa o atributo 'ano' e atribui 2026
+ferrari.ligar();       // executa o método 'ligar()' deste objeto específico
+```
+ 
+---
+ 
+### Passo a passo — criando uma estrutura orientada a objetos
+ 
+```
+1. Criar um pacote dedicado (ex: aula03poo)
+ 
+2. Criar a classe modelo (SEM método main)
+   - Declarar os atributos
+   - Escrever os métodos
+ 
+3. Criar a classe executável (COM método main)
+ 
+4. Instanciar e usar:
+   NomeDaClasse objeto = new NomeDaClasse();
+   objeto.atributo = valor;
+   objeto.metodo();
+```
+ 
+---
+ 
+### Classe vs Objeto — comparação
+ 
+| Característica | Classe | Objeto |
+|---|---|---|
+| Definição | Modelo / planta baixa / blueprint | Instância concreta do modelo |
+| Existência na memória | Apenas definição estática de código | Ocupa espaço real na memória RAM |
+| Quantidade | Única por arquivo/projeto | Infinitos objetos podem ser criados a partir de uma classe |
+| Exemplo | `Carro` | `ferrari`, `fusca` |
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Não seguir PascalCase para classes
+ 
+```java
+// ❌ Incorreto
+public class minecraft { ... }
+ 
+// ✅ Correto
+public class Minecraft { ... }
+```
+ 
+#### Tentar rodar uma classe modelo sem main
+ 
+Executar `Carro.java` diretamente gera erro — classes modelo não têm `main`; ele fica em uma classe executável separada (`Ferrari.java`, `Fusca.java`).
+ 
+#### Acessar membros sem instanciar
+ 
+```java
+// ❌ Incorreto — tentando usar direto da classe
+Carro.cor = "Vermelho";
+Carro.acelerar();
+ 
+// ✅ Correto — criando o objeto com 'new' primeiro
+Carro meuCarro = new Carro();
+meuCarro.cor = "Vermelho";
+meuCarro.acelerar();
+```
+ 
+---
+ 
+### Aprofundamento — Memória Stack vs Heap
+ 
+| Região | O que armazena |
+|---|---|
+| **Stack** (Pilha) | Chamadas de métodos e variáveis locais/referências — o "ponteiro" `ferrari` fica aqui |
+| **Heap** (Monte) | Os objetos reais — quando `new Carro()` é executado, a JVM aloca espaço aqui |
+ 
+```
+[ MEMÓRIA STACK ]                 [ MEMÓRIA HEAP ]
+ 
+ferrari (ponteiro) ─────────────→ Objeto Carro
+                                    - ano: 2026
+                                    - cor: "Roxo"
+ 
+fusca (ponteiro) ───────────────→ Objeto Carro
+                                    - ano: 1967
+                                    - cor: "Amarelo"
+```
+ 
+> 💡 A variável na **Stack** não guarda o objeto em si — guarda apenas o **endereço** de onde o objeto real está na **Heap**. É por isso que dois objetos criados a partir da mesma classe (`ferrari` e `fusca`) ocupam espaços diferentes na memória e têm valores independentes.
+ 
+---
+ 
+### Referência rápida — POO
+ 
+```java
+// Estrutura de uma classe modelo
+public class NomeDaClasse {
+    tipo atributo1;
+ 
+    void nomeDoMetodo() {
+        // código do método
+    }
+}
+ 
+// Instanciação e acesso
+NomeDaClasse objeto = new NomeDaClasse();
+objeto.atributo1 = valor;
+objeto.nomeDoMetodo();
+```
+ 
+| Conceito | Função |
+|---|---|
+| `class` | Define o modelo (blueprint) |
+| Atributo | Variável dentro da classe — representa estado |
+| Método | Função dentro da classe — representa comportamento |
+| `new` | Instancia um objeto, alocando-o na Heap |
+| `.` (ponto) | Acessa atributos ou chama métodos do objeto |
+| Stack | Guarda os ponteiros/referências das variáveis |
+| Heap | Guarda os objetos reais criados com `new` |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
 
 
 
