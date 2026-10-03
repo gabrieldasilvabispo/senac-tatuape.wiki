@@ -2296,11 +2296,11 @@ pessoa.nomeCompleto();  // "Gabriel Loza"
 ```javascript
 let pessoa = {
     nome: 'Gabriel',
-    sobrenome: 'Loza',
+    sobrenome: 'Bispo',
     idade: 34,
     endereco: 'Avenida Penha de França',
     numero: 67,
-    bairro: 'Penha',
+    bairro: 'São Miguel',
     cidade: 'São Paulo',
     estado: 'SP',
     cep: '12345-678',
@@ -2409,91 +2409,3 @@ document.getElementById('resultado').textContent = '...';
  
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
