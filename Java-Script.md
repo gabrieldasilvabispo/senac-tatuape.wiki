@@ -1,8 +1,3 @@
-
-
-Wiki javascript v2 · MD
-# ⚡ JavaScript — Curso Técnico de Informática | Senac Tatuapé
- 
 > Introdução ao JavaScript: sintaxe, variáveis, tipos de dados, operadores e primeiros programas.
  
 ---
