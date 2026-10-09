@@ -1,3 +1,8 @@
+
+
+Wiki html v2 · MD
+# 📄 HTML — Curso Técnico de Informática | Senac Tatuapé
+ 
 > Estrutura básica, elementos semânticos, listas, imagens, navegação e boas práticas de HTML5.
  
 ---
@@ -644,8 +649,6 @@ projeto/
  
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
-
-
 
 
 
