@@ -16,6 +16,7 @@
 - [Erros Comuns](#erros-comuns)
 - [Configurando o Ambiente](#configurando-o-ambiente)
 - [Referência Rápida](#referência-rápida)
+- [Mídias na Web — Áudio, Vídeo e Imagens Responsivas](#mídias-na-web--áudio-vídeo-e-imagens-responsivas)
 ---
  
 ## O que é HTML
@@ -443,8 +444,211 @@ Sem `alt`, leitores de tela não conseguem descrever a imagem para usuários com
  
 ---
  
+## Mídias na Web — Áudio, Vídeo e Imagens Responsivas
+ 
+### Ideia principal
+ 
+Antes do HTML5, exibir áudio ou vídeo na Web exigia **plugins externos e pesados** (como o antigo Adobe Flash Player). Hoje, os navegadores têm players **nativos** acionados por tags simples: `<audio>` e `<video>`.
+ 
+O HTML5 também permite entregar **imagens otimizadas para cada tela** (`srcset`) e agrupar mídia com legenda usando tags semânticas (`<figure>` e `<figcaption>`).
+ 
+---
+ 
+### Tag de áudio — `<audio>`
+ 
+```html
+<audio controls>
+    <source src="recursos/horse.mp3" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+```
+ 
+| Elemento | Função |
+|---|---|
+| `controls` | Atributo booleano — exibe play, pause, volume e barra de progresso |
+| `<source>` | Define o caminho (`src`) e o tipo MIME (`type`) do arquivo |
+| Texto interno | **Fallback** — só aparece em navegadores antigos que não suportam HTML5 |
+ 
+> ⚠️ Sem o atributo `controls`, o áudio existe na página mas fica **completamente invisível** — nenhum botão é desenhado e o usuário não tem como iniciá-lo.
+ 
+> 💡 Usar `<source>` é melhor do que colocar `src` direto no `<audio>`, porque permite declarar **vários formatos** (ex: MP3 e OGG). O navegador usa o primeiro que conseguir reproduzir, garantindo compatibilidade.
+ 
+---
+ 
+### Tag de vídeo — `<video>`
+ 
+```html
+<video width="320" height="240" controls>
+    <source src="recursos/movie.mp4" type="video/mp4">
+    Seu navegador não suporta o elemento de vídeo.
+</video>
+```
+ 
+| Atributo | Função |
+|---|---|
+| `width` / `height` | Largura e altura do player em pixels |
+| `controls` | Exibe a barra de controles |
+| `type` (em `<source>`) | Formato do arquivo (ex: `video/mp4`) |
+ 
+> 💡 Definir `width` e `height` evita o **salto de layout** (*Layout Shift*) — o navegador reserva o espaço do vídeo antes mesmo de ele carregar, e o conteúdo abaixo não "pula" quando o player aparece.
+ 
+---
+ 
+### Imagens semânticas — `<figure>` e `<figcaption>`
+ 
+| Tag | Função |
+|---|---|
+| `<figure>` | Encapsula um conteúdo autônomo: imagem, gráfico, ilustração |
+| `<figcaption>` | Legenda explicativa associada à mídia dentro da `<figure>` |
+ 
+```html
+<figure>
+    <img src="foto.jpg" alt="Descrição da imagem">
+    <figcaption>Legenda da imagem.</figcaption>
+</figure>
+```
+ 
+> 💡 O agrupamento ajuda robôs de busca e leitores de tela a entenderem que aquele texto de legenda pertence especificamente àquela imagem.
+ 
+---
+ 
+### Imagens responsivas — srcset
+ 
+O atributo `srcset` lista **várias versões da mesma imagem**, cada uma com um descritor de largura (`w`). O navegador avalia a tela do usuário e **escolhe sozinho** qual arquivo baixar.
+ 
+> **Analogia do cardápio de roupas:** em vez de entregar uma camisa GG para todo mundo (e deixar alguém pequeno com pano sobrando), o navegador olha o tamanho da pessoa (a tela) e escolhe a camisa P, M ou G que veste certo — economizando pano (dados de internet).
+ 
+```html
+<figure>
+    <img src="recursos/pizza_sm.jpg"
+         alt="Pizza de tomates frescos com manjericão"
+         srcset="recursos/pizza_sm.jpg 680w,
+                 recursos/pizza_md.jpg 1280w,
+                 recursos/pizza_lg.jpg 1920w"
+         width="700"
+         height="500">
+    <figcaption>Deliciosa pizza de tomates com manjericão.</figcaption>
+</figure>
+```
+ 
+| Parte | Significado |
+|---|---|
+| `src` | Imagem padrão, usada por navegadores que não entendem `srcset` |
+| `srcset` | Lista de versões da imagem com seus descritores de largura |
+| `680w` | Esta imagem tem **680 pixels de largura real** (do arquivo) |
+| `width="700"` | Largura de **exibição** na tela — não confundir com o `w` do `srcset` |
+ 
+> ⚠️ O `w` do `srcset` descreve a largura **interna do arquivo**, não a largura em que ele será exibido. `680w` diz "este arquivo tem 680 px de largura", enquanto `width="700"` define o tamanho que a imagem ocupa na página.
+ 
+> 💡 Em projetos reais, o `srcset` com descritores `w` costuma vir acompanhado do atributo `sizes`, que informa ao navegador **quanto espaço a imagem ocupará no layout**. Sem ele, o navegador assume que a imagem ocupa a largura inteira da janela. Nesta aula o `sizes` não foi usado, mas é o próximo passo natural para refinar a escolha da imagem.
+ 
+---
+ 
+### Atributos de player (`<audio>` e `<video>`)
+ 
+| Atributo | Tipo | O que faz |
+|---|---|---|
+| `controls` | Booleano | Exibe a barra de controles |
+| `autoplay` | Booleano | Inicia automaticamente (bloqueado por padrão em navegadores modernos se houver som) |
+| `loop` | Booleano | Reinicia a mídia em ciclo contínuo |
+| `muted` | Booleano | Inicia sem som |
+| `poster` | Texto | **(Só vídeo)** Imagem de capa exibida antes do play |
+ 
+### Formatos e tipos MIME
+ 
+| Mídia | Extensão | Valor do `type` |
+|---|---|---|
+| Áudio | `.mp3` | `audio/mpeg` |
+| Áudio | `.ogg` | `audio/ogg` |
+| Áudio | `.wav` | `audio/wav` |
+| Vídeo | `.mp4` | `video/mp4` |
+| Vídeo | `.webm` | `video/webm` |
+ 
+---
+ 
+### Política de reprodução automática
+ 
+Navegadores modernos (Chrome, Edge, Safari) **bloqueiam** autoplay de áudio e vídeo com som, para não surpreender o usuário. Para um vídeo iniciar sozinho em segundo plano (como um banner), é obrigatório combinar `autoplay` com `muted`:
+ 
+```html
+<video autoplay muted loop>
+    <source src="recursos/banner.mp4" type="video/mp4">
+</video>
+```
+ 
+### Atributo poster
+ 
+```html
+<video controls poster="recursos/capa-video.jpg">
+    <source src="recursos/movie.mp4" type="video/mp4">
+</video>
+```
+ 
+A imagem do `poster` aparece enquanto o vídeo carrega ou antes do clique no play — uma boa prática para não exibir um quadro preto ou vazio.
+ 
+---
+ 
+### Organizando as mídias no projeto
+ 
+```
+projeto/
+├── audio.html
+├── imagens.html
+├── video.html
+└── recursos/
+    ├── horse.mp3
+    ├── pizza_sm.jpg
+    ├── pizza_md.jpg
+    ├── pizza_lg.jpg
+    └── movie.mp4
+```
+ 
+| Passo | Ação |
+|---|---|
+| 1 | Criar a pasta `recursos/` na raiz do projeto |
+| 2 | Salvar áudio, vídeo e as três versões da imagem dentro dela |
+| 3 | Criar os `.html` na raiz (fora de `recursos/`) |
+| 4 | Referenciar sempre como `recursos/nome-do-arquivo.extensao` em `src` e `srcset` |
+ 
+---
+ 
+### Tags de mídia — comparativo
+ 
+| Tag | Função | Requer fechamento? | Conteúdo |
+|---|---|---|---|
+| `<audio>` | Player de áudio | Sim (`</audio>`) | `<source>` e texto de reserva |
+| `<video>` | Player de vídeo | Sim (`</video>`) | `<source>` e texto de reserva |
+| `<source>` | Especifica a fonte da mídia | Não (auto-fechável) | Atributos `src` e `type` |
+| `<figure>` | Container semântico de mídia | Sim (`</figure>`) | `<img>`, gráficos e `<figcaption>` |
+| `<figcaption>` | Legenda da mídia | Sim (`</figcaption>`) | Texto descritivo |
+ 
+---
+ 
+### Referência rápida — Mídias
+ 
+```html
+<!-- Áudio -->
+<audio controls><source src="som.mp3" type="audio/mpeg"></audio>
+ 
+<!-- Vídeo -->
+<video width="320" height="240" controls><source src="video.mp4" type="video/mp4"></video>
+ 
+<!-- Imagem com legenda -->
+<figure><img src="foto.jpg" alt="..."><figcaption>Legenda</figcaption></figure>
+ 
+<!-- Imagem responsiva -->
+<img src="p.jpg" srcset="p.jpg 680w, g.jpg 1920w" alt="...">
+```
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
 
 
 
