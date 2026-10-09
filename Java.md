@@ -19,6 +19,7 @@
 - [Referência Rápida](#referência-rápida)
 - [Estruturas Condicionais e Laços de Repetição](#estruturas-condicionais-e-laços-de-repetição)
 - [POO — Abstração, Classes e Objetos](#poo--abstração-classes-e-objetos)
+- [Construtores, Herança, Polimorfismo e Modificadores de Acesso](#construtores-herança-polimorfismo-e-modificadores-de-acesso)
 ---
  
 ## História do Java
@@ -1134,8 +1135,360 @@ objeto.nomeDoMetodo();
  
 ---
  
+## Construtores, Herança, Polimorfismo e Modificadores de Acesso
+ 
+### Ideia principal
+ 
+Recursos essenciais para construir sistemas reais com POO:
+ 
+| Recurso | O que faz |
+|---|---|
+| **Construtores** | Inicializam o objeto no momento em que ele é criado (`new`) |
+| **`this`** | Diferencia atributos do objeto de parâmetros locais |
+| **`java.util.Random`** | Gera números aleatórios (ex: número de chassi) |
+| **Herança (`extends`)** | Reaproveita atributos e métodos de uma classe mãe |
+| **Polimorfismo (sobrescrita)** | Redefine o comportamento de um método herdado |
+| **Modificadores de acesso** | Controlam quem pode ver/alterar cada membro da classe |
+ 
+---
+ 
+### Construtores
+ 
+O construtor é um bloco especial executado **automaticamente** no momento exato em que o objeto nasce (`new`).
+ 
+> **Analogia da certidão de nascimento:** quando um bebê nasce, ele sai do hospital com um registro inicial (nome, data, número de registro). O construtor funciona como esse registro de fábrica — garante que o objeto não nasça "vazio" ou sem configurações essenciais.
+ 
+#### Regras dos construtores
+ 
+| Regra | Detalhe |
+|---|---|
+| Nome | **Idêntico** ao da classe |
+| Tipo de retorno | **Nenhum** — nem mesmo `void` |
+| Sobrecarga | Pode haver vários construtores na mesma classe, com parâmetros diferentes (*constructor overloading*) |
+ 
+#### A palavra-chave this
+ 
+```java
+this.ano = ano;
+```
+ 
+| Parte | Significado |
+|---|---|
+| `this.ano` | O **atributo** da classe (`int ano` declarado no topo) |
+| `ano` | O **parâmetro** recebido pelo construtor |
+ 
+> 💡 `this` elimina a ambiguidade quando o parâmetro tem o mesmo nome do atributo — sem ele, `ano = ano;` apenas atribuiria o parâmetro a ele mesmo, e o atributo da classe nunca seria preenchido.
+ 
+#### A classe java.util.Random
+ 
+```java
+Random gerador = new Random();
+int chassi = gerador.nextInt(1000);   // número inteiro entre 0 e 999
+```
+ 
+`nextInt(1000)` sorteia um valor de **0 a 999** (o limite superior é exclusivo).
+ 
+---
+ 
+### Classe Carro com dois construtores
+ 
+```java
+package aula04;
+ 
+import java.util.Random;
+ 
+public class Carro {
+ 
+    // Atributos
+    int ano;
+    String cor;
+ 
+    // Construtor padrão — sem parâmetros: new Carro();
+    public Carro() {
+        Random gerador = new Random();
+        int chassi = gerador.nextInt(1000);
+        System.out.println("Chassi: " + chassi);
+    }
+ 
+    // Construtor sobrecarregado — com parâmetros: new Carro(1988, "Roxo");
+    public Carro(int ano, String cor) {
+        this.ano = ano;
+        this.cor = cor;
+ 
+        Random gerador = new Random();
+        int chassi = gerador.nextInt(1000);
+        System.out.println("Chassi: " + chassi);
+    }
+ 
+    void ligar()    { System.out.println("Engine ON.........."); }
+    void desligar() { System.out.println("Engine OFF........."); }
+    void acelerar() { System.out.println("Vrummmmm..........."); }
+}
+```
+ 
+#### Instanciando com o construtor parametrizado
+ 
+```java
+package aula04;
+ 
+public class Brasilia {
+    public static void main(String[] args) {
+        Carro brasilia = new Carro(1988, "Roxo");
+ 
+        System.out.println("Carro Brasília");
+        System.out.println("Ano: " + brasilia.ano);
+        System.out.println("Cor: " + brasilia.cor);
+ 
+        brasilia.ligar();
+        brasilia.acelerar();
+        brasilia.desligar();
+    }
+}
+```
+ 
+> 💡 Sem construtor parametrizado, seria preciso criar o objeto e depois atribuir `ano` e `cor` linha por linha (como na aula anterior). O construtor permite **criar e inicializar em uma única instrução**.
+ 
+#### Imports no Eclipse — Ctrl + Shift + O
+ 
+Ao digitar `Random`, o Eclipse sublinha em vermelho porque a classe não está importada.
+ 
+```
+Ctrl + Shift + O
+→ O Eclipse adiciona automaticamente: import java.util.Random;
+→ Se houver mais de uma opção com o mesmo nome, abre uma janela:
+  escolher a de java.util
+```
+ 
+---
+ 
+### Herança (extends)
+ 
+Permite criar uma nova classe baseada em uma classe já existente, aproveitando todo o código já escrito.
+ 
+> **Analogia da genética:** um filho herda a cor dos olhos e a altura dos pais (atributos), além do talento para cozinhar (métodos) — mas também pode desenvolver características próprias (novos atributos) e aprender habilidades exclusivas (novos métodos).
+ 
+```java
+public class Aviao extends Carro { ... }
+```
+ 
+| Termo | Significado |
+|---|---|
+| `Carro` | **Superclasse** (classe mãe) |
+| `Aviao` | **Subclasse** (classe filha) |
+| `extends` | Estabelece o vínculo de herança |
+ 
+`Aviao` herda automaticamente `ano`, `cor`, `ligar()`, `desligar()` e `acelerar()` — e ainda pode adicionar o que é exclusivo de aviões.
+ 
+---
+ 
+### Polimorfismo — Sobrescrita de Método (Override)
+ 
+"Polimorfismo" significa **"muitas formas"** — um método herdado pode se comportar de maneira diferente na classe filha.
+ 
+> **Analogia do acelerar:** tanto um Carro quanto um Avião aceleram — mas no Carro significa injetar combustível para girar as rodas (`Vrummmmm...`), e no Avião significa dar potência às turbinas para ganhar velocidade na pista (`_______-------`). A ação tem o mesmo nome, mas o comportamento é diferente.
+ 
+#### Classe Aviao
+ 
+```java
+package aula04;
+ 
+public class Aviao extends Carro {
+ 
+    // Atributo específico de Aviao
+    double envergadura;
+ 
+    // Método específico de Aviao
+    void aterrizar() {
+        System.out.println("------_____");
+    }
+ 
+    // POLIMORFISMO: sobrescreve o acelerar() herdado de Carro
+    @Override
+    void acelerar() {
+        System.out.println("_______-------");
+    }
+}
+```
+ 
+#### Testando a subclasse
+ 
+```java
+package aula04;
+ 
+public class Embraer {
+    public static void main(String[] args) {
+        Aviao embraer = new Aviao();
+ 
+        // Atributos herdados de Carro
+        embraer.ano = 2000;
+        embraer.cor = "Amarelo";
+ 
+        // Atributo próprio de Aviao
+        embraer.envergadura = 11;
+ 
+        System.out.println("Avião Embraer");
+        System.out.println("Ano: " + embraer.ano);
+        System.out.println("Cor: " + embraer.cor);
+        System.out.println("Envergadura: " + embraer.envergadura + "m");
+ 
+        embraer.ligar();      // herdado de Carro
+        embraer.acelerar();   // SOBRESCRITO — imprime: _______-------
+        embraer.aterrizar();  // próprio de Aviao
+        embraer.desligar();   // herdado de Carro
+    }
+}
+```
+ 
+| Método chamado | Origem | Comportamento |
+|---|---|---|
+| `ligar()` | Herdado de `Carro` | Igual ao da classe mãe |
+| `acelerar()` | **Sobrescrito** em `Aviao` | Comportamento próprio do avião |
+| `aterrizar()` | Exclusivo de `Aviao` | Não existe em `Carro` |
+| `desligar()` | Herdado de `Carro` | Igual ao da classe mãe |
+ 
+> 💡 Ao executar `new Aviao()`, o construtor padrão de `Carro` também é executado automaticamente (o Java chama o construtor da superclasse antes do da subclasse) — por isso o **chassi aleatório** é impresso no console mesmo sem `Aviao` ter construtor próprio.
+ 
+---
+ 
+### Modificadores de Acesso
+ 
+Definem o nível de **visibilidade e proteção** de cada membro (atributo ou método) da classe.
+ 
+> **Analogia da casa e do condomínio:**
+> - `private` → seus objetos pessoais dentro do seu quarto (só você acessa)
+> - `default` → a área comum do seu apartamento (quem mora no mesmo pacote/casa)
+> - `protected` → o salão de festas do condomínio (vizinhos e parentes/herdeiros, mesmo morando fora)
+> - `public` → a calçada da rua (qualquer pessoa que passar pode ver e usar)
+ 
+#### Matriz de visibilidade
+ 
+| Modificador | Própria classe | Mesmo pacote | Subclasses em outros pacotes | Qualquer classe |
+|---|---|---|---|---|
+| `private` | ✅ | ❌ | ❌ | ❌ |
+| `default` (sem modificador) | ✅ | ✅ | ❌ | ❌ |
+| `protected` | ✅ | ✅ | ✅ | ❌ |
+| `public` | ✅ | ✅ | ✅ | ✅ |
+ 
+> 💡 **Regra para memorizar:** `private` → só a própria classe. `default` → só o mesmo pacote. `protected` → mesmo pacote + subclasses de outros pacotes. `public` → todo o projeto.
+ 
+> 💡 Os modificadores de acesso são a base do **Encapsulamento** — o quarto pilar da POO — que será aprofundado nas próximas aulas.
+ 
+---
+ 
+### Herança simples — por que não existe extends múltiplo
+ 
+Java **não suporta herança múltipla de classes** — uma subclasse só pode ter **uma única superclasse direta**.
+ 
+```java
+// ❌ PROIBIDO em Java
+public class Aviao extends Carro, VeiculoAereo { ... }
+ 
+// ✅ PERMITIDO — cadeia de herança linear
+public class Veiculo { ... }
+public class Carro extends Veiculo { ... }
+public class Aviao extends Carro { ... }
+```
+ 
+**Por que essa limitação?** Para evitar o **Problema do Diamante** (*Diamond Problem*): se duas superclasses tiverem métodos com o mesmo nome, o compilador não saberia qual deles a classe filha deve herdar. Para classes que precisam de múltiplos comportamentos, o Java utiliza **Interfaces** (conceito estudado mais adiante).
+ 
+---
+ 
+### Novo projeto — Agência Bancária
+ 
+Estrutura preparada para praticar Encapsulamento e Modificadores de Acesso:
+ 
+```
+1. File → New → Java Project
+2. Nome: AgenciaBancaria
+3. Desmarcar "Create module-info.java" → Finish
+4. Botão direito em src → New → Package → nome: contas
+5. Botão direito em src → New → Package → nome: seguros
+```
+ 
+> 💡 Dois pacotes (`contas` e `seguros`) permitem demonstrar na prática a diferença entre `default` e `protected`/`public` — classes em pacotes diferentes se enxergam de formas diferentes dependendo do modificador usado.
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Tipo de retorno em construtor
+ 
+```java
+// ❌ INCORRETO — o Java interpreta como método comum, NÃO como construtor
+public void Carro() {
+    System.out.println("Criando carro...");
+}
+ 
+// ✅ CORRETO — construtor não tem tipo de retorno
+public Carro() {
+    System.out.println("Criando carro...");
+}
+```
+ 
+> ⚠️ Adicionar um tipo de retorno **não gera erro de compilação** — apenas transforma a estrutura em um método comum, que **não será executado** no `new`. É um bug silencioso.
+ 
+#### Esquecer @Override
+ 
+```java
+// ❌ RISCO — erro de digitação passa despercebido
+void acelera() { ... }   // cria método NOVO, não sobrescreve acelerar()
+ 
+// ✅ SEGURO — o compilador avisa se o nome estiver errado
+@Override
+void acelerar() { ... }
+```
+ 
+---
+ 
+### Comparativo — Herança vs Polimorfismo
+ 
+| | Herança | Polimorfismo |
+|---|---|---|
+| O que faz | Reaproveita membros da classe mãe | Altera o comportamento de um método herdado |
+| Palavra-chave | `extends` | `@Override` |
+| Exemplo | `Aviao` herda `ligar()` de `Carro` | `Aviao` redefine `acelerar()` |
+ 
+---
+ 
+### Referência rápida — Construtores, Herança e Acesso
+ 
+```java
+// Classe mãe
+public class Veiculo {
+    void mover() { ... }
+}
+ 
+// Classe filha — herança + polimorfismo
+public class Carro extends Veiculo {
+    @Override
+    void mover() {
+        // novo comportamento para Carro
+    }
+}
+```
+ 
+| Conceito | Função |
+|---|---|
+| Construtor | Mesmo nome da classe, sem retorno — executa no `new` |
+| Sobrecarga de construtores | Vários construtores com parâmetros diferentes |
+| `this` | Referencia o atributo do próprio objeto |
+| `Random.nextInt(n)` | Sorteia inteiro entre `0` e `n-1` |
+| `extends` | Estabelece herança (apenas uma superclasse) |
+| `@Override` | Indica sobrescrita de método herdado |
+| `private` / `default` / `protected` / `public` | Níveis de visibilidade, do mais restrito ao mais aberto |
+| `Ctrl + Shift + O` | Importa bibliotecas ausentes (Eclipse) |
+| `Ctrl + F11` | Executa a aplicação ativa (Eclipse) |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
+
 
 
 
