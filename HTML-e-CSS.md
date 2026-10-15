@@ -1,4 +1,4 @@
-> Estrutura básica, elementos semânticos, listas, imagens, navegação e boas práticas de HTML5.
+> Estrutura básica, elementos semânticos, listas, imagens, mídias, tabelas, navegação, boas práticas de HTML5 e introdução ao CSS.
  
 ---
  
@@ -17,6 +17,8 @@
 - [Configurando o Ambiente](#configurando-o-ambiente)
 - [Referência Rápida](#referência-rápida)
 - [Mídias na Web — Áudio, Vídeo e Imagens Responsivas](#mídias-na-web--áudio-vídeo-e-imagens-responsivas)
+- [Tabelas em HTML](#tabelas-em-html)
+- [Introdução ao CSS](#introdução-ao-css)
 ---
  
 ## O que é HTML
@@ -642,8 +644,375 @@ projeto/
  
 ---
  
+## Tabelas em HTML
+ 
+Uma tabela HTML é uma **grade bidimensional** para exibir dados estruturados em linhas e colunas.
+ 
+> **Analogia:** funciona como uma planilha do Excel incorporada na página.
+ 
+### Estrutura de uma tabela
+ 
+| Tag | Nome | Função | Estilo padrão |
+|---|---|---|---|
+| `<table>` | Tabela | Container da grade | Bloco com margens padrão |
+| `<thead>` | Cabeçalho | Agrupa as linhas de título das colunas | Nenhum visual (semântica) |
+| `<tbody>` | Corpo | Agrupa os dados principais | Nenhum visual (semântica) |
+| `<tr>` | Linha (*Table Row*) | Define uma linha de células | Organiza elementos em fila horizontal |
+| `<th>` | Célula de cabeçalho (*Table Header*) | Identifica a coluna | Texto em negrito e centralizado |
+| `<td>` | Célula de dado (*Table Data*) | Insere a informação | Texto normal alinhado à esquerda |
+ 
+### Mesclando células
+ 
+| Atributo | Direção | Função |
+|---|---|---|
+| `rowspan` | Vertical | A célula ocupa **várias linhas** |
+| `colspan` | Horizontal | A célula ocupa **várias colunas** |
+ 
+### Exemplo — tabela de músicas com rowspan
+ 
+```html
+<table border="1">
+    <thead>
+        <tr>
+            <th>Artista</th>
+            <th>Imagem</th>
+            <th>Título</th>
+            <th>Vídeo</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Red Hot Chili Peppers</td>
+            <td><img src="recursos/rock_a.jpeg" alt="Red Hot Chili Peppers"></td>
+            <td>Dark Necessities</td>
+            <td><a href="https://www.youtube.com/watch?v=Q0oIoR9mLwc" target="_blank">Ouça agora</a></td>
+        </tr>
+        <tr>
+            <td rowspan="3">Alanis Morissette</td>
+            <td rowspan="3"><img src="recursos/rock_b.jpeg" alt="Alanis Morissette"></td>
+            <td>You Oughta Know</td>
+            <td><a href="https://www.youtube.com/watch?v=NPcyTyilmYY" target="_blank">Ouça agora</a></td>
+        </tr>
+        <tr>
+            <td>Ironic (Clipe Oficial)</td>
+            <td><a href="https://www.youtube.com/watch?v=Jne9t8sHpUc" target="_blank">Ouça agora</a></td>
+        </tr>
+        <tr>
+            <td>Ironic (Ao Vivo)</td>
+            <td><a href="https://www.youtube.com/watch?v=5w6lAUzZoh0" target="_blank">Ouça agora</a></td>
+        </tr>
+        <tr>
+            <td>Supercombo</td>
+            <td><img src="recursos/rock_c.jpeg" alt="Banda Supercombo"></td>
+            <td>Piloto Automático</td>
+            <td><a href="https://www.youtube.com/watch?v=YW4-V0xQkTg" target="_blank">Ouça agora</a></td>
+        </tr>
+    </tbody>
+</table>
+```
+ 
+#### Como o rowspan funciona neste exemplo
+ 
+`<td rowspan="3">Alanis Morissette</td>` manda a célula se estender verticalmente por **3 linhas**. Por isso, nas duas linhas seguintes (`<tr>`), **não se cria** a célula da artista nem da imagem — o espaço delas já está ocupado pelo `rowspan`.
+ 
+```
+Linha 1: [Alanis ↓] [Imagem ↓] [You Oughta Know]  [Vídeo]
+Linha 2:     ↓           ↓      [Ironic (Clipe)]  [Vídeo]
+Linha 3:     ↓           ↓      [Ironic (Ao Vivo)][Vídeo]
+```
+ 
+### Passo a passo — tabela com células mescladas
+ 
+```
+1. Definir a estrutura: <table> + <thead> (títulos) + <tbody> (dados)
+2. Identificar dados repetidos em linhas consecutivas
+   (ex: o mesmo artista em 3 músicas)
+3. Na primeira ocorrência, adicionar rowspan="X" na célula <td>
+4. Nas linhas seguintes cobertas pelo rowspan, OMITIR os <td> dessa posição
+```
+ 
+> ⚠️ Se colocar `rowspan="3"` e **não** remover os `<td>` correspondentes das duas linhas de baixo, a tabela "quebra" — as células sobram para a direita e as colunas ficam desalinhadas.
+ 
+### Bordas via CSS (forma moderna)
+ 
+O atributo `border="1"` usado no exemplo é considerado **obsoleto** no HTML5. A forma recomendada é via CSS:
+ 
+```css
+table, th, td {
+    border: 1px solid #ccc;
+    border-collapse: collapse;  /* remove o espaço duplo entre as bordas */
+}
+```
+ 
+---
+ 
+## Introdução ao CSS
+ 
+**CSS** (*Cascading Style Sheets*) é a linguagem de estilos que define **cores, fontes, espaçamentos e layouts** de uma página HTML.
+ 
+> **Analogia:** se o HTML é a maquete de gesso de uma casa, o CSS é a pintura, a iluminação e a decoração dos cômodos.
+ 
+### Regra, seletor e declaração
+ 
+```css
+seletor {
+    propriedade: valor;
+}
+```
+ 
+| Parte | Função |
+|---|---|
+| **Seletor** | Aponta para qual elemento do HTML a regra será aplicada |
+| **Bloco de declaração** | Propriedades e valores entre chaves `{}` |
+| **Propriedade: valor;** | Cada declaração termina com ponto e vírgula |
+ 
+---
+ 
+### Três formas de incluir CSS
+ 
+| Método | Como é feito | Vantagens | Desvantagens |
+|---|---|---|---|
+| **Inline** | Atributo `style="..."` na tag | Prático para testes pontuais | Polui o HTML e é difícil de manter |
+| **Interno** | Tag `<style>` dentro do `<head>` | Não precisa de arquivo extra | Vale só para aquela página |
+| **Externo** | Arquivo `.css` ligado via `<link>` | **Padrão de mercado**; reutilizável em todo o site | Carrega um arquivo a mais |
+ 
+### CSS interno — classe
+ 
+```html
+<head>
+    <meta charset="UTF-8">
+    <title>Atividade HTML e CSS - Estilo Interno</title>
+    <style>
+        /* Definindo a classe CSS 'destaque' */
+        .destaque {
+            color: #b73011;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <p>Parágrafo sem estilo.</p>
+    <p class="destaque">Parágrafo com estilo personalizado via classe CSS.</p>
+</body>
+```
+ 
+O **ponto** antes do nome (`.destaque`) indica uma **classe CSS** — qualquer elemento com `class="destaque"` recebe a cor `#b73011` e a fonte Arial.
+ 
+> 💡 Prefira nomes de arquivo **sem acento** (`basico.html`, não `básico.html`) — evita falhas de link e incompatibilidade em servidores Linux.
+ 
+### CSS externo — ligando o arquivo
+ 
+```html
+<head>
+    <link rel="stylesheet" href="index.css">
+</head>
+```
+ 
+| Atributo | Função |
+|---|---|
+| `rel="stylesheet"` | Informa que o arquivo ligado é uma folha de estilos |
+| `href="index.css"` | Caminho do arquivo CSS |
+ 
+---
+ 
+### Seletores e combinadores utilizados
+ 
+| Seletor / combinador | Exemplo | O que seleciona |
+|---|---|---|
+| **Universal** `*` | `* { ... }` | Todos os elementos do documento |
+| **Classe** `.nome` | `.destaque` | Elementos com `class="destaque"` |
+| **Atributo** `[...]` | `input[type="checkbox"]` | Inputs especificamente do tipo checkbox |
+| **Filho direto** `>` | `li > p` | Apenas o `<p>` que é filho **imediato** de `<li>` |
+| **Irmão adjacente** `+` | `input:checked + p` | O `<p>` posicionado logo **depois** de um checkbox marcado |
+| **Pseudo-elemento** `::marker` | `li::marker` | Os marcadores (números ou bolinhas) de listas |
+| **Pseudo-classe** `:checked` | `input:checked` | Checkbox/radio quando marcado pelo usuário |
+ 
+---
+ 
+### Projeto — lista de tarefas interativa (sem JavaScript)
+ 
+**HTML (`receitadebolo.html`):**
+ 
+```html
+<head>
+    <meta charset="UTF-8">
+    <title>Receita de Bolo de Fubá Interativa</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h3>Ingredientes</h3>
+    <ul style="list-style: none;">
+        <li>
+            <input type="checkbox">
+            <p>3 ovos inteiros</p>
+        </li>
+        <li>
+            <input type="checkbox">
+            <p>2 xícaras (chá) de açúcar</p>
+        </li>
+    </ul>
+ 
+    <h3>Modo de Preparo</h3>
+    <ol>
+        <li>
+            <input type="checkbox">
+            <p>Despeje a massa em uma forma untada e polvilhada.</p>
+        </li>
+        <li style="color: red;">
+            <input type="checkbox">
+            <p>Leve para assar em forno médio (180ºC) por 40 minutos.</p>
+        </li>
+    </ol>
+</body>
+```
+ 
+**CSS (`index.css`):**
+ 
+```css
+/* Mesma família de fontes para todos os elementos */
+* {
+    font-family: sans-serif;
+}
+ 
+h1 { color: #12787c; }
+h3 { color: #1a6868; }
+ 
+/* Customiza os marcadores da lista numerada */
+li::marker {
+    color: #1a6868;
+    font-weight: bold;
+    font-style: italic;
+}
+ 
+/* Espaçamento entre linhas da lista */
+li {
+    line-height: 30px;
+}
+ 
+/* Checkbox e parágrafo lado a lado na mesma linha */
+li > input[type="checkbox"],
+li > p {
+    display: inline;
+}
+ 
+/* Cor do texto dos parágrafos dentro de li */
+li > p {
+    color: black !important;
+}
+ 
+/* EFEITO INTERATIVO: checkbox marcado → o <p> seguinte fica riscado */
+input[type="checkbox"]:checked + p {
+    text-decoration: line-through;
+}
+```
+ 
+---
+ 
+### Desmontando o CSS do projeto
+ 
+#### display: inline
+ 
+```css
+li > input[type="checkbox"],
+li > p {
+    display: inline;
+}
+```
+ 
+Por padrão, `<p>` é um elemento de **bloco** — ocupa 100% da largura e empurra o próximo elemento para a linha de baixo. Com `display: inline`, o texto do parágrafo fica **na mesma linha** do checkbox.
+ 
+#### O efeito de tarefa concluída
+ 
+```css
+input[type="checkbox"]:checked + p {
+    text-decoration: line-through;
+}
+```
+ 
+| Parte | Função |
+|---|---|
+| `input[type="checkbox"]` | Seleciona só os inputs do tipo caixa de seleção |
+| `:checked` | Aplica a regra somente quando o usuário marca a caixa |
+| `+ p` | Pega o `<p>` que vem **exatamente depois** da caixa marcada |
+| `text-decoration: line-through` | Risca o texto (efeito de "concluído") |
+ 
+> 💡 Esse efeito funciona **sem nenhuma linha de JavaScript** — o próprio navegador reconhece o estado `:checked` e o CSS reage a ele. Só é possível porque o `<p>` está **imediatamente após** o `<input>` no HTML; se houvesse outro elemento entre eles, o combinador `+` deixaria de funcionar.
+ 
+---
+ 
+### O !important
+ 
+No `index.css`, o `li > p` usa `color: black !important;`, que força a regra a ter prioridade máxima, ignorando regras anteriores de especificidade.
+ 
+> ⚠️ Em projetos profissionais, **evite abusar do `!important`** — ele quebra a cascata natural do CSS e torna a manutenção e sobrescrita de estilos muito difícil conforme o projeto cresce.
+ 
+> 💡 **Neste exemplo específico, o `!important` não é necessário.** A cor vermelha vem do atributo `style="color: red;"` no `<li>`, e o `<p>` apenas **herda** essa cor. Em CSS, um valor herdado perde para **qualquer regra aplicada diretamente ao elemento** — então `li > p { color: black; }` já deixaria o texto preto, mesmo sem o `!important`. A palavra aparece no código da aula como recurso de estudo, mas vale reconhecer quando ela é dispensável.
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Tag e atributo colados
+ 
+```html
+<!-- ❌ Incorreto -->
+<tdrowspan="3">
+<inputtype="checkbox"/>
+<ulstyle="...">
+ 
+<!-- ✅ Correto — sempre espaço entre a tag e o atributo -->
+<td rowspan="3">
+<input type="checkbox">
+<ul style="...">
+```
+ 
+#### Tabela fora do body
+ 
+Toda tabela visível deve estar dentro de `<body>...</body>` — não pode vir logo depois do fechamento do `</head>`.
+ 
+#### Não compensar o rowspan
+ 
+Ao usar `rowspan="3"`, esquecer de remover os `<td>` das linhas seguintes deixa a tabela desalinhada, com colunas sobrando.
+ 
+#### Acentos em nomes de arquivo
+ 
+```
+❌ básico.html
+✅ basico.html
+```
+ 
+---
+ 
+### Referência rápida — Tabelas e CSS
+ 
+| Conceito | Função |
+|---|---|
+| `<table>` → `<thead>` → `<tbody>` | Estrutura básica de uma tabela |
+| `<tr>` | Linha |
+| `<th>` / `<td>` | Célula de cabeçalho / célula de dado |
+| `rowspan="n"` | Mescla células na vertical |
+| `colspan="n"` | Mescla células na horizontal |
+| `<link rel="stylesheet" href="...">` | Liga um CSS externo (no `<head>`) |
+| `<style>` | CSS interno (no `<head>`) |
+| `.classe { }` | Seletor de classe |
+| `* { }` | Seletor universal |
+| `a > b` | Filho direto |
+| `a + b` | Irmão adjacente |
+| `:checked` | Estado "marcado" de checkbox/radio |
+| `::marker` | Marcador de itens de lista |
+| `display: inline` | Elemento fica na mesma linha dos vizinhos |
+| `text-decoration: line-through` | Texto riscado |
+| `!important` | Prioridade máxima (usar com cautela) |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
 
 
 
