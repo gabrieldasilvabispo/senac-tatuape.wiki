@@ -20,6 +20,7 @@
 - [Estruturas Condicionais e Laços de Repetição](#estruturas-condicionais-e-laços-de-repetição)
 - [POO — Abstração, Classes e Objetos](#poo--abstração-classes-e-objetos)
 - [Construtores, Herança, Polimorfismo e Modificadores de Acesso](#construtores-herança-polimorfismo-e-modificadores-de-acesso)
+- [Encapsulamento, Getters/Setters e Métodos — Projeto Agência Bancária](#encapsulamento-getterssetters-e-métodos--projeto-agência-bancária)
 ---
  
 ## História do Java
@@ -1481,8 +1482,408 @@ public class Carro extends Veiculo {
  
 ---
  
+## Encapsulamento, Getters/Setters e Métodos — Projeto Agência Bancária
+ 
+### Ideia principal
+ 
+Aplicação prática de POO em um sistema de **Agência Bancária**, dividido em dois pacotes (`contas` e `seguros`) para testar como o Java se comporta quando classes de pacotes diferentes tentam acessar umas às outras.
+ 
+| Aprendizado | O que é |
+|---|---|
+| **Modificadores na prática** | Testar `public`, `private`, `protected` e `default` entre pacotes e heranças |
+| **Métodos operacionais** | Saque, depósito, transferência e relatório com retorno |
+| **Objeto como parâmetro** | Um objeto recebe outro objeto inteiro como argumento |
+| **Encapsulamento completo** | Atributos `private` + acesso seguro via Getters e Setters |
+ 
+---
+ 
+### O pilar do Encapsulamento
+ 
+**Encapsular** é proteger os dados internos de um objeto contra acessos ou alterações indevidas vindas de outras partes do sistema.
+ 
+> **Analogia do cofre eletrônico:** o dinheiro (saldo) fica trancado dentro do cofre (`private`). Ninguém enfia a mão para pegar notas ou colocar notas falsas — a interação acontece pelo painel eletrônico (`getSaldo()`, `depositar()`, `sacar()`), que **valida a operação** antes de mexer no que está lá dentro.
+ 
+```
+┌─────────────────────────────────────────────────┐
+│                  CLASSE CONTA                   │
+│                                                 │
+│  [ ATRIBUTOS PRIVADOS ]                         │
+│  - clientes: String   ← protegidos              │
+│  - saldo: double      ← trancados contra uso    │
+│                          direto                 │
+│                                                 │
+│  [ MÉTODOS PÚBLICOS — painel de acesso ]        │
+│  + getClientes() / setClientes()                │
+│  + getSaldo()    / setSaldo()                   │
+│  + sacar() / depositar() / transferir()         │
+└─────────────────────────────────────────────────┘
+```
+ 
+---
+ 
+### Modificadores de acesso testados entre pacotes
+ 
+Ao acessar a classe `Conta` (pacote `contas`) a partir de `SeguroPessoaFisica` (pacote `seguros`):
+ 
+| Modificador | Comportamento observado |
+|---|---|
+| `default` (sem modificador) | Funciona **só no mesmo pacote** — a classe em `seguros` gera erro de compilação |
+| `public` | Libera para **qualquer pacote**, mas deixa a classe vulnerável a alterações diretas sem validação |
+| `private` | Bloqueia o acesso para **todas** as outras classes, inclusive as do mesmo pacote — só a própria `Conta` enxerga |
+| `protected` | Libera para o **mesmo pacote** e para **herdeiros** (`extends`) em outros pacotes |
+ 
+#### Resumo da matriz — o que cada classe consegue acessar
+ 
+| Modificador | Na própria classe (`Conta`) | Mesmo pacote (`PessoaFisica`) | Outro pacote via herança (`SeguroPessoaFisica`) | Outro pacote sem herança |
+|---|---|---|---|---|
+| `public` | ✅ | ✅ | ✅ | ✅ |
+| `protected` | ✅ | ✅ | ✅ | ❌ |
+| `default` | ✅ | ✅ | ❌ | ❌ |
+| `private` | ✅ | ❌ | ❌ | ❌ |
+ 
+---
+ 
+### Getters e Setters
+ 
+Métodos **públicos** que permitem leitura e escrita **controlada** de atributos privados.
+ 
+| Tipo | Papel | Assinatura típica |
+|---|---|---|
+| **Getter** (`get...`) | Leitura — retorna o valor atual do atributo | `public double getSaldo()` — sem parâmetros, com retorno |
+| **Setter** (`set...`) | Escrita — recebe um valor e atualiza o atributo (usando `this`) | `public void setSaldo(double saldo)` — com parâmetro, `void` |
+ 
+```java
+public double getSaldo() {
+    return saldo;
+}
+ 
+public void setSaldo(double saldo) {
+    this.saldo = saldo;
+}
+```
+ 
+---
+ 
+### Métodos void vs métodos com retorno
+ 
+| Característica | `void` | Com retorno (`double`, `String`, `int`...) |
+|---|---|---|
+| Objetivo | Executar uma ação sem devolver dados | Processar e **devolver** um resultado |
+| Palavra `return` | Não usa (ou só `return;` para sair antes) | **Obrigatório**: `return valor;` |
+| Exemplo de chamada | `cc1.exibirSaldo();` | `double total = gerente.soma(a, b);` |
+ 
+---
+ 
+### Classe Conta — encapsulada
+ 
+```java
+package contas;
+ 
+public class Conta {
+ 
+    // Atributos privados (Encapsulamento)
+    private String clientes;
+    private double saldo;
+ 
+    // Construtor
+    public Conta() {
+        System.out.println("Agência 0123");
+    }
+ 
+    // --- GETTERS E SETTERS ---
+    public String getClientes() { return clientes; }
+    public void setClientes(String clientes) { this.clientes = clientes; }
+ 
+    public double getSaldo() { return saldo; }
+    public void setSaldo(double saldo) { this.saldo = saldo; }
+ 
+    // --- MÉTODOS OPERACIONAIS ---
+ 
+    protected void exibirSaldo() {
+        System.out.println("Saldo: R$ " + saldo);
+    }
+ 
+    void sacar(double valor) {
+        saldo -= valor;
+        System.out.println("Débito: R$ " + valor);
+    }
+ 
+    void depositar(double valor) {
+        saldo += valor;
+        System.out.println("Crédito: R$ " + valor);
+    }
+ 
+    // Recebe OUTRO OBJETO Conta como parâmetro
+    void transferir(Conta destino, double valor) {
+        this.sacar(valor);         // tira da conta atual
+        destino.depositar(valor);  // coloca na conta de destino
+        System.out.println("Transferência: R$ " + valor);
+    }
+ 
+    // Método com retorno
+    double soma(double cc1, double cc2) {
+        double total = cc1 + cc2;
+        return total;
+    }
+}
+```
+ 
+> 💡 **Níveis de acesso nesta classe:** os atributos são `private`; os getters/setters, `public`; `exibirSaldo()` é `protected`; e `sacar()`, `depositar()` e `transferir()` **não têm modificador** (`default`). Isso importa na prática: esses três só podem ser chamados por classes do **mesmo pacote** (`contas`). Em `seguros`, nem mesmo uma subclasse conseguiria chamá-los — o que ela consegue usar é o `protected`.
+ 
+---
+ 
+### Testando no mesmo pacote — PessoaFisica
+ 
+```java
+package contas;
+ 
+public class PessoaFisica {
+    public static void main(String[] args) {
+ 
+        // --- CLIENTE 1 ---
+        Conta cc1 = new Conta();
+        cc1.setClientes("Gabriel Loza");
+        cc1.setSaldo(100000);
+ 
+        System.out.println("Cliente: " + cc1.getClientes());
+        cc1.exibirSaldo();
+ 
+        cc1.sacar(1000);
+        cc1.exibirSaldo();
+ 
+        // --- CLIENTE 2 ---
+        Conta cc2 = new Conta();
+        cc2.setClientes("Sirlene Sanches");
+        cc2.setSaldo(2500);
+ 
+        cc2.exibirSaldo();
+        cc2.depositar(300);
+        cc2.exibirSaldo();
+ 
+        // --- TRANSFERÊNCIA ---
+        System.out.println("Cliente origem: " + cc2.getClientes());
+        System.out.println("Favorecido: " + cc1.getClientes());
+ 
+        cc2.transferir(cc1, 500);   // cc2 envia R$ 500 para cc1
+ 
+        cc2.exibirSaldo();
+        cc1.exibirSaldo();
+ 
+        // --- RELATÓRIO GERENCIAL (método com retorno) ---
+        Conta gerente = new Conta();
+        double relatorio = gerente.soma(cc1.getSaldo(), cc2.getSaldo());
+        System.out.println("Saldo total nas contas: R$ " + relatorio);
+    }
+}
+```
+ 
+> 💡 Cada `new Conta()` executa o construtor, que imprime `Agência 0123`. Neste programa isso acontece **três vezes** (`cc1`, `cc2` e `gerente`) — o `gerente` é criado apenas para chamar `soma()`, que não usa nenhum atributo do próprio objeto.
+ 
+---
+ 
+### Testando em outro pacote — SeguroPessoaFisica
+ 
+```java
+package seguros;
+ 
+import contas.Conta;
+ 
+public class SeguroPessoaFisica extends Conta {
+    public static void main(String[] args) {
+ 
+        SeguroPessoaFisica cc3 = new SeguroPessoaFisica();
+ 
+        // Acesso via Setters encapsulados
+        cc3.setClientes("José de Assis");
+        cc3.setSaldo(2000);
+ 
+        System.out.println("Cliente: " + cc3.getClientes());
+        cc3.exibirSaldo();  // funciona por causa do 'protected' + herança!
+    }
+}
+```
+ 
+| Linha | Por que funciona |
+|---|---|
+| `import contas.Conta;` | Traz a classe de outro pacote |
+| `extends Conta` | Cria o vínculo de herança — é isso que libera o `protected` |
+| `cc3.setClientes(...)` | Setter é `public` — qualquer pacote acessa |
+| `cc3.exibirSaldo()` | `protected` + herança → acesso liberado |
+ 
+---
+ 
+### Desmontando o método transferir
+ 
+```java
+void transferir(Conta destino, double valor) {
+    this.sacar(valor);
+    destino.depositar(valor);
+    System.out.println("Transferência: R$ " + valor);
+}
+```
+ 
+| Parte | Significado |
+|---|---|
+| `Conta destino` | Primeiro parâmetro: uma **referência a outro objeto** da classe `Conta` |
+| `this.sacar(valor)` | Executa `sacar()` na conta de **origem** (a que chamou o método, ex: `cc2`) |
+| `destino.depositar(valor)` | Chama `depositar()` no objeto recebido por parâmetro (`cc1`) |
+ 
+> **Analogia do Pix:** a sua conta (`this`) executa o saque do valor e, em seguida, chama a conta do amigo (`destino`) para depositar o mesmo valor. O saldo de quem envia diminui e o de quem recebe aumenta **na mesma operação**.
+ 
+### Desmontando o método com retorno
+ 
+```java
+double soma(double cc1, double cc2) {
+    double total = cc1 + cc2;
+    return total;
+}
+```
+ 
+| Parte | Significado |
+|---|---|
+| `double` (antes do nome) | Tipo de retorno — o método **promete** entregar um decimal ao final |
+| `double total = cc1 + cc2;` | Soma os parâmetros e guarda em uma variável local |
+| `return total;` | Devolve o valor para a linha onde o método foi chamado |
+| `double relatorio = gerente.soma(...)` | Captura o retorno e guarda em `relatorio` |
+ 
+---
+ 
+### Passo a passo — refatorando uma classe para encapsulamento
+ 
+```
+1. Alterar os atributos para private
+   String clientes;  →  private String clientes;
+ 
+2. Gerar os Getters e Setters
+   (Eclipse: botão direito → Source → Generate Getters and Setters...)
+ 
+3. Atualizar as ESCRITAS
+   cc1.clientes = "Gabriel";  →  cc1.setClientes("Gabriel");
+ 
+4. Atualizar as LEITURAS
+   System.out.println(cc1.clientes);  →  System.out.println(cc1.getClientes());
+```
+ 
+---
+ 
+### A força do encapsulamento — validação nos setters
+ 
+A grande vantagem de **não** deixar o atributo `public` é poder barrar dados incorretos dentro do `set`:
+ 
+```java
+public void setSaldo(double saldo) {
+    if (saldo < 0) {
+        System.out.println("ERRO: Não é permitido cadastrar saldo inicial negativo!");
+    } else {
+        this.saldo = saldo;
+    }
+}
+```
+ 
+Se o atributo fosse `public`, qualquer um poderia escrever `cc1.saldo = -50000;` sem passar por validação alguma.
+ 
+> 💡 Repare que, no código da aula, o método `sacar()` altera `saldo` **diretamente** (`saldo -= valor`), sem verificar se há saldo suficiente — então uma conta poderia ficar negativa por saque. Aplicar a mesma ideia de validação dentro de `sacar()` seria um passo natural de melhoria do projeto.
+ 
+---
+ 
+### Anatomia completa de `public static void main(String[] args)`
+ 
+| Parte | Significado |
+|---|---|
+| `public` | Torna o método visível para a JVM conseguir iniciá-lo de fora |
+| `static` | O método pertence à classe, não a um objeto — a JVM executa sem precisar de `new` |
+| `void` | Não devolve resultado ao sistema operacional ao terminar |
+| `main` | Nome do método de entrada reconhecido pelos compiladores Java |
+| `String[] args` | Vetor de textos para receber dados via terminal na inicialização |
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Acessar atributo privado diretamente
+ 
+```java
+// ❌ INCORRETO — erro: "The field Conta.saldo is not visible"
+cc1.saldo = 5000;
+ 
+// ✅ CORRETO
+cc1.setSaldo(5000);
+```
+ 
+#### Esquecer o return em método não-void
+ 
+```java
+// ❌ INCORRETO — erro: "This method must return a result of type double"
+double soma(double a, double b) {
+    double total = a + b;
+    // esqueceu o return!
+}
+ 
+// ✅ CORRETO
+double soma(double a, double b) {
+    double total = a + b;
+    return total;
+}
+```
+ 
+#### Inverter a atribuição no setter
+ 
+```java
+// ❌ INCORRETO — o atributo não é atualizado
+public void setClientes(String clientes) {
+    clientes = this.clientes;
+}
+ 
+// ✅ CORRETO
+public void setClientes(String clientes) {
+    this.clientes = clientes;
+}
+```
+ 
+> ⚠️ Na versão incorreta, o **parâmetro** recebe o valor do atributo (o contrário do desejado) — o atributo da classe permanece com o valor padrão (`null` para `String`) e o dado enviado é descartado, sem nenhum erro de compilação.
+ 
+---
+ 
+### Referência rápida — Encapsulamento
+ 
+```java
+public class Exemplo {
+    // 1. Atributo privado
+    private String nome;
+ 
+    // 2. Getter (leitura)
+    public String getNome() {
+        return nome;
+    }
+ 
+    // 3. Setter (escrita)
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+}
+```
+ 
+| Conceito | Função |
+|---|---|
+| `private` | Atributo visível **só** para a própria classe |
+| Getter | Método público de leitura (retorna o valor) |
+| Setter | Método público de escrita (atualiza com `this`) |
+| Objeto como parâmetro | Permite que dois objetos interajam (ex: `transferir`) |
+| `void` | Método que executa uma ação sem devolver valor |
+| `return` | Devolve o resultado em métodos com tipo de retorno |
+| Validação no setter | Impede que dados inválidos entrem no objeto |
+ 
+**Regra de ouro dos modificadores:** `private` → só a própria classe · `default` → só o mesmo pacote · `protected` → mesmo pacote + subclasses · `public` → todo o sistema.
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
 
 
 
