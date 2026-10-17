@@ -19,6 +19,7 @@
 - [Mídias na Web — Áudio, Vídeo e Imagens Responsivas](#mídias-na-web--áudio-vídeo-e-imagens-responsivas)
 - [Tabelas em HTML](#tabelas-em-html)
 - [Introdução ao CSS](#introdução-ao-css)
+- [Layouts com Flexbox — Container, Box e Galeria](#layouts-com-flexbox--container-box-e-galeria)
 ---
  
 ## O que é HTML
@@ -1006,8 +1007,243 @@ Ao usar `rowspan="3"`, esquecer de remover os `<td>` das linhas seguintes deixa 
  
 ---
  
+## Layouts com Flexbox — Container, Box e Galeria
+ 
+### Ideia principal
+ 
+Até aqui, o HTML organizava os elementos **um abaixo do outro** (comportamento padrão dos elementos de bloco). Com a estrutura **Container (pai) + Box (filhos)** combinada ao `display: flex`, é possível posicionar imagens e cartões **lado a lado**, de forma alinhada e proporcional, sem as técnicas antigas e improvisadas de layout.
+ 
+### O que é o Flexbox
+ 
+O **Flexbox** (*Flexible Box Layout Module*) é um modelo de layout **unidimensional** do CSS3, feito para distribuir espaço entre itens e alinhá-los em linha ou em coluna.
+ 
+> **Analogia da prateleira modular:** ao colocar 3 quadros em uma prateleira e ativar o modo "flexível", a própria prateleira empurra os quadros para que fiquem com o mesmo espaço entre si, em vez de amontoados no canto.
+ 
+```
+┌──────────────────── CONTAINER (.container) ────────────────────┐
+│                                                                 │
+│  ┌────────────┐     ┌────────────┐     ┌────────────┐          │
+│  │ BOX (.box) │ gap │ BOX (.box) │ gap │ BOX (.box) │          │
+│  │ [Imagem 1] │10px │ [Imagem 2] │10px │ [Imagem 3] │          │
+│  └────────────┘     └────────────┘     └────────────┘          │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
+ 
+---
+ 
+### Relação pai e filho
+ 
+| Elemento | Papel |
+|---|---|
+| **Pai** (`.container`) | A `div` que envolve os itens. É nela que se aplica `display: flex` — ela dita **como os filhos se comportam** (em linha, espaçamento etc.) |
+| **Filhos** (`.box`) | Os elementos **diretamente dentro** do pai. Obedecem às regras do pai e podem ter propriedades próprias |
+ 
+> ⚠️ O `display: flex` vai no **pai**. Aplicá-lo na `.box` (filha) em vez da `.container` não produz o layout esperado, porque o que passa a ser flexível são os filhos **daquele** elemento.
+ 
+---
+ 
+### Propriedades aprendidas
+ 
+| Propriedade | Onde se aplica | Para que serve |
+|---|---|---|
+| `display: flex` | Pai | Liga o modo flexível — por padrão, organiza os filhos diretos em **uma única linha horizontal** |
+| `gap` | Pai | Espaçamento **entre** os filhos, sem precisar de `margin` individual |
+| `justify-content` | Pai | Alinhamento ao longo do eixo principal (horizontal, por padrão) |
+| `flex: 1` | Filho | Faz as caixas crescerem **igualmente** para preencher o espaço do container |
+| `background-color` | Qualquer | Cor de fundo (ex: `bisque` no título, `lightblue` nas caixas) |
+| `padding` | Qualquer | Espaçamento **interno**, entre a borda e o conteúdo |
+| `text-align: center` | Qualquer | Centraliza texto e elementos *inline* dentro da caixa |
+ 
+### Valores de `justify-content`
+ 
+| Valor | Comportamento |
+|---|---|
+| `flex-start` | Empurra as caixas para o **início** (esquerda) |
+| `center` | **Centraliza** o grupo de caixas |
+| `flex-end` | Empurra as caixas para o **final** (direita) |
+| `space-between` | Primeira caixa na esquerda, última na direita, e divide o resto igualmente |
+| `space-around` | Espaços iguais ao redor de cada caixa |
+ 
+---
+ 
+### Projeto — galeria de imagens na receita
+ 
+**HTML:**
+ 
+```html
+<h1>Receita</h1>
+<h2>Bolo de Fubá</h2>
+ 
+<!-- Galeria de imagens com Flexbox -->
+<div class="container">
+    <div class="box">
+        <img src="bolo1.jpg" alt="Bolo de Cenoura" width="200">
+    </div>
+    <div class="box">
+        <img src="bolo2.jpg" alt="Bolo com Morango" width="150">
+    </div>
+    <div class="box">
+        <img src="bolo3.jpg" alt="Bolo de Brigadeiro" width="150">
+    </div>
+</div>
+```
+ 
+**CSS (acrescentado ao `index.css`):**
+ 
+```css
+h1 {
+    color: #12787c;
+    background-color: bisque;   /* fundo suave para o título principal */
+}
+ 
+/* Elemento pai */
+.container {
+    display: flex;               /* ativa o Flexbox */
+    gap: 10px;                   /* espaço fixo entre as caixas */
+    justify-content: flex-start; /* alinha os itens no início */
+}
+ 
+/* Elementos filhos */
+.box {
+    flex: 1;                     /* divide o espaço igualmente */
+    background-color: lightblue;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #333;
+    width: 100px;
+    height: 150px;
+}
+ 
+/* Evita que a imagem vaze da caixa */
+.box img {
+    max-width: 100%;
+    height: auto;
+}
+```
+ 
+---
+ 
+### Desmontando as regras
+ 
+| Regra | O que faz | Se for removida |
+|---|---|---|
+| `display: flex` | Muda a `.container` de **bloco** para **flex** | As três `.box` voltam a se **empilhar verticalmente** |
+| `gap: 10px` | Distância de 10px **somente entre** as caixas | As bordas das caixas colam umas nas outras |
+| `flex: 1` | As caixas têm a mesma importância e se expandem proporcionalmente | As caixas ficam com o tamanho do próprio conteúdo |
+| `background-color: bisque` (no `h1`) | Preenche o retângulo de fundo do título | O título fica sem cor de fundo |
+| `.box img { max-width: 100% }` | Impede que imagens grandes ultrapassem a caixa | Imagens de alta resolução estouram os limites da `.box` |
+ 
+> 💡 **O `.container` é o "envelope" da galeria** — sem ele não haveria onde aplicar o `display: flex`. Cada `.box` guarda uma imagem diferente.
+ 
+---
+ 
+### Detalhes importantes do Flexbox
+ 
+#### `flex: 1` é um atalho
+ 
+`flex: 1` equivale a `flex: 1 1 0` — ou seja, `flex-grow: 1` (pode crescer), `flex-shrink: 1` (pode encolher) e `flex-basis: 0` (tamanho inicial zero antes de dividir o espaço). É por isso que as caixas acabam com **larguras iguais**, independentemente do conteúdo.
+ 
+> 💡 Como o `flex-basis` definido pelo `flex: 1` tem prioridade sobre o `width`, o `width: 100px` escrito na `.box` **não determina a largura** das caixas neste exemplo. Quem manda na largura é o `flex: 1`. Já o `height: 150px` continua valendo, porque o eixo principal é o horizontal.
+ 
+#### `justify-content` aqui quase não aparece
+ 
+Com `flex: 1`, as três caixas crescem até **ocupar todo o espaço** do container. Sem espaço sobrando, `justify-content: flex-start` (ou qualquer outro valor) **não produz diferença visível** neste exercício. Ele passa a fazer efeito quando as caixas têm tamanho fixo e **sobra** espaço no container.
+ 
+---
+ 
+### Responsividade com flex-wrap
+ 
+Por padrão, o Flexbox tenta manter **todos os itens em uma única linha** (`flex-wrap: nowrap`). Em telas muito pequenas, as caixas podem ficar espremidas.
+ 
+```css
+.container {
+    display: flex;
+    flex-wrap: wrap;   /* itens que não couberem pulam para a linha de baixo */
+    gap: 10px;
+}
+```
+ 
+> 💡 Com `flex: 1` (base zero), as caixas podem **não** quebrar de linha como se espera, porque o tamanho inicial delas é quase nulo. Um padrão comum para forçar a quebra em telas estreitas é dar um tamanho-base ao item, por exemplo `flex: 1 1 150px` — assim, quando três caixas de 150px não couberem, a última passa para a linha de baixo.
+ 
+---
+ 
+### Passo a passo — montando a galeria
+ 
+```
+1. Criar a pasta do projeto e abrir no VS Code (File → Open Folder)
+2. Adicionar 3 imagens e renomear: bolo1.jpg, bolo2.jpg, bolo3.jpg
+3. Criar receitabolo.html e index.css
+4. Ligar o CSS no <head>: <link rel="stylesheet" href="index.css">
+5. No HTML, envolver as caixas em <div class="container">
+6. No CSS: display: flex no .container; flex: 1, padding e border no .box
+```
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Código CSS no arquivo errado
+ 
+```
+❌ Escrever o CSS dentro de um arquivo chamado index.html
+✅ O CSS fica em index.css e é chamado no HTML por <link>
+```
+ 
+#### Propriedades coladas
+ 
+```html
+<!-- ❌ Incorreto -->
+<divclass="container">
+display:flex;
+gap:10px;
+ 
+<!-- ✅ Correto — sempre com espaços -->
+<div class="container">
+display: flex;
+gap: 10px;
+```
+ 
+#### Flex no elemento errado
+ 
+`display: flex` na `.box` (filha) em vez da `.container` (pai) não organiza a galeria em linha.
+ 
+#### Imagens maiores que a caixa
+ 
+Imagens de alta resolução podem ultrapassar os limites da `.box`. Solução:
+ 
+```css
+.box img {
+    max-width: 100%;
+    height: auto;
+}
+```
+ 
+---
+ 
+### Referência rápida — Flexbox
+ 
+| Conceito | Função |
+|---|---|
+| `.container { display: flex; }` | Ativa o Flexbox no pai |
+| `gap: 10px` | Espaço entre as caixas filhas |
+| `justify-content` | Alinha os itens no eixo horizontal |
+| `.box { flex: 1; }` | Todas as caixas dividem o espaço igualmente |
+| `flex-wrap: wrap` | Permite quebra de linha quando faltar espaço |
+| `background-color` | Cor de fundo |
+| `padding` | Espaçamento interno |
+| `text-align: center` | Centraliza o conteúdo da caixa |
+| `max-width: 100%` | Impede a imagem de estourar a caixa |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
 
 
 
