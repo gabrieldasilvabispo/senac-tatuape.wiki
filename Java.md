@@ -21,6 +21,7 @@
 - [POO — Abstração, Classes e Objetos](#poo--abstração-classes-e-objetos)
 - [Construtores, Herança, Polimorfismo e Modificadores de Acesso](#construtores-herança-polimorfismo-e-modificadores-de-acesso)
 - [Encapsulamento, Getters/Setters e Métodos — Projeto Agência Bancária](#encapsulamento-getterssetters-e-métodos--projeto-agência-bancária)
+- [Impressão Térmica em Rede — Sockets e ESC/POS](#impressão-térmica-em-rede--sockets-e-escpos)
 ---
  
 ## História do Java
@@ -327,12 +328,12 @@ package cursojava;
 public class Fundamentos {
     public static void main(String[] args) {
         // Declaração e inicialização na mesma linha
-        String nome = "Gabriel Loza";
+        String nome = "Gabriel Bispo";
         System.out.println(nome);
  
         // Declaração e atribuição separadas
         String nome1;
-        nome1 = "Gabriel Loza Carrasco";
+        nome1 = "Gabriel da Silva Bispo";
  
         // Concatenação com o operador +
         System.out.println("Nome: " + nome1);
@@ -347,7 +348,7 @@ package cursojava;
  
 public class FundamentosTipos {
     public static void main(String[] args) {
-        String nome = "Gabriel Loza";
+        String nome = "Gabriel Bispo";
         int idade = 19;
         char sexo = 'M';
         double temperatura = 30.5;
@@ -1642,7 +1643,7 @@ public class PessoaFisica {
  
         // --- CLIENTE 1 ---
         Conta cc1 = new Conta();
-        cc1.setClientes("Gabriel Loza");
+        cc1.setClientes("Gabriel Bispo");
         cc1.setSaldo(100000);
  
         System.out.println("Cliente: " + cc1.getClientes());
@@ -1877,8 +1878,331 @@ public class Exemplo {
  
 ---
  
+## Impressão Térmica em Rede — Sockets e ESC/POS
+ 
+### Ideia principal
+ 
+Integração do Java com um **hardware real**: uma impressora térmica não fiscal de cupom, do tipo usado em caixas de supermercado, farmácias e restaurantes (sistemas de **PDV** — Ponto de Venda).
+ 
+Não é preciso instalar drivers de impressão do sistema operacional. A impressora é conectada **direto na rede local (TCP/IP)** e o Java envia **bytes** para a porta dela.
+ 
+O fluxo da prática:
+ 
+```
+Conectar por IP → resetar → imprimir data/hora → estilizar título
+      → imprimir corpo → avançar papel → cortar → fechar conexão
+```
+ 
+---
+ 
+### Comunicação via Socket TCP/IP
+ 
+Um **Socket** é um canal de comunicação de rede bidirecional entre duas máquinas.
+ 
+| Papel | Quem é |
+|---|---|
+| **Cliente** | O computador com o software Java, que solicita a conexão |
+| **Servidor** | A impressora térmica, que escuta requisições em uma porta |
+ 
+A porta usada é a **9100** — padrão da indústria para impressão **RAW** (também chamada JetDirect).
+ 
+> 💡 Cruzando com a wiki de Redes: a 9100 não está entre as portas "bem conhecidas" (0–1023) da tabela de portas. Ela é uma **porta registrada** (faixa 1024–49151), reservada para esse tipo de serviço de impressão.
+ 
+> ⚠️ A porta 9100 em modo RAW **não tem autenticação**: qualquer máquina que alcance o IP da impressora consegue mandar bytes para ela. Em redes reais, vale restringir quem acessa a impressora (VLAN própria ou regra de firewall).
+ 
+> **Analogia da chamada telefônica:** abrir o Socket é ligar para o IP da impressora. Quando ela "atende" no ramal 9100, não falamos português puro — enviamos pequenos "códigos Morse" (bytes ESC/POS) para comandar o hardware: um código para ajustar a máquina, o texto do cupom e um código final que aciona a lâmina de corte.
+ 
+---
+ 
+### O protocolo ESC/POS
+ 
+**ESC/POS** é o padrão de comandos das impressoras térmicas — criado pela Epson e adotado por marcas como Bematech, Daruma, Elgin e Diebold.
+ 
+Os comandos **não são texto comum**: são sequências de bytes em hexadecimal, iniciadas quase sempre por:
+ 
+| Byte | Nome | Significado |
+|---|---|---|
+| `0x1B` | **ESC** (Escape) | Início da maioria dos comandos |
+| `0x1D` | **GS** (Group Separator) | Início de outro grupo de comandos |
+ 
+Ao receber esses bytes, a impressora interpreta o sinal e muda uma configuração física: liga o negrito, gira a guilhotina, altera o tamanho do caractere.
+ 
+---
+ 
+### Classes do Java utilizadas
+ 
+| Classe | Função |
+|---|---|
+| `java.net.Socket` | Estabelece a conexão TCP/IP com a impressora |
+| `java.io.OutputStream` | Fluxo de saída ligado ao Socket — o "cano" por onde seguem os bytes |
+| `java.time.LocalDateTime` | Captura data e hora atuais (API do Java 8+) |
+| `java.time.format.DateTimeFormatter` | Define a máscara de exibição, ex: `"dd/MM/yy HH:mm:ss"` |
+ 
+```java
+Socket impressora = new Socket("IP_DA_IMPRESSORA", PORTA);
+OutputStream saida = impressora.getOutputStream();
+```
+ 
+### Codificação CP850
+ 
+Impressoras térmicas **não usam UTF-8** por padrão. Elas trabalham com **páginas de código** (*code pages*). A **CP850** (ou IBM850) é a usada no Brasil para imprimir corretamente `á`, `é`, `ç`, `ã` e outros caracteres especiais.
+ 
+```java
+"SENAC Tatuapé\n".getBytes("CP850")
+```
+ 
+---
+ 
+### Código completo — Impressora.java
+ 
+```java
+package impressora;
+ 
+import java.io.OutputStream;
+import java.net.Socket;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+ 
+/**
+ * Envia comandos de impressão e corte para impressora térmica de PDV.
+ *
+ * @author Gabriel Bispo
+ */
+public class Impressora {
+ 
+    public static void main(String[] args) {
+ 
+        // IP da impressora na rede local e porta padrão RAW (9100)
+        String ipImpressora = "10.26.45.49";
+        int portaImpressora = 9100;
+ 
+        try {
+            // 1. Conecta com a impressora via Socket
+            System.out.println("Conectando à impressora no IP " + ipImpressora + "...");
+            Socket impressora = new Socket(ipImpressora, portaImpressora);
+            OutputStream saida = impressora.getOutputStream();
+ 
+            // 2. Inicializa/reseta a impressora (ESC @)
+            saida.write(new byte[]{0x1B, 0x40});
+ 
+            // 3. Data e hora atuais
+            LocalDateTime agora = LocalDateTime.now();
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yy HH:mm:ss");
+            String dataHora = "Data: " + agora.format(formato) + "\n";
+            saida.write(dataHora.getBytes("CP850"));
+ 
+            // 4. Estilo do título
+            saida.write(new byte[]{0x1D, 0x21, 0x22});  // fonte expandida (GS ! 0x22)
+            saida.write(new byte[]{0x1B, 0x61, 0x01});  // centralizar (ESC a 0x01)
+            saida.write(new byte[]{0x1B, 0x45, 0x01});  // negrito (ESC E 0x01)
+ 
+            saida.write("PDV\n".getBytes("CP850"));     // '\n' é obrigatório
+ 
+            // 5. Volta o tamanho da fonte ao normal (GS ! 0x00)
+            saida.write(new byte[]{0x1D, 0x21, 0x00});
+ 
+            saida.write("Gabriel Bispo\n".getBytes("CP850"));
+            saida.write("SENAC Tatuapé\n".getBytes("CP850"));
+ 
+            // 6. Avança 5 linhas de papel (ESC d 0x05)
+            saida.write(new byte[]{0x1B, 0x64, 0x05});
+ 
+            // Corte de papel / guilhotina (GS V 0x00)
+            saida.write(new byte[]{0x1D, 0x56, 0x00});
+ 
+            // 7. Descarrega o buffer e encerra a conexão
+            saida.flush();
+            saida.close();
+            impressora.close();
+ 
+            System.out.println("Dados enviados com sucesso! Cupom impresso e cortado.");
+ 
+        } catch (Exception e) {
+            System.err.println("Erro ao se comunicar com a impressora: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+```
+ 
+> ⚠️ **Atenção ao que o código realmente faz:** o comentário do passo 5 fala em desativar o negrito, mas **nenhum comando de negrito desligado é enviado** (`ESC E 0x00`). O alinhamento centralizado também não é restaurado (`ESC a 0x00`). Como esses estados **ficam ativos até serem trocados ou a impressora ser resetada**, as linhas `Gabriel Bispo` e `SENAC Tatuapé` saem **centralizadas e em negrito**, apenas em tamanho normal. Para o corpo do cupom ficar comum, é preciso enviar os dois comandos de volta.
+ 
+---
+ 
+### Desmontando os comandos
+ 
+| Comando | Bytes | O que faz |
+|---|---|---|
+| **ESC @** | `0x1B, 0x40` | Reseta: limpa o buffer interno e restaura as configurações de fábrica antes do novo cupom |
+| **GS ! n** | `0x1D, 0x21, n` | Altera a **escala da fonte** (largura e altura) |
+| **ESC a n** | `0x1B, 0x61, n` | Define o **alinhamento** da linha |
+| **ESC E n** | `0x1B, 0x45, n` | Liga (`0x01`) ou desliga (`0x00`) o **negrito** |
+| **ESC d n** | `0x1B, 0x64, n` | **Avança** `n` linhas de papel |
+| **GS V m** | `0x1D, 0x56, m` | Aciona a **guilhotina** (`0x00` = corte total) |
+ 
+#### GS ! n — como o byte define o tamanho
+ 
+O byte `n` guarda **dois valores**, um em cada metade (nibble):
+ 
+| Parte do byte | Controla | Exemplo em `0x22` |
+|---|---|---|
+| Nibble alto (`2_`) | Multiplicador de **largura** | `2` → 3× |
+| Nibble baixo (`_2`) | Multiplicador de **altura** | `2` → 3× |
+ 
+Por isso `0x22` produz um texto **3× maior em largura e em altura** (o título grande do cupom) e `0x00` volta ao tamanho normal.
+ 
+#### ESC a n — alinhamento
+ 
+| Byte | Alinhamento |
+|---|---|
+| `0x00` | Esquerda (padrão) |
+| `0x01` | Centralizado |
+| `0x02` | Direita |
+ 
+> 💡 Pela especificação ESC/POS, o comando de alinhamento deve ser enviado **no início de uma linha** para valer. No código, ele vem logo depois do `\n` da linha de data, então funciona como esperado.
+ 
+#### Por que o `\n` é obrigatório
+ 
+A impressora térmica imprime **por linha**. Sem o `\n`, o texto fica retido na memória (buffer) e nada sai no papel.
+ 
+#### Por que avançar o papel antes de cortar
+ 
+A cabeça térmica fica a alguns centímetros da lâmina. O `ESC d 0x05` empurra o papel o suficiente para que o texto impresso passe da lâmina **antes** do corte — sem isso o cupom seria cortado no meio do conteúdo.
+ 
+#### O papel do `flush()`
+ 
+`saida.flush()` descarrega imediatamente qualquer byte que ainda esteja no buffer do Java e o envia pela rede.
+ 
+---
+ 
+### Passo a passo — teste de impressão em rede
+ 
+```
+1. Descobrir/confirmar o IP da impressora
+   → Imprimir o autodiagnóstico (em geral, segurar o botão FEED
+     enquanto liga) para ver o IP configurado, ex: 10.26.45.49
+ 
+2. Testar a conectividade pelo CMD (Windows)
+   ping 10.26.45.49
+   → Esperado: "Resposta de 10.26.45.49: bytes=32 tempo..."
+   → "Esgotado o tempo limite" ou "Destino inacessível" = computador e
+     impressora não estão na mesma rede
+ 
+3. Criar o projeto, o pacote impressora e a classe Impressora no Eclipse
+ 
+4. Codificar: Socket + comandos ESC/POS + formatação do texto
+ 
+5. Executar (Ctrl + F11)
+   → Abre o Socket, envia os bytes, a impressora imprime, avança
+     5 linhas e aciona o corte
+```
+ 
+---
+ 
+### Dicionário de comandos ESC/POS
+ 
+| Comando | Bytes (hex) | Efeito |
+|---|---|---|
+| ESC @ | `{0x1B, 0x40}` | Reseta/inicializa a impressora |
+| GS ! n | `{0x1D, 0x21, 0x00}` | Fonte tamanho normal |
+| GS ! n | `{0x1D, 0x21, 0x22}` | Fonte expandida 3× |
+| ESC a n | `{0x1B, 0x61, 0x01}` | Alinha ao centro |
+| ESC a n | `{0x1B, 0x61, 0x00}` | Alinha à esquerda |
+| ESC E n | `{0x1B, 0x45, 0x01}` | Liga o negrito |
+| ESC E n | `{0x1B, 0x45, 0x00}` | Desliga o negrito |
+| ESC d n | `{0x1B, 0x64, 0x05}` | Avança 5 linhas |
+| GS V m | `{0x1D, 0x56, 0x00}` | Corte total do papel |
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Falha na conexão — `ConnectException` / timeout
+ 
+| Possível causa | O que verificar |
+|---|---|
+| IP errado no código | Conferir com o autodiagnóstico da impressora |
+| Cabo de rede desconectado | Checar o link físico |
+| Computador em rede diferente (ex: outro Wi-Fi) | Confirmar que estão na mesma rede |
+ 
+**Solução:** rodar `ping IP` no CMD **antes** de executar o programa Java.
+ 
+#### Esquecer o `\n` no fim das frases
+ 
+O programa termina sem erro, mas **nada é impresso**: a impressora aguarda o fim de linha para descarregar o texto e queimar o papel.
+ 
+#### Acentos virando símbolos estranhos
+ 
+```
+❌ "SÃO PAULO" imprime como "S├âO PAULO"   → bytes enviados em UTF-8
+✅ usar sempre  .getBytes("CP850")
+```
+ 
+---
+ 
+### Boa prática — try-with-resources
+ 
+No código da aula, o `Socket` e o `OutputStream` são fechados manualmente no fim do `try`. Se ocorresse um erro no meio da impressão, a execução pularia para o `catch` e **deixaria a conexão aberta**.
+ 
+Desde o Java 7, a estrutura **try-with-resources** fecha os recursos **automaticamente**, mesmo se houver exceção:
+ 
+```java
+try (Socket impressora = new Socket("10.26.45.49", 9100);
+     OutputStream saida = impressora.getOutputStream()) {
+ 
+    saida.write(new byte[]{0x1B, 0x40});
+    saida.write("Teste de Impressão Seguro\n".getBytes("CP850"));
+    saida.flush();
+    // Socket e OutputStream são fechados AUTOMATICAMENTE ao sair do bloco
+ 
+} catch (Exception e) {
+    System.err.println("Erro na comunicação: " + e.getMessage());
+}
+```
+ 
+---
+ 
+### Referência rápida — cupom térmico
+ 
+```java
+// 1. Abrir o canal
+Socket socket = new Socket("10.26.45.49", 9100);
+OutputStream out = socket.getOutputStream();
+ 
+// 2. Resetar a impressora
+out.write(new byte[]{0x1B, 0x40});
+ 
+// 3. Texto (acentos em CP850 + quebra de linha \n)
+out.write("Texto do Cupom\n".getBytes("CP850"));
+ 
+// 4. Avançar 5 linhas
+out.write(new byte[]{0x1B, 0x64, 0x05});
+ 
+// 5. Cortar o papel (guilhotina)
+out.write(new byte[]{0x1D, 0x56, 0x00});
+ 
+// 6. Enviar e fechar
+out.flush();
+socket.close();
+```
+ 
+| Conceito | Função |
+|---|---|
+| `Socket(ip, 9100)` | Abre a conexão TCP/IP com a impressora |
+| `getOutputStream()` | Fluxo para enviar os bytes |
+| ESC/POS | Padrão de comandos em bytes das impressoras térmicas |
+| `0x1B` / `0x1D` | Prefixos ESC e GS dos comandos |
+| `getBytes("CP850")` | Converte texto para a tabela de caracteres da impressora |
+| `\n` | Obrigatório para a impressora liberar a linha |
+| `flush()` | Força o envio dos bytes pendentes |
+| `try-with-resources` | Fecha Socket e OutputStream automaticamente |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
 
 
 
