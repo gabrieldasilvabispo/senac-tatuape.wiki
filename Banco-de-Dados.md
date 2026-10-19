@@ -1989,7 +1989,7 @@ O banco não repete o nome do curso dentro da tabela de estudantes — guarda ap
 | Abordagem | Problema |
 |---|---|
 | `nome \| curso` (texto) | Um estudante em vários cursos exigiria múltiplos valores em uma coluna — viola o modelo relacional |
-| Repetir o estudante por curso | `1 \| Bruss \| Algoritmos` + `1 \| Bruss \| MySQL` — duplica dados do estudante |
+| Repetir o estudante por curso | `1 \| Gabriel \| Algoritmos` + `1 \| Gabriel \| MySQL` — duplica dados do estudante |
 | **Tabela intermediária** ✅ | Estudante aparece uma vez; relacionamentos ficam em `prefere` com apenas os IDs |
  
 ---
@@ -2960,6 +2960,23 @@ WHERE v.idVenda = 1;
  
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
