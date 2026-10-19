@@ -2277,14 +2277,14 @@ Dentro de um método, `this` referencia o **próprio objeto**.
 ```javascript
 let pessoa = {
     nome: 'Gabriel',
-    sobrenome: 'Loza',
+    sobrenome: 'Bispo',
  
     nomeCompleto: function() {
         return this.nome + ' ' + this.sobrenome;
     }
 };
  
-pessoa.nomeCompleto();  // "Gabriel Loza"
+pessoa.nomeCompleto();  // "Gabriel Bispo"
 ```
  
 `this.nome` significa "a propriedade `nome` pertencente a este mesmo objeto" — permite que o método acesse os dados do objeto sem precisar repetir o nome `pessoa` toda vez.
@@ -2300,7 +2300,7 @@ let pessoa = {
     idade: 34,
     endereco: 'Avenida Penha de França',
     numero: 67,
-    bairro: 'São Miguel',
+    bairro: 'Penha',
     cidade: 'São Paulo',
     estado: 'SP',
     cep: '12345-678',
@@ -2409,3 +2409,105 @@ document.getElementById('resultado').textContent = '...';
  
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
