@@ -1,3 +1,8 @@
+
+
+Wiki java v2 · MD
+# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
+ 
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
  
 ---
@@ -22,6 +27,7 @@
 - [Construtores, Herança, Polimorfismo e Modificadores de Acesso](#construtores-herança-polimorfismo-e-modificadores-de-acesso)
 - [Encapsulamento, Getters/Setters e Métodos — Projeto Agência Bancária](#encapsulamento-getterssetters-e-métodos--projeto-agência-bancária)
 - [Impressão Térmica em Rede — Sockets e ESC/POS](#impressão-térmica-em-rede--sockets-e-escpos)
+- [Impressão Térmica — Alinhamento e Colunas Manuais](#impressão-térmica--alinhamento-e-colunas-manuais)
 ---
  
 ## História do Java
@@ -2199,8 +2205,276 @@ socket.close();
  
 ---
  
+## Impressão Térmica — Alinhamento e Colunas Manuais
+ 
+### Ideia principal
+ 
+Continuação da prática de impressão térmica para PDV, agora focada no **posicionamento visual** dos dados no cupom: alinhar o texto (esquerda, centro, direita) com comandos de hardware e montar **duas colunas na mesma linha** com espaçamento por caracteres.
+ 
+> 💡 O IP da impressora do laboratório mudou: de `10.26.45.49` para **`10.26.45.41`**.
+ 
+---
+ 
+### Como a impressora trata o alinhamento (ESC a n)
+ 
+A impressora térmica processa **linha por linha**. Quando recebe um comando de alinhamento, o texto que vier **a seguir** passa a seguir essa posição — até que outro comando de alinhamento seja enviado.
+ 
+| Byte `n` | Alinhamento | Efeito no papel | Uso comum |
+|---|---|---|---|
+| `0x00` | Esquerda (*Left*) — padrão | Encosta o texto na margem esquerda | Lista de itens, descrições, dados do cliente |
+| `0x01` | Centro (*Center*) | Posiciona o texto no meio da bobina | Título do PDV, CNPJ, agradecimento |
+| `0x02` | Direita (*Right*) | Encosta o texto na margem direita | Totais, subtotais, data de emissão no rodapé |
+ 
+Comando completo: `0x1B, 0x61, n`.
+ 
+---
+ 
+### O desafio: duas colunas na mesma linha
+ 
+O alinhamento por hardware afeta a **linha inteira**, não palavras isoladas. Então não dá para pedir "Cliente à esquerda" e "SENAC à direita" com dois comandos `ESC a` na mesma linha.
+ 
+> **Analogia da máquina de escrever:** se você ajusta a margem para a direita, tudo o que digitar naquela linha vai para a direita. Para ter um texto no canto esquerdo e outro no canto direito, é preciso deixar a margem na esquerda, digitar a primeira palavra, apertar a barra de espaço até o carrinho chegar ao canto direito e só então digitar a segunda.
+ 
+Em Java, o equivalente é: alinhar à **esquerda** e preencher o meio do texto com **espaços em branco**.
+ 
+> ⚠️ Pela especificação ESC/POS, o comando de alinhamento só vale quando é processado **no início de uma linha**. Se ele for enviado no meio de uma linha, a maioria das impressoras o ignora até a linha seguinte (o comportamento exato varia por modelo). O resultado prático é o mesmo: **não dá para ter dois alinhamentos na mesma linha**, e por isso se usa o truque dos espaços.
+ 
+---
+ 
+### Alinhamento por hardware vs por string
+ 
+| Método | Como funciona | Vantagem | Limitação |
+|---|---|---|---|
+| **Comando `ESC a n`** | Altera a configuração física da impressora | Simples para centralizar ou alinhar blocos inteiros | Afeta a linha inteira; não coloca dois dados em cantos opostos |
+| **Espaçamento por string** | Preenche a linha com caracteres de espaço | Permite 2 ou mais colunas na mesma linha (estilo tabela) | Exige calcular a quantidade exata de caracteres para não estourar a margem |
+ 
+---
+ 
+### Código atualizado — Impressora.java
+ 
+```java
+package impressora;
+ 
+import java.io.OutputStream;
+import java.net.Socket;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+ 
+/**
+ * Testes de alinhamento e formatação visual em impressora térmica.
+ *
+ * @author Gabriel Bispo
+ */
+public class Impressora {
+ 
+    public static void main(String[] args) {
+ 
+        // IP atualizado da impressora do laboratório e porta padrão 9100
+        String ipImpressora = "10.26.45.43";
+        int portaImpressora = 9100;
+ 
+        try {
+            Socket impressora = new Socket(ipImpressora, portaImpressora);
+            OutputStream saida = impressora.getOutputStream();
+ 
+            // Reseta a impressora (ESC @)
+            saida.write(new byte[] {0x1B, 0x40});
+ 
+            // 1. Data e hora atuais
+            LocalDateTime agora = LocalDateTime.now();
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yy HH:mm:ss");
+            String dataHora = "Data: " + agora.format(formato) + "\n";
+            saida.write(dataHora.getBytes("CP850"));
+ 
+            // 2. Título principal
+            saida.write(new byte[] {0x1D, 0x21, 0x22});  // fonte expandida
+            saida.write(new byte[] {0x1B, 0x61, 0x01});  // centralizar
+            saida.write(new byte[] {0x1B, 0x45, 0x01});  // negrito
+            saida.write("PDV\n".getBytes("CP850"));
+ 
+            // 3. Fonte volta ao normal
+            saida.write(new byte[] {0x1D, 0x21, 0x00});
+ 
+            // 4. Alinhamento à ESQUERDA (ESC a 0x00)
+            saida.write(new byte[] {0x1B, 0x61, 0x00});
+            saida.write("Gabriel Bispo\n".getBytes("CP850"));
+ 
+            // 5. Alinhamento à DIREITA (ESC a 0x02)
+            saida.write(new byte[] {0x1B, 0x61, 0x02});
+            saida.write("SENAC Tatuapé\n".getBytes("CP850"));
+ 
+            // 6. Esquerda + colunas manuais (truque dos espaços)
+            saida.write(new byte[] {0x1B, 0x61, 0x00});
+            saida.write("Gabriel Bispo                     SENAC Tatuapé\n".getBytes("CP850"));
+ 
+            // 7. Avanço de papel (5 linhas) e corte
+            saida.write(new byte[] {0x1B, 0x64, 0x05});
+            saida.write(new byte[] {0x1D, 0x56, 0x00});
+ 
+            saida.flush();
+            saida.close();
+            impressora.close();
+ 
+            System.out.println("Dados enviados para a Impressora!");
+ 
+        } catch (Exception e) {
+            System.err.println("Erro na comunicação com a impressora: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+```
+ 
+> 💡 **Conta dos espaços:** `"Gabriel Bispo"` (13 caracteres) + 21 espaços + `"SENAC Tatuapé"` (13 caracteres) = **47 caracteres**, dentro das 48 colunas de uma bobina de 80mm. Se o texto da esquerda for trocado por um nome maior, a quantidade de espaços precisa ser **recalculada** — com a mesma quantidade, a linha passaria do limite e quebraria.
+ 
+> ⚠️ **O negrito continua ligado.** O `ESC E 0x01` do título nunca é desligado, então os textos dos passos 4 a 6 também saem em **negrito** (só o tamanho e o alinhamento foram trocados). Para o corpo do cupom em texto normal, é preciso enviar `{0x1B, 0x45, 0x00}` depois do título.
+ 
+---
+ 
+### Desmontando os trechos novos
+ 
+#### Alinhamento à esquerda
+ 
+```java
+saida.write(new byte[] {0x1B, 0x61, 0x00});
+saida.write("Gabriel Bispo\n".getBytes("CP850"));
+```
+ 
+O byte `0x00` diz: "a partir de agora, encoste todo texto na margem esquerda".
+ 
+#### Alinhamento à direita
+ 
+```java
+saida.write(new byte[] {0x1B, 0x61, 0x02});
+saida.write("SENAC Tatuapé\n".getBytes("CP850"));
+```
+ 
+O byte `0x02` muda para alinhamento à direita — a frase vai para a extremidade direita do papel.
+ 
+#### Duas colunas na mesma linha
+ 
+```java
+saida.write(new byte[] {0x1B, 0x61, 0x00});
+saida.write("Gabriel Bispo                     SENAC Tatuapé\n".getBytes("CP850"));
+```
+ 
+| Parte | Função |
+|---|---|
+| `0x1B, 0x61, 0x00` | Garante que a linha começa na margem esquerda |
+| `"Gabriel Bispo"` | Primeiro dado (coluna da esquerda) |
+| Vários espaços | Preenchem o meio da linha |
+| `"SENAC Tatuapé\n"` | Segundo dado (coluna da direita), empurrado até a borda |
+ 
+---
+ 
+### Passo a passo — layout de duas colunas
+ 
+```
+1. Garantir o alinhamento à esquerda
+   → new byte[] {0x1B, 0x61, 0x00}
+ 
+2. Conhecer a largura máxima da impressora
+   → 80mm: em geral 48 caracteres por linha (fonte normal)
+ 
+3. Montar a string com espaços calculados
+   → tamanho do texto da esquerda + tamanho do texto da direita
+   → preencher a diferença com espaços
+ 
+4. Terminar obrigatoriamente com \n
+   → enviar com .getBytes("CP850")
+```
+ 
+> 💡 A largura em colunas varia por modelo e por fonte. Bobinas de 58mm costumam ter cerca de **32 colunas**. Vale conferir o manual da impressora.
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Mandar `ESC a 0x02` no meio da linha
+ 
+```java
+// ❌ Não coloca a 1ª palavra à esquerda e a 2ª à direita
+saida.write("Gabriel Bispo".getBytes("CP850"));
+saida.write(new byte[] {0x1B, 0x61, 0x02});
+saida.write("SENAC\n".getBytes("CP850"));
+```
+ 
+O alinhamento vale para a linha inteira. **Solução:** manter `0x00` (esquerda) e colocar os espaços no meio da string.
+ 
+#### Passar do limite de caracteres da linha
+ 
+Se a impressora aceita 48 caracteres e a string com espaços tem 52, a impressora corta a palavra no final e joga o restante para a linha de baixo, desmontando o visual do cupom. **Sempre meça o tamanho total antes de imprimir.**
+ 
+#### Hexadecimal com `X` maiúsculo
+ 
+Bytes escritos como `0X22` ou `0X01` funcionam, porque o Java aceita. Mas a convenção é escrever hexadecimais com `x` **minúsculo**: `0x22`, `0x01`, `0x00`.
+ 
+---
+ 
+### Colunas dinâmicas — sem contar espaços na mão
+ 
+Digitar os espaços manualmente funciona para teste, mas quebra no uso real: se o nome for maior, o alinhamento se perde. Uma função que calcula os espaços resolve:
+ 
+```java
+public static String montarLinhaDupla(String esquerda, String direita, int larguraMax) {
+    int espacosNecessarios = larguraMax - esquerda.length() - direita.length();
+ 
+    // Se o texto for maior que a linha, trunca para não quebrar o layout
+    if (espacosNecessarios < 1) {
+        return esquerda.substring(0, larguraMax - direita.length() - 1) + " " + direita + "\n";
+    }
+ 
+    String espacos = " ".repeat(espacosNecessarios);
+    return esquerda + espacos + direita + "\n";
+}
+ 
+// Uso:
+String linha = montarLinhaDupla("Gabriel Bispo", "SENAC Tatuapé", 48);
+saida.write(linha.getBytes("CP850"));
+```
+ 
+> 💡 `String.repeat()` existe a partir do **Java 11**. Em versões anteriores, é preciso montar os espaços com um laço ou usar `String.format`.
+ 
+#### Alternativa com String.format
+ 
+```java
+// %-Ns = alinha à esquerda, preenchendo com espaços até N caracteres
+String linha = String.format("%-" + (48 - "SENAC Tatuapé".length()) + "s%s\n",
+                             "Gabriel Bispo", "SENAC Tatuapé");
+```
+ 
+O `%-35s` completa o texto da esquerda com espaços até 35 caracteres, e a coluna da direita vem logo depois. Diferente da função acima, o `String.format` **não trunca**: se o texto da esquerda for maior que o espaço, a linha ultrapassa a largura da bobina.
+ 
+---
+ 
+### Referência rápida — alinhamento
+ 
+| Bytes | Alinhamento |
+|---|---|
+| `0x1B, 0x61, 0x00` | Esquerda (*Left*) |
+| `0x1B, 0x61, 0x01` | Centro (*Center*) |
+| `0x1B, 0x61, 0x02` | Direita (*Right*) |
+ 
+**Fórmula da linha com duas colunas:**
+ 
+```
+[Texto da esquerda] + [espaços para preencher] + [Texto da direita] + "\n"
+```
+ 
+| Conceito | Função |
+|---|---|
+| `ESC a n` | Alinha a **linha inteira** (esquerda, centro ou direita) |
+| Espaçamento por string | Cria 2 ou mais colunas na mesma linha |
+| 48 colunas | Largura típica de bobina de 80mm em fonte normal |
+| `\n` | Obrigatório para a impressora liberar a linha |
+| CP850 | Necessária para os acentos saírem corretos |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
 
 
 
