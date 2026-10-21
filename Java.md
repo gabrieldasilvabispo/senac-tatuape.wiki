@@ -1,8 +1,3 @@
-
-
-Wiki java v2 · MD
-# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
- 
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
  
 ---
@@ -1979,7 +1974,7 @@ public class Impressora {
     public static void main(String[] args) {
  
         // IP da impressora na rede local e porta padrão RAW (9100)
-        String ipImpressora = "10.26.45.49";
+        String ipImpressora = "10.26.45.43";
         int portaImpressora = 9100;
  
         try {
@@ -2211,7 +2206,7 @@ socket.close();
  
 Continuação da prática de impressão térmica para PDV, agora focada no **posicionamento visual** dos dados no cupom: alinhar o texto (esquerda, centro, direita) com comandos de hardware e montar **duas colunas na mesma linha** com espaçamento por caracteres.
  
-> 💡 O IP da impressora do laboratório mudou: de `10.26.45.49` para **`10.26.45.41`**.
+> 💡 O IP da impressora do laboratório mudou: de `10.26.45.49` para **`10.26.45.43`**.
  
 ---
  
