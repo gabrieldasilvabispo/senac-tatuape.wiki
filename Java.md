@@ -1,3 +1,9 @@
+Claude
+
+
+Wiki java v2 · MD
+# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
+ 
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
  
 ---
@@ -23,6 +29,8 @@
 - [Encapsulamento, Getters/Setters e Métodos — Projeto Agência Bancária](#encapsulamento-getterssetters-e-métodos--projeto-agência-bancária)
 - [Impressão Térmica em Rede — Sockets e ESC/POS](#impressão-térmica-em-rede--sockets-e-escpos)
 - [Impressão Térmica — Alinhamento e Colunas Manuais](#impressão-térmica--alinhamento-e-colunas-manuais)
+- [Arrays e ArrayList](#arrays-e-arraylist)
+- [Interface Gráfica — Swing, WindowBuilder e FlatLaf](#interface-gráfica--swing-windowbuilder-e-flatlaf)
 ---
  
 ## História do Java
@@ -1974,7 +1982,7 @@ public class Impressora {
     public static void main(String[] args) {
  
         // IP da impressora na rede local e porta padrão RAW (9100)
-        String ipImpressora = "10.26.45.43";
+        String ipImpressora = "10.26.45.49";
         int portaImpressora = 9100;
  
         try {
@@ -2206,7 +2214,7 @@ socket.close();
  
 Continuação da prática de impressão térmica para PDV, agora focada no **posicionamento visual** dos dados no cupom: alinhar o texto (esquerda, centro, direita) com comandos de hardware e montar **duas colunas na mesma linha** com espaçamento por caracteres.
  
-> 💡 O IP da impressora do laboratório mudou: de `10.26.45.49` para **`10.26.45.43`**.
+> 💡 O IP da impressora do laboratório mudou: de `10.26.45.49` para **`10.26.45.41`**.
  
 ---
  
@@ -2265,7 +2273,7 @@ public class Impressora {
     public static void main(String[] args) {
  
         // IP atualizado da impressora do laboratório e porta padrão 9100
-        String ipImpressora = "10.26.45.43";
+        String ipImpressora = "10.26.45.41";
         int portaImpressora = 9100;
  
         try {
@@ -2466,8 +2474,380 @@ O `%-35s` completa o texto da esquerda com espaços até 35 caracteres, e a colu
  
 ---
  
+## Arrays e ArrayList
+ 
+### Ideia principal
+ 
+Armazenamento e manipulação de coleções de dados em memória com duas estruturas: **Array** (tamanho fixo) e **ArrayList** (tamanho dinâmico).
+ 
+| Estrutura | Característica |
+|---|---|
+| **Array** (vetor) | Indexado, sequencial, de **tamanho fixo** — definido na criação e imutável durante a execução |
+| **ArrayList** (`java.util.ArrayList`) | Vetor **dinâmico** — permite adicionar, remover e pesquisar elementos sem definir um limite máximo |
+ 
+> **Analogia da caixa de ovos vs mochila expansível:**
+> - **Array** é uma caixa de ovos com 6 compartimentos fixos (índices 0 a 5). Não cabe um 7º ovo sem rasgar a caixa — seria preciso uma caixa nova.
+> - **ArrayList** é uma mochila expansível: ela se estica conforme você coloca objetos e a quantidade de itens diminui quando você tira.
+ 
+---
+ 
+### Índices, `.length` e `.size()`
+ 
+Toda estrutura indexada em Java é **baseada em zero**:
+ 
+| Posição | Índice |
+|---|---|
+| Primeiro elemento | `0` |
+| Segundo elemento | `1` |
+| Último elemento (tamanho `N`) | `N - 1` |
+ 
+| Estrutura | Como saber o tamanho | Como acessar por índice |
+|---|---|---|
+| Array | `array.length` (**atributo**, sem parênteses) | `array[index]` |
+| ArrayList | `list.size()` (**método**, com parênteses) | `list.get(index)` |
+| String | `texto.length()` (**método**, com parênteses) | `texto.charAt(index)` |
+ 
+> ⚠️ Os três são parecidos e se confundem fácil: `length` sem parênteses no array, `length()` com parênteses na `String`, e `size()` no `ArrayList`.
+ 
+---
+ 
+### Array estático — Vetor1.java
+ 
+```java
+package vetor;
+ 
+public class Vetor1 {
+ 
+    public static void main(String[] args) {
+        // Array de Strings com 6 posições (índices 0 a 5)
+        String[] carros = {"Ferrari", "Camaro", "Fusca", "Kombi", "Brasília", "Porsche"};
+ 
+        System.out.println("Tamanho do array: " + carros.length);     // 6
+        System.out.println("Carro na posição 3: " + carros[3]);        // Kombi
+ 
+        // Altera o valor da posição 3
+        carros[3] = "Gol";
+        System.out.println("Carro alterado na posição 3: " + carros[3]);
+ 
+        // for tradicional: do índice 0 até length - 1
+        for (int i = 0; i < carros.length; i++) {
+            System.out.println("Índice " + i + ": " + carros[i]);
+        }
+    }
+}
+```
+ 
+---
+ 
+### Sorteador de cartas — JogoCarta.java
+ 
+```java
+package vetor;
+ 
+public class JogoCarta {
+ 
+    public static void main(String[] args) {
+        String[] nipes = {"Ouros", "Copas", "Espadas", "Paus"};
+        String[] faces = {"Ás", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+                          "Valete", "Dama", "Rei"};
+ 
+        // Sorteia um índice válido de cada array
+        String nipe = nipes[(int) (Math.random() * nipes.length)];   // 0 a 3
+        String face = faces[(int) (Math.random() * faces.length)];   // 0 a 12
+ 
+        System.out.println("Carta sorteada: " + face + " de " + nipe);
+    }
+}
+```
+ 
+#### Desmontando o sorteio de índice
+ 
+`Math.random()` devolve um `double` no intervalo **[0.0, 1.0)** — maior ou igual a 0 e **estritamente menor que 1**. Para transformar isso em um índice válido:
+ 
+```
+1. Math.random()          → ex: 0.725
+2. * faces.length (13)    → 0.725 × 13 = 9.425
+3. (int) (...)            → 9   (o casting descarta as casas decimais)
+4. faces[9]               → "10"
+```
+ 
+Como o resultado nunca chega a `1.0`, o índice máximo sorteado é `length - 1` — sempre válido.
+ 
+> 💡 Alternativa já vista na seção de construtores: `new Random().nextInt(faces.length)` faz o mesmo sorteio em uma chamada só, sem precisar de multiplicação e casting.
+ 
+---
+ 
+### ArrayList — ArrayLista.java
+ 
+```java
+package vetor;
+ 
+import java.util.ArrayList;   // importação obrigatória
+ 
+public class ArrayLista {
+ 
+    public static void main(String[] args) {
+        // ArrayList que aceita apenas Strings (Generics)
+        ArrayList<String> contatos = new ArrayList<>();
+ 
+        // Adiciona dados dinamicamente com .add()
+        contatos.add("Gabriel Bispo");
+        contatos.add("11 1234-5678");
+        contatos.add("gabrielbispo@email.com");
+ 
+        contatos.add("Sirlene Sanches");
+        contatos.add("11 1234-1234");
+        contatos.add("sirlenesanches@email.com");
+ 
+        contatos.add("Leandro Ramos");
+        contatos.add("11 8765-4321");
+        contatos.add("ramos@email.com");
+ 
+        System.out.println("Tamanho do ArrayList: " + contatos.size());   // 9
+        System.out.println("Conteúdo bruto: " + contatos);
+ 
+        // Acessa pelo índice com .get(index)
+        System.out.println("E-mail da Sirlene Sanches (índice 5): " + contatos.get(5));
+ 
+        // for de 0 até size() - 1
+        for (int i = 0; i < contatos.size(); i++) {
+            System.out.println("Posição [" + i + "]: " + contatos.get(i));
+        }
+    }
+}
+```
+ 
+| Parte | Significado |
+|---|---|
+| `ArrayList<String>` | Os `< >` são **Generics**: a lista só aceita objetos do tipo `String` |
+| `new ArrayList<>()` | Cria a lista vazia — sem definir tamanho |
+| `.add(valor)` | Insere um elemento no final |
+| `.size()` | Quantidade **atual** de elementos |
+| `.get(5)` | Lê o elemento do índice 5 |
+ 
+> ⚠️ Em `ArrayList`, **não se usa colchetes**: `contatos[0]` gera erro de compilação. O acesso é sempre `contatos.get(0)`.
+ 
+> 💡 Neste exemplo, cada contato ocupa **3 posições seguidas** (nome, telefone, e-mail), por isso o e-mail da Sirlene está no índice `5`. Isso funciona, mas é frágil — qualquer contato com um campo a mais desalinha os índices. O caminho natural é criar uma classe `Contato` (como nas aulas de POO) e guardar objetos: `ArrayList<Contato>`.
+ 
+#### Principais métodos do ArrayList
+ 
+| Método | Função |
+|---|---|
+| `add(valor)` | Adiciona no final |
+| `get(index)` | Lê o elemento do índice |
+| `set(index, valor)` | Substitui o elemento do índice |
+| `remove(index)` | Remove o elemento do índice |
+| `size()` | Quantidade de elementos |
+| `contains(valor)` | `true` se o valor existe na lista |
+| `indexOf(valor)` | Índice da primeira ocorrência (`-1` se não existir) |
+| `isEmpty()` | `true` se a lista está vazia |
+| `clear()` | Remove todos os elementos |
+ 
+---
+ 
+### Array vs ArrayList
+ 
+| Recurso | Array (`String[]`) | ArrayList (`ArrayList<String>`) |
+|---|---|---|
+| Tamanho | Fixo (definido na criação) | Dinâmico (cresce e diminui) |
+| Desempenho | Levemente mais rápido, menos memória | Pequena sobrecarga por usar objetos internos |
+| Adicionar item | `array[pos] = valor;` | `list.add(valor);` |
+| Ler item | `array[index]` | `list.get(index)` |
+| Tamanho | `.length` | `.size()` |
+| Tipos aceitos | Primitivos (`int`, `double`) **e** objetos | Apenas **objetos** |
+ 
+> 💡 Como o `ArrayList` só guarda objetos, para números usa-se as classes *wrapper*: `ArrayList<Integer>`, `ArrayList<Double>`. O Java converte automaticamente entre `int` e `Integer` (*autoboxing*).
+ 
+---
+ 
+### For-each — percorrendo sem controlar o índice
+ 
+```java
+String[] carros = {"Ferrari", "Camaro", "Fusca"};
+ 
+// "para cada carro do tipo String contido em carros"
+for (String carro : carros) {
+    System.out.println("Carro: " + carro);
+}
+```
+ 
+Funciona igual para `Array` e `ArrayList`, quando não é preciso saber o número do índice.
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Índice fora dos limites
+ 
+```java
+String[] carros = {"Ferrari", "Camaro"};   // índices 0 e 1
+ 
+// ❌ ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2
+System.out.println(carros[2]);
+ 
+// ✅ O último elemento fica em length - 1
+System.out.println(carros[carros.length - 1]);
+```
+ 
+Em `ArrayList`, o equivalente é a `IndexOutOfBoundsException`.
+ 
+#### Parênteses do casting em Math.random()
+ 
+```java
+// ❌ O casting vale só para Math.random(): (int) 0.7 = 0 → 0 * 4 = 0 SEMPRE
+int indice = (int) Math.random() * 4;
+ 
+// ✅ Multiplica primeiro, converte o resultado
+int indice = (int) (Math.random() * 4);
+```
+ 
+> ⚠️ O erro da versão incorreta não aparece como falha: o programa roda normalmente e **sempre sorteia o índice 0**, o que pode passar despercebido nos testes.
+ 
+#### Colchetes em ArrayList
+ 
+```java
+ArrayList<String> contatos = new ArrayList<>();
+contatos.add("Gabriel");
+ 
+// ❌ Erro de compilação
+System.out.println(contatos[0]);
+ 
+// ✅ Correto
+System.out.println(contatos.get(0));
+```
+ 
+---
+ 
+### Referência rápida — Arrays e ArrayList
+ 
+```java
+// ARRAY
+String[] vetor = new String[5];        // criação com tamanho fixo
+String[] nomes = {"A", "B", "C"};      // inicialização direta
+int tam = nomes.length;                // tamanho
+String item = nomes[0];                // leitura
+ 
+// ARRAYLIST
+ArrayList<String> lista = new ArrayList<>();   // criação
+lista.add("A");                                // inserção
+int tam2 = lista.size();                       // tamanho
+String item2 = lista.get(0);                   // leitura
+```
+ 
+---
+ 
+## Interface Gráfica — Swing, WindowBuilder e FlatLaf
+ 
+### Ideia principal
+ 
+Até aqui, as aplicações exibiam resultados apenas no **terminal**. Com o **Java Swing** e a ferramenta **WindowBuilder**, é possível construir **janelas visuais** (botões, campos de texto, ícones, menus) de forma *drag-and-drop*. A prática foi o início da interface de um sistema de **PDV** (projeto `blpvd`).
+ 
+| Elemento | O que é |
+|---|---|
+| **Swing** | Biblioteca do Java para interfaces gráficas desktop |
+| **WindowBuilder** | Ferramenta visual do Eclipse para montar a interface arrastando componentes |
+| **`JFrame`** | Classe do Swing que representa a **janela principal** (barra de título, fechar, minimizar, redimensionar) |
+| **FlatLaf** (`flatlaf.jar`) | Biblioteca externa de *Look and Feel* — aplica um visual moderno aos componentes |
+ 
+> 💡 A interface nativa do Swing tem visual antigo. O **FlatLaf** troca o tema por um limpo e moderno, sem mudar a lógica do programa.
+ 
+---
+ 
+### Passo a passo — fechar projetos inativos no Eclipse
+ 
+Para liberar memória e organizar o *Package Explorer*:
+ 
+```
+1. Botão direito na pasta do projeto
+2. Close Project
+```
+ 
+O ícone do projeto fica cinza/fechado, e o ambiente deixa de carregá-lo.
+ 
+---
+ 
+### Passo a passo — configurando a janela (projeto blpvd)
+ 
+```
+1. Criar o projeto e o pacote
+   File → New → Java Project → blpvd
+   Botão direito em src → New → Package → view
+ 
+2. Criar a janela JFrame com o WindowBuilder
+   Botão direito no pacote view → New → Other...
+   WindowBuilder → Swing Designer → JFrame → Next
+   Nome da classe: Main (M maiúsculo) → Finish
+ 
+3. Adicionar a biblioteca flatlaf.jar
+   Botão direito na raiz do projeto → New → Folder → "lib" → Finish
+   Arrastar o flatlaf.jar para dentro da pasta lib
+   Botão direito no flatlaf.jar → Build Path → Add to Build Path
+   (o Eclipse cria "Referenced Libraries", confirmando a importação)
+ 
+4. Configurar as propriedades do JFrame
+   Aba "Design" (parte inferior do editor)
+   Selecionar javax.swing.JFrame no painel Components
+   Na aba Properties:
+     • Dimensão da janela: 800 x 600 pixels
+     • resizable: false  (impede o usuário de redimensionar a tela)
+     • iconImage: botão "...", escolher a imagem do projeto (ícone 64x64)
+```
+ 
+| Propriedade | Valor | Efeito |
+|---|---|---|
+| Tamanho | `800 x 600` | Dimensão da janela em pixels |
+| `resizable` | `false` | O usuário não consegue redimensionar |
+| `iconImage` | Imagem 64x64 | Ícone da janela |
+ 
+---
+ 
+### Aplicando o tema FlatLaf no código
+ 
+Adicionar o `.jar` ao Build Path **não muda o visual por si só**. É preciso ativar o tema no código, no início do `main`:
+ 
+```java
+import com.formdev.flatlaf.FlatDarkLaf;
+ 
+public static void main(String[] args) {
+    try {
+        // Ativa o tema escuro moderno do FlatLaf
+        FlatDarkLaf.setup();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+ 
+    // Inicializa a janela
+    Main frame = new Main();
+    frame.setVisible(true);
+}
+```
+ 
+> 💡 O tema precisa ser ativado **antes** de qualquer componente ser criado — por isso a chamada fica no começo do `main`, antes do `new Main()`.
+ 
+> 💡 O `main` gerado pelo WindowBuilder costuma criar a janela dentro de `EventQueue.invokeLater(...)`. Isso porque o Swing não é *thread-safe*: a interface deve ser criada e alterada na **thread de eventos** (*Event Dispatch Thread*). O exemplo acima funciona para os testes da aula, mas em projetos maiores o padrão é manter o `invokeLater` que o WindowBuilder gera.
+ 
+---
+ 
+### Referência rápida — Swing
+ 
+| Conceito | Função |
+|---|---|
+| `JFrame` | Janela principal da aplicação desktop |
+| WindowBuilder | Construtor visual (aba **Design**) de interfaces Swing |
+| `flatlaf.jar` | Biblioteca de visual moderno (*Look and Feel*) |
+| `lib/` | Pasta do projeto onde fica o `.jar` |
+| Build Path → Add to Build Path | Registra o `.jar` no classpath do projeto |
+| `resizable = false` | Impede o redimensionamento da janela |
+| `FlatDarkLaf.setup()` | Ativa o tema escuro do FlatLaf |
+| Close Project | Libera memória e organiza o *Package Explorer* |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
 
 
 
