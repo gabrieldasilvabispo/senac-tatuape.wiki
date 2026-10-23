@@ -2734,7 +2734,7 @@ String item2 = lista.get(0);                   // leitura
  
 ### Ideia principal
  
-Até aqui, as aplicações exibiam resultados apenas no **terminal**. Com o **Java Swing** e a ferramenta **WindowBuilder**, é possível construir **janelas visuais** (botões, campos de texto, ícones, menus) de forma *drag-and-drop*. A prática foi o início da interface de um sistema de **PDV** (projeto `blpvd`).
+Até aqui, as aplicações exibiam resultados apenas no **terminal**. Com o **Java Swing** e a ferramenta **WindowBuilder**, é possível construir **janelas visuais** (botões, campos de texto, ícones, menus) de forma *drag-and-drop*. A prática foi o início da interface de um sistema de **PDV** (projeto `Gbpvd`).
  
 | Elemento | O que é |
 |---|---|
@@ -2760,11 +2760,11 @@ O ícone do projeto fica cinza/fechado, e o ambiente deixa de carregá-lo.
  
 ---
  
-### Passo a passo — configurando a janela (projeto blpvd)
+### Passo a passo — configurando a janela (projeto Gbpvd)
  
 ```
 1. Criar o projeto e o pacote
-   File → New → Java Project → blpvd
+   File → New → Java Project → Gbpvd
    Botão direito em src → New → Package → view
  
 2. Criar a janela JFrame com o WindowBuilder
