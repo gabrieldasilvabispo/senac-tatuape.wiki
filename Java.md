@@ -1,9 +1,3 @@
-Claude
-
-
-Wiki java v2 · MD
-# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
- 
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
  
 ---
