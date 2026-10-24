@@ -20,6 +20,7 @@
 - [Tabelas em HTML](#tabelas-em-html)
 - [Introdução ao CSS](#introdução-ao-css)
 - [Layouts com Flexbox — Container, Box e Galeria](#layouts-com-flexbox--container-box-e-galeria)
+- [Formulários em HTML5](#formulários-em-html5)
 ---
  
 ## O que é HTML
@@ -1237,8 +1238,444 @@ Imagens de alta resolução podem ultrapassar os limites da `.box`. Solução:
  
 ---
  
+## Formulários em HTML5
+ 
+### Ideia principal
+ 
+Formulários são a principal porta de entrada da interação do usuário com um sistema: cadastros, logins, pesquisas e envio de informações. Nesta prática foi montado um formulário de **Doação/Adoção de Pets**, com campos de entrada, seleção e validação nativa, e estilizado com **Flexbox** para alinhar rótulos e campos.
+ 
+| Elemento | O que é |
+|---|---|
+| `<form>` | Contêiner que agrupa os controles (caixas de texto, opções, listas) para capturar dados e prepará-los para envio |
+| `<label>` | O rótulo de um campo |
+| `<input>` | O campo de entrada (vários tipos) |
+| **Meta viewport** | Ajusta a página ao tamanho real da tela do dispositivo |
+ 
+> **Analogia da ficha de cadastro:** o formulário é uma ficha impressa. Cada `<label>` é a pergunta impressa, o `<input>` é a linha em branco para preencher, e a meta viewport garante que a folha caiba na prancheta (a tela do celular) sem precisar dobrá-la para ler.
+ 
+```
+┌─────────────────────────────────────────────────────────┐
+│              DOAÇÃO / ADOÇÃO DE PETS                    │
+├─────────────────────────────────────────────────────────┤
+│  Nome do doador:   [ Preencha com o nome completo     ] │ ← type="text"
+│  Senha de acesso:  [ ••••••                           ] │ ← type="password"
+│  E-mail:           [ Digite um e-mail válido          ] │ ← type="email"
+│  Idade do Pet:     [ 12 ] meses                         │ ← type="number"
+│  Vacinas:          [x] V8  [x] V10  [ ] Antirrábica     │ ← type="checkbox"
+│  Castrado:         (•) Sim  ( ) Não                     │ ← type="radio"
+│  Espécie:          [ Gato                           ▼ ] │ ← <select>
+│                                                         │
+│        [ ENVIAR FORMULÁRIO ]   [ LIMPAR FORMULÁRIO ]    │ ← submit / reset
+└─────────────────────────────────────────────────────────┘
+```
+ 
+---
+ 
+### Meta tag viewport
+ 
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+```
+ 
+| Parte | Função |
+|---|---|
+| `name="viewport"` | Avisa ao navegador que a regra vale para a janela de visualização |
+| `width=device-width` | A largura do site se adapta exatamente à largura física da tela |
+| `initial-scale=1.0` | Zoom inicial de 100%, evitando renderização encolhida |
+ 
+> 💡 Vai dentro do `<head>`. Sem ela, navegadores de celular tendem a renderizar a página como se a tela fosse larga e depois reduzi-la, deixando tudo minúsculo.
+ 
+---
+ 
+### Rótulos acessíveis — `<label for>`
+ 
+```html
+<label for="nome">Nome do doador/tutor</label>
+<input type="text" id="nome" name="nome">
+```
+ 
+O `for` do `<label>` precisa ser **exatamente igual** ao `id` do campo. Isso melhora a acessibilidade (leitores de tela) e permite **clicar no texto do rótulo** para ativar o campo.
+ 
+> 💡 Há duas formas de associar rótulo e campo. A explícita usa `for` + `id`. A implícita coloca o `<input>` **dentro** do `<label>`, como nas vacinas do exemplo (`<label><input type="checkbox"> V8</label>`) — nesse caso o `for` não é necessário.
+ 
+> 💡 `id` e `name` têm funções diferentes: o `id` liga o rótulo ao campo (e serve ao CSS/JavaScript); o `name` é o que identifica o dado **quando o formulário é enviado**. Um campo sem `name` não é enviado.
+ 
+---
+ 
+### Tipos de `<input>`
+ 
+| Tipo | Comportamento | Validação nativa |
+|---|---|---|
+| `text` | Texto simples de linha única | Nenhuma |
+| `password` | Mascara os caracteres digitados | Só oculta visualmente |
+| `email` | Endereço de e-mail | Verifica o formato do e-mail |
+| `number` | Valores numéricos; aceita `min`, `max`, `step`, `value` | Impede letras (exceto o `e` científico) |
+| `checkbox` | Caixa de seleção, múltipla escolha | `checked` faz vir marcada |
+| `radio` | Escolha única dentro de um grupo | Só um do mesmo `name` fica marcado |
+| `submit` | Envia os dados do formulário | Dispara o envio do `<form>` |
+| `reset` | Limpa os campos, voltando aos valores iniciais | Restaura os valores padrão |
+ 
+> ⚠️ A validação do tipo `email` é **básica**: o navegador confere o formato (algo antes e depois do `@`), mas aceita `usuario@dominio` mesmo sem ponto e sem extensão. Ela não prova que o e-mail existe nem que o domínio é real — essa verificação é feita no servidor.
+ 
+### Checkbox vs Radio
+ 
+| | Checkbox | Radio |
+|---|---|---|
+| Escolha | **Múltipla** (zero, um ou vários) | **Única** (exclusiva) |
+| Agrupamento | Opcional (os de mesmo `name` formam uma lista no back-end) | **Obrigatório** o mesmo `name` em todo o grupo |
+| Desmarcar | O usuário clica de novo e desmarca | Só desmarca ao escolher outro do grupo |
+ 
+---
+ 
+### Atributos de validação e de apoio
+ 
+| Atributo | Função |
+|---|---|
+| `required` | O campo precisa ser preenchido para o formulário ser enviado |
+| `placeholder` | Texto de ajuda dentro do campo, que some ao digitar |
+| `checked` | Checkbox/radio já vem marcado |
+| `min` / `max` | Valores mínimo e máximo (`number`) |
+| `step` | Intervalo entre valores válidos (`number`) |
+| `value` | Valor inicial/padrão |
+| `disabled` | Desabilita o campo ou a opção |
+ 
+> ⚠️ **`placeholder` não é validação.** No exemplo, `placeholder="Senha com 6 dígitos"` apenas **sugere** o formato; nada impede de enviar uma senha de 2 caracteres. Para exigir de verdade, usa-se `minlength="6"` ou `pattern`.
+ 
+> 💡 **`step` também vale no envio**, não só nas setinhas. Com `min="0"`, `max="54"` e `step="6"`, os valores válidos são `0, 6, 12, ..., 54`. Digitar `7` faz o navegador recusar o envio, apontando que o valor não corresponde ao intervalo permitido.
+ 
+---
+ 
+### Listas de seleção — `<select>`
+ 
+```html
+<select id="tipo" name="tipo">
+    <option value="doacao">Doação</option>
+    <option value="adocao">Adoção</option>
+</select>
+```
+ 
+| Elemento / atributo | Função |
+|---|---|
+| `<select>` + `<option>` | Lista suspensa (*dropdown*) |
+| `multiple` | Permite escolher mais de uma opção (com `Ctrl` ou `Shift`) |
+| `size` | Quantas opções ficam visíveis sem abrir o menu |
+| `<optgroup label="...">` | Agrupa opções relacionadas sob um título |
+| `disabled` (na `<option>`) | A opção aparece, mas não pode ser escolhida |
+ 
+```html
+<select id="especie" name="especie" multiple size="4">
+    <option value="" disabled selected>-- Selecione um ou mais --</option>
+    <optgroup label="Mamíferos">
+        <option value="cao">Cão</option>
+        <option value="gato">Gato</option>
+        <option value="hamster" disabled>Hamster (Indisponível)</option>
+    </optgroup>
+</select>
+```
+ 
+### Caixa de texto de várias linhas — `<textarea>`
+ 
+```html
+<textarea id="observacoes" name="observacoes" rows="4"
+          placeholder="Escreva aqui detalhes sobre o pet..."></textarea>
+```
+ 
+---
+ 
+### Formulário completo — formulario.html
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Doação e Adoção de Pets</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+ 
+    <form>
+        <h1>Doação/Adoção de Pets</h1>
+ 
+        <div>
+            <label for="nome">Nome do doador/tutor</label>
+            <input type="text" id="nome" name="nome"
+                   placeholder="Preencha com o nome completo" required>
+        </div>
+ 
+        <div>
+            <label for="pwd">Senha de acesso</label>
+            <input type="password" id="pwd" name="pwd"
+                   placeholder="Senha com 6 dígitos" required>
+        </div>
+ 
+        <div>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Digite um e-mail válido" required>
+        </div>
+ 
+        <div>
+            <label for="idade">Idade do Pet (Em meses)</label>
+            <input type="number" id="idade" name="idade"
+                   min="0" max="54" step="6" value="0">
+        </div>
+ 
+        <div>
+            <label>Vacinas:</label>
+            <label><input type="checkbox" name="vacina" value="v8" checked> V8</label>
+            <label><input type="checkbox" name="vacina" value="v10" checked> V10</label>
+            <label><input type="checkbox" name="vacina" value="giardia" checked> Giárdia</label>
+            <label><input type="checkbox" name="vacina" value="gripe" checked> Gripe</label>
+            <label><input type="checkbox" name="vacina" value="anti-rabica" checked> Antirrábica</label>
+        </div>
+ 
+        <div>
+            <label>Castrado:</label>
+            <label><input type="radio" name="castracao" value="sim" checked> Sim</label>
+            <label><input type="radio" name="castracao" value="nao"> Não</label>
+        </div>
+ 
+        <div>
+            <label for="tipo">Tipo de solicitação</label>
+            <select id="tipo" name="tipo">
+                <option value="doacao">Doação</option>
+                <option value="adocao">Adoção</option>
+            </select>
+        </div>
+ 
+        <div>
+            <label for="especie">Espécie</label>
+            <select id="especie" name="especie" multiple size="4">
+                <option value="" disabled selected>-- Selecione um ou mais --</option>
+                <optgroup label="Mamíferos">
+                    <option value="cao">Cão</option>
+                    <option value="gato">Gato</option>
+                    <option value="hamster" disabled>Hamster (Indisponível)</option>
+                </optgroup>
+            </select>
+        </div>
+ 
+        <div>
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="4"
+                      placeholder="Escreva aqui detalhes sobre o pet..."></textarea>
+        </div>
+ 
+        <div class="botoes">
+            <input type="submit" value="Enviar Formulário">
+            <input type="reset" value="Limpar Formulário">
+        </div>
+    </form>
+ 
+</body>
+</html>
+```
+ 
+---
+ 
+### Estilização — form.css
+ 
+```css
+/* Fonte para todos os elementos; box-sizing para o padding não aumentar a largura */
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+ 
+/* Largura e centralização do formulário */
+form {
+    width: 90%;          /* em telas pequenas ocupa 90% da largura */
+    max-width: 500px;    /* em telas grandes para de crescer em 500px */
+    margin: 20px auto;   /* centraliza horizontalmente */
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+ 
+/* Cada linha do formulário vira um container Flexbox */
+div {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+ 
+/* Tamanho de fonte padrão dos controles */
+label, input, select, textarea, button {
+    font-size: 14px;
+    line-height: 1.5;
+}
+ 
+/* Rótulos */
+label {
+    text-align: right;
+    width: 30%;
+    margin-right: 2%;
+}
+ 
+/* Os campos crescem para ocupar o restante da linha */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    flex: 1;
+    padding: 6px;
+}
+ 
+/* Linha dos botões */
+div.botoes {
+    justify-content: center;
+    gap: 15px;
+}
+ 
+input[type="submit"],
+input[type="reset"] {
+    cursor: pointer;
+    padding: 8px 16px;
+}
+```
+ 
+---
+ 
+### Desmontando o HTML
+ 
+| Trecho | O que faz |
+|---|---|
+| `<meta name="viewport" ...>` | Corrige a renderização em telas de celular |
+| `type="number" min="0" max="54" step="6"` | Idade entre 0 e 54 meses (4 anos e meio), de 6 em 6 |
+| `<input type="radio" name="castracao">` | O mesmo `name` garante que só uma opção seja marcada por vez |
+| `<optgroup label="Mamíferos">` | Organiza as opções em categorias dentro do `<select>` |
+| `disabled` na `<option>` do hamster | A opção fica visível, mas não pode ser escolhida |
+ 
+### Desmontando o CSS
+ 
+| Regra | O que faz |
+|---|---|
+| `form { width: 90%; max-width: 500px; margin: 20px auto; }` | Layout responsivo clássico: ocupa 90% em telas pequenas, pára em 500px em telas grandes e fica centralizado |
+| `div { display: flex; justify-content: space-between; align-items: center; }` | Cada grupo vira um container horizontal: rótulo de um lado, campo do outro |
+| `input, select, textarea { flex: 1; }` | Os campos expandem até preencher o espaço que o rótulo não ocupa |
+| `box-sizing: border-box` | A largura passa a **incluir** o `padding` e a borda, então os elementos não estouram o tamanho definido |
+ 
+> 💡 **O `box-sizing: border-box`** não foi explicado nas anotações, mas é importante: sem ele, um elemento com `width: 100%` e `padding: 20px` ficaria **maior** que o espaço disponível, porque o padding seria somado à largura.
+ 
+> 💡 **Dois pontos de melhoria no CSS:**
+> - O seletor `div` atinge **todas** as divs da página. Em um projeto real, o mais seguro é dar uma classe às linhas do formulário (por exemplo `.campo`), como foi feito com `div.botoes`.
+> - A regra `label { width: 30% }` vale para **todos** os `<label>`, inclusive os que envolvem checkbox e radio nas linhas de vacinas e castração. Por isso esses rótulos também recebem 30% de largura e alinhamento à direita. Um seletor mais específico, como `div > label:first-child`, deixaria o estilo só no rótulo principal de cada linha.
+ 
+---
+ 
+### Enviando os dados — `action` e `method`
+ 
+Embora não tenham sido detalhados na aula, esses dois atributos do `<form>` definem para onde e como os dados seguem:
+ 
+```html
+<form action="processa_dados.php" method="POST">
+```
+ 
+| Atributo | Função |
+|---|---|
+| `action` | URL ou arquivo que receberá os dados ao clicar em **Submit** |
+| `method` | Método HTTP de envio |
+ 
+| Método | Como envia | Quando usar |
+|---|---|---|
+| `GET` | Anexa os dados na **URL** | Buscas e filtros — nunca para senhas ou dados sensíveis |
+| `POST` | Envia os dados no **corpo** da requisição HTTP | Cadastros e logins |
+ 
+> ⚠️ **O formulário da aula não tem `method`, e o padrão é `GET`.** Ao clicar em "Enviar", os dados aparecem na barra de endereço (`?nome=...&pwd=...`), **inclusive a senha**. Como é só um laboratório, não há problema, mas é a razão de uma senha nunca poder ir por `GET`.
+ 
+> ⚠️ `POST` mantém os dados fora da URL, do histórico e dos logs de acesso, mas **não os criptografa**. Quem protege os dados no trajeto é o **HTTPS** (porta 443, visto na wiki de Fundamentos da Web). E o `type="password"` apenas oculta os caracteres na tela.
+ 
+---
+ 
+### Passo a passo — criando o formulário
+ 
+```
+1. Criar a pasta (ex: formulario) e abrir no VS Code (File → Open Folder)
+2. Criar formulario.html e form.css
+3. No <head>: <!DOCTYPE html>, <html lang="pt-BR">, meta viewport
+   e <link rel="stylesheet" href="form.css">
+4. Para cada campo, criar uma <div> com o <label> e o controle
+   (<input>, <select> ou <textarea>)
+5. Estilizar e testar no navegador:
+   → enviar e-mail sem o @
+   → enviar sem preencher os campos required
+```
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Meta viewport mal escrita
+ 
+```html
+<!-- ❌ Incorreto — sinais de igual duplicados e errados -->
+content="=width=device=width, initial-scale=1.0"
+ 
+<!-- ✅ Correto -->
+content="width=device-width, initial-scale=1.0"
+```
+ 
+#### Vários radios do mesmo grupo com `checked`
+ 
+Só **um** radio de cada grupo deve ter `checked`. Se mais de um tiver, o navegador não mostra erro: ele mantém marcado apenas o **último** do grupo, o que esconde o engano.
+ 
+#### `for` diferente do `id`
+ 
+```html
+<!-- ❌ Incorreto — o rótulo não está ligado ao campo -->
+<label for="text">Nome</label>
+<input id="nome">
+ 
+<!-- ✅ Correto -->
+<label for="nome">Nome</label>
+<input id="nome">
+```
+ 
+#### Declaração repetida no CSS
+ 
+```css
+/* ❌ A segunda linha sobrescreve a primeira por completo */
+button { margin: 50%; margin: 0 auto; }
+```
+ 
+---
+ 
+### Referência rápida — Formulários
+ 
+| Conceito | Função |
+|---|---|
+| `<form>` | Agrupa os campos e envia os dados |
+| `<meta name="viewport" ...>` | Adapta a página à tela do dispositivo |
+| `<label for="id">` | Liga o rótulo ao campo de mesmo `id` |
+| `type="text/password/email/number"` | Tipos de entrada |
+| `type="checkbox"` | Múltipla escolha |
+| `type="radio"` | Escolha única (mesmo `name` no grupo) |
+| `type="submit"` / `type="reset"` | Enviar / limpar |
+| `<select>`, `<option>`, `<optgroup>` | Lista suspensa e seus grupos |
+| `multiple` / `size` | Seleção múltipla / opções visíveis |
+| `<textarea>` | Texto de várias linhas |
+| `required` | Campo obrigatório |
+| `placeholder` | Texto de ajuda (não valida) |
+| `min` / `max` / `step` | Limites e intervalo de `number` |
+| `action` / `method` | Destino e método de envio |
+| `flex: 1` | Campo ocupa o espaço restante da linha |
+| `max-width` + `margin: 0 auto` | Centraliza e limita a largura do formulário |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
 
 
 
