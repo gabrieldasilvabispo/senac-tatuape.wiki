@@ -25,6 +25,7 @@
 - [Impressão Térmica — Alinhamento e Colunas Manuais](#impressão-térmica--alinhamento-e-colunas-manuais)
 - [Arrays e ArrayList](#arrays-e-arraylist)
 - [Interface Gráfica — Swing, WindowBuilder e FlatLaf](#interface-gráfica--swing-windowbuilder-e-flatlaf)
+- [Integração Java com MySQL via JDBC (Projeto BL-PDV)](#integração-java-com-mysql-via-jdbc-projeto-bl-pdv)
 ---
  
 ## História do Java
@@ -2734,7 +2735,7 @@ String item2 = lista.get(0);                   // leitura
  
 ### Ideia principal
  
-Até aqui, as aplicações exibiam resultados apenas no **terminal**. Com o **Java Swing** e a ferramenta **WindowBuilder**, é possível construir **janelas visuais** (botões, campos de texto, ícones, menus) de forma *drag-and-drop*. A prática foi o início da interface de um sistema de **PDV** (projeto `Gbpvd`).
+Até aqui, as aplicações exibiam resultados apenas no **terminal**. Com o **Java Swing** e a ferramenta **WindowBuilder**, é possível construir **janelas visuais** (botões, campos de texto, ícones, menus) de forma *drag-and-drop*. A prática foi o início da interface de um sistema de **PDV** (projeto `blpvd`).
  
 | Elemento | O que é |
 |---|---|
@@ -2760,11 +2761,11 @@ O ícone do projeto fica cinza/fechado, e o ambiente deixa de carregá-lo.
  
 ---
  
-### Passo a passo — configurando a janela (projeto Gbpvd)
+### Passo a passo — configurando a janela (projeto blpvd)
  
 ```
 1. Criar o projeto e o pacote
-   File → New → Java Project → Gbpvd
+   File → New → Java Project → blpvd
    Botão direito em src → New → Package → view
  
 2. Criar a janela JFrame com o WindowBuilder
@@ -2837,8 +2838,438 @@ public static void main(String[] args) {
  
 ---
  
+## Integração Java com MySQL via JDBC (Projeto BL-PDV)
+ 
+### Ideia principal
+ 
+Passo importante no sistema **BL-PDV**: a aplicação Java Swing passa a conversar com um banco **MySQL** através do **JDBC** (*Java Database Connectivity*).
+ 
+O que foi feito nesta etapa:
+ 
+| Etapa | O que foi feito |
+|---|---|
+| **Driver** | Adicionado o MySQL Connector/J 8.4.0 à pasta `lib` e ao Build Path |
+| **Banco** | Criados o banco `blpdv` e a tabela `fornecedores` no MySQL Workbench |
+| **Classe `Database`** | Métodos para conectar e para testar se o banco está disponível |
+| **Rodapé do `Main`** | Ícone, legenda e um ponto colorido (•) verde/vermelho indicando o status do MySQL |
+| **Cabeçalho** | Início da montagem com os componentes de data (`lblCalendario` e `lblData`) |
+ 
+---
+ 
+### O que é o JDBC
+ 
+O **JDBC** é a especificação padrão do Java para executar instruções SQL e integrar com bancos relacionais. O Java é neutro e não conhece as particularidades de cada banco — por isso é preciso um **Driver JDBC** fornecido pelo fabricante. No caso do MySQL: `mysql-connector-j-8.4.0.jar`.
+ 
+> **Analogia da tomada e do adaptador:** o código Java é um aparelho no padrão brasileiro e o MySQL é uma tomada europeia. O JDBC é o padrão elétrico do aparelho, e o `.jar` do driver é o adaptador que permite ligar um no outro sem queimar nada.
+ 
+### As 4 peças principais do JDBC
+ 
+| Classe / interface | Função |
+|---|---|
+| `DriverManager` | Gerencia os drivers e tenta estabelecer a conexão com a URL informada |
+| `Connection` | Representa a sessão ativa entre o Java e o banco |
+| `Statement` / `PreparedStatement` | Enviam e executam comandos SQL (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) |
+| `ResultSet` | Guarda a tabela de resultados devolvida por um `SELECT` |
+ 
+> 💡 Nesta aula só foram usados `DriverManager` e `Connection`. Quando as consultas começarem, o `PreparedStatement` é o preferido em relação ao `Statement`: ele separa o SQL dos valores e protege contra **SQL Injection**.
+ 
+---
+ 
+### URL de conexão
+ 
+```
+jdbc:mysql://localhost/blpdv
+```
+ 
+| Parte | Significado |
+|---|---|
+| `jdbc:mysql://` | Protocolo de comunicação |
+| `localhost` | Servidor onde o MySQL roda (a própria máquina) |
+| `blpdv` | Nome **exato** do banco criado no Workbench |
+ 
+> 💡 Como a porta não aparece, vale a **3306** (padrão do MySQL). Ela pode ser escrita de forma explícita: `jdbc:mysql://localhost:3306/blpdv`.
+ 
+> ⚠️ Nas anotações o nome aparece como **`blpvd`** (projeto e arquivos de imagem) e como **`blpdv`** (banco de dados). Na URL, o que vale é o nome exato do banco criado no Workbench — uma troca de letras gera o erro `Unknown database`.
+ 
+---
+ 
+### Script do banco — script_blpdv.sql
+ 
+```sql
+-- Banco com suporte a caracteres acentuados (UTF-8)
+CREATE DATABASE blpdv
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+ 
+USE blpdv;
+ 
+-- Tabela de fornecedores
+CREATE TABLE fornecedores (
+    idFornecedor INT AUTO_INCREMENT,
+    nome  VARCHAR(50)  NOT NULL,
+    fone  VARCHAR(20)  NOT NULL,
+    email VARCHAR(50),
+    site  VARCHAR(100),
+    PRIMARY KEY (idFornecedor)
+) DEFAULT CHARSET = utf8;
+```
+ 
+> 💡 No MySQL 8, `utf8` é um apelido de `utf8mb3`, que já é considerado obsoleto. Para novos projetos, o recomendado é `utf8mb4` (que também cobre emojis). Para o laboratório, o `utf8` funciona.
+ 
+> 💡 No Workbench, `Ctrl + Shift + Enter` executa o **script inteiro**; `Ctrl + Enter` executa só a instrução em que o cursor está.
+ 
+---
+ 
+### Classe de conexão — Database.java
+ 
+```java
+package database;
+ 
+import java.sql.Connection;
+import java.sql.DriverManager;
+ 
+/**
+ * Gerencia a conexão com o banco de dados MySQL.
+ *
+ * @author Gabriel Bispo
+ */
+public class Database {
+ 
+    // Dados de acesso ao MySQL
+    private String driver = "com.mysql.cj.jdbc.Driver";
+    private String url = "jdbc:mysql://localhost/blpdv";
+    private String user = "root";
+    private String password = "";   // senha padrão do MySQL do XAMPP é vazia
+ 
+    /**
+     * Abre e retorna uma conexão com o banco.
+     * @return Connection, ou null em caso de falha
+     */
+    public Connection conectar() {
+        try {
+            // Carrega a classe do driver JDBC do MySQL
+            Class.forName(driver);
+            // Pede a conexão ao DriverManager
+            return DriverManager.getConnection(url, user, password);
+ 
+        } catch (Exception e) {
+            System.err.println("Erro ao conectar ao banco: " + e.getMessage());
+            return null;
+        }
+    }
+ 
+    /**
+     * Testa se o banco está online, sem manter o canal aberto.
+     * @return true se o banco estiver online; false caso contrário
+     */
+    public boolean testarConexao() {
+        Connection con = conectar();
+ 
+        if (con == null) {
+            return false;
+        }
+ 
+        try {
+            con.close();   // fecha a conexão de teste imediatamente
+            return true;
+        } catch (Exception e) {
+            System.err.println("Erro ao fechar conexão de teste: " + e.getMessage());
+            return false;
+        }
+    }
+}
+```
+ 
+#### Desmontando a classe
+ 
+| Trecho | O que faz |
+|---|---|
+| `Class.forName(driver)` | Força o Java a carregar na memória a classe do driver que vem do `.jar` |
+| `DriverManager.getConnection(url, user, password)` | Abre o canal TCP com o MySQL. Se porta, usuário ou senha estiverem errados, dispara uma exceção (`SQLException`) |
+| `if (con == null) return false;` | Se a conexão falhou, o banco está indisponível |
+| `con.close()` | **Essencial.** Fecha a conexão de teste logo depois de confirmar que o banco responde |
+ 
+> ⚠️ **Connection leak:** se a conexão de teste não for fechada, cada execução deixa uma sessão aberta no servidor. Com o tempo, o banco esgota o número máximo de conexões permitidas.
+ 
+> 💡 **O `Class.forName` já não é necessário** com o Connector/J 8. Desde o JDBC 4.0 (Java 6), os drivers presentes no classpath são registrados automaticamente, e o `DriverManager.getConnection()` sozinho funciona. A linha continua válida e aparece em muito material, mas pode ser removida.
+ 
+> 💡 **Quanto à senha vazia:** ela é o padrão do MySQL que vem com o **XAMPP**. O Workbench é só um cliente — não define senha nenhuma. Em uma instalação própria do MySQL Server, o `root` tem a senha definida na instalação.
+ 
+> ⚠️ **Boas práticas para além do laboratório:** usuário e senha escritos direto no código-fonte ficam expostos no repositório. Em projetos reais, eles vêm de um arquivo de configuração ou de variáveis de ambiente, e a aplicação usa um usuário próprio com privilégios limitados (via `GRANT`) em vez do `root`.
+ 
+> 💡 Uma versão mais enxuta do teste usa **try-with-resources**, que fecha a conexão sozinho (mesmo padrão visto na seção de impressão térmica):
+> ```java
+> public boolean testarConexao() {
+>     try (Connection con = conectar()) {
+>         return con != null;
+>     } catch (Exception e) {
+>         return false;
+>     }
+> }
+> ```
+ 
+---
+ 
+### O indicador visual de status
+ 
+Em um PDV, o operador precisa saber de imediato se o sistema está falando com o banco **antes** de iniciar uma venda.
+ 
+| Situação | Retorno de `testarConexao()` | Texto em `lblMysql` | Cor de `lblStatus` (•) |
+|---|---|---|---|
+| MySQL rodando | `true` | `"MySQL Conectado"` | Verde (`#009600`) |
+| MySQL parado ou senha errada | `false` | `"MySQL Desconectado"` | Vermelho (`Color.RED`) |
+ 
+> 💡 **Quando a verificação acontece:** o teste roda **uma única vez**, no construtor da janela, ao abrir o sistema. Se o MySQL cair depois, o indicador continua verde. Para um status realmente "em tempo real", seria preciso repetir o teste periodicamente (por exemplo, com um `javax.swing.Timer`).
+ 
+> 💡 Como esse teste roda na thread da interface, uma conexão que demore (por exemplo, a um servidor remoto fora do ar) congela a janela até o tempo limite. Com `localhost` e o serviço parado, a recusa é imediata e não há problema. Para banco em outra máquina, o teste costuma ir para uma thread separada (`SwingWorker`).
+ 
+---
+ 
+### Janela principal — Main.java
+ 
+```java
+package view;
+ 
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.Toolkit;
+import javax.swing.ImageIcon;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+ 
+import com.formdev.flatlaf.FlatLightLaf;
+import database.Database;
+ 
+public class Main extends JFrame {
+ 
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+ 
+    // Objeto da camada de banco de dados
+    private Database db = new Database();
+ 
+    public static void main(String[] args) {
+        // Visual moderno do FlatLaf (antes de criar qualquer componente)
+        FlatLightLaf.setup();
+ 
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Main frame = new Main();
+                    frame.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+ 
+    public Main() {
+        // Configurações da janela
+        setTitle("BL-PDV");
+        setIconImage(Toolkit.getDefaultToolkit()
+                .getImage(Main.class.getResource("/img/blpvd.png")));
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+ 
+        // Painel com layout absoluto
+        contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+ 
+        // --- RODAPÉ: status do banco de dados ---
+ 
+        // Ícone do banco (16x16)
+        JLabel lblDataBase = new JLabel("");
+        lblDataBase.setIcon(new ImageIcon(Main.class.getResource("/img/banco.png")));
+        lblDataBase.setBounds(10, 530, 16, 23);
+        contentPane.add(lblDataBase);
+ 
+        // Texto do status
+        JLabel lblMysql = new JLabel("");
+        lblMysql.setFont(new Font("Tahoma", Font.PLAIN, 11));
+        lblMysql.setBounds(32, 533, 130, 18);
+        contentPane.add(lblMysql);
+ 
+        // Ponto colorido (verde ou vermelho)
+        JLabel lblStatus = new JLabel("•");
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+        lblStatus.setFont(new Font("Tahoma", Font.BOLD, 20));
+        lblStatus.setBounds(165, 533, 15, 18);
+        contentPane.add(lblStatus);
+ 
+        // --- CABEÇALHO: data e calendário ---
+ 
+        // Ícone do calendário (24x24)
+        JLabel lblCalendario = new JLabel("");
+        lblCalendario.setIcon(new ImageIcon(Main.class.getResource("/img/calendario.png")));
+        lblCalendario.setBounds(620, 15, 24, 24);
+        contentPane.add(lblCalendario);
+ 
+        // Texto da data
+        JLabel lblData = new JLabel("");
+        lblData.setFont(new Font("Tahoma", Font.PLAIN, 12));
+        lblData.setBounds(650, 18, 120, 18);
+        contentPane.add(lblData);
+ 
+        // --- TESTE DE CONEXÃO ao abrir a janela ---
+        if (db.testarConexao()) {
+            System.out.println("Banco de Dados Conectado com Sucesso!");
+            lblMysql.setText("MySQL Conectado");
+            lblStatus.setForeground(new Color(0, 150, 0));   // verde
+        } else {
+            System.err.println("Erro ao Conectar com o Banco de Dados!");
+            lblMysql.setText("MySQL Desconectado");
+            lblStatus.setForeground(Color.RED);              // vermelho
+        }
+    }
+}
+```
+ 
+#### A troca dinâmica de cor
+ 
+| Trecho | Função |
+|---|---|
+| `lblMysql.setText(...)` | Muda a legenda de texto durante a execução |
+| `lblStatus.setForeground(...)` | Muda a cor do caractere `•` |
+| `new Color(0, 150, 0)` | Verde escuro, mais legível que o verde puro |
+| `Color.RED` | Vermelho para falha |
+ 
+#### Absolute Layout — `setLayout(null)`
+ 
+Com `contentPane.setLayout(null)`, cada componente é posicionado manualmente por `setBounds(X, Y, largura, altura)`.
+ 
+```java
+lblMysql.setBounds(32, 533, 130, 18);
+//                 X   Y   larg alt
+```
+ 
+> 💡 O layout absoluto dá posição exata, pixel a pixel, mas **não se adapta** a mudanças de tamanho da janela. Combina com `setResizable(false)`, usado aqui. Em telas com escala de fonte/DPI diferente, textos podem ficar cortados.
+ 
+> 💡 O `getResource("/img/...")` só encontra as imagens se a pasta `img` estiver **dentro do classpath**, isto é, em uma pasta de código-fonte (`src`) do projeto. Se ela estiver fora, o `getResource` devolve `null` e a janela falha com `NullPointerException` ao abrir.
+ 
+---
+ 
+### Passo a passo — importar o driver MySQL
+ 
+```
+1. Site oficial do MySQL → Connector/J
+2. Versão 8.4.0, plataforma "Independent" → baixar o .zip
+3. Extrair e localizar mysql-connector-j-8.4.0.jar
+4. No Eclipse, abrir o projeto
+5. Arrastar o .jar para dentro da pasta lib
+6. Botão direito no .jar → Build Path → Add to Build Path
+```
+ 
+### Passo a passo — criar a base no Workbench
+ 
+```
+1. Abrir o MySQL Workbench e conectar na "Local instance 3306"
+2. Abrir uma nova aba de Query e colar o script SQL
+3. Ctrl + Shift + Enter para executar tudo
+4. Confirmar a criação no painel Schemas
+```
+ 
+### Passo a passo — rodapé no WindowBuilder
+ 
+```
+1. Abrir Main.java e ir para a aba Design
+2. Clicar no contentPane → Properties → Layout → Absolute Layout (null)
+ 
+3. Ícone do banco
+   JLabel no canto esquerdo do rodapé
+   variable: lblDataBase · icon: banco.png (16x16) · apagar o texto
+ 
+4. Legenda do banco
+   JLabel ao lado do ícone
+   variable: lblMysql · texto vazio
+ 
+5. Ponto de status
+   JLabel ao lado da legenda
+   variable: lblStatus · text: •  (Alt + 7 no teclado numérico)
+   fonte: Tahoma, Bold, 20 · alinhamento horizontal: Center
+ 
+6. Ctrl + S e conferir na aba Source
+```
+ 
+---
+ 
+### Resumo das peças do JDBC
+ 
+| Componente | Função | Usado aqui |
+|---|---|---|
+| Driver JDBC | Biblioteca que traduz o Java para o MySQL | `mysql-connector-j-8.4.0.jar` |
+| Nome da classe do driver | Carregada via `Class.forName()` | `com.mysql.cj.jdbc.Driver` |
+| URL de conexão | Endereço do servidor e do banco | `jdbc:mysql://localhost/blpdv` |
+| Objeto de conexão | Sessão ativa para enviar consultas | `java.sql.Connection` |
+ 
+---
+ 
+### Exibindo a data atual no cabeçalho
+ 
+```java
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+ 
+// Dentro do construtor do Main, depois de criar o lblData:
+DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+lblData.setText(LocalDate.now().format(formatoData));
+```
+ 
+> 💡 Como só a data interessa, `LocalDate` é mais apropriado que `LocalDateTime` (que também guarda a hora). O resultado é o mesmo no formato `dd/MM/yyyy`.
+ 
+---
+ 
+### Erros Comuns
+ 
+| Erro | Causa | Solução |
+|---|---|---|
+| `ClassNotFoundException: com.mysql.cj.jdbc.Driver` | O `.jar` do MySQL não está no Build Path | Conferir se `mysql-connector-j-8.4.0.jar` aparece em *Referenced Libraries* |
+| Texto cortado na `JLabel` | Largura do `setBounds()` pequena demais para o texto | Definir largura suficiente na criação (mínimo ~120 px para `"MySQL Desconectado"`) |
+| `Unknown database 'blpdv'` | O banco ainda não foi criado, ou o nome da URL está diferente | Rodar `CREATE DATABASE blpdv;` no Workbench e conferir a grafia |
+ 
+> ⚠️ O erro do texto cortado só aparece depois: o texto vazio (`""`) não denuncia o problema na hora de desenhar a tela. Ele só aparece quando o código troca o texto para `"MySQL Desconectado"`, por isso a largura precisa ser prevista desde o `setBounds()`.
+ 
+---
+ 
+### Referência rápida — JDBC
+ 
+```java
+Class.forName("com.mysql.cj.jdbc.Driver");   // opcional no Connector/J 8
+Connection con = DriverManager.getConnection(
+        "jdbc:mysql://localhost/nome_banco", "usuario", "senha");
+```
+ 
+```sql
+CREATE DATABASE blpdv DEFAULT CHARACTER SET utf8;
+USE blpdv;
+CREATE TABLE tabela ( id INT AUTO_INCREMENT PRIMARY KEY );
+```
+ 
+| Conceito | Função |
+|---|---|
+| JDBC | Padrão Java para acessar bancos relacionais |
+| `mysql-connector-j-8.4.0.jar` | Driver do MySQL (na pasta `lib` + Build Path) |
+| `DriverManager.getConnection()` | Autentica e abre a sessão |
+| `Connection.close()` | Libera a conexão (evita *connection leak*) |
+| `testarConexao()` | Abre e fecha uma sessão para checar a disponibilidade |
+| `setLayout(null)` | Layout absoluto — posição por `setBounds` |
+| `setForeground(Color)` | Muda a cor do texto/caractere do componente |
+| `jdbc:mysql://host/banco` | Formato da URL de conexão |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
 
 
 
