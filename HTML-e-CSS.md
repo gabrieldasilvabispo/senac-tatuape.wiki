@@ -21,6 +21,8 @@
 - [Introdução ao CSS](#introdução-ao-css)
 - [Layouts com Flexbox — Container, Box e Galeria](#layouts-com-flexbox--container-box-e-galeria)
 - [Formulários em HTML5](#formulários-em-html5)
+- [Menus Off-Canvas com CSS Puro](#menus-off-canvas-com-css-puro)
+- [Tabelas Avançadas, SEO e Favicon](#tabelas-avançadas-seo-e-favicon)
 ---
  
 ## O que é HTML
@@ -1669,8 +1671,567 @@ button { margin: 50%; margin: 0 auto; }
  
 ---
  
+## Menus Off-Canvas com CSS Puro
+ 
+### Ideia principal
+ 
+Criação de menus suspensos e **gavetas laterais (Off-Canvas)** usando somente **HTML5 e CSS3**, sem JavaScript para controlar a animação ou a visibilidade.
+ 
+> **Analogia da porta de correr:** a porta de um guarda-roupa planejado fica guardada no canto; quando você puxa o puxador (passa o mouse), ela desliza suavemente no trilho até cobrir o espaço.
+ 
+Um menu **Off-Canvas** é um padrão de navegação em que o contêiner do menu fica posicionado **fora da janela visível** (`left: -60vw`) e **desliza para dentro** quando o usuário passa o mouse (`:hover`) sobre o item correspondente, com o movimento animado por `transition`.
+ 
+```
+┌───────────────────────────────┬─────────────────────────────────┐
+│ FORA DA TELA (left: -60vw)    │   TELA VISÍVEL DO NAVEGADOR     │
+│ ┌───────────────────────────┐ │ ┌─────────────────────────────┐ │
+│ │ sidebar (menu)            │ │ │ .main (100vw x 100vh)       │ │
+│ │  - Item a.1               │ │ │ [Item A][Item B][Item C]    │ │
+│ │  - Item a.2               │ │ │                             │ │
+│ └───────────────────────────┘ │ └─────────────────────────────┘ │
+└───────────────────────────────┴─────────────────────────────────┘
+                 └──── Passar o mouse (left: 0) ────┘
+                       → o menu desliza para a direita
+```
+ 
+---
+ 
+### Conceitos usados
+ 
+#### Unidades relativas à janela — `vw` e `vh`
+ 
+| Unidade | Significado |
+|---|---|
+| `1vw` | **1% da largura** da janela visível do navegador (`100vw` = largura toda) |
+| `1vh` | **1% da altura** da janela visível (`100vh` = altura toda) |
+ 
+#### Comparativo de unidades
+ 
+| Unidade | Tipo | Referência de cálculo | Uso ideal |
+|---|---|---|---|
+| `px` | Absoluta | Pixels da tela | Bordas, sombras, ícones pequenos |
+| `%` | Relativa | Tamanho do **elemento pai direto** | Colunas e layouts fluidos internos |
+| `vw` / `vh` | Relativa | Tamanho total da **janela do navegador** | Menus Off-Canvas, modais, seções de tela cheia |
+ 
+#### Posicionamento — `position`
+ 
+| Valor | Em relação a quê | Aceita `top/left/right/bottom`? | Sai do fluxo? |
+|---|---|---|---|
+| `static` (padrão) | Fluxo normal do documento | Não | Não |
+| `relative` | À sua própria posição original | Sim | Não (deixa o espaço vago) |
+| `absolute` | Ao ancestral mais próximo com `position` diferente de `static` | Sim | Sim |
+| `fixed` | À **janela do navegador** | Sim | Sim (fica parado ao rolar a página) |
+ 
+#### Transição — `transition`
+ 
+```css
+transition: left 1s;
+/*          propriedade  duração */
+```
+ 
+Faz a mudança de uma propriedade acontecer **gradualmente** em vez de instantânea. A sintaxe completa é `transition: [propriedade] [duração] [função-de-tempo] [atraso]`.
+ 
+| Função de tempo | Comportamento |
+|---|---|
+| `ease` (padrão) | Começa devagar, acelera e termina devagar |
+| `linear` | Velocidade constante |
+| `ease-in` | Começa devagar |
+| `ease-out` | Termina devagar |
+ 
+#### Combinador `>` e pseudoclasse `:hover`
+ 
+| Elemento | Função |
+|---|---|
+| `>` | Aplica a regra **somente aos filhos diretos** do pai, sem atingir subníveis aninhados |
+| `:hover` | Ativada no instante em que o cursor do mouse fica sobre o elemento |
+ 
+---
+ 
+### Projeto — menu.html
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menus Interativos e Off-Canvas</title>
+    <link rel="stylesheet" href="menus.css">
+</head>
+<body>
+    <div class="main">
+        <ul>
+            <li>Item A
+                <ul class="sidebar">
+                    <li>Item a.1</li>
+                    <li>Item a.2</li>
+                    <li>Item a.3</li>
+                    <li>Item a.4</li>
+                </ul>
+            </li>
+            <li>Item B
+                <ul>
+                    <li>Item b.1</li>
+                    <li>Item b.2</li>
+                    <li>Item b.3</li>
+                    <li>Item b.4</li>
+                </ul>
+            </li>
+            <li>Item C</li>
+            <li>Item D</li>
+        </ul>
+    </div>
+</body>
+</html>
+```
+ 
+### Projeto — menus.css
+ 
+```css
+/* Reset básico e família de fontes */
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+ 
+/* Remove os marcadores das listas */
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+ 
+/* Área principal: ocupa toda a janela visível */
+.main {
+    width: 100vw;
+    height: 100vh;
+}
+ 
+/* Itens do menu principal em linha horizontal (Flexbox) */
+.main > ul {
+    display: flex;
+    background-color: #f0f0f0;
+}
+ 
+/* Cada item ocupa 20% do container pai */
+.main > ul > li {
+    width: 20%;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+ 
+/* Esconde por padrão as sublistas */
+ul > li > ul {
+    display: none;
+}
+ 
+/* Destaque ao passar o mouse no item */
+ul > li:hover {
+    background-color: #d9caf7;
+}
+ 
+/* Mostra a sublista comum como bloco ao passar o mouse */
+ul > li:hover > ul {
+    display: block;
+    padding-left: 0;
+}
+ 
+/* Itens dentro da sublista */
+ul > li:hover > ul > li {
+    min-height: 1.5rem;
+    background-color: #b897f9;
+    padding: 5px;
+    margin-top: 2px;
+}
+ 
+/* ================================================ */
+/* MENU LATERAL OFF-CANVAS (SIDEBAR)                */
+/* ================================================ */
+ 
+/* Estado inicial: escondido fora da tela, à esquerda */
+.main > ul > li > ul.sidebar {
+    display: block;
+    position: fixed;
+    top: 40px;
+    left: -60vw;             /* empurra o menu 60% da largura para fora da tela */
+    width: 60vw;             /* largura do menu quando aberto */
+    height: 100vh;
+    background-color: #bfa5ed;
+    padding: 12px;
+    transition: left 1s;     /* desliza suavemente durante 1 segundo */
+}
+ 
+/* Estado ativo: desliza para dentro ao passar o mouse no item pai */
+.main > ul > li:hover > ul.sidebar {
+    left: 0;
+}
+```
+ 
+---
+ 
+### Desmontando o menu Off-Canvas
+ 
+#### Estado inicial — `ul.sidebar`
+ 
+| Regra | Efeito |
+|---|---|
+| `position: fixed` | Retira o menu do fluxo e o prende à janela do navegador |
+| `left: -60vw` | Desloca o menu 60% da largura da tela para a esquerda |
+| `width: 60vw` | Como a largura também é 60vw, o menu fica **totalmente oculto** fora da tela |
+| `transition: left 1s` | "Quando o valor de `left` mudar, não mude na hora — anime durante 1 segundo" |
+ 
+#### Estado ativo — `li:hover > ul.sidebar`
+ 
+Quando o cursor fica sobre o item pai, `left` passa para `0`. O CSS ativa a transição e o menu **desliza para dentro** da tela.
+ 
+---
+ 
+### Por que a sidebar usa `display: block` e não `display: none`
+ 
+As demais sublistas usam `display: none` para ficarem escondidas. A **sidebar é uma exceção** e é escondida **fora da tela**.
+ 
+```css
+ul > li > ul              { display: none; }    /* sublistas comuns */
+.main > ul > li > ul.sidebar { display: block; } /* sidebar */
+```
+ 
+> 💡 A propriedade `display` **não pode ser animada**: ela alterna instantaneamente entre `none` e `block`, e a transição não teria o que interpolar. Por isso a sidebar fica sempre renderizada (`display: block`) e é só **movida** com `left`, que é uma propriedade animável. A regra da sidebar também tem especificidade maior que `ul > li > ul`, então vence e mantém o `block`.
+ 
+> 💡 A `transition` está no estado **base** da `.sidebar`, e não só no `:hover`. Por isso ela vale nos **dois sentidos**: o menu desliza para dentro ao passar o mouse **e** desliza de volta ao tirá-lo. Colocada só no `:hover`, a animação aconteceria apenas na entrada.
+ 
+> 💡 O menu continua aberto enquanto o mouse está sobre ele, mesmo estando fora do retângulo do item A, porque a sidebar é **descendente** desse `<li>` — passar o mouse sobre um descendente conta como `:hover` do ancestral.
+ 
+---
+ 
+### Passo a passo — animação Off-Canvas
+ 
+```
+1. Estruturar o HTML com aninhamento
+   <ul> principal + <ul class="sidebar"> dentro de um dos <li>
+ 
+2. Definir a largura relativa: width: 60vw
+ 
+3. Esconder fora da tela
+   position: fixed + left: -60vw
+ 
+4. Criar o gatilho :hover
+   .pai:hover > .sidebar { left: 0; }
+ 
+5. Adicionar a transição
+   transition: left 1s;   (no estado base da .sidebar)
+```
+ 
+---
+ 
+### Cuidados no código da aula
+ 
+> ⚠️ **Rolagem indesejada com `100vw × 100vh`:** o `<body>` tem **margem padrão de 8px** do navegador, e o CSS da aula não a remove. Somada ao `.main` de `100vw × 100vh`, ela faz a página ultrapassar a janela e aparecer **barra de rolagem**. A correção é `body { margin: 0; }`. Além disso, `100vw` inclui a largura da barra de rolagem vertical, quando existe.
+ 
+> 💡 A sidebar tem `top: 40px` e `height: 100vh`, então seu final passa **40px da base da janela**. Para encaixar exatamente, dá para usar `height: calc(100vh - 40px)`.
+ 
+> ⚠️ **Menus com `:hover` não funcionam bem em telas de toque** (celulares e tablets), porque não há cursor para passar por cima. Em projetos reais, usa-se JavaScript para alternar uma classe (por exemplo `.ativo`) ao clicar ou tocar, com atributos de acessibilidade como `aria-expanded="true/false"`. Os itens deste exemplo também não são navegáveis por teclado, já que são `<li>` de texto sem `<a>` nem `tabindex`.
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Cálculo errado de porcentagem
+ 
+```
+❌ "Pai com 1000px, filho com 20% tem 200%"
+✅ 20% de 1000px = 200px (pixels), não 200%
+```
+ 
+#### Meta viewport mal escrita
+ 
+```html
+<!-- ❌ Incorreto -->
+content="width=device=width, initial-scale=1.0"
+ 
+<!-- ✅ Correto -->
+content="width=device-width, initial-scale=1.0"
+```
+ 
+---
+ 
+### Referência rápida — Off-Canvas
+ 
+| Conceito | Função |
+|---|---|
+| `100vw` / `100vh` | Largura / altura total da janela do navegador |
+| `position: fixed` | Prende o elemento à janela, fora do fluxo |
+| `left: -60vw` | Esconde a sidebar fora da tela (com `width: 60vw`) |
+| `transition: left 1s` | Anima a mudança de `left` durante 1 segundo |
+| `.pai:hover > .sidebar { left: 0; }` | Gatilho que traz a sidebar para a tela |
+| `>` | Seleciona apenas filhos diretos |
+| `display: none` | Esconde sem possibilidade de animar |
+ 
+---
+ 
+## Tabelas Avançadas, SEO e Favicon
+ 
+### Ideia principal
+ 
+Aprofundamento em tabelas complexas: combinação de **mesclagem horizontal (`colspan`)** e **vertical (`rowspan`)** com imagens, links externos, favicon e **metadados de SEO** no `<head>`, tudo estilizado por CSS externo.
+ 
+---
+ 
+### Meta tags de SEO e favicon
+ 
+```html
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Aqui você encontra conteúdos e comparações referentes ao sistema operacional Linux e suas distribuições.">
+    <meta name="keywords" content="linux, ubuntu, opensuse, red hat, debian, sistema operacional">
+ 
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="estilo.css">
+ 
+    <title>Tabela Comparativa Linux</title>
+</head>
+```
+ 
+| Tag | Função |
+|---|---|
+| `<meta name="description">` | Resumo da página, lido pelos buscadores (como o Google) para exibir nos resultados |
+| `<meta name="keywords">` | Palavras-chave relacionadas ao tema do site |
+| `<link rel="icon" href="...">` | Ícone em miniatura exibido na aba do navegador (favicon) |
+| `<link rel="stylesheet" href="...">` | Liga o CSS externo |
+ 
+> ⚠️ **`keywords` hoje quase não tem efeito.** O Google deixou de usar a meta tag `keywords` para classificar páginas. Já a `description` **não define a posição** nos resultados, mas costuma ser usada como **trecho exibido** abaixo do título, e por isso influencia se a pessoa clica ou não. Vale caprichar na `description` e não depender de `keywords`.
+ 
+---
+ 
+### Projeto — tabelalinux.html
+ 
+```html
+<body>
+    <table id="tabela">
+        <!-- Cabeçalho com título e logo -->
+        <tr>
+            <td colspan="3">
+                <h1>A história do Linux</h1>
+            </td>
+            <td>
+                <a target="_blank" href="https://www.ubuntu.com/">
+                    <img src="tux4.png" alt="Mascote Tux do Linux" width="50">
+                </a>
+            </td>
+        </tr>
+ 
+        <!-- Barra amarela de navegação -->
+        <tr class="yellow">
+            <td><a target="_blank" href="https://ubuntu.com/">UBUNTU</a></td>
+            <td><a target="_blank" href="https://www.opensuse.org/">OpenSUSE</a></td>
+            <td><a target="_blank" href="https://www.redhat.com/">RED HAT</a></td>
+            <td><a target="_blank" href="https://www.debian.org/">DEBIAN</a></td>
+        </tr>
+ 
+        <!-- Linha de espaçamento -->
+        <tr>
+            <td colspan="4"><br></td>
+        </tr>
+ 
+        <!-- Imagem principal (3 colunas × 4 linhas) + lista de distribuições -->
+        <tr>
+            <td colspan="3" rowspan="4">
+                <img src="ubuntu.png" alt="Banner Ubuntu Linux" width="300">
+            </td>
+            <td><h3>UBUNTU</h3></td>
+        </tr>
+        <tr><td><h3>RED HAT</h3></td></tr>
+        <tr><td><h3>OpenSUSE</h3></td></tr>
+        <tr><td><h3>DEBIAN</h3></td></tr>
+ 
+        <!-- Separação e rodapé -->
+        <tr>
+            <td class="ouro" colspan="4"><br></td>
+        </tr>
+        <tr class="yellow">
+            <td colspan="4">RODAPÉ INFORMATIVO</td>
+        </tr>
+        <tr>
+            <td class="ouro" colspan="4">
+                Desenvolvido por: Gabriel Bispo
+            </td>
+        </tr>
+    </table>
+</body>
+```
+ 
+#### Como a grade fecha — a célula de 3 × 4
+ 
+```html
+<td colspan="3" rowspan="4">
+```
+ 
+Essa única célula **mescla 3 colunas na horizontal e 4 linhas na vertical**: a imagem do Ubuntu ocupa um grande bloco à esquerda, enquanto os quatro nomes de distribuições ficam alinhados ao lado, na 4ª coluna.
+ 
+```
+Linha 4:  [ imagem (3 col × 4 linhas) ]  [ UBUNTU   ]
+Linha 5:  [        ↓ (coberta)         ]  [ RED HAT  ]
+Linha 6:  [        ↓ (coberta)         ]  [ OpenSUSE ]
+Linha 7:  [        ↓ (coberta)         ]  [ DEBIAN   ]
+```
+ 
+Por isso, nas linhas 5, 6 e 7 existe **uma única** `<td>` cada: as três primeiras colunas já estão ocupadas pelo `rowspan`.
+ 
+> 💡 Os links usam `target="_blank"` (abrem em nova aba). Navegadores modernos já tratam esses links como `noopener` por padrão, mas é comum escrever `rel="noopener"` por compatibilidade com versões antigas.
+ 
+---
+ 
+### Projeto — estilo.css
+ 
+```css
+@charset "UTF-8";
+ 
+/* Fundo do documento */
+body {
+    background: url("fundo2.png");
+    margin: 0;
+    padding: 20px;
+}
+ 
+/* Tabela principal */
+table#tabela {
+    width: 100%;
+    height: 100%;
+    border: 2px solid gold;
+    border-spacing: 0px;        /* remove a lacuna entre as bordas das células */
+    font-family: 'Comic Sans MS', sans-serif;
+    text-align: center;
+}
+ 
+/* Células */
+td {
+    border: 2px solid gold;
+    padding: 5px;               /* espaço interno */
+    vertical-align: middle;
+}
+ 
+/* Linhas amarelas */
+tr.yellow {
+    background-color: yellow;
+    font-family: 'Comic Sans MS', sans-serif;
+    font-weight: bold;
+}
+ 
+/* Células douradas/laranjas */
+td.ouro {
+    background-color: #ffa500;
+    font-family: 'Comic Sans MS', sans-serif;
+    font-weight: bold;
+    font-size: 12pt;
+}
+ 
+/* Título principal */
+h1 {
+    text-align: center;
+    font-family: 'Comic Sans MS', sans-serif;
+    color: #ffffff;
+}
+ 
+/* Links da barra amarela */
+tr.yellow a {
+    color: black;
+    text-decoration: none;
+}
+ 
+tr.yellow a:hover {
+    color: red;
+    text-decoration: underline;
+}
+```
+ 
+| Regra | O que faz |
+|---|---|
+| `@charset "UTF-8"` | Informa a codificação do arquivo CSS (precisa ser a **primeira linha**) |
+| `background: url("fundo2.png")` | Imagem de fundo da página |
+| `border-spacing: 0px` | Elimina o espaço padrão entre as células |
+| `vertical-align: middle` | Alinha o conteúdo ao meio da célula |
+| `tr.yellow a:hover` | Muda cor e sublinhado do link ao passar o mouse |
+ 
+---
+ 
+### `border-spacing` vs `border-collapse`
+ 
+As anotações tratam os dois como equivalentes, mas **não são**:
+ 
+| | `border-spacing: 0` | `border-collapse: collapse` |
+|---|---|---|
+| Efeito nas bordas | Cada célula desenha a **própria borda** | As bordas de células vizinhas se **fundem em uma só** |
+| Borda de `2px` entre duas células | Fica com **4px** (2px + 2px) | Fica com **2px** |
+| `border-spacing` | É o que define a lacuna | É **ignorado** |
+ 
+> 💡 No exemplo, com `border-spacing: 0` e `border: 2px` em cada `<td>`, as linhas internas da tabela aparecem **mais grossas** que a borda externa. Com `border-collapse: collapse`, a espessura fica uniforme.
+ 
+> 💡 `height: 100%` na tabela só tem efeito se o elemento pai tiver altura definida. Como o `<body>` não tem, esse `100%` não muda nada aqui.
+ 
+---
+ 
+### Tabelas para layout vs tabelas para dados
+ 
+Nos anos 1990 e início dos 2000, tabelas HTML eram usadas para montar o **layout inteiro** de sites. Hoje essa prática é obsoleta e prejudica a acessibilidade e o SEO.
+ 
+| Uso | O que usar |
+|---|---|
+| Layout da página | **Flexbox** e **CSS Grid** |
+| Dados tabulares e relatórios | `<table>` |
+ 
+> 💡 O exemplo do Linux é um **exercício de `colspan` e `rowspan`**. Note que ele usa a tabela para cabeçalho, barra de navegação, banner e rodapé — ou seja, justamente como **layout**. Em um site real, essas partes seriam `<header>`, `<nav>`, `<main>` e `<footer>` com Flexbox, e a `<table>` ficaria só para dados comparativos.
+ 
+---
+ 
+### Erros Comuns em tabelas e CSS
+ 
+#### `width` em `<tr>`
+ 
+```css
+/* ❌ Incorreto — width não se aplica a linhas de tabela */
+tr.yellow { width: 292px; }
+```
+ 
+**Correto:** aplicar a largura nas células `<td>` ou na `<table>`.
+ 
+#### Valor inexistente em `vertical-align`
+ 
+```css
+/* ❌ Incorreto — "center" não existe para esta propriedade */
+vertical-align: center;
+ 
+/* ✅ Correto */
+vertical-align: middle;
+```
+ 
+---
+ 
+### Referência rápida — Tabelas, SEO e Favicon
+ 
+| Conceito | Função |
+|---|---|
+| `colspan="n"` | Mescla células na horizontal |
+| `rowspan="n"` | Mescla células na vertical |
+| `colspan` + `rowspan` | Uma célula pode mesclar nos dois sentidos |
+| `border-spacing: 0` | Remove a lacuna entre células (bordas continuam duplas) |
+| `border-collapse: collapse` | Funde as bordas de células vizinhas |
+| `vertical-align: middle` | Alinha o conteúdo ao meio da célula |
+| `<meta name="description">` | Trecho que o buscador pode exibir nos resultados |
+| `<meta name="keywords">` | Palavras-chave (efeito mínimo hoje) |
+| `<link rel="icon" href="favicon.ico">` | Ícone da aba do navegador |
+| `@charset "UTF-8"` | Codificação do arquivo CSS (primeira linha) |
+| Flexbox / Grid | Para layout; `<table>` só para dados |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
+
+
+
 
 
 
