@@ -1,2226 +1,3267 @@
-> Estrutura básica, elementos semânticos, listas, imagens, mídias, tabelas, navegação, boas práticas de HTML5 e introdução ao CSS.
+> Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
  
 ---
  
 ## Sumário
  
-- [O que é HTML](#o-que-é-html)
-- [Tags e Atributos](#tags-e-atributos)
-- [Declaração e Estrutura Principal](#declaração-e-estrutura-principal)
-- [Hierarquia de Títulos](#hierarquia-de-títulos)
-- [Elementos Semânticos de Bloco](#elementos-semânticos-de-bloco)
-- [Formatação de Texto, Listas e Mídia](#formatação-de-texto-listas-e-mídia)
-- [Exemplos Práticos Completos](#exemplos-práticos-completos)
-- [Caminhos Relativos vs Absolutos](#caminhos-relativos-vs-absolutos)
-- [Acessibilidade (WCAG)](#acessibilidade-wcag)
+- [História do Java](#história-do-java)
+- [Onde o Java é Usado Hoje](#onde-o-java-é-usado-hoje)
+- [A Arquitetura do Java e a JVM](#a-arquitetura-do-java-e-a-jvm)
+- [JDK vs JRE vs JVM](#jdk-vs-jre-vs-jvm)
+- [Variáveis e Tipos de Dados](#variáveis-e-tipos-de-dados)
+- [Regras para Nomear Variáveis](#regras-para-nomear-variáveis)
+- [Estrutura de um Programa Java](#estrutura-de-um-programa-java)
+- [Compilando e Executando pelo Terminal](#compilando-e-executando-pelo-terminal)
+- [Criando um Projeto no Eclipse](#criando-um-projeto-no-eclipse)
+- [Operadores](#operadores)
+- [Exemplos Práticos](#exemplos-práticos)
 - [Erros Comuns](#erros-comuns)
-- [Configurando o Ambiente](#configurando-o-ambiente)
 - [Referência Rápida](#referência-rápida)
-- [Mídias na Web — Áudio, Vídeo e Imagens Responsivas](#mídias-na-web--áudio-vídeo-e-imagens-responsivas)
-- [Tabelas em HTML](#tabelas-em-html)
-- [Introdução ao CSS](#introdução-ao-css)
-- [Layouts com Flexbox — Container, Box e Galeria](#layouts-com-flexbox--container-box-e-galeria)
-- [Formulários em HTML5](#formulários-em-html5)
-- [Menus Off-Canvas com CSS Puro](#menus-off-canvas-com-css-puro)
-- [Tabelas Avançadas, SEO e Favicon](#tabelas-avançadas-seo-e-favicon)
+- [Estruturas Condicionais e Laços de Repetição](#estruturas-condicionais-e-laços-de-repetição)
+- [POO — Abstração, Classes e Objetos](#poo--abstração-classes-e-objetos)
+- [Construtores, Herança, Polimorfismo e Modificadores de Acesso](#construtores-herança-polimorfismo-e-modificadores-de-acesso)
+- [Encapsulamento, Getters/Setters e Métodos — Projeto Agência Bancária](#encapsulamento-getterssetters-e-métodos--projeto-agência-bancária)
+- [Impressão Térmica em Rede — Sockets e ESC/POS](#impressão-térmica-em-rede--sockets-e-escpos)
+- [Impressão Térmica — Alinhamento e Colunas Manuais](#impressão-térmica--alinhamento-e-colunas-manuais)
+- [Arrays e ArrayList](#arrays-e-arraylist)
+- [Interface Gráfica — Swing, WindowBuilder e FlatLaf](#interface-gráfica--swing-windowbuilder-e-flatlaf)
+- [Integração Java com MySQL via JDBC (Projeto BL-PDV)](#integração-java-com-mysql-via-jdbc-projeto-bl-pdv)
 ---
  
-## O que é HTML
+## História do Java
  
-**HTML** (*HyperText Markup Language*) é uma linguagem de marcação responsável pela **estrutura e organização** dos conteúdos na Web — o esqueleto de qualquer site.
+O Java nasceu na década de 1990 dentro da **Sun Microsystems**, criado por uma equipe liderada por **James Gosling** (o "Green Team").
  
-### Analogia do corpo humano
+> 💡 **Curiosidade:** a ideia inicial não era uma linguagem de programação para a web — era um dispositivo portátil sem fio com tela sensível ao toque para controlar eletrodomésticos (o projeto **Star7**). Como o mercado não estava pronto para essa tecnologia, a equipe reaproveitou o trabalho em 1995 para a internet recém-nascida, criando o navegador **HotJava**, capaz de rodar pequenos programas (**Applets**) diretamente na web.
  
-| Tag | Parte do corpo | Função |
-|---|---|---|
-| `<html>` | O corpo inteiro | O organismo da página |
-| `<head>` | A cabeça | Configurações, metadados, título — o navegador lê, mas não aparece visualmente |
-| `<body>` | O corpo visível | Textos, imagens, títulos, listas, botões — tudo com que o usuário interage |
-| `<footer>` | O pé (rodapé) | Direitos autorais, contatos, créditos |
+Anos depois, a Sun Microsystems foi adquirida pela **Oracle**, que mantém e desenvolve o Java até hoje.
  
-### Analogia da casa
+### O slogan WORA
  
-| Camada | Função |
+> **"Write Once, Run Anywhere"** — Escreva uma vez, execute em qualquer lugar.
+ 
+Um programa Java pode rodar em praticamente qualquer sistema operacional sem precisar ser reescrito — essa portabilidade é o maior diferencial histórico da linguagem.
+ 
+---
+ 
+## Onde o Java é Usado Hoje
+ 
+| Área | Aplicação |
 |---|---|
-| **HTML** | Estrutura bruta — paredes, portas, janelas, teto |
-| **CSS** | Decoração — cores, pisos, móveis, acabamento |
-| **JavaScript** | Funcionalidade — fiação elétrica, lâmpadas, portão automático |
+| **Back-end Web** | Forte no mercado corporativo e bancário (Servlets, JSP e frameworks modernos) |
+| **Android** | Linguagem base nativa para apps móveis |
+| **Sistemas Desktop** | Softwares corporativos (ex: programa da Declaração de Imposto de Renda no Brasil) |
+| **Games** | Jogos de grande porte — o exemplo mais famoso é o **Minecraft** |
+| **Embarcados e Robótica** | Smartcards, robôs, sistemas de som, até sondas espaciais da NASA |
  
 ---
  
-## Tags e Atributos
+## A Arquitetura do Java e a JVM
  
-**Tags** funcionam como etiquetas demarcadoras — avisam ao navegador onde um elemento começa e termina.
+O segredo por trás do WORA está na **JVM** (*Java Virtual Machine*) — uma camada intermediária entre o código e o sistema operacional.
  
-Um elemento HTML é composto por: tag de abertura (`<tag>`), conteúdo interno, e tag de fechamento (`</tag>`). **Atributos** são parâmetros extras na tag de abertura, no formato `nome="valor"`.
+### Compilação em duas etapas
  
-> **Analogia:** etiquetar caixas em uma mudança. Uma etiqueta "Livros de TI" avisa quem está carregando exatamente o que tem dentro e como manusear.
+Em C ou C++, o código é compilado direto para o código de máquina de um sistema específico — mudar de sistema exige recompilar tudo. Em Java, o processo é diferente:
  
 ```
-<p class="introducao">Este é o conteúdo do parágrafo.</p>
-│       │                        │                     │
-│       │                        └─ Conteúdo visível   └─ Tag de fechamento
-│       └─ Atributo e valor
-└─ Tag de abertura
+Código-fonte (.java)
+        ↓
+  javac (compilador)
+        ↓
+  Bytecode (.class)  ← linguagem intermediária universal
+        ↓
+      JVM             ← traduz para o sistema operacional específico
+        ↓
+Sistema Operacional (Windows / Linux / Mac)
 ```
  
----
- 
-## Declaração e Estrutura Principal
- 
-| Tag | Função |
-|---|---|
-| `<!DOCTYPE html>` | Avisa ao navegador que o documento usa o padrão HTML5 moderno |
-| `<html>` | Tag raiz que envolve todo o documento |
-| `<head>` | Agrupa informações técnicas (metadados, título, links de estilo) |
-| `<title>` | Define o título exibido na aba/guia do navegador |
-| `<body>` | Contém todo o conteúdo visível ao usuário |
- 
-> 💡 `<title>` fica dentro do `<head>` — não aparece no corpo da página, apenas nomeia a aba do navegador.
- 
----
- 
-## Hierarquia de Títulos
- 
-Os cabeçalhos (*headings*) organizam a importância da informação na página:
- 
-| Tag | Nível | Uso |
+| Etapa | Comando | O que faz |
 |---|---|---|
-| `<h1>` | Título principal (o mais importante) | Idealmente **apenas um** por página (boa prática de SEO) |
-| `<h2>` a `<h6>` | Subtítulos | Ordem decrescente de importância |
+| **Compilação** | `javac` | Traduz `.java` (código-fonte humano) para `.class` (bytecode universal) |
+| **Execução** | `java` | A JVM lê o `.class` e traduz em tempo real para o SO onde está instalada |
  
-> 💡 `<h1>` é o título geral da página, `<h2>` são os tópicos principais, `<h3>` são subtópicos de `<h2>` — e assim sucessivamente, formando uma hierarquia lógica.
- 
----
- 
-## Elementos Semânticos de Bloco
- 
-A **semântica** ajuda navegadores e motores de busca (como o Google) a entenderem o significado das partes da página.
- 
-| Tag | Significado | Quando usar |
-|---|---|---|
-| `<main>` | Conteúdo principal e único | Apenas uma vez por página, envolvendo o assunto central |
-| `<section>` | Seção temática | Agrupar capítulos, blocos de assuntos ou módulos relacionados |
-| `<aside>` | Conteúdo lateral / suporte | Menus laterais, avisos, links adicionais |
-| `<nav>` | Navegação | Blocos de links principais de navegação do site |
-| `<footer>` | Rodapé | Parte inferior da página ou de uma seção — contatos, créditos |
- 
-> 💡 Usar tags semânticas em vez de `<div>` genéricas para tudo ajuda tanto no SEO (Google entende melhor a estrutura) quanto na acessibilidade (leitores de tela navegam com mais facilidade).
+> **Analogia do tradutor universal:** você escreve um livro em um idioma neutro (o Bytecode). Em vez de reescrever o livro para cada país, você contrata um tradutor nativo (a JVM de cada sistema operacional) para lê-lo à plateia local. O texto original nunca muda.
  
 ---
  
-## Formatação de Texto, Listas e Mídia
+## JDK vs JRE vs JVM
  
-### Texto
+Os três componentes formam uma relação de "bonecas russas" — cada um contém o anterior:
  
-| Tag | Função |
-|---|---|
-| `<p>` | Parágrafo de texto |
-| `<b>` | Negrito (visual, sem significado semântico) |
-| `<i>` | Itálico (visual, sem significado semântico) |
-| `<strong>` | Negrito **com** significado — indica importância/urgência para leitores de tela |
-| `<em>` | Itálico **com** significado — indica ênfase no significado da palavra |
- 
-### Tags estéticas vs semânticas
- 
-| Estética (antiga) | Semântica (moderna) | Resultado visual | Diferença técnica |
-|---|---|---|---|
-| `<b>` | `<strong>` | Negrito | `<strong>` comunica importância a leitores de tela |
-| `<i>` | `<em>` | Itálico | `<em>` comunica ênfase de significado |
- 
-> 💡 Visualmente, `<b>`/`<strong>` e `<i>`/`<em>` parecem idênticos no navegador — a diferença só aparece para tecnologias assistivas (leitores de tela), que tratam `<strong>` e `<em>` como semanticamente relevantes, e `<b>`/`<i>` como apenas estilo.
- 
-### Imagem
- 
-```html
-<img src="caminho.jpg" alt="Descrição da imagem" width="100" height="100">
+```
+JDK = JRE + Ferramentas de desenvolvimento (javac, depuradores...)
+JRE = JVM + Bibliotecas padrão (Java API)
+JVM = motor que executa o bytecode
 ```
  
-| Atributo | Função |
+| Componente | O que é | Quem precisa |
+|---|---|---|
+| **JVM** | Máquina virtual — só executa bytecode | Está embutida no JRE/JDK |
+| **JRE** | JVM + bibliotecas padrão | Usuário final que só quer **rodar** programas Java |
+| **JDK** | JRE + ferramentas de desenvolvimento (`javac`, debugger) | Desenvolvedor que vai **programar** em Java |
+ 
+> 💡 Para programar em Java, é preciso baixar o **JDK** — ele já inclui tudo (JVM e JRE) necessário tanto para escrever quanto para rodar o código.
+ 
+### IDE — Integrated Development Environment
+ 
+O programa onde o código é escrito — oferece editor com destaque de sintaxe, autocompletar, gerenciamento de projetos e botões para compilar/rodar com um clique.
+ 
+**Exemplos:** Eclipse, NetBeans, IntelliJ IDEA, ou editores como VS Code.
+ 
+---
+ 
+## Variáveis e Tipos de Dados
+ 
+Uma variável em Java é um espaço na memória RAM para armazenar um valor que pode mudar durante a execução.
+ 
+> ⚠️ Java é **fortemente tipado** — é obrigatório declarar o tipo exato de cada variável antes de usá-la, e ela só aceita valores daquele tipo. Diferente do JavaScript, não é possível trocar o tipo de uma variável depois de declarada.
+ 
+### Tipos Primitivos vs Não Primitivos
+ 
+| Grupo | O que é |
 |---|---|
-| `src` | Caminho do arquivo de imagem |
-| `alt` | Texto alternativo — lido por leitores de tela, exibido se a imagem falhar |
-| `width` / `height` | Dimensões em pixels |
+| **Primitivos** | Tipos nativos da linguagem — guardam valores simples diretamente na memória |
+| **Não Primitivos (Referência)** | Objetos e estruturas mais complexas, como `String` |
  
-> ⚠️ `<img>` é uma tag **auto-fechável** — não tem `</img>`.
+### Tabela completa de tipos
  
-> ⚠️ Sem o atributo `alt`, leitores de tela para pessoas com deficiência visual não conseguem descrever o que a imagem representa — sempre preencha.
- 
-### Listas
- 
-| Tipo | Tag | Item | Marcador | Uso típico |
+| Grupo | Tipo | Tamanho | Faixa / Descrição | Exemplo |
 |---|---|---|---|---|
-| Não ordenada | `<ul>` | `<li>` | Bolinhas (bullets) | Ingredientes, categorias, características |
-| Ordenada | `<ol>` | `<li>` | Números (1, 2, 3...) | Passo a passo, receitas, tutoriais, rankings |
+| Inteiro | `byte` | 1 byte | -128 a 127 | `byte idade = 25;` |
+| Inteiro | `short` | 2 bytes | -32.768 a 32.767 | `short ano = 2026;` |
+| Inteiro | `int` | 4 bytes | ±2,1 bilhões (mais comum) | `int populacao = 50000;` |
+| Inteiro | `long` | 8 bytes | Inteiros gigantescos (exige sufixo `L`) | `long distancia = 999999999L;` |
+| Decimal | `float` | 4 bytes | Precisão simples (exige sufixo `f`) | `float nota = 8.5f;` |
+| Decimal | `double` | 8 bytes | Precisão dupla (mais comum) | `double preco = 29.90;` |
+| Lógico | `boolean` | 1 byte | Apenas `true` ou `false` | `boolean ativo = true;` |
+| Caractere | `char` | 2 bytes | Um único caractere (aspas **simples**) | `char sexo = 'M';` |
+| Não primitivo | `String` | Variável | Texto (aspas **duplas**) | `String nome = "Gabriel";` |
  
-```html
-<ul>
-    <li>Item sem ordem específica</li>
-</ul>
+> 💡 **Por que `int` e `double` são os mais usados?** `int` cobre a grande maioria dos casos de números inteiros do dia a dia sem desperdiçar memória como `long`. `double` tem precisão suficiente para praticamente qualquer cálculo decimal comum — `float` só é preferido quando memória é extremamente limitada (embarcados, por exemplo).
  
-<ol>
-    <li>Primeiro passo (a ordem importa)</li>
-    <li>Segundo passo</li>
-</ol>
-```
+> ⚠️ **Uma variável precisa ser inicializada antes de ser usada** — declarar `int idade;` sem atribuir um valor e tentar usá-la gera erro de compilação.
  
-> 💡 A escolha entre `<ul>` e `<ol>` depende se a **ordem importa**: uma lista de ingredientes pode ser lida em qualquer sequência (`<ul>`); um modo de preparo precisa seguir a ordem exata dos passos (`<ol>`).
+---
  
-### Links — âncora
+## Regras para Nomear Variáveis
  
-```html
-<a href="destino">Texto do link</a>
-```
- 
-| Tipo de link | Exemplo |
+| Regra | Detalhe |
 |---|---|
-| Para outra página | `<a href="pagina.html">` |
-| Para uma seção da mesma página | `<a href="#secao">` (aponta para `id="secao"`) |
-| Para uma seção de outra página | `<a href="pagina.html#secao">` |
+| Deve começar com letra minúscula | `idade`, não `Idade` |
+| Sem espaços ou caracteres especiais | Exceto `$` e `_` |
+| Não usar palavras reservadas | `public`, `class`, `static`, `int`... |
+| Usar **camelCase** | Primeira palavra minúscula, demais com inicial maiúscula |
  
----
+### Exemplos de camelCase
  
-## Exemplos Práticos Completos
- 
-### Página simples com hierarquia de títulos
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Minha Primeira Página</title>
-</head>
-<body>
-    <h1>Meu Site de Exemplo</h1>
-    <p>Este é um parágrafo de introdução, explicando o propósito da página.</p>
- 
-    <h2>Seção 1: Sobre mim</h2>
-    <p>Aqui você pode escrever informações pessoais, como hobbies e interesses.</p>
- 
-    <h3>Detalhes adicionais</h3>
-    <p>Este parágrafo traz informações mais específicas, como experiências ou projetos.</p>
- 
-    <h2>Seção 2: Contato</h2>
-    <p>Você pode incluir um e-mail ou telefone para contato.</p>
- 
-    <footer>
-        <p>Conteúdo criado por mim!</p>
-    </footer>
-</body>
-</html>
+```java
+temperaturaAmbiente
+arCondicionado
+nomeCompleto
 ```
  
-> ⚠️ `<footer>` deve ficar **dentro** do `<body>` — colocá-lo depois do `</body>` é um erro comum.
+### Convenções gerais de nomenclatura
  
----
- 
-### Página com elementos semânticos
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Atividade 2 - História da Tecnologia</title>
-</head>
-<body>
-    <main>
-        <section>
-            <h1>Introdução</h1>
-            <p>A tecnologia é o uso do conhecimento para inventar novos <i>dispositivos</i> ou <i>ferramentas</i>.</p>
-        </section>
- 
-        <section>
-            <h1>Tecnologia na Antiguidade</h1>
-            <p>Ao aprender a dominar o fogo, os seres <b>humanos primitivos</b> se diferenciaram dos outros animais.</p>
-        </section>
-    </main>
-</body>
-</html>
-```
- 
-> 💡 `<main>` envolve o conteúdo central da página; cada `<section>` agrupa um bloco temático relacionado — aqui, cada período histórico vira uma `<section>` separada.
- 
----
- 
-### Receita com lista, imagem e âncoras internas
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Receita de Bolo de Fubá</title>
-</head>
-<body>
-    <h1>Receita</h1>
-    <h2>Bolo de Fubá</h2>
- 
-    <p>
-        <img src="bolinFUBA.jpg" alt="Fatia de bolo de fubá fofinho" width="100" height="100">
-    </p>
- 
-    <h3 id="ingredientes">Ingredientes</h3>
-    <ul>
-        <li>3 ovos inteiros</li>
-        <li>2 xícaras (chá) de açúcar</li>
-        <li>2 xícaras (chá) de fubá</li>
-        <li>1 colher (sopa) de fermento em pó</li>
-    </ul>
- 
-    <h3 id="mododepreparo">Modo de preparo</h3>
-    <ol>
-        <li>Bata todos os ingredientes no liquidificador até a massa ficar homogênea.</li>
-        <li>Despeje em uma forma untada e polvilhada.</li>
-        <li>Leve ao forno médio (180°C) por 40 minutos.</li>
-    </ol>
- 
-    <footer>
-        <p>Contato: (11) 99999-8888</p>
-    </footer>
-</body>
-</html>
-```
- 
-> 💡 Os atributos `id="ingredientes"` e `id="mododepreparo"` nos `<h3>` criam **âncoras internas** — permitem que links de outras páginas pulem diretamente para essas seções.
- 
----
- 
-### Menu de navegação lateral com links internos e externos
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Navegação e História da Tecnologia</title>
-</head>
-<body>
-    <aside>
-        <nav>
-            <ul>
-                <li><a href="#introducao">Introdução</a></li>
-                <li><a href="#antiguidade">Tecnologia na Antiguidade</a></li>
-                <li>
-                    <a href="terceiroarquivo.html">Receita de Bolo de Fubá</a>
-                    <ul>
-                        <li><a href="terceiroarquivo.html#ingredientes">Ingredientes</a></li>
-                        <li><a href="terceiroarquivo.html#mododepreparo">Modo de Preparo</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </nav>
-    </aside>
- 
-    <main>
-        <section>
-            <h1 id="introducao">Introdução</h1>
-            <p>A tecnologia é o uso do conhecimento para inventar novos <i>dispositivos</i> ou <i>ferramentas</i>.</p>
-        </section>
- 
-        <section>
-            <h1 id="antiguidade">Tecnologia na Antiguidade</h1>
-            <p>Ao aprender a dominar o fogo, os seres <b>humanos primitivos</b> se diferenciaram dos outros animais.</p>
-        </section>
-    </main>
-</body>
-</html>
-```
- 
-| Elemento | Função |
-|---|---|
-| `<aside>` + `<nav>` | Estrutura o menu lateral de navegação semântica |
-| `<a href="#introducao">` | Link interno — rola até o elemento com `id="introducao"` na mesma página |
-| `<a href="terceiroarquivo.html#ingredientes">` | Link misto — abre outro arquivo **e** pula direto para uma seção dentro dele |
- 
----
- 
-## Caminhos Relativos vs Absolutos
- 
-| Tipo | O que é | Exemplo |
+| Elemento | Convenção | Exemplo |
 |---|---|---|
-| **Relativo** | Aponta para um arquivo dentro da própria estrutura do projeto | `src="bolinFUBA.jpg"` (mesma pasta) ou `src="imagens/bolinFUBA.jpg"` (subpasta) |
-| **Absoluto** | Aponta para um endereço completo na web | `src="https://site.com/imagens/bolo.png"` |
- 
-> 💡 Use caminhos **relativos** para arquivos do próprio projeto (mais portátil — funciona mesmo se o domínio mudar) e caminhos **absolutos** apenas para recursos hospedados em outro servidor.
+| Classes | **PascalCase** (toda palavra com inicial maiúscula) | `MinhaClasse` |
+| Variáveis e métodos | **camelCase** | `meuNome` |
+| Pacotes | **lowercase** (tudo minúsculo, sem acento) | `meupacote` |
  
 ---
  
-## Acessibilidade (WCAG)
+## Estrutura de um Programa Java
  
-Escrever HTML semântico com tags adequadas (`<main>`, `<nav>`, `<footer>`) e preencher o atributo `alt` em imagens não serve apenas para organização — permite que **softwares leitores de tela** naveguem pela página com facilidade, atendendo aos critérios **WCAG** (*Web Content Accessibility Guidelines*).
+### Hello World — desmontado
+ 
+```java
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello World!");
+    }
+}
+```
+ 
+#### `public class Hello`
+ 
+| Parte | Significado |
+|---|---|
+| `public` | Modificador de acesso — classe visível de qualquer parte do programa |
+| `class` | Palavra-chave obrigatória — tudo em Java vive dentro de uma classe |
+| `Hello` | Nome da classe |
+ 
+> ⚠️ **Regra de ouro:** o nome da classe `public` deve ser **idêntico** ao nome do arquivo (`Hello.java` → `class Hello`). Diferença de maiúscula/minúscula já impede a compilação.
+ 
+#### `public static void main(String[] args)`
+ 
+Este é o **ponto de entrada** (entry point) — é por onde a JVM começa a executar o programa.
+ 
+| Parte | Significado |
+|---|---|
+| `public` | Permite que a JVM acesse o método de fora |
+| `static` | Permite executar o método sem precisar criar um objeto da classe |
+| `void` | Não retorna nenhum valor |
+| `main` | Nome padronizado, reconhecido pela JVM como ponto de partida |
+| `String[] args` | Parâmetro para receber argumentos digitados no terminal (array de texto) |
+ 
+#### `System.out.println("Hello World!");`
+ 
+| Parte | Significado |
+|---|---|
+| `System` | Classe nativa que dá acesso a recursos do sistema |
+| `out` | Objeto de saída padrão (o console) |
+| `println` | *Print line* — imprime o texto e pula para a próxima linha |
+| `;` | Obrigatório ao final de toda instrução Java |
+ 
+### Estrutura com pacote (package)
+ 
+```java
+package cursojava;
+ 
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello World!");
+    }
+}
+```
+ 
+> 💡 `package` organiza as classes em pastas lógicas e evita conflitos de nomes entre classes de projetos diferentes. Por convenção, o nome do pacote é sempre em letras minúsculas.
+ 
+---
+ 
+## Compilando e Executando pelo Terminal
+ 
+Processo manual, sem depender da IDE, para entender o que acontece "por baixo dos panos":
+ 
+```
+1. Criar a pasta do projeto e abrir no VS Code
+2. Criar o arquivo Hello.java (nome idêntico ao da classe)
+3. Escrever o código e salvar
+4. Abrir o terminal (Ctrl + J no VS Code)
+5. Conferir o arquivo: dir (Windows) ou ls (Linux/Mac)
+6. Compilar: javac Hello.java
+   → gera o bytecode Hello.class
+7. Conferir novamente: dir / ls
+   → agora existem Hello.java E Hello.class
+8. Executar: java Hello
+   → a JVM lê o bytecode e roda o programa
+```
+ 
+> ⚠️ No comando `java Hello`, **não** se coloca a extensão `.class` — apenas o nome da classe.
+ 
+### Comandos essenciais
+ 
+| Comando | Função |
+|---|---|
+| `javac Arquivo.java` | Compila o código-fonte e gera `Arquivo.class` |
+| `java Arquivo` | Executa a classe compilada (sem extensão) |
+ 
+---
+ 
+## Criando um Projeto no Eclipse
+ 
+```
+1. Abrir o Eclipse e fechar a tela de Welcome
+ 
+2. Ajustar a perspectiva:
+   Window → Perspective → Open Perspective → Java
+ 
+3. Criar o projeto:
+   File → New → Java Project
+   Nome sem espaços (ex: CursoJava)
+   Desmarcar "Create module-info.java file"
+   → Finish
+ 
+4. Criar um pacote:
+   Botão direito em src → New → Package
+   Nome em minúsculas (ex: cursojava)
+ 
+5. Criar a classe:
+   Botão direito no pacote → New → Class
+   Nome (ex: Hello)
+   Marcar: public static void main(String[] args)
+   Marcar: Generate comments
+   → Finish
+ 
+6. Executar:
+   Botão ▶️ Play (ou Ctrl + F11)
+   Resultado aparece na aba Console
+```
+ 
+> 💡 **Por que criar um pacote?** Pacotes (packages) organizam as classes em pastas e evitam que duas classes com o mesmo nome entrem em conflito dentro de um projeto maior — o mesmo princípio de organização de pastas em qualquer sistema de arquivos.
+ 
+---
+ 
+## Operadores
+ 
+### Tipos de operadores
+ 
+| Categoria | Operadores | Função | Exemplo |
+|---|---|---|---|
+| Aritméticos | `+` `-` `*` `/` `%` | Cálculos matemáticos | `i + 5` / `i % 2` |
+| Atribuição combinada | `+=` `-=` `*=` `/=` | Executa a operação e já atualiza a variável | `i += 5` equivale a `i = i + 5` |
+| Incremento/Decremento | `++` `--` | Soma ou subtrai exatamente 1 | `i++` equivale a `i = i + 1` |
+| Comparativos | `>` `>=` `<` `<=` `==` `!=` | Compara valores, retorna booleano | `idade >= 18` |
+| Lógicos | `&&` `\|\|` `!` | Combina condições booleanas | `idade >= 18 && ativo` |
+ 
+### Tabela-verdade dos operadores lógicos
+ 
+| Condição 1 | Condição 2 | AND (`&&`) | OR (`\|\|`) | NOT (`!`) da Condição 1 |
+|---|---|---|---|---|
+| false | false | false | false | true |
+| false | true | false | true | true |
+| true | false | false | true | false |
+| true | true | true | true | false |
+ 
+| Operador | Nome | Regra |
+|---|---|---|
+| `&&` (AND) | E | `true` somente se **ambas** as condições forem verdadeiras |
+| `\|\|` (OR) | OU | `true` se **pelo menos uma** condição for verdadeira |
+| `!` (NOT) | NÃO | Inverte o valor booleano |
+ 
+---
+ 
+## Exemplos Práticos
+ 
+### Variáveis de texto
+ 
+```java
+package cursojava;
+ 
+public class Fundamentos {
+    public static void main(String[] args) {
+        // Declaração e inicialização na mesma linha
+        String nome = "Gabriel Bispo";
+        System.out.println(nome);
+ 
+        // Declaração e atribuição separadas
+        String nome1;
+        nome1 = "Gabriel da Silva Bispo";
+ 
+        // Concatenação com o operador +
+        System.out.println("Nome: " + nome1);
+    }
+}
+```
+ 
+### Múltiplos tipos de dados
+ 
+```java
+package cursojava;
+ 
+public class FundamentosTipos {
+    public static void main(String[] args) {
+        String nome = "Gabriel Bispo";
+        int idade = 19;
+        char sexo = 'M';
+        double temperatura = 30.5;
+        boolean arCondicionado = false;
+ 
+        System.out.println("Nome: " + nome);
+        System.out.println("Idade: " + idade);
+        System.out.println("Sexo: " + sexo);
+        System.out.println("Temperatura: " + temperatura);
+        System.out.println("Ar condicionado: " + arCondicionado);
+    }
+}
+```
+ 
+### Operadores aritméticos e incremento
+ 
+```java
+package cursojava;
+ 
+public class Operadores {
+    public static void main(String[] args) {
+        double i = 10;
+ 
+        System.out.println("i = " + i);
+ 
+        System.out.println(i + " + 5 | i = " + (i + 5)); // 15.0
+        System.out.println(i + " - 5 | i = " + (i - 5)); // 5.0
+        System.out.println(i + " * 5 | i = " + (i * 5)); // 50.0
+        System.out.println(i + " / 5 | i = " + (i / 5)); // 2.0
+        System.out.println(i + " % 5 | i = " + (i % 5)); // 0.0
+ 
+        // Atribuição cumulativa — cada linha ALTERA i
+        System.out.println(i + " += 5 | i = " + (i += 5)); // i = 15.0
+        System.out.println(i + " -= 5 | i = " + (i -= 5)); // i = 10.0
+        System.out.println(i + " *= 5 | i = " + (i *= 5)); // i = 50.0
+        System.out.println(i + " /= 5 | i = " + (i /= 5)); // i = 10.0
+ 
+        // Incremento e decremento
+        i++; // i = 11.0
+        System.out.println("i++ | " + i);
+ 
+        i--; // i = 10.0
+        System.out.println("i-- | " + i);
+    }
+}
+```
+ 
+> 💡 Diferente dos operadores aritméticos simples (`i + 5`), que apenas calculam um resultado sem alterar `i`, os operadores de **atribuição cumulativa** (`i += 5`) alteram permanentemente o valor armazenado na variável.
  
 ---
  
 ## Erros Comuns
  
-### Tags e atributos grudados
+### Palavras reservadas coladas
  
-```html
-<!-- ❌ Incorreto -->
-<imgsrc="bolo.jpg">
-<ahref="#menu">
+```java
+// ❌ Incorreto — falta de espaço
+publicclass Operadores {
+    publicstaticvoid main(String[] args) { ... }
+}
  
-<!-- ✅ Correto — sempre espaço entre tag e atributo -->
-<img src="bolo.jpg">
-<a href="#menu">
+// ✅ Correto
+public class Operadores {
+    public static void main(String[] args) { ... }
+}
 ```
  
-### Footer fora do body
+### Aspas simples vs duplas
  
-```html
-<!-- ❌ Incorreto -->
-</body>
-<footer>...</footer>
+| Aspas | Uso exclusivo |
+|---|---|
+| `" "` (duplas) | `String` — texto |
+| `' '` (simples) | `char` — um único caractere |
  
-<!-- ✅ Correto — todo elemento visível fica dentro de <body> -->
-<body>
-    <footer>...</footer>
-</body>
+```java
+// ❌ Incorreto
+char sexo = "M";        // String em char gera erro
+String nome = 'Gabriel'; // aspas simples em String gera erro
+ 
+// ✅ Correto
+char sexo = 'M';
+String nome = "Gabriel";
 ```
  
-### Erros de digitação nas tags de fechamento
+### Nome do arquivo diferente do nome da classe
  
-```html
-<!-- ❌ Incorreto -->
-<./p>
-<p\>
+```java
+// Arquivo salvo como "Hello.java":
  
-<!-- ✅ Correto — a barra é sempre para frente / -->
-</p>
+// ❌ Incorreto
+public class HelloWorld { ... }  // nome não bate com o arquivo
+ 
+// ✅ Correto
+public class Hello { ... }
 ```
- 
-### Esquecer o atributo alt
- 
-Sem `alt`, leitores de tela não conseguem descrever a imagem para usuários com deficiência visual.
- 
----
- 
-## Configurando o Ambiente
- 
-### Organização do projeto no VS Code
- 
-```
-1. Criar a pasta do projeto (ex: projetos-html)
-2. Abrir no VS Code: File → Open Folder → selecionar a pasta
-3. Criar os arquivos .html no painel Explorer (ícone New File)
-4. Adicionar imagens na mesma pasta do projeto
-5. Executar: duplo clique no .html, ou usar a extensão Live Server
-```
- 
-> 💡 A extensão **Live Server** do VS Code abre a página no navegador e **atualiza automaticamente** a cada salvamento — muito mais prático que abrir o arquivo manualmente a cada alteração.
  
 ---
  
 ## Referência Rápida
  
-```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Título da Página</title>
-</head>
-<body>
-    <!-- conteúdo visível -->
-</body>
-</html>
-```
- 
-| Elemento | Função |
+| Conceito | Função |
 |---|---|
-| `<!DOCTYPE html>` | Define o padrão HTML5 |
-| `<html lang="pt-BR">` | Tag raiz — define o idioma do documento |
-| `<head>` | Metadados e configurações |
-| `<title>` | Título da aba do navegador |
-| `<body>` | Conteúdo visível |
-| `<h1>` a `<h6>` | Hierarquia de títulos |
-| `<p>` | Parágrafo |
-| `<strong>` / `<em>` | Negrito/itálico semânticos (preferir a `<b>`/`<i>`) |
-| `<img src="..." alt="...">` | Imagem com texto alternativo |
-| `<ul>` / `<ol>` / `<li>` | Lista não ordenada / ordenada / item |
-| `<a href="...">` | Link — interno (`#id`), externo (arquivo/URL) ou misto |
-| `<main>` | Conteúdo principal único da página |
-| `<section>` | Bloco temático |
-| `<aside>` | Conteúdo lateral/suporte |
-| `<nav>` | Bloco de navegação |
-| `<footer>` | Rodapé |
-| `id="nome"` | Cria uma âncora para links internos (`#nome`) |
+| `javac Arquivo.java` | Compila o código-fonte para bytecode (`.class`) |
+| `java Arquivo` | Executa a classe compilada (sem extensão) |
+| `JDK` | Kit completo do desenvolvedor (JRE + ferramentas) |
+| `JRE` | Ambiente de execução (JVM + bibliotecas) |
+| `JVM` | Máquina virtual que executa o bytecode |
+| `public static void main(String[] args)` | Ponto de entrada de todo programa Java |
+| `System.out.println()` | Imprime no console e pula linha |
+| `int`, `long`, `byte`, `short` | Tipos inteiros |
+| `double`, `float` | Tipos decimais |
+| `boolean` | Verdadeiro/falso |
+| `char` | Um caractere (aspas simples) |
+| `String` | Texto (aspas duplas, não primitivo) |
+| `+=`, `-=`, `*=`, `/=` | Atribuição cumulativa |
+| `++`, `--` | Incremento / decremento |
+| `&&`, `\|\|`, `!` | Operadores lógicos E, OU, NÃO |
  
 ---
  
-## Mídias na Web — Áudio, Vídeo e Imagens Responsivas
+## Estruturas Condicionais e Laços de Repetição
  
 ### Ideia principal
  
-Antes do HTML5, exibir áudio ou vídeo na Web exigia **plugins externos e pesados** (como o antigo Adobe Flash Player). Hoje, os navegadores têm players **nativos** acionados por tags simples: `<audio>` e `<video>`.
+Até aqui, o código executava de forma estritamente sequencial — linha após linha. Com estruturas de controle, o programa ganha "inteligência" para:
  
-O HTML5 também permite entregar **imagens otimizadas para cada tela** (`srcset`) e agrupar mídia com legenda usando tags semânticas (`<figure>` e `<figcaption>`).
+- **Tomar decisões** — executar um bloco apenas se uma condição for verdadeira (`if`, `else if`, `else`, `switch`)
+- **Repetir tarefas** — executar o mesmo bloco várias vezes sem duplicar código (`for`, `while`, `do-while`)
+> **Analogia da estrada (condicionais):** em uma bifurcação, uma placa diz "Se a carteira for categoria B, dobre à direita; caso contrário, siga em frente". A estrutura condicional faz exatamente essa checagem antes de decidir o caminho.
+ 
+> **Analogia da corrida (laços):** um treinador diz "Dê 10 voltas na pista" — o atleta conta 1, 2, 3... até a 10ª e para. Isso é o `for`. Já "continue correndo enquanto não estiver cansado" é o `while`.
  
 ---
  
-### Tag de áudio — `<audio>`
+### if / else if / else
  
-```html
-<audio controls>
-    <source src="recursos/horse.mp3" type="audio/mpeg">
-    Seu navegador não suporta o elemento de áudio.
-</audio>
+```java
+char sexo = 'M';
+int idade = 19;
+ 
+// if simples
+if (sexo == 'M') {
+    System.out.println("Alistamento militar obrigatório!");
+}
+ 
+// if-else
+if (idade < 18) {
+    System.out.println("Você é menor de idade!");
+} else {
+    System.out.println("Você é maior de idade");
+}
+ 
+// else-if — múltiplas condições
+if (idade < 16) {
+    System.out.println("Proibido votar!");
+} else if (idade >= 18 && idade <= 70) {
+    System.out.println("Obrigatório votar!");
+} else {
+    System.out.println("Voto facultativo!");
+}
 ```
  
-| Elemento | Função |
+| Estrutura | Comportamento |
 |---|---|
-| `controls` | Atributo booleano — exibe play, pause, volume e barra de progresso |
-| `<source>` | Define o caminho (`src`) e o tipo MIME (`type`) do arquivo |
-| Texto interno | **Fallback** — só aparece em navegadores antigos que não suportam HTML5 |
- 
-> ⚠️ Sem o atributo `controls`, o áudio existe na página mas fica **completamente invisível** — nenhum botão é desenhado e o usuário não tem como iniciá-lo.
- 
-> 💡 Usar `<source>` é melhor do que colocar `src` direto no `<audio>`, porque permite declarar **vários formatos** (ex: MP3 e OGG). O navegador usa o primeiro que conseguir reproduzir, garantindo compatibilidade.
+| `if` | Avalia uma condição — executa o bloco se `true` |
+| `else if` | Testada apenas se o `if` anterior foi `false` |
+| `else` | Executado como recurso final, se nenhuma condição anterior foi verdadeira |
  
 ---
  
-### Tag de vídeo — `<video>`
+### switch-case
  
-```html
-<video width="320" height="240" controls>
-    <source src="recursos/movie.mp4" type="video/mp4">
-    Seu navegador não suporta o elemento de vídeo.
-</video>
+Ideal para testar o **valor exato** de uma única variável — como um menu de opções.
+ 
+```java
+int opcao = 1;
+ 
+switch (opcao) {
+    case 1:
+        System.out.println("Clientes");
+        break;
+    case 2:
+        System.out.println("Usuários");
+        break;
+    case 3:
+        System.out.println("Relatórios");
+        break;
+    default:
+        System.out.println("Opção inválida!");
+        break;
+}
 ```
  
-| Atributo | Função |
+| Palavra-chave | Função |
 |---|---|
-| `width` / `height` | Largura e altura do player em pixels |
-| `controls` | Exibe a barra de controles |
-| `type` (em `<source>`) | Formato do arquivo (ex: `video/mp4`) |
+| `case valor:` | Define uma opção possível |
+| `break` | Interrompe o `switch` — essencial após cada `case` |
+| `default` | Executado quando nenhum `case` corresponde |
  
-> 💡 Definir `width` e `height` evita o **salto de layout** (*Layout Shift*) — o navegador reserva o espaço do vídeo antes mesmo de ele carregar, e o conteúdo abaixo não "pula" quando o player aparece.
+> ⚠️ **Efeito fall-through:** esquecer o `break` faz o Java continuar executando os `case` seguintes até encontrar um `break` ou o fim do bloco:
+> ```java
+> // ❌ Sem break: se opcao == 1, executa "Clientes" E "Usuários"
+> switch (opcao) {
+>     case 1:
+>         System.out.println("Clientes");  // falta o break aqui
+>     case 2:
+>         System.out.println("Usuários");
+>         break;
+> }
+> ```
  
 ---
  
-### Imagens semânticas — `<figure>` e `<figcaption>`
+### if-else vs switch-case
  
-| Tag | Função |
-|---|---|
-| `<figure>` | Encapsula um conteúdo autônomo: imagem, gráfico, ilustração |
-| `<figcaption>` | Legenda explicativa associada à mídia dentro da `<figure>` |
+| Recurso | if-else | switch-case |
+|---|---|---|
+| Tipo de avaliação | Intervalos, expressões complexas, operadores lógicos (`>`, `<`, `&&`) | Valor exato de uma variável |
+| Tipos suportados | Todos (booleanos, números, textos, objetos) | Inteiros, `char`, `String`, Enums |
+| Legibilidade | Pode ficar poluído com muitos `else if` aninhados | Limpo e organizado para menus/seleções |
  
-```html
-<figure>
-    <img src="foto.jpg" alt="Descrição da imagem">
-    <figcaption>Legenda da imagem.</figcaption>
-</figure>
+---
+ 
+### Laço for
+ 
+Ideal quando o número de repetições é conhecido previamente.
+ 
+```java
+// Contagem regressiva
+for (int i = 10; i > 0; i--) {
+    System.out.println("Hello, Gabriel");
+}
+ 
+// Contagem progressiva
+for (int j = 0; j <= 10; j++) {
+    System.out.println(j);
+}
 ```
  
-> 💡 O agrupamento ajuda robôs de busca e leitores de tela a entenderem que aquele texto de legenda pertence especificamente àquela imagem.
+#### For encadeado — tabuada completa
+ 
+```java
+for (int tab = 0; tab <= 10; tab++) {
+    System.out.println("");
+    for (int valor = 0; valor <= 10; valor++) {
+        System.out.println(tab + " x " + valor + " = " + (tab * valor));
+    }
+}
+```
+ 
+| Parte | Função |
+|---|---|
+| `for` externo (`tab`) | Controla qual tabuada está sendo calculada (0, 1, 2...) |
+| `for` interno (`valor`) | Para cada `tab`, executa as 11 repetições completas (0 a 10) |
+ 
+**Fluxo:** `tab=0` roda `valor` de 0 a 10 → termina o interno → `tab` vira 1 → `valor` roda de 0 a 10 de novo... até `tab=10`.
+ 
+> 💡 Esse é o padrão clássico de **laços aninhados** — o laço interno completa todas as suas voltas antes do laço externo avançar uma posição.
  
 ---
  
-### Imagens responsivas — srcset
+### Laço while
  
-O atributo `srcset` lista **várias versões da mesma imagem**, cada uma com um descritor de largura (`w`). O navegador avalia a tela do usuário e **escolhe sozinho** qual arquivo baixar.
+Testa a condição **antes** de executar — pode rodar zero vezes.
  
-> **Analogia do cardápio de roupas:** em vez de entregar uma camisa GG para todo mundo (e deixar alguém pequeno com pano sobrando), o navegador olha o tamanho da pessoa (a tela) e escolhe a camisa P, M ou G que veste certo — economizando pano (dados de internet).
+```java
+int cont = 1;
+while (cont <= 10) {
+    System.out.println(cont);
+    cont++; // fundamental para evitar loop infinito
+}
+```
  
-```html
-<figure>
-    <img src="recursos/pizza_sm.jpg"
-         alt="Pizza de tomates frescos com manjericão"
-         srcset="recursos/pizza_sm.jpg 680w,
-                 recursos/pizza_md.jpg 1280w,
-                 recursos/pizza_lg.jpg 1920w"
-         width="700"
-         height="500">
-    <figcaption>Deliciosa pizza de tomates com manjericão.</figcaption>
-</figure>
+> ⚠️ **Loop infinito:** esquecer de atualizar a variável de controle dentro do `while` faz a condição permanecer sempre verdadeira, travando o programa:
+> ```java
+> // ❌ Loop infinito — cont nunca muda
+> while (cont <= 10) {
+>     System.out.println(cont);
+> }
+> ```
+ 
+---
+ 
+### Laço do-while
+ 
+Executa o bloco **pelo menos uma vez** e só depois testa a condição.
+ 
+```java
+char novoJogo = 'n';
+do {
+    System.out.println("Deseja jogar novamente [s/n]?");
+    novoJogo = 'n';
+} while (novoJogo == 's');
+System.out.println("Game Over");
+```
+ 
+#### Comparando Strings — .equals() vs ==
+ 
+```java
+String sinal = "verde";
+ 
+do {
+    System.out.println("O sinal está " + sinal);
+    sinal = "vermelho";
+} while (sinal.equals("verde"));  // compara o CONTEÚDO
+System.out.println("O sinal mudou. Pare!");
+```
+ 
+> ⚠️ **Nunca compare `String` com `==`** — em Java, `==` compara a **referência de memória** dos objetos, não o conteúdo do texto. Isso pode falhar dependendo de como a `String` foi criada:
+> ```java
+> // ❌ Não recomendado — pode falhar dependendo de como a String foi criada
+> while (sinal == "verde") { ... }
+>
+> // ✅ Correto — compara o conteúdo
+> while (sinal.equals("verde")) { ... }
+> ```
+ 
+---
+ 
+### Comparativo das estruturas de repetição
+ 
+| Estrutura | Teste da condição | Mínimo de execuções | Quando usar |
+|---|---|---|---|
+| `for` | No início | 0 vezes | Número de repetições conhecido de antemão |
+| `while` | No início | 0 vezes | Repetição depende de uma condição, quantidade desconhecida |
+| `do-while` | No final | 1 vez | O bloco precisa rodar obrigatoriamente ao menos uma vez |
+ 
+---
+ 
+### Exercícios Práticos
+ 
+#### Atividade 1 — Fahrenheit para Celsius
+ 
+**Fórmula:** `C = (5 × (F - 32)) / 9`
+ 
+```java
+double f = 100.0;
+double c = (5 * (f - 32)) / 9;
+ 
+System.out.println("Temperatura em Fahrenheit: " + f);
+System.out.printf("Temperatura em Celsius: %.2f%n", c);
+```
+ 
+#### Atividade 2 — Álcool vs Gasolina
+ 
+**Regra:** álcool é vantajoso se custar até 70% do preço da gasolina.
+ 
+```java
+double alcool = 3.50;
+double gasolina = 5.80;
+ 
+if (alcool < 0.7 * gasolina) {
+    System.out.println("Resultado: O Álcool é mais vantajoso!");
+} else {
+    System.out.println("Resultado: A Gasolina é mais vantajosa!");
+}
+```
+ 
+#### Atividade 3 — Cálculo e Classificação de IMC
+ 
+**Fórmula:** `IMC = Peso / (Altura × Altura)`
+ 
+```java
+double peso = 75.0;
+double altura = 1.75;
+String classificacao;
+ 
+double imc = peso / (altura * altura);
+ 
+if (imc < 18.5) {
+    classificacao = "Abaixo do peso";
+} else if (imc <= 24.9) {
+    classificacao = "Peso ideal";
+} else if (imc <= 29.9) {
+    classificacao = "Levemente acima do peso";
+} else if (imc <= 34.9) {
+    classificacao = "Obesidade grau I";
+} else if (imc <= 39.9) {
+    classificacao = "Obesidade grau II (severa)";
+} else {
+    classificacao = "Obesidade grau III (mórbida)";
+}
+ 
+System.out.println("Peso: " + peso + " kg");
+System.out.println("Altura: " + altura + " m");
+System.out.printf("IMC: %.2f%n", imc);
+System.out.println("Classificação: " + classificacao);
+```
+ 
+#### Por que a cadeia de else-if funciona sem repetir a condição
+ 
+```
+1. Testa imc < 18.5 → se falso, já sabemos que imc >= 18.5
+2. else if (imc <= 24.9) → não precisa testar >= 18.5 de novo, já é garantido
+3. ... e assim por diante
+4. else final → cobre automaticamente tudo que sobrou (imc > 39.9)
+```
+ 
+> 💡 Como o `else if` só é avaliado quando a condição anterior foi `false`, cada novo teste **já herda** a garantia de que os limites anteriores foram ultrapassados. Isso simplifica o código — não é necessário escrever `imc >= 18.5 && imc <= 24.9`, basta `imc <= 24.9`.
+ 
+---
+ 
+### Formatação com System.out.printf()
+ 
+Essencial para exibir valores financeiros ou científicos sem dízimas infinitas (ex: `21.11111111111111`).
+ 
+```java
+System.out.printf("Item: %s | Qtd: %d | Preço Un: R$ %.2f%n", produto, quantidade, preco);
+// Saída: Item: Caneta | Qtd: 5 | Preço Un: R$ 2,51
+```
+ 
+#### Especificadores de formato
+ 
+| Especificador | Substitui por |
+|---|---|
+| `%s` | Texto (`String`) |
+| `%d` | Número inteiro (`byte`, `short`, `int`, `long`) |
+| `%f` | Número decimal (`float`, `double`) |
+| `%.2f` | Decimal com 2 casas após a vírgula |
+| `%.1f` | Decimal com 1 casa após a vírgula |
+| `%n` | Quebra de linha — funciona em qualquer sistema operacional |
+ 
+> 💡 `%n` é preferível a `\n` em Java porque garante compatibilidade entre Windows, Linux e Mac — cada sistema tem sua própria convenção de quebra de linha internamente, e `%n` se adapta automaticamente.
+ 
+---
+ 
+### Erros Comuns
+ 
+| Erro | Correção |
+|---|---|
+| Esquecer `break` no `switch` | Sempre adicionar `break` ao final de cada `case` |
+| Comparar `String` com `==` | Usar `.equals()` para comparar conteúdo |
+| Esquecer de incrementar no `while` | Sempre atualizar a variável de controle dentro do laço |
+ 
+---
+ 
+### Referência rápida — Condicionais e Laços
+ 
+```java
+// Condicionais
+if (condicao1) { ... }
+else if (condicao2) { ... }
+else { ... }
+ 
+switch (variavel) {
+    case valor1: ...; break;
+    default: ...; break;
+}
+ 
+// Laços
+for (int i = 0; i < 10; i++) { ... }          // início; condição; incremento
+ 
+while (condicao) { ...; incremento; }          // checa no início
+ 
+do { ...; incremento; } while (condicao);      // checa no fim — roda ao menos 1x
+```
+ 
+| Conceito | Função |
+|---|---|
+| `if` / `else if` / `else` | Estruturas de decisão em cadeia |
+| `switch` / `case` / `break` / `default` | Escolha entre valores específicos |
+| `for` | Repetição com contagem conhecida |
+| `while` | Repetição condicionada, pode rodar 0 vezes |
+| `do-while` | Repetição que roda ao menos 1 vez |
+| `.equals()` | Compara o conteúdo de `String`s (nunca use `==`) |
+| `System.out.printf()` | Impressão formatada com casas decimais controladas |
+| `%.2f`, `%d`, `%s`, `%n` | Especificadores de formato do `printf` |
+ 
+---
+ 
+## POO — Abstração, Classes e Objetos
+ 
+### Ideia principal
+ 
+A **Programação Orientada a Objetos (POO)** é um paradigma que modela o software de forma mais próxima da vida real — em vez de pensar só em funções e sequências de comandos, o sistema é estruturado em **objetos** que têm características (dados) e comportamentos (ações).
+ 
+### Os 4 pilares da POO
+ 
+| Pilar | Foco |
+|---|---|
+| **Abstração** | Isolar apenas o essencial de uma entidade real (tema desta seção) |
+| **Encapsulamento** | Proteger dados e controlar o acesso a eles |
+| **Herança** | Reaproveitar características entre classes relacionadas |
+| **Polimorfismo** | Um mesmo método se comportar de formas diferentes |
+ 
+### Vantagens da POO
+ 
+| Vantagem | Benefício |
+|---|---|
+| Aproximação do mundo real | Facilita traduzir problemas do cotidiano em código |
+| Reutilização de código | Evita reescrever a mesma lógica várias vezes |
+| Organização e modularidade | Cada parte tem responsabilidade bem definida |
+| Escalabilidade | Permite projetos grandes com estrutura limpa |
+ 
+---
+ 
+### Abstração — Classe vs Objeto
+ 
+A **Abstração** consiste em isolar do mundo real apenas as características e comportamentos essenciais para o sistema, ignorando o que é irrelevante.
+ 
+| Elemento | O que é |
+|---|---|
+| **Classe** | O modelo (blueprint) — define como um objeto deve ser, mas não é o objeto em si |
+| **Objeto** | A instância concreta criada a partir do modelo da classe |
+ 
+```
+CLASSE (Modelo)
+public class Carro
+        │
+        │ Instanciação (new)
+        ▼
+OBJETO 1                    OBJETO 2
+ferrari (Roxo, 2026)        fusca (Amarelo, 1967)
+```
+ 
+> **Analogia da patente do LEGO:** a planta técnica de um bloco de LEGO descreve as dimensões e como os pinos se encaixam — mas você não brinca com a planta. A planta é a **Classe**. Quando a fábrica injeta plástico no molde e produz a peça física, cada pecinha gerada é um **Objeto**.
+ 
+---
+ 
+### Atributos e Métodos
+ 
+| Elemento | O que representa | Estrutura no código | Exemplo |
+|---|---|---|---|
+| **Atributo** | O que o objeto **é/tem** (estado) | Variável dentro da classe | `int ano;` |
+| **Método** | O que o objeto **faz** (comportamento) | Bloco de código com `()` | `void ligar() { ... }` |
+ 
+---
+ 
+### Classe Modelo — Carro.java
+ 
+```java
+package aula03poo;
+ 
+public class Carro {
+ 
+    // Atributos (variáveis da classe)
+    int ano;
+    String cor;
+ 
+    // Métodos (ações que o carro pode realizar)
+    void ligar() {
+        System.out.println("Engine ON..........");
+    }
+ 
+    void desligar() {
+        System.out.println("Engine OFF.........");
+    }
+ 
+    void acelerar() {
+        System.out.println("Vrummmmm...........");
+    }
+}
+```
+ 
+> ⚠️ Uma classe modelo **não precisa** (e geralmente não deve) ter o método `main`. Tentar executar `Carro.java` diretamente gera erro — o `main` fica em uma classe executável separada.
+ 
+---
+ 
+### Instanciando Objetos — Ferrari.java e Fusca.java
+ 
+```java
+package aula03poo;
+ 
+public class Ferrari {
+    public static void main(String[] args) {
+        Carro ferrari = new Carro();
+ 
+        ferrari.ano = 2026;
+        ferrari.cor = "Roxo";
+ 
+        System.out.println("Carro Ferrari");
+        System.out.println("Ano: " + ferrari.ano);
+        System.out.println("Cor: " + ferrari.cor);
+ 
+        ferrari.ligar();
+        ferrari.acelerar();
+    }
+}
+```
+ 
+```java
+package aula03poo;
+ 
+public class Fusca {
+    public static void main(String[] args) {
+        Carro fusca = new Carro();
+ 
+        fusca.ano = 1967;
+        fusca.cor = "Amarelo";
+ 
+        System.out.println("Carro Fusca");
+        System.out.println("Ano: " + fusca.ano);
+        System.out.println("Cor: " + fusca.cor);
+ 
+        fusca.ligar();
+        fusca.acelerar();
+        fusca.desligar();
+    }
+}
+```
+ 
+> 💡 `ferrari` e `fusca` são **dois objetos independentes**, ambos criados a partir da **mesma classe** `Carro`. Cada um guarda seus próprios valores de `ano` e `cor` — alterar um não afeta o outro.
+ 
+---
+ 
+### Segundo exemplo — Minecraft.java e Steve.java
+ 
+```java
+package aula03poo;
+ 
+public class Minecraft {
+    int resistencia;
+    String textura;
+ 
+    void construir() {
+        System.out.println("Construindo.......");
+    }
+ 
+    void minerar() {
+        System.out.println("Minerando........");
+    }
+ 
+    void craftar() {
+        System.out.println("Criando o item...");
+    }
+}
+```
+ 
+```java
+package aula03poo;
+ 
+public class Steve {
+    public static void main(String[] args) {
+        Minecraft steve = new Minecraft();
+ 
+        steve.resistencia = 1000000;
+        steve.textura = "Cúbica";
+ 
+        System.out.println("Personagem: Steve");
+        System.out.println("Resistência: " + steve.resistencia);
+        System.out.println("Textura: " + steve.textura);
+ 
+        steve.construir();
+        steve.minerar();
+        steve.craftar();
+    }
+}
+```
+ 
+---
+ 
+### Desmontando a linha de instanciação
+ 
+```java
+Carro ferrari = new Carro();
 ```
  
 | Parte | Significado |
 |---|---|
-| `src` | Imagem padrão, usada por navegadores que não entendem `srcset` |
-| `srcset` | Lista de versões da imagem com seus descritores de largura |
-| `680w` | Esta imagem tem **680 pixels de largura real** (do arquivo) |
-| `width="700"` | Largura de **exibição** na tela — não confundir com o `w` do `srcset` |
+| `Carro` | Tipo de referência — diz que `ferrari` vai referenciar um objeto da classe `Carro` |
+| `ferrari` | Nome da variável que guarda o **endereço de memória** do objeto |
+| `=` | Atribuição — associa a variável ao objeto recém-criado |
+| `new` | Operador de instanciação — pede à JVM que reserve espaço na memória (Heap) |
+| `Carro()` | Construtor — inicializa o novo objeto |
  
-> ⚠️ O `w` do `srcset` descreve a largura **interna do arquivo**, não a largura em que ele será exibido. `680w` diz "este arquivo tem 680 px de largura", enquanto `width="700"` define o tamanho que a imagem ocupa na página.
+### Acessando membros com o operador ponto (.)
  
-> 💡 Em projetos reais, o `srcset` com descritores `w` costuma vir acompanhado do atributo `sizes`, que informa ao navegador **quanto espaço a imagem ocupará no layout**. Sem ele, o navegador assume que a imagem ocupa a largura inteira da janela. Nesta aula o `sizes` não foi usado, mas é o próximo passo natural para refinar a escolha da imagem.
+```java
+ferrari.ano = 2026;    // acessa o atributo 'ano' e atribui 2026
+ferrari.ligar();       // executa o método 'ligar()' deste objeto específico
+```
  
 ---
  
-### Atributos de player (`<audio>` e `<video>`)
+### Passo a passo — criando uma estrutura orientada a objetos
  
-| Atributo | Tipo | O que faz |
+```
+1. Criar um pacote dedicado (ex: aula03poo)
+ 
+2. Criar a classe modelo (SEM método main)
+   - Declarar os atributos
+   - Escrever os métodos
+ 
+3. Criar a classe executável (COM método main)
+ 
+4. Instanciar e usar:
+   NomeDaClasse objeto = new NomeDaClasse();
+   objeto.atributo = valor;
+   objeto.metodo();
+```
+ 
+---
+ 
+### Classe vs Objeto — comparação
+ 
+| Característica | Classe | Objeto |
 |---|---|---|
-| `controls` | Booleano | Exibe a barra de controles |
-| `autoplay` | Booleano | Inicia automaticamente (bloqueado por padrão em navegadores modernos se houver som) |
-| `loop` | Booleano | Reinicia a mídia em ciclo contínuo |
-| `muted` | Booleano | Inicia sem som |
-| `poster` | Texto | **(Só vídeo)** Imagem de capa exibida antes do play |
- 
-### Formatos e tipos MIME
- 
-| Mídia | Extensão | Valor do `type` |
-|---|---|---|
-| Áudio | `.mp3` | `audio/mpeg` |
-| Áudio | `.ogg` | `audio/ogg` |
-| Áudio | `.wav` | `audio/wav` |
-| Vídeo | `.mp4` | `video/mp4` |
-| Vídeo | `.webm` | `video/webm` |
+| Definição | Modelo / planta baixa / blueprint | Instância concreta do modelo |
+| Existência na memória | Apenas definição estática de código | Ocupa espaço real na memória RAM |
+| Quantidade | Única por arquivo/projeto | Infinitos objetos podem ser criados a partir de uma classe |
+| Exemplo | `Carro` | `ferrari`, `fusca` |
  
 ---
  
-### Política de reprodução automática
+### Erros Comuns
  
-Navegadores modernos (Chrome, Edge, Safari) **bloqueiam** autoplay de áudio e vídeo com som, para não surpreender o usuário. Para um vídeo iniciar sozinho em segundo plano (como um banner), é obrigatório combinar `autoplay` com `muted`:
+#### Não seguir PascalCase para classes
  
-```html
-<video autoplay muted loop>
-    <source src="recursos/banner.mp4" type="video/mp4">
-</video>
+```java
+// ❌ Incorreto
+public class minecraft { ... }
+ 
+// ✅ Correto
+public class Minecraft { ... }
 ```
  
-### Atributo poster
+#### Tentar rodar uma classe modelo sem main
  
-```html
-<video controls poster="recursos/capa-video.jpg">
-    <source src="recursos/movie.mp4" type="video/mp4">
-</video>
+Executar `Carro.java` diretamente gera erro — classes modelo não têm `main`; ele fica em uma classe executável separada (`Ferrari.java`, `Fusca.java`).
+ 
+#### Acessar membros sem instanciar
+ 
+```java
+// ❌ Incorreto — tentando usar direto da classe
+Carro.cor = "Vermelho";
+Carro.acelerar();
+ 
+// ✅ Correto — criando o objeto com 'new' primeiro
+Carro meuCarro = new Carro();
+meuCarro.cor = "Vermelho";
+meuCarro.acelerar();
 ```
- 
-A imagem do `poster` aparece enquanto o vídeo carrega ou antes do clique no play — uma boa prática para não exibir um quadro preto ou vazio.
  
 ---
  
-### Organizando as mídias no projeto
+### Aprofundamento — Memória Stack vs Heap
  
-```
-projeto/
-├── audio.html
-├── imagens.html
-├── video.html
-└── recursos/
-    ├── horse.mp3
-    ├── pizza_sm.jpg
-    ├── pizza_md.jpg
-    ├── pizza_lg.jpg
-    └── movie.mp4
-```
- 
-| Passo | Ação |
+| Região | O que armazena |
 |---|---|
-| 1 | Criar a pasta `recursos/` na raiz do projeto |
-| 2 | Salvar áudio, vídeo e as três versões da imagem dentro dela |
-| 3 | Criar os `.html` na raiz (fora de `recursos/`) |
-| 4 | Referenciar sempre como `recursos/nome-do-arquivo.extensao` em `src` e `srcset` |
+| **Stack** (Pilha) | Chamadas de métodos e variáveis locais/referências — o "ponteiro" `ferrari` fica aqui |
+| **Heap** (Monte) | Os objetos reais — quando `new Carro()` é executado, a JVM aloca espaço aqui |
+ 
+```
+[ MEMÓRIA STACK ]                 [ MEMÓRIA HEAP ]
+ 
+ferrari (ponteiro) ─────────────→ Objeto Carro
+                                    - ano: 2026
+                                    - cor: "Roxo"
+ 
+fusca (ponteiro) ───────────────→ Objeto Carro
+                                    - ano: 1967
+                                    - cor: "Amarelo"
+```
+ 
+> 💡 A variável na **Stack** não guarda o objeto em si — guarda apenas o **endereço** de onde o objeto real está na **Heap**. É por isso que dois objetos criados a partir da mesma classe (`ferrari` e `fusca`) ocupam espaços diferentes na memória e têm valores independentes.
  
 ---
  
-### Tags de mídia — comparativo
+### Referência rápida — POO
  
-| Tag | Função | Requer fechamento? | Conteúdo |
-|---|---|---|---|
-| `<audio>` | Player de áudio | Sim (`</audio>`) | `<source>` e texto de reserva |
-| `<video>` | Player de vídeo | Sim (`</video>`) | `<source>` e texto de reserva |
-| `<source>` | Especifica a fonte da mídia | Não (auto-fechável) | Atributos `src` e `type` |
-| `<figure>` | Container semântico de mídia | Sim (`</figure>`) | `<img>`, gráficos e `<figcaption>` |
-| `<figcaption>` | Legenda da mídia | Sim (`</figcaption>`) | Texto descritivo |
+```java
+// Estrutura de uma classe modelo
+public class NomeDaClasse {
+    tipo atributo1;
+ 
+    void nomeDoMetodo() {
+        // código do método
+    }
+}
+ 
+// Instanciação e acesso
+NomeDaClasse objeto = new NomeDaClasse();
+objeto.atributo1 = valor;
+objeto.nomeDoMetodo();
+```
+ 
+| Conceito | Função |
+|---|---|
+| `class` | Define o modelo (blueprint) |
+| Atributo | Variável dentro da classe — representa estado |
+| Método | Função dentro da classe — representa comportamento |
+| `new` | Instancia um objeto, alocando-o na Heap |
+| `.` (ponto) | Acessa atributos ou chama métodos do objeto |
+| Stack | Guarda os ponteiros/referências das variáveis |
+| Heap | Guarda os objetos reais criados com `new` |
  
 ---
  
-### Referência rápida — Mídias
+## Construtores, Herança, Polimorfismo e Modificadores de Acesso
  
-```html
-<!-- Áudio -->
-<audio controls><source src="som.mp3" type="audio/mpeg"></audio>
+### Ideia principal
  
-<!-- Vídeo -->
-<video width="320" height="240" controls><source src="video.mp4" type="video/mp4"></video>
+Recursos essenciais para construir sistemas reais com POO:
  
-<!-- Imagem com legenda -->
-<figure><img src="foto.jpg" alt="..."><figcaption>Legenda</figcaption></figure>
+| Recurso | O que faz |
+|---|---|
+| **Construtores** | Inicializam o objeto no momento em que ele é criado (`new`) |
+| **`this`** | Diferencia atributos do objeto de parâmetros locais |
+| **`java.util.Random`** | Gera números aleatórios (ex: número de chassi) |
+| **Herança (`extends`)** | Reaproveita atributos e métodos de uma classe mãe |
+| **Polimorfismo (sobrescrita)** | Redefine o comportamento de um método herdado |
+| **Modificadores de acesso** | Controlam quem pode ver/alterar cada membro da classe |
  
-<!-- Imagem responsiva -->
-<img src="p.jpg" srcset="p.jpg 680w, g.jpg 1920w" alt="...">
+---
+ 
+### Construtores
+ 
+O construtor é um bloco especial executado **automaticamente** no momento exato em que o objeto nasce (`new`).
+ 
+> **Analogia da certidão de nascimento:** quando um bebê nasce, ele sai do hospital com um registro inicial (nome, data, número de registro). O construtor funciona como esse registro de fábrica — garante que o objeto não nasça "vazio" ou sem configurações essenciais.
+ 
+#### Regras dos construtores
+ 
+| Regra | Detalhe |
+|---|---|
+| Nome | **Idêntico** ao da classe |
+| Tipo de retorno | **Nenhum** — nem mesmo `void` |
+| Sobrecarga | Pode haver vários construtores na mesma classe, com parâmetros diferentes (*constructor overloading*) |
+ 
+#### A palavra-chave this
+ 
+```java
+this.ano = ano;
+```
+ 
+| Parte | Significado |
+|---|---|
+| `this.ano` | O **atributo** da classe (`int ano` declarado no topo) |
+| `ano` | O **parâmetro** recebido pelo construtor |
+ 
+> 💡 `this` elimina a ambiguidade quando o parâmetro tem o mesmo nome do atributo — sem ele, `ano = ano;` apenas atribuiria o parâmetro a ele mesmo, e o atributo da classe nunca seria preenchido.
+ 
+#### A classe java.util.Random
+ 
+```java
+Random gerador = new Random();
+int chassi = gerador.nextInt(1000);   // número inteiro entre 0 e 999
+```
+ 
+`nextInt(1000)` sorteia um valor de **0 a 999** (o limite superior é exclusivo).
+ 
+---
+ 
+### Classe Carro com dois construtores
+ 
+```java
+package aula04;
+ 
+import java.util.Random;
+ 
+public class Carro {
+ 
+    // Atributos
+    int ano;
+    String cor;
+ 
+    // Construtor padrão — sem parâmetros: new Carro();
+    public Carro() {
+        Random gerador = new Random();
+        int chassi = gerador.nextInt(1000);
+        System.out.println("Chassi: " + chassi);
+    }
+ 
+    // Construtor sobrecarregado — com parâmetros: new Carro(1988, "Roxo");
+    public Carro(int ano, String cor) {
+        this.ano = ano;
+        this.cor = cor;
+ 
+        Random gerador = new Random();
+        int chassi = gerador.nextInt(1000);
+        System.out.println("Chassi: " + chassi);
+    }
+ 
+    void ligar()    { System.out.println("Engine ON.........."); }
+    void desligar() { System.out.println("Engine OFF........."); }
+    void acelerar() { System.out.println("Vrummmmm..........."); }
+}
+```
+ 
+#### Instanciando com o construtor parametrizado
+ 
+```java
+package aula04;
+ 
+public class Brasilia {
+    public static void main(String[] args) {
+        Carro brasilia = new Carro(1988, "Roxo");
+ 
+        System.out.println("Carro Brasília");
+        System.out.println("Ano: " + brasilia.ano);
+        System.out.println("Cor: " + brasilia.cor);
+ 
+        brasilia.ligar();
+        brasilia.acelerar();
+        brasilia.desligar();
+    }
+}
+```
+ 
+> 💡 Sem construtor parametrizado, seria preciso criar o objeto e depois atribuir `ano` e `cor` linha por linha (como na aula anterior). O construtor permite **criar e inicializar em uma única instrução**.
+ 
+#### Imports no Eclipse — Ctrl + Shift + O
+ 
+Ao digitar `Random`, o Eclipse sublinha em vermelho porque a classe não está importada.
+ 
+```
+Ctrl + Shift + O
+→ O Eclipse adiciona automaticamente: import java.util.Random;
+→ Se houver mais de uma opção com o mesmo nome, abre uma janela:
+  escolher a de java.util
 ```
  
 ---
  
-## Tabelas em HTML
+### Herança (extends)
  
-Uma tabela HTML é uma **grade bidimensional** para exibir dados estruturados em linhas e colunas.
+Permite criar uma nova classe baseada em uma classe já existente, aproveitando todo o código já escrito.
  
-> **Analogia:** funciona como uma planilha do Excel incorporada na página.
+> **Analogia da genética:** um filho herda a cor dos olhos e a altura dos pais (atributos), além do talento para cozinhar (métodos) — mas também pode desenvolver características próprias (novos atributos) e aprender habilidades exclusivas (novos métodos).
  
-### Estrutura de uma tabela
+```java
+public class Aviao extends Carro { ... }
+```
  
-| Tag | Nome | Função | Estilo padrão |
-|---|---|---|---|
-| `<table>` | Tabela | Container da grade | Bloco com margens padrão |
-| `<thead>` | Cabeçalho | Agrupa as linhas de título das colunas | Nenhum visual (semântica) |
-| `<tbody>` | Corpo | Agrupa os dados principais | Nenhum visual (semântica) |
-| `<tr>` | Linha (*Table Row*) | Define uma linha de células | Organiza elementos em fila horizontal |
-| `<th>` | Célula de cabeçalho (*Table Header*) | Identifica a coluna | Texto em negrito e centralizado |
-| `<td>` | Célula de dado (*Table Data*) | Insere a informação | Texto normal alinhado à esquerda |
+| Termo | Significado |
+|---|---|
+| `Carro` | **Superclasse** (classe mãe) |
+| `Aviao` | **Subclasse** (classe filha) |
+| `extends` | Estabelece o vínculo de herança |
  
-### Mesclando células
+`Aviao` herda automaticamente `ano`, `cor`, `ligar()`, `desligar()` e `acelerar()` — e ainda pode adicionar o que é exclusivo de aviões.
  
-| Atributo | Direção | Função |
+---
+ 
+### Polimorfismo — Sobrescrita de Método (Override)
+ 
+"Polimorfismo" significa **"muitas formas"** — um método herdado pode se comportar de maneira diferente na classe filha.
+ 
+> **Analogia do acelerar:** tanto um Carro quanto um Avião aceleram — mas no Carro significa injetar combustível para girar as rodas (`Vrummmmm...`), e no Avião significa dar potência às turbinas para ganhar velocidade na pista (`_______-------`). A ação tem o mesmo nome, mas o comportamento é diferente.
+ 
+#### Classe Aviao
+ 
+```java
+package aula04;
+ 
+public class Aviao extends Carro {
+ 
+    // Atributo específico de Aviao
+    double envergadura;
+ 
+    // Método específico de Aviao
+    void aterrizar() {
+        System.out.println("------_____");
+    }
+ 
+    // POLIMORFISMO: sobrescreve o acelerar() herdado de Carro
+    @Override
+    void acelerar() {
+        System.out.println("_______-------");
+    }
+}
+```
+ 
+#### Testando a subclasse
+ 
+```java
+package aula04;
+ 
+public class Embraer {
+    public static void main(String[] args) {
+        Aviao embraer = new Aviao();
+ 
+        // Atributos herdados de Carro
+        embraer.ano = 2000;
+        embraer.cor = "Amarelo";
+ 
+        // Atributo próprio de Aviao
+        embraer.envergadura = 11;
+ 
+        System.out.println("Avião Embraer");
+        System.out.println("Ano: " + embraer.ano);
+        System.out.println("Cor: " + embraer.cor);
+        System.out.println("Envergadura: " + embraer.envergadura + "m");
+ 
+        embraer.ligar();      // herdado de Carro
+        embraer.acelerar();   // SOBRESCRITO — imprime: _______-------
+        embraer.aterrizar();  // próprio de Aviao
+        embraer.desligar();   // herdado de Carro
+    }
+}
+```
+ 
+| Método chamado | Origem | Comportamento |
 |---|---|---|
-| `rowspan` | Vertical | A célula ocupa **várias linhas** |
-| `colspan` | Horizontal | A célula ocupa **várias colunas** |
+| `ligar()` | Herdado de `Carro` | Igual ao da classe mãe |
+| `acelerar()` | **Sobrescrito** em `Aviao` | Comportamento próprio do avião |
+| `aterrizar()` | Exclusivo de `Aviao` | Não existe em `Carro` |
+| `desligar()` | Herdado de `Carro` | Igual ao da classe mãe |
  
-### Exemplo — tabela de músicas com rowspan
+> 💡 Ao executar `new Aviao()`, o construtor padrão de `Carro` também é executado automaticamente (o Java chama o construtor da superclasse antes do da subclasse) — por isso o **chassi aleatório** é impresso no console mesmo sem `Aviao` ter construtor próprio.
  
-```html
-<table border="1">
-    <thead>
-        <tr>
-            <th>Artista</th>
-            <th>Imagem</th>
-            <th>Título</th>
-            <th>Vídeo</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Red Hot Chili Peppers</td>
-            <td><img src="recursos/rock_a.jpeg" alt="Red Hot Chili Peppers"></td>
-            <td>Dark Necessities</td>
-            <td><a href="https://www.youtube.com/watch?v=Q0oIoR9mLwc" target="_blank">Ouça agora</a></td>
-        </tr>
-        <tr>
-            <td rowspan="3">Alanis Morissette</td>
-            <td rowspan="3"><img src="recursos/rock_b.jpeg" alt="Alanis Morissette"></td>
-            <td>You Oughta Know</td>
-            <td><a href="https://www.youtube.com/watch?v=NPcyTyilmYY" target="_blank">Ouça agora</a></td>
-        </tr>
-        <tr>
-            <td>Ironic (Clipe Oficial)</td>
-            <td><a href="https://www.youtube.com/watch?v=Jne9t8sHpUc" target="_blank">Ouça agora</a></td>
-        </tr>
-        <tr>
-            <td>Ironic (Ao Vivo)</td>
-            <td><a href="https://www.youtube.com/watch?v=5w6lAUzZoh0" target="_blank">Ouça agora</a></td>
-        </tr>
-        <tr>
-            <td>Supercombo</td>
-            <td><img src="recursos/rock_c.jpeg" alt="Banda Supercombo"></td>
-            <td>Piloto Automático</td>
-            <td><a href="https://www.youtube.com/watch?v=YW4-V0xQkTg" target="_blank">Ouça agora</a></td>
-        </tr>
-    </tbody>
-</table>
+---
+ 
+### Modificadores de Acesso
+ 
+Definem o nível de **visibilidade e proteção** de cada membro (atributo ou método) da classe.
+ 
+> **Analogia da casa e do condomínio:**
+> - `private` → seus objetos pessoais dentro do seu quarto (só você acessa)
+> - `default` → a área comum do seu apartamento (quem mora no mesmo pacote/casa)
+> - `protected` → o salão de festas do condomínio (vizinhos e parentes/herdeiros, mesmo morando fora)
+> - `public` → a calçada da rua (qualquer pessoa que passar pode ver e usar)
+ 
+#### Matriz de visibilidade
+ 
+| Modificador | Própria classe | Mesmo pacote | Subclasses em outros pacotes | Qualquer classe |
+|---|---|---|---|---|
+| `private` | ✅ | ❌ | ❌ | ❌ |
+| `default` (sem modificador) | ✅ | ✅ | ❌ | ❌ |
+| `protected` | ✅ | ✅ | ✅ | ❌ |
+| `public` | ✅ | ✅ | ✅ | ✅ |
+ 
+> 💡 **Regra para memorizar:** `private` → só a própria classe. `default` → só o mesmo pacote. `protected` → mesmo pacote + subclasses de outros pacotes. `public` → todo o projeto.
+ 
+> 💡 Os modificadores de acesso são a base do **Encapsulamento** — o quarto pilar da POO — que será aprofundado nas próximas aulas.
+ 
+---
+ 
+### Herança simples — por que não existe extends múltiplo
+ 
+Java **não suporta herança múltipla de classes** — uma subclasse só pode ter **uma única superclasse direta**.
+ 
+```java
+// ❌ PROIBIDO em Java
+public class Aviao extends Carro, VeiculoAereo { ... }
+ 
+// ✅ PERMITIDO — cadeia de herança linear
+public class Veiculo { ... }
+public class Carro extends Veiculo { ... }
+public class Aviao extends Carro { ... }
 ```
  
-#### Como o rowspan funciona neste exemplo
+**Por que essa limitação?** Para evitar o **Problema do Diamante** (*Diamond Problem*): se duas superclasses tiverem métodos com o mesmo nome, o compilador não saberia qual deles a classe filha deve herdar. Para classes que precisam de múltiplos comportamentos, o Java utiliza **Interfaces** (conceito estudado mais adiante).
  
-`<td rowspan="3">Alanis Morissette</td>` manda a célula se estender verticalmente por **3 linhas**. Por isso, nas duas linhas seguintes (`<tr>`), **não se cria** a célula da artista nem da imagem — o espaço delas já está ocupado pelo `rowspan`.
+---
  
-```
-Linha 1: [Alanis ↓] [Imagem ↓] [You Oughta Know]  [Vídeo]
-Linha 2:     ↓           ↓      [Ironic (Clipe)]  [Vídeo]
-Linha 3:     ↓           ↓      [Ironic (Ao Vivo)][Vídeo]
-```
+### Novo projeto — Agência Bancária
  
-### Passo a passo — tabela com células mescladas
+Estrutura preparada para praticar Encapsulamento e Modificadores de Acesso:
  
 ```
-1. Definir a estrutura: <table> + <thead> (títulos) + <tbody> (dados)
-2. Identificar dados repetidos em linhas consecutivas
-   (ex: o mesmo artista em 3 músicas)
-3. Na primeira ocorrência, adicionar rowspan="X" na célula <td>
-4. Nas linhas seguintes cobertas pelo rowspan, OMITIR os <td> dessa posição
+1. File → New → Java Project
+2. Nome: AgenciaBancaria
+3. Desmarcar "Create module-info.java" → Finish
+4. Botão direito em src → New → Package → nome: contas
+5. Botão direito em src → New → Package → nome: seguros
 ```
  
-> ⚠️ Se colocar `rowspan="3"` e **não** remover os `<td>` correspondentes das duas linhas de baixo, a tabela "quebra" — as células sobram para a direita e as colunas ficam desalinhadas.
+> 💡 Dois pacotes (`contas` e `seguros`) permitem demonstrar na prática a diferença entre `default` e `protected`/`public` — classes em pacotes diferentes se enxergam de formas diferentes dependendo do modificador usado.
  
-### Bordas via CSS (forma moderna)
+---
  
-O atributo `border="1"` usado no exemplo é considerado **obsoleto** no HTML5. A forma recomendada é via CSS:
+### Erros Comuns
  
-```css
-table, th, td {
-    border: 1px solid #ccc;
-    border-collapse: collapse;  /* remove o espaço duplo entre as bordas */
+#### Tipo de retorno em construtor
+ 
+```java
+// ❌ INCORRETO — o Java interpreta como método comum, NÃO como construtor
+public void Carro() {
+    System.out.println("Criando carro...");
+}
+ 
+// ✅ CORRETO — construtor não tem tipo de retorno
+public Carro() {
+    System.out.println("Criando carro...");
+}
+```
+ 
+> ⚠️ Adicionar um tipo de retorno **não gera erro de compilação** — apenas transforma a estrutura em um método comum, que **não será executado** no `new`. É um bug silencioso.
+ 
+#### Esquecer @Override
+ 
+```java
+// ❌ RISCO — erro de digitação passa despercebido
+void acelera() { ... }   // cria método NOVO, não sobrescreve acelerar()
+ 
+// ✅ SEGURO — o compilador avisa se o nome estiver errado
+@Override
+void acelerar() { ... }
+```
+ 
+---
+ 
+### Comparativo — Herança vs Polimorfismo
+ 
+| | Herança | Polimorfismo |
+|---|---|---|
+| O que faz | Reaproveita membros da classe mãe | Altera o comportamento de um método herdado |
+| Palavra-chave | `extends` | `@Override` |
+| Exemplo | `Aviao` herda `ligar()` de `Carro` | `Aviao` redefine `acelerar()` |
+ 
+---
+ 
+### Referência rápida — Construtores, Herança e Acesso
+ 
+```java
+// Classe mãe
+public class Veiculo {
+    void mover() { ... }
+}
+ 
+// Classe filha — herança + polimorfismo
+public class Carro extends Veiculo {
+    @Override
+    void mover() {
+        // novo comportamento para Carro
+    }
+}
+```
+ 
+| Conceito | Função |
+|---|---|
+| Construtor | Mesmo nome da classe, sem retorno — executa no `new` |
+| Sobrecarga de construtores | Vários construtores com parâmetros diferentes |
+| `this` | Referencia o atributo do próprio objeto |
+| `Random.nextInt(n)` | Sorteia inteiro entre `0` e `n-1` |
+| `extends` | Estabelece herança (apenas uma superclasse) |
+| `@Override` | Indica sobrescrita de método herdado |
+| `private` / `default` / `protected` / `public` | Níveis de visibilidade, do mais restrito ao mais aberto |
+| `Ctrl + Shift + O` | Importa bibliotecas ausentes (Eclipse) |
+| `Ctrl + F11` | Executa a aplicação ativa (Eclipse) |
+ 
+---
+ 
+## Encapsulamento, Getters/Setters e Métodos — Projeto Agência Bancária
+ 
+### Ideia principal
+ 
+Aplicação prática de POO em um sistema de **Agência Bancária**, dividido em dois pacotes (`contas` e `seguros`) para testar como o Java se comporta quando classes de pacotes diferentes tentam acessar umas às outras.
+ 
+| Aprendizado | O que é |
+|---|---|
+| **Modificadores na prática** | Testar `public`, `private`, `protected` e `default` entre pacotes e heranças |
+| **Métodos operacionais** | Saque, depósito, transferência e relatório com retorno |
+| **Objeto como parâmetro** | Um objeto recebe outro objeto inteiro como argumento |
+| **Encapsulamento completo** | Atributos `private` + acesso seguro via Getters e Setters |
+ 
+---
+ 
+### O pilar do Encapsulamento
+ 
+**Encapsular** é proteger os dados internos de um objeto contra acessos ou alterações indevidas vindas de outras partes do sistema.
+ 
+> **Analogia do cofre eletrônico:** o dinheiro (saldo) fica trancado dentro do cofre (`private`). Ninguém enfia a mão para pegar notas ou colocar notas falsas — a interação acontece pelo painel eletrônico (`getSaldo()`, `depositar()`, `sacar()`), que **valida a operação** antes de mexer no que está lá dentro.
+ 
+```
+┌─────────────────────────────────────────────────┐
+│                  CLASSE CONTA                   │
+│                                                 │
+│  [ ATRIBUTOS PRIVADOS ]                         │
+│  - clientes: String   ← protegidos              │
+│  - saldo: double      ← trancados contra uso    │
+│                          direto                 │
+│                                                 │
+│  [ MÉTODOS PÚBLICOS — painel de acesso ]        │
+│  + getClientes() / setClientes()                │
+│  + getSaldo()    / setSaldo()                   │
+│  + sacar() / depositar() / transferir()         │
+└─────────────────────────────────────────────────┘
+```
+ 
+---
+ 
+### Modificadores de acesso testados entre pacotes
+ 
+Ao acessar a classe `Conta` (pacote `contas`) a partir de `SeguroPessoaFisica` (pacote `seguros`):
+ 
+| Modificador | Comportamento observado |
+|---|---|
+| `default` (sem modificador) | Funciona **só no mesmo pacote** — a classe em `seguros` gera erro de compilação |
+| `public` | Libera para **qualquer pacote**, mas deixa a classe vulnerável a alterações diretas sem validação |
+| `private` | Bloqueia o acesso para **todas** as outras classes, inclusive as do mesmo pacote — só a própria `Conta` enxerga |
+| `protected` | Libera para o **mesmo pacote** e para **herdeiros** (`extends`) em outros pacotes |
+ 
+#### Resumo da matriz — o que cada classe consegue acessar
+ 
+| Modificador | Na própria classe (`Conta`) | Mesmo pacote (`PessoaFisica`) | Outro pacote via herança (`SeguroPessoaFisica`) | Outro pacote sem herança |
+|---|---|---|---|---|
+| `public` | ✅ | ✅ | ✅ | ✅ |
+| `protected` | ✅ | ✅ | ✅ | ❌ |
+| `default` | ✅ | ✅ | ❌ | ❌ |
+| `private` | ✅ | ❌ | ❌ | ❌ |
+ 
+---
+ 
+### Getters e Setters
+ 
+Métodos **públicos** que permitem leitura e escrita **controlada** de atributos privados.
+ 
+| Tipo | Papel | Assinatura típica |
+|---|---|---|
+| **Getter** (`get...`) | Leitura — retorna o valor atual do atributo | `public double getSaldo()` — sem parâmetros, com retorno |
+| **Setter** (`set...`) | Escrita — recebe um valor e atualiza o atributo (usando `this`) | `public void setSaldo(double saldo)` — com parâmetro, `void` |
+ 
+```java
+public double getSaldo() {
+    return saldo;
+}
+ 
+public void setSaldo(double saldo) {
+    this.saldo = saldo;
 }
 ```
  
 ---
  
-## Introdução ao CSS
+### Métodos void vs métodos com retorno
  
-**CSS** (*Cascading Style Sheets*) é a linguagem de estilos que define **cores, fontes, espaçamentos e layouts** de uma página HTML.
- 
-> **Analogia:** se o HTML é a maquete de gesso de uma casa, o CSS é a pintura, a iluminação e a decoração dos cômodos.
- 
-### Regra, seletor e declaração
- 
-```css
-seletor {
-    propriedade: valor;
-}
-```
- 
-| Parte | Função |
-|---|---|
-| **Seletor** | Aponta para qual elemento do HTML a regra será aplicada |
-| **Bloco de declaração** | Propriedades e valores entre chaves `{}` |
-| **Propriedade: valor;** | Cada declaração termina com ponto e vírgula |
+| Característica | `void` | Com retorno (`double`, `String`, `int`...) |
+|---|---|---|
+| Objetivo | Executar uma ação sem devolver dados | Processar e **devolver** um resultado |
+| Palavra `return` | Não usa (ou só `return;` para sair antes) | **Obrigatório**: `return valor;` |
+| Exemplo de chamada | `cc1.exibirSaldo();` | `double total = gerente.soma(a, b);` |
  
 ---
  
-### Três formas de incluir CSS
+### Classe Conta — encapsulada
  
-| Método | Como é feito | Vantagens | Desvantagens |
-|---|---|---|---|
-| **Inline** | Atributo `style="..."` na tag | Prático para testes pontuais | Polui o HTML e é difícil de manter |
-| **Interno** | Tag `<style>` dentro do `<head>` | Não precisa de arquivo extra | Vale só para aquela página |
-| **Externo** | Arquivo `.css` ligado via `<link>` | **Padrão de mercado**; reutilizável em todo o site | Carrega um arquivo a mais |
+```java
+package contas;
  
-### CSS interno — classe
+public class Conta {
  
-```html
-<head>
-    <meta charset="UTF-8">
-    <title>Atividade HTML e CSS - Estilo Interno</title>
-    <style>
-        /* Definindo a classe CSS 'destaque' */
-        .destaque {
-            color: #b73011;
-            font-family: Arial, Helvetica, sans-serif;
+    // Atributos privados (Encapsulamento)
+    private String clientes;
+    private double saldo;
+ 
+    // Construtor
+    public Conta() {
+        System.out.println("Agência 0123");
+    }
+ 
+    // --- GETTERS E SETTERS ---
+    public String getClientes() { return clientes; }
+    public void setClientes(String clientes) { this.clientes = clientes; }
+ 
+    public double getSaldo() { return saldo; }
+    public void setSaldo(double saldo) { this.saldo = saldo; }
+ 
+    // --- MÉTODOS OPERACIONAIS ---
+ 
+    protected void exibirSaldo() {
+        System.out.println("Saldo: R$ " + saldo);
+    }
+ 
+    void sacar(double valor) {
+        saldo -= valor;
+        System.out.println("Débito: R$ " + valor);
+    }
+ 
+    void depositar(double valor) {
+        saldo += valor;
+        System.out.println("Crédito: R$ " + valor);
+    }
+ 
+    // Recebe OUTRO OBJETO Conta como parâmetro
+    void transferir(Conta destino, double valor) {
+        this.sacar(valor);         // tira da conta atual
+        destino.depositar(valor);  // coloca na conta de destino
+        System.out.println("Transferência: R$ " + valor);
+    }
+ 
+    // Método com retorno
+    double soma(double cc1, double cc2) {
+        double total = cc1 + cc2;
+        return total;
+    }
+}
+```
+ 
+> 💡 **Níveis de acesso nesta classe:** os atributos são `private`; os getters/setters, `public`; `exibirSaldo()` é `protected`; e `sacar()`, `depositar()` e `transferir()` **não têm modificador** (`default`). Isso importa na prática: esses três só podem ser chamados por classes do **mesmo pacote** (`contas`). Em `seguros`, nem mesmo uma subclasse conseguiria chamá-los — o que ela consegue usar é o `protected`.
+ 
+---
+ 
+### Testando no mesmo pacote — PessoaFisica
+ 
+```java
+package contas;
+ 
+public class PessoaFisica {
+    public static void main(String[] args) {
+ 
+        // --- CLIENTE 1 ---
+        Conta cc1 = new Conta();
+        cc1.setClientes("Gabriel Bispo");
+        cc1.setSaldo(100000);
+ 
+        System.out.println("Cliente: " + cc1.getClientes());
+        cc1.exibirSaldo();
+ 
+        cc1.sacar(1000);
+        cc1.exibirSaldo();
+ 
+        // --- CLIENTE 2 ---
+        Conta cc2 = new Conta();
+        cc2.setClientes("Sirlene Sanches");
+        cc2.setSaldo(2500);
+ 
+        cc2.exibirSaldo();
+        cc2.depositar(300);
+        cc2.exibirSaldo();
+ 
+        // --- TRANSFERÊNCIA ---
+        System.out.println("Cliente origem: " + cc2.getClientes());
+        System.out.println("Favorecido: " + cc1.getClientes());
+ 
+        cc2.transferir(cc1, 500);   // cc2 envia R$ 500 para cc1
+ 
+        cc2.exibirSaldo();
+        cc1.exibirSaldo();
+ 
+        // --- RELATÓRIO GERENCIAL (método com retorno) ---
+        Conta gerente = new Conta();
+        double relatorio = gerente.soma(cc1.getSaldo(), cc2.getSaldo());
+        System.out.println("Saldo total nas contas: R$ " + relatorio);
+    }
+}
+```
+ 
+> 💡 Cada `new Conta()` executa o construtor, que imprime `Agência 0123`. Neste programa isso acontece **três vezes** (`cc1`, `cc2` e `gerente`) — o `gerente` é criado apenas para chamar `soma()`, que não usa nenhum atributo do próprio objeto.
+ 
+---
+ 
+### Testando em outro pacote — SeguroPessoaFisica
+ 
+```java
+package seguros;
+ 
+import contas.Conta;
+ 
+public class SeguroPessoaFisica extends Conta {
+    public static void main(String[] args) {
+ 
+        SeguroPessoaFisica cc3 = new SeguroPessoaFisica();
+ 
+        // Acesso via Setters encapsulados
+        cc3.setClientes("José de Assis");
+        cc3.setSaldo(2000);
+ 
+        System.out.println("Cliente: " + cc3.getClientes());
+        cc3.exibirSaldo();  // funciona por causa do 'protected' + herança!
+    }
+}
+```
+ 
+| Linha | Por que funciona |
+|---|---|
+| `import contas.Conta;` | Traz a classe de outro pacote |
+| `extends Conta` | Cria o vínculo de herança — é isso que libera o `protected` |
+| `cc3.setClientes(...)` | Setter é `public` — qualquer pacote acessa |
+| `cc3.exibirSaldo()` | `protected` + herança → acesso liberado |
+ 
+---
+ 
+### Desmontando o método transferir
+ 
+```java
+void transferir(Conta destino, double valor) {
+    this.sacar(valor);
+    destino.depositar(valor);
+    System.out.println("Transferência: R$ " + valor);
+}
+```
+ 
+| Parte | Significado |
+|---|---|
+| `Conta destino` | Primeiro parâmetro: uma **referência a outro objeto** da classe `Conta` |
+| `this.sacar(valor)` | Executa `sacar()` na conta de **origem** (a que chamou o método, ex: `cc2`) |
+| `destino.depositar(valor)` | Chama `depositar()` no objeto recebido por parâmetro (`cc1`) |
+ 
+> **Analogia do Pix:** a sua conta (`this`) executa o saque do valor e, em seguida, chama a conta do amigo (`destino`) para depositar o mesmo valor. O saldo de quem envia diminui e o de quem recebe aumenta **na mesma operação**.
+ 
+### Desmontando o método com retorno
+ 
+```java
+double soma(double cc1, double cc2) {
+    double total = cc1 + cc2;
+    return total;
+}
+```
+ 
+| Parte | Significado |
+|---|---|
+| `double` (antes do nome) | Tipo de retorno — o método **promete** entregar um decimal ao final |
+| `double total = cc1 + cc2;` | Soma os parâmetros e guarda em uma variável local |
+| `return total;` | Devolve o valor para a linha onde o método foi chamado |
+| `double relatorio = gerente.soma(...)` | Captura o retorno e guarda em `relatorio` |
+ 
+---
+ 
+### Passo a passo — refatorando uma classe para encapsulamento
+ 
+```
+1. Alterar os atributos para private
+   String clientes;  →  private String clientes;
+ 
+2. Gerar os Getters e Setters
+   (Eclipse: botão direito → Source → Generate Getters and Setters...)
+ 
+3. Atualizar as ESCRITAS
+   cc1.clientes = "Gabriel";  →  cc1.setClientes("Gabriel");
+ 
+4. Atualizar as LEITURAS
+   System.out.println(cc1.clientes);  →  System.out.println(cc1.getClientes());
+```
+ 
+---
+ 
+### A força do encapsulamento — validação nos setters
+ 
+A grande vantagem de **não** deixar o atributo `public` é poder barrar dados incorretos dentro do `set`:
+ 
+```java
+public void setSaldo(double saldo) {
+    if (saldo < 0) {
+        System.out.println("ERRO: Não é permitido cadastrar saldo inicial negativo!");
+    } else {
+        this.saldo = saldo;
+    }
+}
+```
+ 
+Se o atributo fosse `public`, qualquer um poderia escrever `cc1.saldo = -50000;` sem passar por validação alguma.
+ 
+> 💡 Repare que, no código da aula, o método `sacar()` altera `saldo` **diretamente** (`saldo -= valor`), sem verificar se há saldo suficiente — então uma conta poderia ficar negativa por saque. Aplicar a mesma ideia de validação dentro de `sacar()` seria um passo natural de melhoria do projeto.
+ 
+---
+ 
+### Anatomia completa de `public static void main(String[] args)`
+ 
+| Parte | Significado |
+|---|---|
+| `public` | Torna o método visível para a JVM conseguir iniciá-lo de fora |
+| `static` | O método pertence à classe, não a um objeto — a JVM executa sem precisar de `new` |
+| `void` | Não devolve resultado ao sistema operacional ao terminar |
+| `main` | Nome do método de entrada reconhecido pelos compiladores Java |
+| `String[] args` | Vetor de textos para receber dados via terminal na inicialização |
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Acessar atributo privado diretamente
+ 
+```java
+// ❌ INCORRETO — erro: "The field Conta.saldo is not visible"
+cc1.saldo = 5000;
+ 
+// ✅ CORRETO
+cc1.setSaldo(5000);
+```
+ 
+#### Esquecer o return em método não-void
+ 
+```java
+// ❌ INCORRETO — erro: "This method must return a result of type double"
+double soma(double a, double b) {
+    double total = a + b;
+    // esqueceu o return!
+}
+ 
+// ✅ CORRETO
+double soma(double a, double b) {
+    double total = a + b;
+    return total;
+}
+```
+ 
+#### Inverter a atribuição no setter
+ 
+```java
+// ❌ INCORRETO — o atributo não é atualizado
+public void setClientes(String clientes) {
+    clientes = this.clientes;
+}
+ 
+// ✅ CORRETO
+public void setClientes(String clientes) {
+    this.clientes = clientes;
+}
+```
+ 
+> ⚠️ Na versão incorreta, o **parâmetro** recebe o valor do atributo (o contrário do desejado) — o atributo da classe permanece com o valor padrão (`null` para `String`) e o dado enviado é descartado, sem nenhum erro de compilação.
+ 
+---
+ 
+### Referência rápida — Encapsulamento
+ 
+```java
+public class Exemplo {
+    // 1. Atributo privado
+    private String nome;
+ 
+    // 2. Getter (leitura)
+    public String getNome() {
+        return nome;
+    }
+ 
+    // 3. Setter (escrita)
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+}
+```
+ 
+| Conceito | Função |
+|---|---|
+| `private` | Atributo visível **só** para a própria classe |
+| Getter | Método público de leitura (retorna o valor) |
+| Setter | Método público de escrita (atualiza com `this`) |
+| Objeto como parâmetro | Permite que dois objetos interajam (ex: `transferir`) |
+| `void` | Método que executa uma ação sem devolver valor |
+| `return` | Devolve o resultado em métodos com tipo de retorno |
+| Validação no setter | Impede que dados inválidos entrem no objeto |
+ 
+**Regra de ouro dos modificadores:** `private` → só a própria classe · `default` → só o mesmo pacote · `protected` → mesmo pacote + subclasses · `public` → todo o sistema.
+ 
+---
+ 
+## Impressão Térmica em Rede — Sockets e ESC/POS
+ 
+### Ideia principal
+ 
+Integração do Java com um **hardware real**: uma impressora térmica não fiscal de cupom, do tipo usado em caixas de supermercado, farmácias e restaurantes (sistemas de **PDV** — Ponto de Venda).
+ 
+Não é preciso instalar drivers de impressão do sistema operacional. A impressora é conectada **direto na rede local (TCP/IP)** e o Java envia **bytes** para a porta dela.
+ 
+O fluxo da prática:
+ 
+```
+Conectar por IP → resetar → imprimir data/hora → estilizar título
+      → imprimir corpo → avançar papel → cortar → fechar conexão
+```
+ 
+---
+ 
+### Comunicação via Socket TCP/IP
+ 
+Um **Socket** é um canal de comunicação de rede bidirecional entre duas máquinas.
+ 
+| Papel | Quem é |
+|---|---|
+| **Cliente** | O computador com o software Java, que solicita a conexão |
+| **Servidor** | A impressora térmica, que escuta requisições em uma porta |
+ 
+A porta usada é a **9100** — padrão da indústria para impressão **RAW** (também chamada JetDirect).
+ 
+> 💡 Cruzando com a wiki de Redes: a 9100 não está entre as portas "bem conhecidas" (0–1023) da tabela de portas. Ela é uma **porta registrada** (faixa 1024–49151), reservada para esse tipo de serviço de impressão.
+ 
+> ⚠️ A porta 9100 em modo RAW **não tem autenticação**: qualquer máquina que alcance o IP da impressora consegue mandar bytes para ela. Em redes reais, vale restringir quem acessa a impressora (VLAN própria ou regra de firewall).
+ 
+> **Analogia da chamada telefônica:** abrir o Socket é ligar para o IP da impressora. Quando ela "atende" no ramal 9100, não falamos português puro — enviamos pequenos "códigos Morse" (bytes ESC/POS) para comandar o hardware: um código para ajustar a máquina, o texto do cupom e um código final que aciona a lâmina de corte.
+ 
+---
+ 
+### O protocolo ESC/POS
+ 
+**ESC/POS** é o padrão de comandos das impressoras térmicas — criado pela Epson e adotado por marcas como Bematech, Daruma, Elgin e Diebold.
+ 
+Os comandos **não são texto comum**: são sequências de bytes em hexadecimal, iniciadas quase sempre por:
+ 
+| Byte | Nome | Significado |
+|---|---|---|
+| `0x1B` | **ESC** (Escape) | Início da maioria dos comandos |
+| `0x1D` | **GS** (Group Separator) | Início de outro grupo de comandos |
+ 
+Ao receber esses bytes, a impressora interpreta o sinal e muda uma configuração física: liga o negrito, gira a guilhotina, altera o tamanho do caractere.
+ 
+---
+ 
+### Classes do Java utilizadas
+ 
+| Classe | Função |
+|---|---|
+| `java.net.Socket` | Estabelece a conexão TCP/IP com a impressora |
+| `java.io.OutputStream` | Fluxo de saída ligado ao Socket — o "cano" por onde seguem os bytes |
+| `java.time.LocalDateTime` | Captura data e hora atuais (API do Java 8+) |
+| `java.time.format.DateTimeFormatter` | Define a máscara de exibição, ex: `"dd/MM/yy HH:mm:ss"` |
+ 
+```java
+Socket impressora = new Socket("IP_DA_IMPRESSORA", PORTA);
+OutputStream saida = impressora.getOutputStream();
+```
+ 
+### Codificação CP850
+ 
+Impressoras térmicas **não usam UTF-8** por padrão. Elas trabalham com **páginas de código** (*code pages*). A **CP850** (ou IBM850) é a usada no Brasil para imprimir corretamente `á`, `é`, `ç`, `ã` e outros caracteres especiais.
+ 
+```java
+"SENAC Tatuapé\n".getBytes("CP850")
+```
+ 
+---
+ 
+### Código completo — Impressora.java
+ 
+```java
+package impressora;
+ 
+import java.io.OutputStream;
+import java.net.Socket;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+ 
+/**
+ * Envia comandos de impressão e corte para impressora térmica de PDV.
+ *
+ * @author Gabriel Bispo
+ */
+public class Impressora {
+ 
+    public static void main(String[] args) {
+ 
+        // IP da impressora na rede local e porta padrão RAW (9100)
+        String ipImpressora = "10.26.45.49";
+        int portaImpressora = 9100;
+ 
+        try {
+            // 1. Conecta com a impressora via Socket
+            System.out.println("Conectando à impressora no IP " + ipImpressora + "...");
+            Socket impressora = new Socket(ipImpressora, portaImpressora);
+            OutputStream saida = impressora.getOutputStream();
+ 
+            // 2. Inicializa/reseta a impressora (ESC @)
+            saida.write(new byte[]{0x1B, 0x40});
+ 
+            // 3. Data e hora atuais
+            LocalDateTime agora = LocalDateTime.now();
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yy HH:mm:ss");
+            String dataHora = "Data: " + agora.format(formato) + "\n";
+            saida.write(dataHora.getBytes("CP850"));
+ 
+            // 4. Estilo do título
+            saida.write(new byte[]{0x1D, 0x21, 0x22});  // fonte expandida (GS ! 0x22)
+            saida.write(new byte[]{0x1B, 0x61, 0x01});  // centralizar (ESC a 0x01)
+            saida.write(new byte[]{0x1B, 0x45, 0x01});  // negrito (ESC E 0x01)
+ 
+            saida.write("PDV\n".getBytes("CP850"));     // '\n' é obrigatório
+ 
+            // 5. Volta o tamanho da fonte ao normal (GS ! 0x00)
+            saida.write(new byte[]{0x1D, 0x21, 0x00});
+ 
+            saida.write("Gabriel Bispo\n".getBytes("CP850"));
+            saida.write("SENAC Tatuapé\n".getBytes("CP850"));
+ 
+            // 6. Avança 5 linhas de papel (ESC d 0x05)
+            saida.write(new byte[]{0x1B, 0x64, 0x05});
+ 
+            // Corte de papel / guilhotina (GS V 0x00)
+            saida.write(new byte[]{0x1D, 0x56, 0x00});
+ 
+            // 7. Descarrega o buffer e encerra a conexão
+            saida.flush();
+            saida.close();
+            impressora.close();
+ 
+            System.out.println("Dados enviados com sucesso! Cupom impresso e cortado.");
+ 
+        } catch (Exception e) {
+            System.err.println("Erro ao se comunicar com a impressora: " + e.getMessage());
+            e.printStackTrace();
         }
-    </style>
-</head>
-<body>
-    <p>Parágrafo sem estilo.</p>
-    <p class="destaque">Parágrafo com estilo personalizado via classe CSS.</p>
-</body>
+    }
+}
 ```
  
-O **ponto** antes do nome (`.destaque`) indica uma **classe CSS** — qualquer elemento com `class="destaque"` recebe a cor `#b73011` e a fonte Arial.
- 
-> 💡 Prefira nomes de arquivo **sem acento** (`basico.html`, não `básico.html`) — evita falhas de link e incompatibilidade em servidores Linux.
- 
-### CSS externo — ligando o arquivo
- 
-```html
-<head>
-    <link rel="stylesheet" href="index.css">
-</head>
-```
- 
-| Atributo | Função |
-|---|---|
-| `rel="stylesheet"` | Informa que o arquivo ligado é uma folha de estilos |
-| `href="index.css"` | Caminho do arquivo CSS |
+> ⚠️ **Atenção ao que o código realmente faz:** o comentário do passo 5 fala em desativar o negrito, mas **nenhum comando de negrito desligado é enviado** (`ESC E 0x00`). O alinhamento centralizado também não é restaurado (`ESC a 0x00`). Como esses estados **ficam ativos até serem trocados ou a impressora ser resetada**, as linhas `Gabriel Bispo` e `SENAC Tatuapé` saem **centralizadas e em negrito**, apenas em tamanho normal. Para o corpo do cupom ficar comum, é preciso enviar os dois comandos de volta.
  
 ---
  
-### Seletores e combinadores utilizados
+### Desmontando os comandos
  
-| Seletor / combinador | Exemplo | O que seleciona |
+| Comando | Bytes | O que faz |
 |---|---|---|
-| **Universal** `*` | `* { ... }` | Todos os elementos do documento |
-| **Classe** `.nome` | `.destaque` | Elementos com `class="destaque"` |
-| **Atributo** `[...]` | `input[type="checkbox"]` | Inputs especificamente do tipo checkbox |
-| **Filho direto** `>` | `li > p` | Apenas o `<p>` que é filho **imediato** de `<li>` |
-| **Irmão adjacente** `+` | `input:checked + p` | O `<p>` posicionado logo **depois** de um checkbox marcado |
-| **Pseudo-elemento** `::marker` | `li::marker` | Os marcadores (números ou bolinhas) de listas |
-| **Pseudo-classe** `:checked` | `input:checked` | Checkbox/radio quando marcado pelo usuário |
+| **ESC @** | `0x1B, 0x40` | Reseta: limpa o buffer interno e restaura as configurações de fábrica antes do novo cupom |
+| **GS ! n** | `0x1D, 0x21, n` | Altera a **escala da fonte** (largura e altura) |
+| **ESC a n** | `0x1B, 0x61, n` | Define o **alinhamento** da linha |
+| **ESC E n** | `0x1B, 0x45, n` | Liga (`0x01`) ou desliga (`0x00`) o **negrito** |
+| **ESC d n** | `0x1B, 0x64, n` | **Avança** `n` linhas de papel |
+| **GS V m** | `0x1D, 0x56, m` | Aciona a **guilhotina** (`0x00` = corte total) |
+ 
+#### GS ! n — como o byte define o tamanho
+ 
+O byte `n` guarda **dois valores**, um em cada metade (nibble):
+ 
+| Parte do byte | Controla | Exemplo em `0x22` |
+|---|---|---|
+| Nibble alto (`2_`) | Multiplicador de **largura** | `2` → 3× |
+| Nibble baixo (`_2`) | Multiplicador de **altura** | `2` → 3× |
+ 
+Por isso `0x22` produz um texto **3× maior em largura e em altura** (o título grande do cupom) e `0x00` volta ao tamanho normal.
+ 
+#### ESC a n — alinhamento
+ 
+| Byte | Alinhamento |
+|---|---|
+| `0x00` | Esquerda (padrão) |
+| `0x01` | Centralizado |
+| `0x02` | Direita |
+ 
+> 💡 Pela especificação ESC/POS, o comando de alinhamento deve ser enviado **no início de uma linha** para valer. No código, ele vem logo depois do `\n` da linha de data, então funciona como esperado.
+ 
+#### Por que o `\n` é obrigatório
+ 
+A impressora térmica imprime **por linha**. Sem o `\n`, o texto fica retido na memória (buffer) e nada sai no papel.
+ 
+#### Por que avançar o papel antes de cortar
+ 
+A cabeça térmica fica a alguns centímetros da lâmina. O `ESC d 0x05` empurra o papel o suficiente para que o texto impresso passe da lâmina **antes** do corte — sem isso o cupom seria cortado no meio do conteúdo.
+ 
+#### O papel do `flush()`
+ 
+`saida.flush()` descarrega imediatamente qualquer byte que ainda esteja no buffer do Java e o envia pela rede.
  
 ---
  
-### Projeto — lista de tarefas interativa (sem JavaScript)
+### Passo a passo — teste de impressão em rede
  
-**HTML (`receitadebolo.html`):**
- 
-```html
-<head>
-    <meta charset="UTF-8">
-    <title>Receita de Bolo de Fubá Interativa</title>
-    <link rel="stylesheet" href="index.css">
-</head>
-<body>
-    <h3>Ingredientes</h3>
-    <ul style="list-style: none;">
-        <li>
-            <input type="checkbox">
-            <p>3 ovos inteiros</p>
-        </li>
-        <li>
-            <input type="checkbox">
-            <p>2 xícaras (chá) de açúcar</p>
-        </li>
-    </ul>
- 
-    <h3>Modo de Preparo</h3>
-    <ol>
-        <li>
-            <input type="checkbox">
-            <p>Despeje a massa em uma forma untada e polvilhada.</p>
-        </li>
-        <li style="color: red;">
-            <input type="checkbox">
-            <p>Leve para assar em forno médio (180ºC) por 40 minutos.</p>
-        </li>
-    </ol>
-</body>
 ```
+1. Descobrir/confirmar o IP da impressora
+   → Imprimir o autodiagnóstico (em geral, segurar o botão FEED
+     enquanto liga) para ver o IP configurado, ex: 10.26.45.49
  
-**CSS (`index.css`):**
+2. Testar a conectividade pelo CMD (Windows)
+   ping 10.26.45.49
+   → Esperado: "Resposta de 10.26.45.49: bytes=32 tempo..."
+   → "Esgotado o tempo limite" ou "Destino inacessível" = computador e
+     impressora não estão na mesma rede
  
-```css
-/* Mesma família de fontes para todos os elementos */
-* {
-    font-family: sans-serif;
-}
+3. Criar o projeto, o pacote impressora e a classe Impressora no Eclipse
  
-h1 { color: #12787c; }
-h3 { color: #1a6868; }
+4. Codificar: Socket + comandos ESC/POS + formatação do texto
  
-/* Customiza os marcadores da lista numerada */
-li::marker {
-    color: #1a6868;
-    font-weight: bold;
-    font-style: italic;
-}
- 
-/* Espaçamento entre linhas da lista */
-li {
-    line-height: 30px;
-}
- 
-/* Checkbox e parágrafo lado a lado na mesma linha */
-li > input[type="checkbox"],
-li > p {
-    display: inline;
-}
- 
-/* Cor do texto dos parágrafos dentro de li */
-li > p {
-    color: black !important;
-}
- 
-/* EFEITO INTERATIVO: checkbox marcado → o <p> seguinte fica riscado */
-input[type="checkbox"]:checked + p {
-    text-decoration: line-through;
-}
+5. Executar (Ctrl + F11)
+   → Abre o Socket, envia os bytes, a impressora imprime, avança
+     5 linhas e aciona o corte
 ```
  
 ---
  
-### Desmontando o CSS do projeto
+### Dicionário de comandos ESC/POS
  
-#### display: inline
+| Comando | Bytes (hex) | Efeito |
+|---|---|---|
+| ESC @ | `{0x1B, 0x40}` | Reseta/inicializa a impressora |
+| GS ! n | `{0x1D, 0x21, 0x00}` | Fonte tamanho normal |
+| GS ! n | `{0x1D, 0x21, 0x22}` | Fonte expandida 3× |
+| ESC a n | `{0x1B, 0x61, 0x01}` | Alinha ao centro |
+| ESC a n | `{0x1B, 0x61, 0x00}` | Alinha à esquerda |
+| ESC E n | `{0x1B, 0x45, 0x01}` | Liga o negrito |
+| ESC E n | `{0x1B, 0x45, 0x00}` | Desliga o negrito |
+| ESC d n | `{0x1B, 0x64, 0x05}` | Avança 5 linhas |
+| GS V m | `{0x1D, 0x56, 0x00}` | Corte total do papel |
  
-```css
-li > input[type="checkbox"],
-li > p {
-    display: inline;
+---
+ 
+### Erros Comuns
+ 
+#### Falha na conexão — `ConnectException` / timeout
+ 
+| Possível causa | O que verificar |
+|---|---|
+| IP errado no código | Conferir com o autodiagnóstico da impressora |
+| Cabo de rede desconectado | Checar o link físico |
+| Computador em rede diferente (ex: outro Wi-Fi) | Confirmar que estão na mesma rede |
+ 
+**Solução:** rodar `ping IP` no CMD **antes** de executar o programa Java.
+ 
+#### Esquecer o `\n` no fim das frases
+ 
+O programa termina sem erro, mas **nada é impresso**: a impressora aguarda o fim de linha para descarregar o texto e queimar o papel.
+ 
+#### Acentos virando símbolos estranhos
+ 
+```
+❌ "SÃO PAULO" imprime como "S├âO PAULO"   → bytes enviados em UTF-8
+✅ usar sempre  .getBytes("CP850")
+```
+ 
+---
+ 
+### Boa prática — try-with-resources
+ 
+No código da aula, o `Socket` e o `OutputStream` são fechados manualmente no fim do `try`. Se ocorresse um erro no meio da impressão, a execução pularia para o `catch` e **deixaria a conexão aberta**.
+ 
+Desde o Java 7, a estrutura **try-with-resources** fecha os recursos **automaticamente**, mesmo se houver exceção:
+ 
+```java
+try (Socket impressora = new Socket("10.26.45.49", 9100);
+     OutputStream saida = impressora.getOutputStream()) {
+ 
+    saida.write(new byte[]{0x1B, 0x40});
+    saida.write("Teste de Impressão Seguro\n".getBytes("CP850"));
+    saida.flush();
+    // Socket e OutputStream são fechados AUTOMATICAMENTE ao sair do bloco
+ 
+} catch (Exception e) {
+    System.err.println("Erro na comunicação: " + e.getMessage());
 }
 ```
  
-Por padrão, `<p>` é um elemento de **bloco** — ocupa 100% da largura e empurra o próximo elemento para a linha de baixo. Com `display: inline`, o texto do parágrafo fica **na mesma linha** do checkbox.
+---
  
-#### O efeito de tarefa concluída
+### Referência rápida — cupom térmico
  
-```css
-input[type="checkbox"]:checked + p {
-    text-decoration: line-through;
+```java
+// 1. Abrir o canal
+Socket socket = new Socket("10.26.45.49", 9100);
+OutputStream out = socket.getOutputStream();
+ 
+// 2. Resetar a impressora
+out.write(new byte[]{0x1B, 0x40});
+ 
+// 3. Texto (acentos em CP850 + quebra de linha \n)
+out.write("Texto do Cupom\n".getBytes("CP850"));
+ 
+// 4. Avançar 5 linhas
+out.write(new byte[]{0x1B, 0x64, 0x05});
+ 
+// 5. Cortar o papel (guilhotina)
+out.write(new byte[]{0x1D, 0x56, 0x00});
+ 
+// 6. Enviar e fechar
+out.flush();
+socket.close();
+```
+ 
+| Conceito | Função |
+|---|---|
+| `Socket(ip, 9100)` | Abre a conexão TCP/IP com a impressora |
+| `getOutputStream()` | Fluxo para enviar os bytes |
+| ESC/POS | Padrão de comandos em bytes das impressoras térmicas |
+| `0x1B` / `0x1D` | Prefixos ESC e GS dos comandos |
+| `getBytes("CP850")` | Converte texto para a tabela de caracteres da impressora |
+| `\n` | Obrigatório para a impressora liberar a linha |
+| `flush()` | Força o envio dos bytes pendentes |
+| `try-with-resources` | Fecha Socket e OutputStream automaticamente |
+ 
+---
+ 
+## Impressão Térmica — Alinhamento e Colunas Manuais
+ 
+### Ideia principal
+ 
+Continuação da prática de impressão térmica para PDV, agora focada no **posicionamento visual** dos dados no cupom: alinhar o texto (esquerda, centro, direita) com comandos de hardware e montar **duas colunas na mesma linha** com espaçamento por caracteres.
+ 
+> 💡 O IP da impressora do laboratório mudou: de `10.26.45.49` para **`10.26.45.41`**.
+ 
+---
+ 
+### Como a impressora trata o alinhamento (ESC a n)
+ 
+A impressora térmica processa **linha por linha**. Quando recebe um comando de alinhamento, o texto que vier **a seguir** passa a seguir essa posição — até que outro comando de alinhamento seja enviado.
+ 
+| Byte `n` | Alinhamento | Efeito no papel | Uso comum |
+|---|---|---|---|
+| `0x00` | Esquerda (*Left*) — padrão | Encosta o texto na margem esquerda | Lista de itens, descrições, dados do cliente |
+| `0x01` | Centro (*Center*) | Posiciona o texto no meio da bobina | Título do PDV, CNPJ, agradecimento |
+| `0x02` | Direita (*Right*) | Encosta o texto na margem direita | Totais, subtotais, data de emissão no rodapé |
+ 
+Comando completo: `0x1B, 0x61, n`.
+ 
+---
+ 
+### O desafio: duas colunas na mesma linha
+ 
+O alinhamento por hardware afeta a **linha inteira**, não palavras isoladas. Então não dá para pedir "Cliente à esquerda" e "SENAC à direita" com dois comandos `ESC a` na mesma linha.
+ 
+> **Analogia da máquina de escrever:** se você ajusta a margem para a direita, tudo o que digitar naquela linha vai para a direita. Para ter um texto no canto esquerdo e outro no canto direito, é preciso deixar a margem na esquerda, digitar a primeira palavra, apertar a barra de espaço até o carrinho chegar ao canto direito e só então digitar a segunda.
+ 
+Em Java, o equivalente é: alinhar à **esquerda** e preencher o meio do texto com **espaços em branco**.
+ 
+> ⚠️ Pela especificação ESC/POS, o comando de alinhamento só vale quando é processado **no início de uma linha**. Se ele for enviado no meio de uma linha, a maioria das impressoras o ignora até a linha seguinte (o comportamento exato varia por modelo). O resultado prático é o mesmo: **não dá para ter dois alinhamentos na mesma linha**, e por isso se usa o truque dos espaços.
+ 
+---
+ 
+### Alinhamento por hardware vs por string
+ 
+| Método | Como funciona | Vantagem | Limitação |
+|---|---|---|---|
+| **Comando `ESC a n`** | Altera a configuração física da impressora | Simples para centralizar ou alinhar blocos inteiros | Afeta a linha inteira; não coloca dois dados em cantos opostos |
+| **Espaçamento por string** | Preenche a linha com caracteres de espaço | Permite 2 ou mais colunas na mesma linha (estilo tabela) | Exige calcular a quantidade exata de caracteres para não estourar a margem |
+ 
+---
+ 
+### Código atualizado — Impressora.java
+ 
+```java
+package impressora;
+ 
+import java.io.OutputStream;
+import java.net.Socket;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+ 
+/**
+ * Testes de alinhamento e formatação visual em impressora térmica.
+ *
+ * @author Gabriel Bispo
+ */
+public class Impressora {
+ 
+    public static void main(String[] args) {
+ 
+        // IP atualizado da impressora do laboratório e porta padrão 9100
+        String ipImpressora = "10.26.45.41";
+        int portaImpressora = 9100;
+ 
+        try {
+            Socket impressora = new Socket(ipImpressora, portaImpressora);
+            OutputStream saida = impressora.getOutputStream();
+ 
+            // Reseta a impressora (ESC @)
+            saida.write(new byte[] {0x1B, 0x40});
+ 
+            // 1. Data e hora atuais
+            LocalDateTime agora = LocalDateTime.now();
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yy HH:mm:ss");
+            String dataHora = "Data: " + agora.format(formato) + "\n";
+            saida.write(dataHora.getBytes("CP850"));
+ 
+            // 2. Título principal
+            saida.write(new byte[] {0x1D, 0x21, 0x22});  // fonte expandida
+            saida.write(new byte[] {0x1B, 0x61, 0x01});  // centralizar
+            saida.write(new byte[] {0x1B, 0x45, 0x01});  // negrito
+            saida.write("PDV\n".getBytes("CP850"));
+ 
+            // 3. Fonte volta ao normal
+            saida.write(new byte[] {0x1D, 0x21, 0x00});
+ 
+            // 4. Alinhamento à ESQUERDA (ESC a 0x00)
+            saida.write(new byte[] {0x1B, 0x61, 0x00});
+            saida.write("Gabriel Bispo\n".getBytes("CP850"));
+ 
+            // 5. Alinhamento à DIREITA (ESC a 0x02)
+            saida.write(new byte[] {0x1B, 0x61, 0x02});
+            saida.write("SENAC Tatuapé\n".getBytes("CP850"));
+ 
+            // 6. Esquerda + colunas manuais (truque dos espaços)
+            saida.write(new byte[] {0x1B, 0x61, 0x00});
+            saida.write("Gabriel Bispo                     SENAC Tatuapé\n".getBytes("CP850"));
+ 
+            // 7. Avanço de papel (5 linhas) e corte
+            saida.write(new byte[] {0x1B, 0x64, 0x05});
+            saida.write(new byte[] {0x1D, 0x56, 0x00});
+ 
+            saida.flush();
+            saida.close();
+            impressora.close();
+ 
+            System.out.println("Dados enviados para a Impressora!");
+ 
+        } catch (Exception e) {
+            System.err.println("Erro na comunicação com a impressora: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
 }
+```
+ 
+> 💡 **Conta dos espaços:** `"Gabriel Bispo"` (13 caracteres) + 21 espaços + `"SENAC Tatuapé"` (13 caracteres) = **47 caracteres**, dentro das 48 colunas de uma bobina de 80mm. Se o texto da esquerda for trocado por um nome maior, a quantidade de espaços precisa ser **recalculada** — com a mesma quantidade, a linha passaria do limite e quebraria.
+ 
+> ⚠️ **O negrito continua ligado.** O `ESC E 0x01` do título nunca é desligado, então os textos dos passos 4 a 6 também saem em **negrito** (só o tamanho e o alinhamento foram trocados). Para o corpo do cupom em texto normal, é preciso enviar `{0x1B, 0x45, 0x00}` depois do título.
+ 
+---
+ 
+### Desmontando os trechos novos
+ 
+#### Alinhamento à esquerda
+ 
+```java
+saida.write(new byte[] {0x1B, 0x61, 0x00});
+saida.write("Gabriel Bispo\n".getBytes("CP850"));
+```
+ 
+O byte `0x00` diz: "a partir de agora, encoste todo texto na margem esquerda".
+ 
+#### Alinhamento à direita
+ 
+```java
+saida.write(new byte[] {0x1B, 0x61, 0x02});
+saida.write("SENAC Tatuapé\n".getBytes("CP850"));
+```
+ 
+O byte `0x02` muda para alinhamento à direita — a frase vai para a extremidade direita do papel.
+ 
+#### Duas colunas na mesma linha
+ 
+```java
+saida.write(new byte[] {0x1B, 0x61, 0x00});
+saida.write("Gabriel Bispo                     SENAC Tatuapé\n".getBytes("CP850"));
 ```
  
 | Parte | Função |
 |---|---|
-| `input[type="checkbox"]` | Seleciona só os inputs do tipo caixa de seleção |
-| `:checked` | Aplica a regra somente quando o usuário marca a caixa |
-| `+ p` | Pega o `<p>` que vem **exatamente depois** da caixa marcada |
-| `text-decoration: line-through` | Risca o texto (efeito de "concluído") |
- 
-> 💡 Esse efeito funciona **sem nenhuma linha de JavaScript** — o próprio navegador reconhece o estado `:checked` e o CSS reage a ele. Só é possível porque o `<p>` está **imediatamente após** o `<input>` no HTML; se houvesse outro elemento entre eles, o combinador `+` deixaria de funcionar.
+| `0x1B, 0x61, 0x00` | Garante que a linha começa na margem esquerda |
+| `"Gabriel Bispo"` | Primeiro dado (coluna da esquerda) |
+| Vários espaços | Preenchem o meio da linha |
+| `"SENAC Tatuapé\n"` | Segundo dado (coluna da direita), empurrado até a borda |
  
 ---
  
-### O !important
- 
-No `index.css`, o `li > p` usa `color: black !important;`, que força a regra a ter prioridade máxima, ignorando regras anteriores de especificidade.
- 
-> ⚠️ Em projetos profissionais, **evite abusar do `!important`** — ele quebra a cascata natural do CSS e torna a manutenção e sobrescrita de estilos muito difícil conforme o projeto cresce.
- 
-> 💡 **Neste exemplo específico, o `!important` não é necessário.** A cor vermelha vem do atributo `style="color: red;"` no `<li>`, e o `<p>` apenas **herda** essa cor. Em CSS, um valor herdado perde para **qualquer regra aplicada diretamente ao elemento** — então `li > p { color: black; }` já deixaria o texto preto, mesmo sem o `!important`. A palavra aparece no código da aula como recurso de estudo, mas vale reconhecer quando ela é dispensável.
- 
----
- 
-### Erros Comuns
- 
-#### Tag e atributo colados
- 
-```html
-<!-- ❌ Incorreto -->
-<tdrowspan="3">
-<inputtype="checkbox"/>
-<ulstyle="...">
- 
-<!-- ✅ Correto — sempre espaço entre a tag e o atributo -->
-<td rowspan="3">
-<input type="checkbox">
-<ul style="...">
-```
- 
-#### Tabela fora do body
- 
-Toda tabela visível deve estar dentro de `<body>...</body>` — não pode vir logo depois do fechamento do `</head>`.
- 
-#### Não compensar o rowspan
- 
-Ao usar `rowspan="3"`, esquecer de remover os `<td>` das linhas seguintes deixa a tabela desalinhada, com colunas sobrando.
- 
-#### Acentos em nomes de arquivo
+### Passo a passo — layout de duas colunas
  
 ```
-❌ básico.html
-✅ basico.html
+1. Garantir o alinhamento à esquerda
+   → new byte[] {0x1B, 0x61, 0x00}
+ 
+2. Conhecer a largura máxima da impressora
+   → 80mm: em geral 48 caracteres por linha (fonte normal)
+ 
+3. Montar a string com espaços calculados
+   → tamanho do texto da esquerda + tamanho do texto da direita
+   → preencher a diferença com espaços
+ 
+4. Terminar obrigatoriamente com \n
+   → enviar com .getBytes("CP850")
 ```
  
----
- 
-### Referência rápida — Tabelas e CSS
- 
-| Conceito | Função |
-|---|---|
-| `<table>` → `<thead>` → `<tbody>` | Estrutura básica de uma tabela |
-| `<tr>` | Linha |
-| `<th>` / `<td>` | Célula de cabeçalho / célula de dado |
-| `rowspan="n"` | Mescla células na vertical |
-| `colspan="n"` | Mescla células na horizontal |
-| `<link rel="stylesheet" href="...">` | Liga um CSS externo (no `<head>`) |
-| `<style>` | CSS interno (no `<head>`) |
-| `.classe { }` | Seletor de classe |
-| `* { }` | Seletor universal |
-| `a > b` | Filho direto |
-| `a + b` | Irmão adjacente |
-| `:checked` | Estado "marcado" de checkbox/radio |
-| `::marker` | Marcador de itens de lista |
-| `display: inline` | Elemento fica na mesma linha dos vizinhos |
-| `text-decoration: line-through` | Texto riscado |
-| `!important` | Prioridade máxima (usar com cautela) |
- 
----
- 
-## Layouts com Flexbox — Container, Box e Galeria
- 
-### Ideia principal
- 
-Até aqui, o HTML organizava os elementos **um abaixo do outro** (comportamento padrão dos elementos de bloco). Com a estrutura **Container (pai) + Box (filhos)** combinada ao `display: flex`, é possível posicionar imagens e cartões **lado a lado**, de forma alinhada e proporcional, sem as técnicas antigas e improvisadas de layout.
- 
-### O que é o Flexbox
- 
-O **Flexbox** (*Flexible Box Layout Module*) é um modelo de layout **unidimensional** do CSS3, feito para distribuir espaço entre itens e alinhá-los em linha ou em coluna.
- 
-> **Analogia da prateleira modular:** ao colocar 3 quadros em uma prateleira e ativar o modo "flexível", a própria prateleira empurra os quadros para que fiquem com o mesmo espaço entre si, em vez de amontoados no canto.
- 
-```
-┌──────────────────── CONTAINER (.container) ────────────────────┐
-│                                                                 │
-│  ┌────────────┐     ┌────────────┐     ┌────────────┐          │
-│  │ BOX (.box) │ gap │ BOX (.box) │ gap │ BOX (.box) │          │
-│  │ [Imagem 1] │10px │ [Imagem 2] │10px │ [Imagem 3] │          │
-│  └────────────┘     └────────────┘     └────────────┘          │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
- 
----
- 
-### Relação pai e filho
- 
-| Elemento | Papel |
-|---|---|
-| **Pai** (`.container`) | A `div` que envolve os itens. É nela que se aplica `display: flex` — ela dita **como os filhos se comportam** (em linha, espaçamento etc.) |
-| **Filhos** (`.box`) | Os elementos **diretamente dentro** do pai. Obedecem às regras do pai e podem ter propriedades próprias |
- 
-> ⚠️ O `display: flex` vai no **pai**. Aplicá-lo na `.box` (filha) em vez da `.container` não produz o layout esperado, porque o que passa a ser flexível são os filhos **daquele** elemento.
- 
----
- 
-### Propriedades aprendidas
- 
-| Propriedade | Onde se aplica | Para que serve |
-|---|---|---|
-| `display: flex` | Pai | Liga o modo flexível — por padrão, organiza os filhos diretos em **uma única linha horizontal** |
-| `gap` | Pai | Espaçamento **entre** os filhos, sem precisar de `margin` individual |
-| `justify-content` | Pai | Alinhamento ao longo do eixo principal (horizontal, por padrão) |
-| `flex: 1` | Filho | Faz as caixas crescerem **igualmente** para preencher o espaço do container |
-| `background-color` | Qualquer | Cor de fundo (ex: `bisque` no título, `lightblue` nas caixas) |
-| `padding` | Qualquer | Espaçamento **interno**, entre a borda e o conteúdo |
-| `text-align: center` | Qualquer | Centraliza texto e elementos *inline* dentro da caixa |
- 
-### Valores de `justify-content`
- 
-| Valor | Comportamento |
-|---|---|
-| `flex-start` | Empurra as caixas para o **início** (esquerda) |
-| `center` | **Centraliza** o grupo de caixas |
-| `flex-end` | Empurra as caixas para o **final** (direita) |
-| `space-between` | Primeira caixa na esquerda, última na direita, e divide o resto igualmente |
-| `space-around` | Espaços iguais ao redor de cada caixa |
- 
----
- 
-### Projeto — galeria de imagens na receita
- 
-**HTML:**
- 
-```html
-<h1>Receita</h1>
-<h2>Bolo de Fubá</h2>
- 
-<!-- Galeria de imagens com Flexbox -->
-<div class="container">
-    <div class="box">
-        <img src="bolo1.jpg" alt="Bolo de Cenoura" width="200">
-    </div>
-    <div class="box">
-        <img src="bolo2.jpg" alt="Bolo com Morango" width="150">
-    </div>
-    <div class="box">
-        <img src="bolo3.jpg" alt="Bolo de Brigadeiro" width="150">
-    </div>
-</div>
-```
- 
-**CSS (acrescentado ao `index.css`):**
- 
-```css
-h1 {
-    color: #12787c;
-    background-color: bisque;   /* fundo suave para o título principal */
-}
- 
-/* Elemento pai */
-.container {
-    display: flex;               /* ativa o Flexbox */
-    gap: 10px;                   /* espaço fixo entre as caixas */
-    justify-content: flex-start; /* alinha os itens no início */
-}
- 
-/* Elementos filhos */
-.box {
-    flex: 1;                     /* divide o espaço igualmente */
-    background-color: lightblue;
-    padding: 10px;
-    text-align: center;
-    border: 1px solid #333;
-    width: 100px;
-    height: 150px;
-}
- 
-/* Evita que a imagem vaze da caixa */
-.box img {
-    max-width: 100%;
-    height: auto;
-}
-```
- 
----
- 
-### Desmontando as regras
- 
-| Regra | O que faz | Se for removida |
-|---|---|---|
-| `display: flex` | Muda a `.container` de **bloco** para **flex** | As três `.box` voltam a se **empilhar verticalmente** |
-| `gap: 10px` | Distância de 10px **somente entre** as caixas | As bordas das caixas colam umas nas outras |
-| `flex: 1` | As caixas têm a mesma importância e se expandem proporcionalmente | As caixas ficam com o tamanho do próprio conteúdo |
-| `background-color: bisque` (no `h1`) | Preenche o retângulo de fundo do título | O título fica sem cor de fundo |
-| `.box img { max-width: 100% }` | Impede que imagens grandes ultrapassem a caixa | Imagens de alta resolução estouram os limites da `.box` |
- 
-> 💡 **O `.container` é o "envelope" da galeria** — sem ele não haveria onde aplicar o `display: flex`. Cada `.box` guarda uma imagem diferente.
- 
----
- 
-### Detalhes importantes do Flexbox
- 
-#### `flex: 1` é um atalho
- 
-`flex: 1` equivale a `flex: 1 1 0` — ou seja, `flex-grow: 1` (pode crescer), `flex-shrink: 1` (pode encolher) e `flex-basis: 0` (tamanho inicial zero antes de dividir o espaço). É por isso que as caixas acabam com **larguras iguais**, independentemente do conteúdo.
- 
-> 💡 Como o `flex-basis` definido pelo `flex: 1` tem prioridade sobre o `width`, o `width: 100px` escrito na `.box` **não determina a largura** das caixas neste exemplo. Quem manda na largura é o `flex: 1`. Já o `height: 150px` continua valendo, porque o eixo principal é o horizontal.
- 
-#### `justify-content` aqui quase não aparece
- 
-Com `flex: 1`, as três caixas crescem até **ocupar todo o espaço** do container. Sem espaço sobrando, `justify-content: flex-start` (ou qualquer outro valor) **não produz diferença visível** neste exercício. Ele passa a fazer efeito quando as caixas têm tamanho fixo e **sobra** espaço no container.
- 
----
- 
-### Responsividade com flex-wrap
- 
-Por padrão, o Flexbox tenta manter **todos os itens em uma única linha** (`flex-wrap: nowrap`). Em telas muito pequenas, as caixas podem ficar espremidas.
- 
-```css
-.container {
-    display: flex;
-    flex-wrap: wrap;   /* itens que não couberem pulam para a linha de baixo */
-    gap: 10px;
-}
-```
- 
-> 💡 Com `flex: 1` (base zero), as caixas podem **não** quebrar de linha como se espera, porque o tamanho inicial delas é quase nulo. Um padrão comum para forçar a quebra em telas estreitas é dar um tamanho-base ao item, por exemplo `flex: 1 1 150px` — assim, quando três caixas de 150px não couberem, a última passa para a linha de baixo.
- 
----
- 
-### Passo a passo — montando a galeria
- 
-```
-1. Criar a pasta do projeto e abrir no VS Code (File → Open Folder)
-2. Adicionar 3 imagens e renomear: bolo1.jpg, bolo2.jpg, bolo3.jpg
-3. Criar receitabolo.html e index.css
-4. Ligar o CSS no <head>: <link rel="stylesheet" href="index.css">
-5. No HTML, envolver as caixas em <div class="container">
-6. No CSS: display: flex no .container; flex: 1, padding e border no .box
-```
+> 💡 A largura em colunas varia por modelo e por fonte. Bobinas de 58mm costumam ter cerca de **32 colunas**. Vale conferir o manual da impressora.
  
 ---
  
 ### Erros Comuns
  
-#### Código CSS no arquivo errado
+#### Mandar `ESC a 0x02` no meio da linha
  
-```
-❌ Escrever o CSS dentro de um arquivo chamado index.html
-✅ O CSS fica em index.css e é chamado no HTML por <link>
-```
- 
-#### Propriedades coladas
- 
-```html
-<!-- ❌ Incorreto -->
-<divclass="container">
-display:flex;
-gap:10px;
- 
-<!-- ✅ Correto — sempre com espaços -->
-<div class="container">
-display: flex;
-gap: 10px;
+```java
+// ❌ Não coloca a 1ª palavra à esquerda e a 2ª à direita
+saida.write("Gabriel Bispo".getBytes("CP850"));
+saida.write(new byte[] {0x1B, 0x61, 0x02});
+saida.write("SENAC\n".getBytes("CP850"));
 ```
  
-#### Flex no elemento errado
+O alinhamento vale para a linha inteira. **Solução:** manter `0x00` (esquerda) e colocar os espaços no meio da string.
  
-`display: flex` na `.box` (filha) em vez da `.container` (pai) não organiza a galeria em linha.
+#### Passar do limite de caracteres da linha
  
-#### Imagens maiores que a caixa
+Se a impressora aceita 48 caracteres e a string com espaços tem 52, a impressora corta a palavra no final e joga o restante para a linha de baixo, desmontando o visual do cupom. **Sempre meça o tamanho total antes de imprimir.**
  
-Imagens de alta resolução podem ultrapassar os limites da `.box`. Solução:
+#### Hexadecimal com `X` maiúsculo
  
-```css
-.box img {
-    max-width: 100%;
-    height: auto;
+Bytes escritos como `0X22` ou `0X01` funcionam, porque o Java aceita. Mas a convenção é escrever hexadecimais com `x` **minúsculo**: `0x22`, `0x01`, `0x00`.
+ 
+---
+ 
+### Colunas dinâmicas — sem contar espaços na mão
+ 
+Digitar os espaços manualmente funciona para teste, mas quebra no uso real: se o nome for maior, o alinhamento se perde. Uma função que calcula os espaços resolve:
+ 
+```java
+public static String montarLinhaDupla(String esquerda, String direita, int larguraMax) {
+    int espacosNecessarios = larguraMax - esquerda.length() - direita.length();
+ 
+    // Se o texto for maior que a linha, trunca para não quebrar o layout
+    if (espacosNecessarios < 1) {
+        return esquerda.substring(0, larguraMax - direita.length() - 1) + " " + direita + "\n";
+    }
+ 
+    String espacos = " ".repeat(espacosNecessarios);
+    return esquerda + espacos + direita + "\n";
+}
+ 
+// Uso:
+String linha = montarLinhaDupla("Gabriel Bispo", "SENAC Tatuapé", 48);
+saida.write(linha.getBytes("CP850"));
+```
+ 
+> 💡 `String.repeat()` existe a partir do **Java 11**. Em versões anteriores, é preciso montar os espaços com um laço ou usar `String.format`.
+ 
+#### Alternativa com String.format
+ 
+```java
+// %-Ns = alinha à esquerda, preenchendo com espaços até N caracteres
+String linha = String.format("%-" + (48 - "SENAC Tatuapé".length()) + "s%s\n",
+                             "Gabriel Bispo", "SENAC Tatuapé");
+```
+ 
+O `%-35s` completa o texto da esquerda com espaços até 35 caracteres, e a coluna da direita vem logo depois. Diferente da função acima, o `String.format` **não trunca**: se o texto da esquerda for maior que o espaço, a linha ultrapassa a largura da bobina.
+ 
+---
+ 
+### Referência rápida — alinhamento
+ 
+| Bytes | Alinhamento |
+|---|---|
+| `0x1B, 0x61, 0x00` | Esquerda (*Left*) |
+| `0x1B, 0x61, 0x01` | Centro (*Center*) |
+| `0x1B, 0x61, 0x02` | Direita (*Right*) |
+ 
+**Fórmula da linha com duas colunas:**
+ 
+```
+[Texto da esquerda] + [espaços para preencher] + [Texto da direita] + "\n"
+```
+ 
+| Conceito | Função |
+|---|---|
+| `ESC a n` | Alinha a **linha inteira** (esquerda, centro ou direita) |
+| Espaçamento por string | Cria 2 ou mais colunas na mesma linha |
+| 48 colunas | Largura típica de bobina de 80mm em fonte normal |
+| `\n` | Obrigatório para a impressora liberar a linha |
+| CP850 | Necessária para os acentos saírem corretos |
+ 
+---
+ 
+## Arrays e ArrayList
+ 
+### Ideia principal
+ 
+Armazenamento e manipulação de coleções de dados em memória com duas estruturas: **Array** (tamanho fixo) e **ArrayList** (tamanho dinâmico).
+ 
+| Estrutura | Característica |
+|---|---|
+| **Array** (vetor) | Indexado, sequencial, de **tamanho fixo** — definido na criação e imutável durante a execução |
+| **ArrayList** (`java.util.ArrayList`) | Vetor **dinâmico** — permite adicionar, remover e pesquisar elementos sem definir um limite máximo |
+ 
+> **Analogia da caixa de ovos vs mochila expansível:**
+> - **Array** é uma caixa de ovos com 6 compartimentos fixos (índices 0 a 5). Não cabe um 7º ovo sem rasgar a caixa — seria preciso uma caixa nova.
+> - **ArrayList** é uma mochila expansível: ela se estica conforme você coloca objetos e a quantidade de itens diminui quando você tira.
+ 
+---
+ 
+### Índices, `.length` e `.size()`
+ 
+Toda estrutura indexada em Java é **baseada em zero**:
+ 
+| Posição | Índice |
+|---|---|
+| Primeiro elemento | `0` |
+| Segundo elemento | `1` |
+| Último elemento (tamanho `N`) | `N - 1` |
+ 
+| Estrutura | Como saber o tamanho | Como acessar por índice |
+|---|---|---|
+| Array | `array.length` (**atributo**, sem parênteses) | `array[index]` |
+| ArrayList | `list.size()` (**método**, com parênteses) | `list.get(index)` |
+| String | `texto.length()` (**método**, com parênteses) | `texto.charAt(index)` |
+ 
+> ⚠️ Os três são parecidos e se confundem fácil: `length` sem parênteses no array, `length()` com parênteses na `String`, e `size()` no `ArrayList`.
+ 
+---
+ 
+### Array estático — Vetor1.java
+ 
+```java
+package vetor;
+ 
+public class Vetor1 {
+ 
+    public static void main(String[] args) {
+        // Array de Strings com 6 posições (índices 0 a 5)
+        String[] carros = {"Ferrari", "Camaro", "Fusca", "Kombi", "Brasília", "Porsche"};
+ 
+        System.out.println("Tamanho do array: " + carros.length);     // 6
+        System.out.println("Carro na posição 3: " + carros[3]);        // Kombi
+ 
+        // Altera o valor da posição 3
+        carros[3] = "Gol";
+        System.out.println("Carro alterado na posição 3: " + carros[3]);
+ 
+        // for tradicional: do índice 0 até length - 1
+        for (int i = 0; i < carros.length; i++) {
+            System.out.println("Índice " + i + ": " + carros[i]);
+        }
+    }
 }
 ```
  
 ---
  
-### Referência rápida — Flexbox
+### Sorteador de cartas — JogoCarta.java
  
-| Conceito | Função |
-|---|---|
-| `.container { display: flex; }` | Ativa o Flexbox no pai |
-| `gap: 10px` | Espaço entre as caixas filhas |
-| `justify-content` | Alinha os itens no eixo horizontal |
-| `.box { flex: 1; }` | Todas as caixas dividem o espaço igualmente |
-| `flex-wrap: wrap` | Permite quebra de linha quando faltar espaço |
-| `background-color` | Cor de fundo |
-| `padding` | Espaçamento interno |
-| `text-align: center` | Centraliza o conteúdo da caixa |
-| `max-width: 100%` | Impede a imagem de estourar a caixa |
+```java
+package vetor;
+ 
+public class JogoCarta {
+ 
+    public static void main(String[] args) {
+        String[] nipes = {"Ouros", "Copas", "Espadas", "Paus"};
+        String[] faces = {"Ás", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+                          "Valete", "Dama", "Rei"};
+ 
+        // Sorteia um índice válido de cada array
+        String nipe = nipes[(int) (Math.random() * nipes.length)];   // 0 a 3
+        String face = faces[(int) (Math.random() * faces.length)];   // 0 a 12
+ 
+        System.out.println("Carta sorteada: " + face + " de " + nipe);
+    }
+}
+```
+ 
+#### Desmontando o sorteio de índice
+ 
+`Math.random()` devolve um `double` no intervalo **[0.0, 1.0)** — maior ou igual a 0 e **estritamente menor que 1**. Para transformar isso em um índice válido:
+ 
+```
+1. Math.random()          → ex: 0.725
+2. * faces.length (13)    → 0.725 × 13 = 9.425
+3. (int) (...)            → 9   (o casting descarta as casas decimais)
+4. faces[9]               → "10"
+```
+ 
+Como o resultado nunca chega a `1.0`, o índice máximo sorteado é `length - 1` — sempre válido.
+ 
+> 💡 Alternativa já vista na seção de construtores: `new Random().nextInt(faces.length)` faz o mesmo sorteio em uma chamada só, sem precisar de multiplicação e casting.
  
 ---
  
-## Formulários em HTML5
+### ArrayList — ArrayLista.java
+ 
+```java
+package vetor;
+ 
+import java.util.ArrayList;   // importação obrigatória
+ 
+public class ArrayLista {
+ 
+    public static void main(String[] args) {
+        // ArrayList que aceita apenas Strings (Generics)
+        ArrayList<String> contatos = new ArrayList<>();
+ 
+        // Adiciona dados dinamicamente com .add()
+        contatos.add("Gabriel Bispo");
+        contatos.add("11 1234-5678");
+        contatos.add("gabrielbispo@email.com");
+ 
+        contatos.add("Sirlene Sanches");
+        contatos.add("11 1234-1234");
+        contatos.add("sirlenesanches@email.com");
+ 
+        contatos.add("Leandro Ramos");
+        contatos.add("11 8765-4321");
+        contatos.add("ramos@email.com");
+ 
+        System.out.println("Tamanho do ArrayList: " + contatos.size());   // 9
+        System.out.println("Conteúdo bruto: " + contatos);
+ 
+        // Acessa pelo índice com .get(index)
+        System.out.println("E-mail da Sirlene Sanches (índice 5): " + contatos.get(5));
+ 
+        // for de 0 até size() - 1
+        for (int i = 0; i < contatos.size(); i++) {
+            System.out.println("Posição [" + i + "]: " + contatos.get(i));
+        }
+    }
+}
+```
+ 
+| Parte | Significado |
+|---|---|
+| `ArrayList<String>` | Os `< >` são **Generics**: a lista só aceita objetos do tipo `String` |
+| `new ArrayList<>()` | Cria a lista vazia — sem definir tamanho |
+| `.add(valor)` | Insere um elemento no final |
+| `.size()` | Quantidade **atual** de elementos |
+| `.get(5)` | Lê o elemento do índice 5 |
+ 
+> ⚠️ Em `ArrayList`, **não se usa colchetes**: `contatos[0]` gera erro de compilação. O acesso é sempre `contatos.get(0)`.
+ 
+> 💡 Neste exemplo, cada contato ocupa **3 posições seguidas** (nome, telefone, e-mail), por isso o e-mail da Sirlene está no índice `5`. Isso funciona, mas é frágil — qualquer contato com um campo a mais desalinha os índices. O caminho natural é criar uma classe `Contato` (como nas aulas de POO) e guardar objetos: `ArrayList<Contato>`.
+ 
+#### Principais métodos do ArrayList
+ 
+| Método | Função |
+|---|---|
+| `add(valor)` | Adiciona no final |
+| `get(index)` | Lê o elemento do índice |
+| `set(index, valor)` | Substitui o elemento do índice |
+| `remove(index)` | Remove o elemento do índice |
+| `size()` | Quantidade de elementos |
+| `contains(valor)` | `true` se o valor existe na lista |
+| `indexOf(valor)` | Índice da primeira ocorrência (`-1` se não existir) |
+| `isEmpty()` | `true` se a lista está vazia |
+| `clear()` | Remove todos os elementos |
+ 
+---
+ 
+### Array vs ArrayList
+ 
+| Recurso | Array (`String[]`) | ArrayList (`ArrayList<String>`) |
+|---|---|---|
+| Tamanho | Fixo (definido na criação) | Dinâmico (cresce e diminui) |
+| Desempenho | Levemente mais rápido, menos memória | Pequena sobrecarga por usar objetos internos |
+| Adicionar item | `array[pos] = valor;` | `list.add(valor);` |
+| Ler item | `array[index]` | `list.get(index)` |
+| Tamanho | `.length` | `.size()` |
+| Tipos aceitos | Primitivos (`int`, `double`) **e** objetos | Apenas **objetos** |
+ 
+> 💡 Como o `ArrayList` só guarda objetos, para números usa-se as classes *wrapper*: `ArrayList<Integer>`, `ArrayList<Double>`. O Java converte automaticamente entre `int` e `Integer` (*autoboxing*).
+ 
+---
+ 
+### For-each — percorrendo sem controlar o índice
+ 
+```java
+String[] carros = {"Ferrari", "Camaro", "Fusca"};
+ 
+// "para cada carro do tipo String contido em carros"
+for (String carro : carros) {
+    System.out.println("Carro: " + carro);
+}
+```
+ 
+Funciona igual para `Array` e `ArrayList`, quando não é preciso saber o número do índice.
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Índice fora dos limites
+ 
+```java
+String[] carros = {"Ferrari", "Camaro"};   // índices 0 e 1
+ 
+// ❌ ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2
+System.out.println(carros[2]);
+ 
+// ✅ O último elemento fica em length - 1
+System.out.println(carros[carros.length - 1]);
+```
+ 
+Em `ArrayList`, o equivalente é a `IndexOutOfBoundsException`.
+ 
+#### Parênteses do casting em Math.random()
+ 
+```java
+// ❌ O casting vale só para Math.random(): (int) 0.7 = 0 → 0 * 4 = 0 SEMPRE
+int indice = (int) Math.random() * 4;
+ 
+// ✅ Multiplica primeiro, converte o resultado
+int indice = (int) (Math.random() * 4);
+```
+ 
+> ⚠️ O erro da versão incorreta não aparece como falha: o programa roda normalmente e **sempre sorteia o índice 0**, o que pode passar despercebido nos testes.
+ 
+#### Colchetes em ArrayList
+ 
+```java
+ArrayList<String> contatos = new ArrayList<>();
+contatos.add("Gabriel");
+ 
+// ❌ Erro de compilação
+System.out.println(contatos[0]);
+ 
+// ✅ Correto
+System.out.println(contatos.get(0));
+```
+ 
+---
+ 
+### Referência rápida — Arrays e ArrayList
+ 
+```java
+// ARRAY
+String[] vetor = new String[5];        // criação com tamanho fixo
+String[] nomes = {"A", "B", "C"};      // inicialização direta
+int tam = nomes.length;                // tamanho
+String item = nomes[0];                // leitura
+ 
+// ARRAYLIST
+ArrayList<String> lista = new ArrayList<>();   // criação
+lista.add("A");                                // inserção
+int tam2 = lista.size();                       // tamanho
+String item2 = lista.get(0);                   // leitura
+```
+ 
+---
+ 
+## Interface Gráfica — Swing, WindowBuilder e FlatLaf
  
 ### Ideia principal
  
-Formulários são a principal porta de entrada da interação do usuário com um sistema: cadastros, logins, pesquisas e envio de informações. Nesta prática foi montado um formulário de **Doação/Adoção de Pets**, com campos de entrada, seleção e validação nativa, e estilizado com **Flexbox** para alinhar rótulos e campos.
+Até aqui, as aplicações exibiam resultados apenas no **terminal**. Com o **Java Swing** e a ferramenta **WindowBuilder**, é possível construir **janelas visuais** (botões, campos de texto, ícones, menus) de forma *drag-and-drop*. A prática foi o início da interface de um sistema de **PDV** (projeto `blpvd`).
  
 | Elemento | O que é |
 |---|---|
-| `<form>` | Contêiner que agrupa os controles (caixas de texto, opções, listas) para capturar dados e prepará-los para envio |
-| `<label>` | O rótulo de um campo |
-| `<input>` | O campo de entrada (vários tipos) |
-| **Meta viewport** | Ajusta a página ao tamanho real da tela do dispositivo |
+| **Swing** | Biblioteca do Java para interfaces gráficas desktop |
+| **WindowBuilder** | Ferramenta visual do Eclipse para montar a interface arrastando componentes |
+| **`JFrame`** | Classe do Swing que representa a **janela principal** (barra de título, fechar, minimizar, redimensionar) |
+| **FlatLaf** (`flatlaf.jar`) | Biblioteca externa de *Look and Feel* — aplica um visual moderno aos componentes |
  
-> **Analogia da ficha de cadastro:** o formulário é uma ficha impressa. Cada `<label>` é a pergunta impressa, o `<input>` é a linha em branco para preencher, e a meta viewport garante que a folha caiba na prancheta (a tela do celular) sem precisar dobrá-la para ler.
- 
-```
-┌─────────────────────────────────────────────────────────┐
-│              DOAÇÃO / ADOÇÃO DE PETS                    │
-├─────────────────────────────────────────────────────────┤
-│  Nome do doador:   [ Preencha com o nome completo     ] │ ← type="text"
-│  Senha de acesso:  [ ••••••                           ] │ ← type="password"
-│  E-mail:           [ Digite um e-mail válido          ] │ ← type="email"
-│  Idade do Pet:     [ 12 ] meses                         │ ← type="number"
-│  Vacinas:          [x] V8  [x] V10  [ ] Antirrábica     │ ← type="checkbox"
-│  Castrado:         (•) Sim  ( ) Não                     │ ← type="radio"
-│  Espécie:          [ Gato                           ▼ ] │ ← <select>
-│                                                         │
-│        [ ENVIAR FORMULÁRIO ]   [ LIMPAR FORMULÁRIO ]    │ ← submit / reset
-└─────────────────────────────────────────────────────────┘
-```
+> 💡 A interface nativa do Swing tem visual antigo. O **FlatLaf** troca o tema por um limpo e moderno, sem mudar a lógica do programa.
  
 ---
  
-### Meta tag viewport
+### Passo a passo — fechar projetos inativos no Eclipse
  
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+Para liberar memória e organizar o *Package Explorer*:
+ 
+```
+1. Botão direito na pasta do projeto
+2. Close Project
 ```
  
-| Parte | Função |
-|---|---|
-| `name="viewport"` | Avisa ao navegador que a regra vale para a janela de visualização |
-| `width=device-width` | A largura do site se adapta exatamente à largura física da tela |
-| `initial-scale=1.0` | Zoom inicial de 100%, evitando renderização encolhida |
- 
-> 💡 Vai dentro do `<head>`. Sem ela, navegadores de celular tendem a renderizar a página como se a tela fosse larga e depois reduzi-la, deixando tudo minúsculo.
+O ícone do projeto fica cinza/fechado, e o ambiente deixa de carregá-lo.
  
 ---
  
-### Rótulos acessíveis — `<label for>`
+### Passo a passo — configurando a janela (projeto blpvd)
  
-```html
-<label for="nome">Nome do doador/tutor</label>
-<input type="text" id="nome" name="nome">
+```
+1. Criar o projeto e o pacote
+   File → New → Java Project → blpvd
+   Botão direito em src → New → Package → view
+ 
+2. Criar a janela JFrame com o WindowBuilder
+   Botão direito no pacote view → New → Other...
+   WindowBuilder → Swing Designer → JFrame → Next
+   Nome da classe: Main (M maiúsculo) → Finish
+ 
+3. Adicionar a biblioteca flatlaf.jar
+   Botão direito na raiz do projeto → New → Folder → "lib" → Finish
+   Arrastar o flatlaf.jar para dentro da pasta lib
+   Botão direito no flatlaf.jar → Build Path → Add to Build Path
+   (o Eclipse cria "Referenced Libraries", confirmando a importação)
+ 
+4. Configurar as propriedades do JFrame
+   Aba "Design" (parte inferior do editor)
+   Selecionar javax.swing.JFrame no painel Components
+   Na aba Properties:
+     • Dimensão da janela: 800 x 600 pixels
+     • resizable: false  (impede o usuário de redimensionar a tela)
+     • iconImage: botão "...", escolher a imagem do projeto (ícone 64x64)
 ```
  
-O `for` do `<label>` precisa ser **exatamente igual** ao `id` do campo. Isso melhora a acessibilidade (leitores de tela) e permite **clicar no texto do rótulo** para ativar o campo.
- 
-> 💡 Há duas formas de associar rótulo e campo. A explícita usa `for` + `id`. A implícita coloca o `<input>` **dentro** do `<label>`, como nas vacinas do exemplo (`<label><input type="checkbox"> V8</label>`) — nesse caso o `for` não é necessário.
- 
-> 💡 `id` e `name` têm funções diferentes: o `id` liga o rótulo ao campo (e serve ao CSS/JavaScript); o `name` é o que identifica o dado **quando o formulário é enviado**. Um campo sem `name` não é enviado.
- 
----
- 
-### Tipos de `<input>`
- 
-| Tipo | Comportamento | Validação nativa |
+| Propriedade | Valor | Efeito |
 |---|---|---|
-| `text` | Texto simples de linha única | Nenhuma |
-| `password` | Mascara os caracteres digitados | Só oculta visualmente |
-| `email` | Endereço de e-mail | Verifica o formato do e-mail |
-| `number` | Valores numéricos; aceita `min`, `max`, `step`, `value` | Impede letras (exceto o `e` científico) |
-| `checkbox` | Caixa de seleção, múltipla escolha | `checked` faz vir marcada |
-| `radio` | Escolha única dentro de um grupo | Só um do mesmo `name` fica marcado |
-| `submit` | Envia os dados do formulário | Dispara o envio do `<form>` |
-| `reset` | Limpa os campos, voltando aos valores iniciais | Restaura os valores padrão |
- 
-> ⚠️ A validação do tipo `email` é **básica**: o navegador confere o formato (algo antes e depois do `@`), mas aceita `usuario@dominio` mesmo sem ponto e sem extensão. Ela não prova que o e-mail existe nem que o domínio é real — essa verificação é feita no servidor.
- 
-### Checkbox vs Radio
- 
-| | Checkbox | Radio |
-|---|---|---|
-| Escolha | **Múltipla** (zero, um ou vários) | **Única** (exclusiva) |
-| Agrupamento | Opcional (os de mesmo `name` formam uma lista no back-end) | **Obrigatório** o mesmo `name` em todo o grupo |
-| Desmarcar | O usuário clica de novo e desmarca | Só desmarca ao escolher outro do grupo |
+| Tamanho | `800 x 600` | Dimensão da janela em pixels |
+| `resizable` | `false` | O usuário não consegue redimensionar |
+| `iconImage` | Imagem 64x64 | Ícone da janela |
  
 ---
  
-### Atributos de validação e de apoio
+### Aplicando o tema FlatLaf no código
  
-| Atributo | Função |
+Adicionar o `.jar` ao Build Path **não muda o visual por si só**. É preciso ativar o tema no código, no início do `main`:
+ 
+```java
+import com.formdev.flatlaf.FlatDarkLaf;
+ 
+public static void main(String[] args) {
+    try {
+        // Ativa o tema escuro moderno do FlatLaf
+        FlatDarkLaf.setup();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+ 
+    // Inicializa a janela
+    Main frame = new Main();
+    frame.setVisible(true);
+}
+```
+ 
+> 💡 O tema precisa ser ativado **antes** de qualquer componente ser criado — por isso a chamada fica no começo do `main`, antes do `new Main()`.
+ 
+> 💡 O `main` gerado pelo WindowBuilder costuma criar a janela dentro de `EventQueue.invokeLater(...)`. Isso porque o Swing não é *thread-safe*: a interface deve ser criada e alterada na **thread de eventos** (*Event Dispatch Thread*). O exemplo acima funciona para os testes da aula, mas em projetos maiores o padrão é manter o `invokeLater` que o WindowBuilder gera.
+ 
+---
+ 
+### Referência rápida — Swing
+ 
+| Conceito | Função |
 |---|---|
-| `required` | O campo precisa ser preenchido para o formulário ser enviado |
-| `placeholder` | Texto de ajuda dentro do campo, que some ao digitar |
-| `checked` | Checkbox/radio já vem marcado |
-| `min` / `max` | Valores mínimo e máximo (`number`) |
-| `step` | Intervalo entre valores válidos (`number`) |
-| `value` | Valor inicial/padrão |
-| `disabled` | Desabilita o campo ou a opção |
- 
-> ⚠️ **`placeholder` não é validação.** No exemplo, `placeholder="Senha com 6 dígitos"` apenas **sugere** o formato; nada impede de enviar uma senha de 2 caracteres. Para exigir de verdade, usa-se `minlength="6"` ou `pattern`.
- 
-> 💡 **`step` também vale no envio**, não só nas setinhas. Com `min="0"`, `max="54"` e `step="6"`, os valores válidos são `0, 6, 12, ..., 54`. Digitar `7` faz o navegador recusar o envio, apontando que o valor não corresponde ao intervalo permitido.
+| `JFrame` | Janela principal da aplicação desktop |
+| WindowBuilder | Construtor visual (aba **Design**) de interfaces Swing |
+| `flatlaf.jar` | Biblioteca de visual moderno (*Look and Feel*) |
+| `lib/` | Pasta do projeto onde fica o `.jar` |
+| Build Path → Add to Build Path | Registra o `.jar` no classpath do projeto |
+| `resizable = false` | Impede o redimensionamento da janela |
+| `FlatDarkLaf.setup()` | Ativa o tema escuro do FlatLaf |
+| Close Project | Libera memória e organiza o *Package Explorer* |
  
 ---
  
-### Listas de seleção — `<select>`
+## Integração Java com MySQL via JDBC (Projeto BL-PDV)
  
-```html
-<select id="tipo" name="tipo">
-    <option value="doacao">Doação</option>
-    <option value="adocao">Adoção</option>
-</select>
-```
+### Ideia principal
  
-| Elemento / atributo | Função |
+Passo importante no sistema **BL-PDV**: a aplicação Java Swing passa a conversar com um banco **MySQL** através do **JDBC** (*Java Database Connectivity*).
+ 
+O que foi feito nesta etapa:
+ 
+| Etapa | O que foi feito |
 |---|---|
-| `<select>` + `<option>` | Lista suspensa (*dropdown*) |
-| `multiple` | Permite escolher mais de uma opção (com `Ctrl` ou `Shift`) |
-| `size` | Quantas opções ficam visíveis sem abrir o menu |
-| `<optgroup label="...">` | Agrupa opções relacionadas sob um título |
-| `disabled` (na `<option>`) | A opção aparece, mas não pode ser escolhida |
- 
-```html
-<select id="especie" name="especie" multiple size="4">
-    <option value="" disabled selected>-- Selecione um ou mais --</option>
-    <optgroup label="Mamíferos">
-        <option value="cao">Cão</option>
-        <option value="gato">Gato</option>
-        <option value="hamster" disabled>Hamster (Indisponível)</option>
-    </optgroup>
-</select>
-```
- 
-### Caixa de texto de várias linhas — `<textarea>`
- 
-```html
-<textarea id="observacoes" name="observacoes" rows="4"
-          placeholder="Escreva aqui detalhes sobre o pet..."></textarea>
-```
+| **Driver** | Adicionado o MySQL Connector/J 8.4.0 à pasta `lib` e ao Build Path |
+| **Banco** | Criados o banco `blpdv` e a tabela `fornecedores` no MySQL Workbench |
+| **Classe `Database`** | Métodos para conectar e para testar se o banco está disponível |
+| **Rodapé do `Main`** | Ícone, legenda e um ponto colorido (•) verde/vermelho indicando o status do MySQL |
+| **Cabeçalho** | Início da montagem com os componentes de data (`lblCalendario` e `lblData`) |
  
 ---
  
-### Formulário completo — formulario.html
+### O que é o JDBC
  
-```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário de Doação e Adoção de Pets</title>
-    <link rel="stylesheet" href="form.css">
-</head>
-<body>
+O **JDBC** é a especificação padrão do Java para executar instruções SQL e integrar com bancos relacionais. O Java é neutro e não conhece as particularidades de cada banco — por isso é preciso um **Driver JDBC** fornecido pelo fabricante. No caso do MySQL: `mysql-connector-j-8.4.0.jar`.
  
-    <form>
-        <h1>Doação/Adoção de Pets</h1>
+> **Analogia da tomada e do adaptador:** o código Java é um aparelho no padrão brasileiro e o MySQL é uma tomada europeia. O JDBC é o padrão elétrico do aparelho, e o `.jar` do driver é o adaptador que permite ligar um no outro sem queimar nada.
  
-        <div>
-            <label for="nome">Nome do doador/tutor</label>
-            <input type="text" id="nome" name="nome"
-                   placeholder="Preencha com o nome completo" required>
-        </div>
+### As 4 peças principais do JDBC
  
-        <div>
-            <label for="pwd">Senha de acesso</label>
-            <input type="password" id="pwd" name="pwd"
-                   placeholder="Senha com 6 dígitos" required>
-        </div>
+| Classe / interface | Função |
+|---|---|
+| `DriverManager` | Gerencia os drivers e tenta estabelecer a conexão com a URL informada |
+| `Connection` | Representa a sessão ativa entre o Java e o banco |
+| `Statement` / `PreparedStatement` | Enviam e executam comandos SQL (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) |
+| `ResultSet` | Guarda a tabela de resultados devolvida por um `SELECT` |
  
-        <div>
-            <label for="email">E-mail</label>
-            <input type="email" id="email" name="email"
-                   placeholder="Digite um e-mail válido" required>
-        </div>
- 
-        <div>
-            <label for="idade">Idade do Pet (Em meses)</label>
-            <input type="number" id="idade" name="idade"
-                   min="0" max="54" step="6" value="0">
-        </div>
- 
-        <div>
-            <label>Vacinas:</label>
-            <label><input type="checkbox" name="vacina" value="v8" checked> V8</label>
-            <label><input type="checkbox" name="vacina" value="v10" checked> V10</label>
-            <label><input type="checkbox" name="vacina" value="giardia" checked> Giárdia</label>
-            <label><input type="checkbox" name="vacina" value="gripe" checked> Gripe</label>
-            <label><input type="checkbox" name="vacina" value="anti-rabica" checked> Antirrábica</label>
-        </div>
- 
-        <div>
-            <label>Castrado:</label>
-            <label><input type="radio" name="castracao" value="sim" checked> Sim</label>
-            <label><input type="radio" name="castracao" value="nao"> Não</label>
-        </div>
- 
-        <div>
-            <label for="tipo">Tipo de solicitação</label>
-            <select id="tipo" name="tipo">
-                <option value="doacao">Doação</option>
-                <option value="adocao">Adoção</option>
-            </select>
-        </div>
- 
-        <div>
-            <label for="especie">Espécie</label>
-            <select id="especie" name="especie" multiple size="4">
-                <option value="" disabled selected>-- Selecione um ou mais --</option>
-                <optgroup label="Mamíferos">
-                    <option value="cao">Cão</option>
-                    <option value="gato">Gato</option>
-                    <option value="hamster" disabled>Hamster (Indisponível)</option>
-                </optgroup>
-            </select>
-        </div>
- 
-        <div>
-            <label for="observacoes">Observações</label>
-            <textarea id="observacoes" name="observacoes" rows="4"
-                      placeholder="Escreva aqui detalhes sobre o pet..."></textarea>
-        </div>
- 
-        <div class="botoes">
-            <input type="submit" value="Enviar Formulário">
-            <input type="reset" value="Limpar Formulário">
-        </div>
-    </form>
- 
-</body>
-</html>
-```
+> 💡 Nesta aula só foram usados `DriverManager` e `Connection`. Quando as consultas começarem, o `PreparedStatement` é o preferido em relação ao `Statement`: ele separa o SQL dos valores e protege contra **SQL Injection**.
  
 ---
  
-### Estilização — form.css
+### URL de conexão
  
-```css
-/* Fonte para todos os elementos; box-sizing para o padding não aumentar a largura */
-* {
-    font-family: Arial, Helvetica, sans-serif;
-    box-sizing: border-box;
-}
- 
-/* Largura e centralização do formulário */
-form {
-    width: 90%;          /* em telas pequenas ocupa 90% da largura */
-    max-width: 500px;    /* em telas grandes para de crescer em 500px */
-    margin: 20px auto;   /* centraliza horizontalmente */
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-}
- 
-/* Cada linha do formulário vira um container Flexbox */
-div {
-    margin-bottom: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
- 
-/* Tamanho de fonte padrão dos controles */
-label, input, select, textarea, button {
-    font-size: 14px;
-    line-height: 1.5;
-}
- 
-/* Rótulos */
-label {
-    text-align: right;
-    width: 30%;
-    margin-right: 2%;
-}
- 
-/* Os campos crescem para ocupar o restante da linha */
-input[type="text"],
-input[type="password"],
-input[type="email"],
-input[type="number"],
-select,
-textarea {
-    flex: 1;
-    padding: 6px;
-}
- 
-/* Linha dos botões */
-div.botoes {
-    justify-content: center;
-    gap: 15px;
-}
- 
-input[type="submit"],
-input[type="reset"] {
-    cursor: pointer;
-    padding: 8px 16px;
-}
 ```
+jdbc:mysql://localhost/blpdv
+```
+ 
+| Parte | Significado |
+|---|---|
+| `jdbc:mysql://` | Protocolo de comunicação |
+| `localhost` | Servidor onde o MySQL roda (a própria máquina) |
+| `blpdv` | Nome **exato** do banco criado no Workbench |
+ 
+> 💡 Como a porta não aparece, vale a **3306** (padrão do MySQL). Ela pode ser escrita de forma explícita: `jdbc:mysql://localhost:3306/blpdv`.
+ 
+> ⚠️ Nas anotações o nome aparece como **`blpvd`** (projeto e arquivos de imagem) e como **`blpdv`** (banco de dados). Na URL, o que vale é o nome exato do banco criado no Workbench — uma troca de letras gera o erro `Unknown database`.
  
 ---
  
-### Desmontando o HTML
+### Script do banco — script_blpdv.sql
+ 
+```sql
+-- Banco com suporte a caracteres acentuados (UTF-8)
+CREATE DATABASE blpdv
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+ 
+USE blpdv;
+ 
+-- Tabela de fornecedores
+CREATE TABLE fornecedores (
+    idFornecedor INT AUTO_INCREMENT,
+    nome  VARCHAR(50)  NOT NULL,
+    fone  VARCHAR(20)  NOT NULL,
+    email VARCHAR(50),
+    site  VARCHAR(100),
+    PRIMARY KEY (idFornecedor)
+) DEFAULT CHARSET = utf8;
+```
+ 
+> 💡 No MySQL 8, `utf8` é um apelido de `utf8mb3`, que já é considerado obsoleto. Para novos projetos, o recomendado é `utf8mb4` (que também cobre emojis). Para o laboratório, o `utf8` funciona.
+ 
+> 💡 No Workbench, `Ctrl + Shift + Enter` executa o **script inteiro**; `Ctrl + Enter` executa só a instrução em que o cursor está.
+ 
+---
+ 
+### Classe de conexão — Database.java
+ 
+```java
+package database;
+ 
+import java.sql.Connection;
+import java.sql.DriverManager;
+ 
+/**
+ * Gerencia a conexão com o banco de dados MySQL.
+ *
+ * @author Gabriel Bispo
+ */
+public class Database {
+ 
+    // Dados de acesso ao MySQL
+    private String driver = "com.mysql.cj.jdbc.Driver";
+    private String url = "jdbc:mysql://localhost/blpdv";
+    private String user = "root";
+    private String password = "";   // senha padrão do MySQL do XAMPP é vazia
+ 
+    /**
+     * Abre e retorna uma conexão com o banco.
+     * @return Connection, ou null em caso de falha
+     */
+    public Connection conectar() {
+        try {
+            // Carrega a classe do driver JDBC do MySQL
+            Class.forName(driver);
+            // Pede a conexão ao DriverManager
+            return DriverManager.getConnection(url, user, password);
+ 
+        } catch (Exception e) {
+            System.err.println("Erro ao conectar ao banco: " + e.getMessage());
+            return null;
+        }
+    }
+ 
+    /**
+     * Testa se o banco está online, sem manter o canal aberto.
+     * @return true se o banco estiver online; false caso contrário
+     */
+    public boolean testarConexao() {
+        Connection con = conectar();
+ 
+        if (con == null) {
+            return false;
+        }
+ 
+        try {
+            con.close();   // fecha a conexão de teste imediatamente
+            return true;
+        } catch (Exception e) {
+            System.err.println("Erro ao fechar conexão de teste: " + e.getMessage());
+            return false;
+        }
+    }
+}
+```
+ 
+#### Desmontando a classe
  
 | Trecho | O que faz |
 |---|---|
-| `<meta name="viewport" ...>` | Corrige a renderização em telas de celular |
-| `type="number" min="0" max="54" step="6"` | Idade entre 0 e 54 meses (4 anos e meio), de 6 em 6 |
-| `<input type="radio" name="castracao">` | O mesmo `name` garante que só uma opção seja marcada por vez |
-| `<optgroup label="Mamíferos">` | Organiza as opções em categorias dentro do `<select>` |
-| `disabled` na `<option>` do hamster | A opção fica visível, mas não pode ser escolhida |
+| `Class.forName(driver)` | Força o Java a carregar na memória a classe do driver que vem do `.jar` |
+| `DriverManager.getConnection(url, user, password)` | Abre o canal TCP com o MySQL. Se porta, usuário ou senha estiverem errados, dispara uma exceção (`SQLException`) |
+| `if (con == null) return false;` | Se a conexão falhou, o banco está indisponível |
+| `con.close()` | **Essencial.** Fecha a conexão de teste logo depois de confirmar que o banco responde |
  
-### Desmontando o CSS
+> ⚠️ **Connection leak:** se a conexão de teste não for fechada, cada execução deixa uma sessão aberta no servidor. Com o tempo, o banco esgota o número máximo de conexões permitidas.
  
-| Regra | O que faz |
-|---|---|
-| `form { width: 90%; max-width: 500px; margin: 20px auto; }` | Layout responsivo clássico: ocupa 90% em telas pequenas, pára em 500px em telas grandes e fica centralizado |
-| `div { display: flex; justify-content: space-between; align-items: center; }` | Cada grupo vira um container horizontal: rótulo de um lado, campo do outro |
-| `input, select, textarea { flex: 1; }` | Os campos expandem até preencher o espaço que o rótulo não ocupa |
-| `box-sizing: border-box` | A largura passa a **incluir** o `padding` e a borda, então os elementos não estouram o tamanho definido |
+> 💡 **O `Class.forName` já não é necessário** com o Connector/J 8. Desde o JDBC 4.0 (Java 6), os drivers presentes no classpath são registrados automaticamente, e o `DriverManager.getConnection()` sozinho funciona. A linha continua válida e aparece em muito material, mas pode ser removida.
  
-> 💡 **O `box-sizing: border-box`** não foi explicado nas anotações, mas é importante: sem ele, um elemento com `width: 100%` e `padding: 20px` ficaria **maior** que o espaço disponível, porque o padding seria somado à largura.
+> 💡 **Quanto à senha vazia:** ela é o padrão do MySQL que vem com o **XAMPP**. O Workbench é só um cliente — não define senha nenhuma. Em uma instalação própria do MySQL Server, o `root` tem a senha definida na instalação.
  
-> 💡 **Dois pontos de melhoria no CSS:**
-> - O seletor `div` atinge **todas** as divs da página. Em um projeto real, o mais seguro é dar uma classe às linhas do formulário (por exemplo `.campo`), como foi feito com `div.botoes`.
-> - A regra `label { width: 30% }` vale para **todos** os `<label>`, inclusive os que envolvem checkbox e radio nas linhas de vacinas e castração. Por isso esses rótulos também recebem 30% de largura e alinhamento à direita. Um seletor mais específico, como `div > label:first-child`, deixaria o estilo só no rótulo principal de cada linha.
+> ⚠️ **Boas práticas para além do laboratório:** usuário e senha escritos direto no código-fonte ficam expostos no repositório. Em projetos reais, eles vêm de um arquivo de configuração ou de variáveis de ambiente, e a aplicação usa um usuário próprio com privilégios limitados (via `GRANT`) em vez do `root`.
+ 
+> 💡 Uma versão mais enxuta do teste usa **try-with-resources**, que fecha a conexão sozinho (mesmo padrão visto na seção de impressão térmica):
+> ```java
+> public boolean testarConexao() {
+>     try (Connection con = conectar()) {
+>         return con != null;
+>     } catch (Exception e) {
+>         return false;
+>     }
+> }
+> ```
  
 ---
  
-### Enviando os dados — `action` e `method`
+### O indicador visual de status
  
-Embora não tenham sido detalhados na aula, esses dois atributos do `<form>` definem para onde e como os dados seguem:
+Em um PDV, o operador precisa saber de imediato se o sistema está falando com o banco **antes** de iniciar uma venda.
  
-```html
-<form action="processa_dados.php" method="POST">
+| Situação | Retorno de `testarConexao()` | Texto em `lblMysql` | Cor de `lblStatus` (•) |
+|---|---|---|---|
+| MySQL rodando | `true` | `"MySQL Conectado"` | Verde (`#009600`) |
+| MySQL parado ou senha errada | `false` | `"MySQL Desconectado"` | Vermelho (`Color.RED`) |
+ 
+> 💡 **Quando a verificação acontece:** o teste roda **uma única vez**, no construtor da janela, ao abrir o sistema. Se o MySQL cair depois, o indicador continua verde. Para um status realmente "em tempo real", seria preciso repetir o teste periodicamente (por exemplo, com um `javax.swing.Timer`).
+ 
+> 💡 Como esse teste roda na thread da interface, uma conexão que demore (por exemplo, a um servidor remoto fora do ar) congela a janela até o tempo limite. Com `localhost` e o serviço parado, a recusa é imediata e não há problema. Para banco em outra máquina, o teste costuma ir para uma thread separada (`SwingWorker`).
+ 
+---
+ 
+### Janela principal — Main.java
+ 
+```java
+package view;
+ 
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.Toolkit;
+import javax.swing.ImageIcon;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+ 
+import com.formdev.flatlaf.FlatLightLaf;
+import database.Database;
+ 
+public class Main extends JFrame {
+ 
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+ 
+    // Objeto da camada de banco de dados
+    private Database db = new Database();
+ 
+    public static void main(String[] args) {
+        // Visual moderno do FlatLaf (antes de criar qualquer componente)
+        FlatLightLaf.setup();
+ 
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Main frame = new Main();
+                    frame.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+ 
+    public Main() {
+        // Configurações da janela
+        setTitle("BL-PDV");
+        setIconImage(Toolkit.getDefaultToolkit()
+                .getImage(Main.class.getResource("/img/blpvd.png")));
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+ 
+        // Painel com layout absoluto
+        contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+ 
+        // --- RODAPÉ: status do banco de dados ---
+ 
+        // Ícone do banco (16x16)
+        JLabel lblDataBase = new JLabel("");
+        lblDataBase.setIcon(new ImageIcon(Main.class.getResource("/img/banco.png")));
+        lblDataBase.setBounds(10, 530, 16, 23);
+        contentPane.add(lblDataBase);
+ 
+        // Texto do status
+        JLabel lblMysql = new JLabel("");
+        lblMysql.setFont(new Font("Tahoma", Font.PLAIN, 11));
+        lblMysql.setBounds(32, 533, 130, 18);
+        contentPane.add(lblMysql);
+ 
+        // Ponto colorido (verde ou vermelho)
+        JLabel lblStatus = new JLabel("•");
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+        lblStatus.setFont(new Font("Tahoma", Font.BOLD, 20));
+        lblStatus.setBounds(165, 533, 15, 18);
+        contentPane.add(lblStatus);
+ 
+        // --- CABEÇALHO: data e calendário ---
+ 
+        // Ícone do calendário (24x24)
+        JLabel lblCalendario = new JLabel("");
+        lblCalendario.setIcon(new ImageIcon(Main.class.getResource("/img/calendario.png")));
+        lblCalendario.setBounds(620, 15, 24, 24);
+        contentPane.add(lblCalendario);
+ 
+        // Texto da data
+        JLabel lblData = new JLabel("");
+        lblData.setFont(new Font("Tahoma", Font.PLAIN, 12));
+        lblData.setBounds(650, 18, 120, 18);
+        contentPane.add(lblData);
+ 
+        // --- TESTE DE CONEXÃO ao abrir a janela ---
+        if (db.testarConexao()) {
+            System.out.println("Banco de Dados Conectado com Sucesso!");
+            lblMysql.setText("MySQL Conectado");
+            lblStatus.setForeground(new Color(0, 150, 0));   // verde
+        } else {
+            System.err.println("Erro ao Conectar com o Banco de Dados!");
+            lblMysql.setText("MySQL Desconectado");
+            lblStatus.setForeground(Color.RED);              // vermelho
+        }
+    }
+}
 ```
  
-| Atributo | Função |
-|---|---|
-| `action` | URL ou arquivo que receberá os dados ao clicar em **Submit** |
-| `method` | Método HTTP de envio |
+#### A troca dinâmica de cor
  
-| Método | Como envia | Quando usar |
+| Trecho | Função |
+|---|---|
+| `lblMysql.setText(...)` | Muda a legenda de texto durante a execução |
+| `lblStatus.setForeground(...)` | Muda a cor do caractere `•` |
+| `new Color(0, 150, 0)` | Verde escuro, mais legível que o verde puro |
+| `Color.RED` | Vermelho para falha |
+ 
+#### Absolute Layout — `setLayout(null)`
+ 
+Com `contentPane.setLayout(null)`, cada componente é posicionado manualmente por `setBounds(X, Y, largura, altura)`.
+ 
+```java
+lblMysql.setBounds(32, 533, 130, 18);
+//                 X   Y   larg alt
+```
+ 
+> 💡 O layout absoluto dá posição exata, pixel a pixel, mas **não se adapta** a mudanças de tamanho da janela. Combina com `setResizable(false)`, usado aqui. Em telas com escala de fonte/DPI diferente, textos podem ficar cortados.
+ 
+> 💡 O `getResource("/img/...")` só encontra as imagens se a pasta `img` estiver **dentro do classpath**, isto é, em uma pasta de código-fonte (`src`) do projeto. Se ela estiver fora, o `getResource` devolve `null` e a janela falha com `NullPointerException` ao abrir.
+ 
+---
+ 
+### Passo a passo — importar o driver MySQL
+ 
+```
+1. Site oficial do MySQL → Connector/J
+2. Versão 8.4.0, plataforma "Independent" → baixar o .zip
+3. Extrair e localizar mysql-connector-j-8.4.0.jar
+4. No Eclipse, abrir o projeto
+5. Arrastar o .jar para dentro da pasta lib
+6. Botão direito no .jar → Build Path → Add to Build Path
+```
+ 
+### Passo a passo — criar a base no Workbench
+ 
+```
+1. Abrir o MySQL Workbench e conectar na "Local instance 3306"
+2. Abrir uma nova aba de Query e colar o script SQL
+3. Ctrl + Shift + Enter para executar tudo
+4. Confirmar a criação no painel Schemas
+```
+ 
+### Passo a passo — rodapé no WindowBuilder
+ 
+```
+1. Abrir Main.java e ir para a aba Design
+2. Clicar no contentPane → Properties → Layout → Absolute Layout (null)
+ 
+3. Ícone do banco
+   JLabel no canto esquerdo do rodapé
+   variable: lblDataBase · icon: banco.png (16x16) · apagar o texto
+ 
+4. Legenda do banco
+   JLabel ao lado do ícone
+   variable: lblMysql · texto vazio
+ 
+5. Ponto de status
+   JLabel ao lado da legenda
+   variable: lblStatus · text: •  (Alt + 7 no teclado numérico)
+   fonte: Tahoma, Bold, 20 · alinhamento horizontal: Center
+ 
+6. Ctrl + S e conferir na aba Source
+```
+ 
+---
+ 
+### Resumo das peças do JDBC
+ 
+| Componente | Função | Usado aqui |
 |---|---|---|
-| `GET` | Anexa os dados na **URL** | Buscas e filtros — nunca para senhas ou dados sensíveis |
-| `POST` | Envia os dados no **corpo** da requisição HTTP | Cadastros e logins |
- 
-> ⚠️ **O formulário da aula não tem `method`, e o padrão é `GET`.** Ao clicar em "Enviar", os dados aparecem na barra de endereço (`?nome=...&pwd=...`), **inclusive a senha**. Como é só um laboratório, não há problema, mas é a razão de uma senha nunca poder ir por `GET`.
- 
-> ⚠️ `POST` mantém os dados fora da URL, do histórico e dos logs de acesso, mas **não os criptografa**. Quem protege os dados no trajeto é o **HTTPS** (porta 443, visto na wiki de Fundamentos da Web). E o `type="password"` apenas oculta os caracteres na tela.
+| Driver JDBC | Biblioteca que traduz o Java para o MySQL | `mysql-connector-j-8.4.0.jar` |
+| Nome da classe do driver | Carregada via `Class.forName()` | `com.mysql.cj.jdbc.Driver` |
+| URL de conexão | Endereço do servidor e do banco | `jdbc:mysql://localhost/blpdv` |
+| Objeto de conexão | Sessão ativa para enviar consultas | `java.sql.Connection` |
  
 ---
  
-### Passo a passo — criando o formulário
+### Exibindo a data atual no cabeçalho
  
+```java
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+ 
+// Dentro do construtor do Main, depois de criar o lblData:
+DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+lblData.setText(LocalDate.now().format(formatoData));
 ```
-1. Criar a pasta (ex: formulario) e abrir no VS Code (File → Open Folder)
-2. Criar formulario.html e form.css
-3. No <head>: <!DOCTYPE html>, <html lang="pt-BR">, meta viewport
-   e <link rel="stylesheet" href="form.css">
-4. Para cada campo, criar uma <div> com o <label> e o controle
-   (<input>, <select> ou <textarea>)
-5. Estilizar e testar no navegador:
-   → enviar e-mail sem o @
-   → enviar sem preencher os campos required
-```
+ 
+> 💡 Como só a data interessa, `LocalDate` é mais apropriado que `LocalDateTime` (que também guarda a hora). O resultado é o mesmo no formato `dd/MM/yyyy`.
  
 ---
  
 ### Erros Comuns
  
-#### Meta viewport mal escrita
- 
-```html
-<!-- ❌ Incorreto — sinais de igual duplicados e errados -->
-content="=width=device=width, initial-scale=1.0"
- 
-<!-- ✅ Correto -->
-content="width=device-width, initial-scale=1.0"
-```
- 
-#### Vários radios do mesmo grupo com `checked`
- 
-Só **um** radio de cada grupo deve ter `checked`. Se mais de um tiver, o navegador não mostra erro: ele mantém marcado apenas o **último** do grupo, o que esconde o engano.
- 
-#### `for` diferente do `id`
- 
-```html
-<!-- ❌ Incorreto — o rótulo não está ligado ao campo -->
-<label for="text">Nome</label>
-<input id="nome">
- 
-<!-- ✅ Correto -->
-<label for="nome">Nome</label>
-<input id="nome">
-```
- 
-#### Declaração repetida no CSS
- 
-```css
-/* ❌ A segunda linha sobrescreve a primeira por completo */
-button { margin: 50%; margin: 0 auto; }
-```
- 
----
- 
-### Referência rápida — Formulários
- 
-| Conceito | Função |
-|---|---|
-| `<form>` | Agrupa os campos e envia os dados |
-| `<meta name="viewport" ...>` | Adapta a página à tela do dispositivo |
-| `<label for="id">` | Liga o rótulo ao campo de mesmo `id` |
-| `type="text/password/email/number"` | Tipos de entrada |
-| `type="checkbox"` | Múltipla escolha |
-| `type="radio"` | Escolha única (mesmo `name` no grupo) |
-| `type="submit"` / `type="reset"` | Enviar / limpar |
-| `<select>`, `<option>`, `<optgroup>` | Lista suspensa e seus grupos |
-| `multiple` / `size` | Seleção múltipla / opções visíveis |
-| `<textarea>` | Texto de várias linhas |
-| `required` | Campo obrigatório |
-| `placeholder` | Texto de ajuda (não valida) |
-| `min` / `max` / `step` | Limites e intervalo de `number` |
-| `action` / `method` | Destino e método de envio |
-| `flex: 1` | Campo ocupa o espaço restante da linha |
-| `max-width` + `margin: 0 auto` | Centraliza e limita a largura do formulário |
- 
----
- 
-## Menus Off-Canvas com CSS Puro
- 
-### Ideia principal
- 
-Criação de menus suspensos e **gavetas laterais (Off-Canvas)** usando somente **HTML5 e CSS3**, sem JavaScript para controlar a animação ou a visibilidade.
- 
-> **Analogia da porta de correr:** a porta de um guarda-roupa planejado fica guardada no canto; quando você puxa o puxador (passa o mouse), ela desliza suavemente no trilho até cobrir o espaço.
- 
-Um menu **Off-Canvas** é um padrão de navegação em que o contêiner do menu fica posicionado **fora da janela visível** (`left: -60vw`) e **desliza para dentro** quando o usuário passa o mouse (`:hover`) sobre o item correspondente, com o movimento animado por `transition`.
- 
-```
-┌───────────────────────────────┬─────────────────────────────────┐
-│ FORA DA TELA (left: -60vw)    │   TELA VISÍVEL DO NAVEGADOR     │
-│ ┌───────────────────────────┐ │ ┌─────────────────────────────┐ │
-│ │ sidebar (menu)            │ │ │ .main (100vw x 100vh)       │ │
-│ │  - Item a.1               │ │ │ [Item A][Item B][Item C]    │ │
-│ │  - Item a.2               │ │ │                             │ │
-│ └───────────────────────────┘ │ └─────────────────────────────┘ │
-└───────────────────────────────┴─────────────────────────────────┘
-                 └──── Passar o mouse (left: 0) ────┘
-                       → o menu desliza para a direita
-```
- 
----
- 
-### Conceitos usados
- 
-#### Unidades relativas à janela — `vw` e `vh`
- 
-| Unidade | Significado |
-|---|---|
-| `1vw` | **1% da largura** da janela visível do navegador (`100vw` = largura toda) |
-| `1vh` | **1% da altura** da janela visível (`100vh` = altura toda) |
- 
-#### Comparativo de unidades
- 
-| Unidade | Tipo | Referência de cálculo | Uso ideal |
-|---|---|---|---|
-| `px` | Absoluta | Pixels da tela | Bordas, sombras, ícones pequenos |
-| `%` | Relativa | Tamanho do **elemento pai direto** | Colunas e layouts fluidos internos |
-| `vw` / `vh` | Relativa | Tamanho total da **janela do navegador** | Menus Off-Canvas, modais, seções de tela cheia |
- 
-#### Posicionamento — `position`
- 
-| Valor | Em relação a quê | Aceita `top/left/right/bottom`? | Sai do fluxo? |
-|---|---|---|---|
-| `static` (padrão) | Fluxo normal do documento | Não | Não |
-| `relative` | À sua própria posição original | Sim | Não (deixa o espaço vago) |
-| `absolute` | Ao ancestral mais próximo com `position` diferente de `static` | Sim | Sim |
-| `fixed` | À **janela do navegador** | Sim | Sim (fica parado ao rolar a página) |
- 
-#### Transição — `transition`
- 
-```css
-transition: left 1s;
-/*          propriedade  duração */
-```
- 
-Faz a mudança de uma propriedade acontecer **gradualmente** em vez de instantânea. A sintaxe completa é `transition: [propriedade] [duração] [função-de-tempo] [atraso]`.
- 
-| Função de tempo | Comportamento |
-|---|---|
-| `ease` (padrão) | Começa devagar, acelera e termina devagar |
-| `linear` | Velocidade constante |
-| `ease-in` | Começa devagar |
-| `ease-out` | Termina devagar |
- 
-#### Combinador `>` e pseudoclasse `:hover`
- 
-| Elemento | Função |
-|---|---|
-| `>` | Aplica a regra **somente aos filhos diretos** do pai, sem atingir subníveis aninhados |
-| `:hover` | Ativada no instante em que o cursor do mouse fica sobre o elemento |
- 
----
- 
-### Projeto — menu.html
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menus Interativos e Off-Canvas</title>
-    <link rel="stylesheet" href="menus.css">
-</head>
-<body>
-    <div class="main">
-        <ul>
-            <li>Item A
-                <ul class="sidebar">
-                    <li>Item a.1</li>
-                    <li>Item a.2</li>
-                    <li>Item a.3</li>
-                    <li>Item a.4</li>
-                </ul>
-            </li>
-            <li>Item B
-                <ul>
-                    <li>Item b.1</li>
-                    <li>Item b.2</li>
-                    <li>Item b.3</li>
-                    <li>Item b.4</li>
-                </ul>
-            </li>
-            <li>Item C</li>
-            <li>Item D</li>
-        </ul>
-    </div>
-</body>
-</html>
-```
- 
-### Projeto — menus.css
- 
-```css
-/* Reset básico e família de fontes */
-* {
-    font-family: Arial, Helvetica, sans-serif;
-    box-sizing: border-box;
-}
- 
-/* Remove os marcadores das listas */
-ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
- 
-/* Área principal: ocupa toda a janela visível */
-.main {
-    width: 100vw;
-    height: 100vh;
-}
- 
-/* Itens do menu principal em linha horizontal (Flexbox) */
-.main > ul {
-    display: flex;
-    background-color: #f0f0f0;
-}
- 
-/* Cada item ocupa 20% do container pai */
-.main > ul > li {
-    width: 20%;
-    padding: 10px;
-    text-align: center;
-    cursor: pointer;
-}
- 
-/* Esconde por padrão as sublistas */
-ul > li > ul {
-    display: none;
-}
- 
-/* Destaque ao passar o mouse no item */
-ul > li:hover {
-    background-color: #d9caf7;
-}
- 
-/* Mostra a sublista comum como bloco ao passar o mouse */
-ul > li:hover > ul {
-    display: block;
-    padding-left: 0;
-}
- 
-/* Itens dentro da sublista */
-ul > li:hover > ul > li {
-    min-height: 1.5rem;
-    background-color: #b897f9;
-    padding: 5px;
-    margin-top: 2px;
-}
- 
-/* ================================================ */
-/* MENU LATERAL OFF-CANVAS (SIDEBAR)                */
-/* ================================================ */
- 
-/* Estado inicial: escondido fora da tela, à esquerda */
-.main > ul > li > ul.sidebar {
-    display: block;
-    position: fixed;
-    top: 40px;
-    left: -60vw;             /* empurra o menu 60% da largura para fora da tela */
-    width: 60vw;             /* largura do menu quando aberto */
-    height: 100vh;
-    background-color: #bfa5ed;
-    padding: 12px;
-    transition: left 1s;     /* desliza suavemente durante 1 segundo */
-}
- 
-/* Estado ativo: desliza para dentro ao passar o mouse no item pai */
-.main > ul > li:hover > ul.sidebar {
-    left: 0;
-}
-```
- 
----
- 
-### Desmontando o menu Off-Canvas
- 
-#### Estado inicial — `ul.sidebar`
- 
-| Regra | Efeito |
-|---|---|
-| `position: fixed` | Retira o menu do fluxo e o prende à janela do navegador |
-| `left: -60vw` | Desloca o menu 60% da largura da tela para a esquerda |
-| `width: 60vw` | Como a largura também é 60vw, o menu fica **totalmente oculto** fora da tela |
-| `transition: left 1s` | "Quando o valor de `left` mudar, não mude na hora — anime durante 1 segundo" |
- 
-#### Estado ativo — `li:hover > ul.sidebar`
- 
-Quando o cursor fica sobre o item pai, `left` passa para `0`. O CSS ativa a transição e o menu **desliza para dentro** da tela.
- 
----
- 
-### Por que a sidebar usa `display: block` e não `display: none`
- 
-As demais sublistas usam `display: none` para ficarem escondidas. A **sidebar é uma exceção** e é escondida **fora da tela**.
- 
-```css
-ul > li > ul              { display: none; }    /* sublistas comuns */
-.main > ul > li > ul.sidebar { display: block; } /* sidebar */
-```
- 
-> 💡 A propriedade `display` **não pode ser animada**: ela alterna instantaneamente entre `none` e `block`, e a transição não teria o que interpolar. Por isso a sidebar fica sempre renderizada (`display: block`) e é só **movida** com `left`, que é uma propriedade animável. A regra da sidebar também tem especificidade maior que `ul > li > ul`, então vence e mantém o `block`.
- 
-> 💡 A `transition` está no estado **base** da `.sidebar`, e não só no `:hover`. Por isso ela vale nos **dois sentidos**: o menu desliza para dentro ao passar o mouse **e** desliza de volta ao tirá-lo. Colocada só no `:hover`, a animação aconteceria apenas na entrada.
- 
-> 💡 O menu continua aberto enquanto o mouse está sobre ele, mesmo estando fora do retângulo do item A, porque a sidebar é **descendente** desse `<li>` — passar o mouse sobre um descendente conta como `:hover` do ancestral.
- 
----
- 
-### Passo a passo — animação Off-Canvas
- 
-```
-1. Estruturar o HTML com aninhamento
-   <ul> principal + <ul class="sidebar"> dentro de um dos <li>
- 
-2. Definir a largura relativa: width: 60vw
- 
-3. Esconder fora da tela
-   position: fixed + left: -60vw
- 
-4. Criar o gatilho :hover
-   .pai:hover > .sidebar { left: 0; }
- 
-5. Adicionar a transição
-   transition: left 1s;   (no estado base da .sidebar)
-```
- 
----
- 
-### Cuidados no código da aula
- 
-> ⚠️ **Rolagem indesejada com `100vw × 100vh`:** o `<body>` tem **margem padrão de 8px** do navegador, e o CSS da aula não a remove. Somada ao `.main` de `100vw × 100vh`, ela faz a página ultrapassar a janela e aparecer **barra de rolagem**. A correção é `body { margin: 0; }`. Além disso, `100vw` inclui a largura da barra de rolagem vertical, quando existe.
- 
-> 💡 A sidebar tem `top: 40px` e `height: 100vh`, então seu final passa **40px da base da janela**. Para encaixar exatamente, dá para usar `height: calc(100vh - 40px)`.
- 
-> ⚠️ **Menus com `:hover` não funcionam bem em telas de toque** (celulares e tablets), porque não há cursor para passar por cima. Em projetos reais, usa-se JavaScript para alternar uma classe (por exemplo `.ativo`) ao clicar ou tocar, com atributos de acessibilidade como `aria-expanded="true/false"`. Os itens deste exemplo também não são navegáveis por teclado, já que são `<li>` de texto sem `<a>` nem `tabindex`.
- 
----
- 
-### Erros Comuns
- 
-#### Cálculo errado de porcentagem
- 
-```
-❌ "Pai com 1000px, filho com 20% tem 200%"
-✅ 20% de 1000px = 200px (pixels), não 200%
-```
- 
-#### Meta viewport mal escrita
- 
-```html
-<!-- ❌ Incorreto -->
-content="width=device=width, initial-scale=1.0"
- 
-<!-- ✅ Correto -->
-content="width=device-width, initial-scale=1.0"
-```
- 
----
- 
-### Referência rápida — Off-Canvas
- 
-| Conceito | Função |
-|---|---|
-| `100vw` / `100vh` | Largura / altura total da janela do navegador |
-| `position: fixed` | Prende o elemento à janela, fora do fluxo |
-| `left: -60vw` | Esconde a sidebar fora da tela (com `width: 60vw`) |
-| `transition: left 1s` | Anima a mudança de `left` durante 1 segundo |
-| `.pai:hover > .sidebar { left: 0; }` | Gatilho que traz a sidebar para a tela |
-| `>` | Seleciona apenas filhos diretos |
-| `display: none` | Esconde sem possibilidade de animar |
- 
----
- 
-## Tabelas Avançadas, SEO e Favicon
- 
-### Ideia principal
- 
-Aprofundamento em tabelas complexas: combinação de **mesclagem horizontal (`colspan`)** e **vertical (`rowspan`)** com imagens, links externos, favicon e **metadados de SEO** no `<head>`, tudo estilizado por CSS externo.
- 
----
- 
-### Meta tags de SEO e favicon
- 
-```html
-<head>
-    <meta charset="UTF-8">
-    <meta name="description" content="Aqui você encontra conteúdos e comparações referentes ao sistema operacional Linux e suas distribuições.">
-    <meta name="keywords" content="linux, ubuntu, opensuse, red hat, debian, sistema operacional">
- 
-    <link rel="icon" href="favicon.ico">
-    <link rel="stylesheet" type="text/css" href="estilo.css">
- 
-    <title>Tabela Comparativa Linux</title>
-</head>
-```
- 
-| Tag | Função |
-|---|---|
-| `<meta name="description">` | Resumo da página, lido pelos buscadores (como o Google) para exibir nos resultados |
-| `<meta name="keywords">` | Palavras-chave relacionadas ao tema do site |
-| `<link rel="icon" href="...">` | Ícone em miniatura exibido na aba do navegador (favicon) |
-| `<link rel="stylesheet" href="...">` | Liga o CSS externo |
- 
-> ⚠️ **`keywords` hoje quase não tem efeito.** O Google deixou de usar a meta tag `keywords` para classificar páginas. Já a `description` **não define a posição** nos resultados, mas costuma ser usada como **trecho exibido** abaixo do título, e por isso influencia se a pessoa clica ou não. Vale caprichar na `description` e não depender de `keywords`.
- 
----
- 
-### Projeto — tabelalinux.html
- 
-```html
-<body>
-    <table id="tabela">
-        <!-- Cabeçalho com título e logo -->
-        <tr>
-            <td colspan="3">
-                <h1>A história do Linux</h1>
-            </td>
-            <td>
-                <a target="_blank" href="https://www.ubuntu.com/">
-                    <img src="tux4.png" alt="Mascote Tux do Linux" width="50">
-                </a>
-            </td>
-        </tr>
- 
-        <!-- Barra amarela de navegação -->
-        <tr class="yellow">
-            <td><a target="_blank" href="https://ubuntu.com/">UBUNTU</a></td>
-            <td><a target="_blank" href="https://www.opensuse.org/">OpenSUSE</a></td>
-            <td><a target="_blank" href="https://www.redhat.com/">RED HAT</a></td>
-            <td><a target="_blank" href="https://www.debian.org/">DEBIAN</a></td>
-        </tr>
- 
-        <!-- Linha de espaçamento -->
-        <tr>
-            <td colspan="4"><br></td>
-        </tr>
- 
-        <!-- Imagem principal (3 colunas × 4 linhas) + lista de distribuições -->
-        <tr>
-            <td colspan="3" rowspan="4">
-                <img src="ubuntu.png" alt="Banner Ubuntu Linux" width="300">
-            </td>
-            <td><h3>UBUNTU</h3></td>
-        </tr>
-        <tr><td><h3>RED HAT</h3></td></tr>
-        <tr><td><h3>OpenSUSE</h3></td></tr>
-        <tr><td><h3>DEBIAN</h3></td></tr>
- 
-        <!-- Separação e rodapé -->
-        <tr>
-            <td class="ouro" colspan="4"><br></td>
-        </tr>
-        <tr class="yellow">
-            <td colspan="4">RODAPÉ INFORMATIVO</td>
-        </tr>
-        <tr>
-            <td class="ouro" colspan="4">
-                Desenvolvido por: Gabriel Bispo
-            </td>
-        </tr>
-    </table>
-</body>
-```
- 
-#### Como a grade fecha — a célula de 3 × 4
- 
-```html
-<td colspan="3" rowspan="4">
-```
- 
-Essa única célula **mescla 3 colunas na horizontal e 4 linhas na vertical**: a imagem do Ubuntu ocupa um grande bloco à esquerda, enquanto os quatro nomes de distribuições ficam alinhados ao lado, na 4ª coluna.
- 
-```
-Linha 4:  [ imagem (3 col × 4 linhas) ]  [ UBUNTU   ]
-Linha 5:  [        ↓ (coberta)         ]  [ RED HAT  ]
-Linha 6:  [        ↓ (coberta)         ]  [ OpenSUSE ]
-Linha 7:  [        ↓ (coberta)         ]  [ DEBIAN   ]
-```
- 
-Por isso, nas linhas 5, 6 e 7 existe **uma única** `<td>` cada: as três primeiras colunas já estão ocupadas pelo `rowspan`.
- 
-> 💡 Os links usam `target="_blank"` (abrem em nova aba). Navegadores modernos já tratam esses links como `noopener` por padrão, mas é comum escrever `rel="noopener"` por compatibilidade com versões antigas.
- 
----
- 
-### Projeto — estilo.css
- 
-```css
-@charset "UTF-8";
- 
-/* Fundo do documento */
-body {
-    background: url("fundo2.png");
-    margin: 0;
-    padding: 20px;
-}
- 
-/* Tabela principal */
-table#tabela {
-    width: 100%;
-    height: 100%;
-    border: 2px solid gold;
-    border-spacing: 0px;        /* remove a lacuna entre as bordas das células */
-    font-family: 'Comic Sans MS', sans-serif;
-    text-align: center;
-}
- 
-/* Células */
-td {
-    border: 2px solid gold;
-    padding: 5px;               /* espaço interno */
-    vertical-align: middle;
-}
- 
-/* Linhas amarelas */
-tr.yellow {
-    background-color: yellow;
-    font-family: 'Comic Sans MS', sans-serif;
-    font-weight: bold;
-}
- 
-/* Células douradas/laranjas */
-td.ouro {
-    background-color: #ffa500;
-    font-family: 'Comic Sans MS', sans-serif;
-    font-weight: bold;
-    font-size: 12pt;
-}
- 
-/* Título principal */
-h1 {
-    text-align: center;
-    font-family: 'Comic Sans MS', sans-serif;
-    color: #ffffff;
-}
- 
-/* Links da barra amarela */
-tr.yellow a {
-    color: black;
-    text-decoration: none;
-}
- 
-tr.yellow a:hover {
-    color: red;
-    text-decoration: underline;
-}
-```
- 
-| Regra | O que faz |
-|---|---|
-| `@charset "UTF-8"` | Informa a codificação do arquivo CSS (precisa ser a **primeira linha**) |
-| `background: url("fundo2.png")` | Imagem de fundo da página |
-| `border-spacing: 0px` | Elimina o espaço padrão entre as células |
-| `vertical-align: middle` | Alinha o conteúdo ao meio da célula |
-| `tr.yellow a:hover` | Muda cor e sublinhado do link ao passar o mouse |
- 
----
- 
-### `border-spacing` vs `border-collapse`
- 
-As anotações tratam os dois como equivalentes, mas **não são**:
- 
-| | `border-spacing: 0` | `border-collapse: collapse` |
+| Erro | Causa | Solução |
 |---|---|---|
-| Efeito nas bordas | Cada célula desenha a **própria borda** | As bordas de células vizinhas se **fundem em uma só** |
-| Borda de `2px` entre duas células | Fica com **4px** (2px + 2px) | Fica com **2px** |
-| `border-spacing` | É o que define a lacuna | É **ignorado** |
+| `ClassNotFoundException: com.mysql.cj.jdbc.Driver` | O `.jar` do MySQL não está no Build Path | Conferir se `mysql-connector-j-8.4.0.jar` aparece em *Referenced Libraries* |
+| Texto cortado na `JLabel` | Largura do `setBounds()` pequena demais para o texto | Definir largura suficiente na criação (mínimo ~120 px para `"MySQL Desconectado"`) |
+| `Unknown database 'blpdv'` | O banco ainda não foi criado, ou o nome da URL está diferente | Rodar `CREATE DATABASE blpdv;` no Workbench e conferir a grafia |
  
-> 💡 No exemplo, com `border-spacing: 0` e `border: 2px` em cada `<td>`, as linhas internas da tabela aparecem **mais grossas** que a borda externa. Com `border-collapse: collapse`, a espessura fica uniforme.
- 
-> 💡 `height: 100%` na tabela só tem efeito se o elemento pai tiver altura definida. Como o `<body>` não tem, esse `100%` não muda nada aqui.
+> ⚠️ O erro do texto cortado só aparece depois: o texto vazio (`""`) não denuncia o problema na hora de desenhar a tela. Ele só aparece quando o código troca o texto para `"MySQL Desconectado"`, por isso a largura precisa ser prevista desde o `setBounds()`.
  
 ---
  
-### Tabelas para layout vs tabelas para dados
+### Referência rápida — JDBC
  
-Nos anos 1990 e início dos 2000, tabelas HTML eram usadas para montar o **layout inteiro** de sites. Hoje essa prática é obsoleta e prejudica a acessibilidade e o SEO.
- 
-| Uso | O que usar |
-|---|---|
-| Layout da página | **Flexbox** e **CSS Grid** |
-| Dados tabulares e relatórios | `<table>` |
- 
-> 💡 O exemplo do Linux é um **exercício de `colspan` e `rowspan`**. Note que ele usa a tabela para cabeçalho, barra de navegação, banner e rodapé — ou seja, justamente como **layout**. Em um site real, essas partes seriam `<header>`, `<nav>`, `<main>` e `<footer>` com Flexbox, e a `<table>` ficaria só para dados comparativos.
- 
----
- 
-### Erros Comuns em tabelas e CSS
- 
-#### `width` em `<tr>`
- 
-```css
-/* ❌ Incorreto — width não se aplica a linhas de tabela */
-tr.yellow { width: 292px; }
+```java
+Class.forName("com.mysql.cj.jdbc.Driver");   // opcional no Connector/J 8
+Connection con = DriverManager.getConnection(
+        "jdbc:mysql://localhost/nome_banco", "usuario", "senha");
 ```
  
-**Correto:** aplicar a largura nas células `<td>` ou na `<table>`.
- 
-#### Valor inexistente em `vertical-align`
- 
-```css
-/* ❌ Incorreto — "center" não existe para esta propriedade */
-vertical-align: center;
- 
-/* ✅ Correto */
-vertical-align: middle;
+```sql
+CREATE DATABASE blpdv DEFAULT CHARACTER SET utf8;
+USE blpdv;
+CREATE TABLE tabela ( id INT AUTO_INCREMENT PRIMARY KEY );
 ```
- 
----
- 
-### Referência rápida — Tabelas, SEO e Favicon
  
 | Conceito | Função |
 |---|---|
-| `colspan="n"` | Mescla células na horizontal |
-| `rowspan="n"` | Mescla células na vertical |
-| `colspan` + `rowspan` | Uma célula pode mesclar nos dois sentidos |
-| `border-spacing: 0` | Remove a lacuna entre células (bordas continuam duplas) |
-| `border-collapse: collapse` | Funde as bordas de células vizinhas |
-| `vertical-align: middle` | Alinha o conteúdo ao meio da célula |
-| `<meta name="description">` | Trecho que o buscador pode exibir nos resultados |
-| `<meta name="keywords">` | Palavras-chave (efeito mínimo hoje) |
-| `<link rel="icon" href="favicon.ico">` | Ícone da aba do navegador |
-| `@charset "UTF-8"` | Codificação do arquivo CSS (primeira linha) |
-| Flexbox / Grid | Para layout; `<table>` só para dados |
+| JDBC | Padrão Java para acessar bancos relacionais |
+| `mysql-connector-j-8.4.0.jar` | Driver do MySQL (na pasta `lib` + Build Path) |
+| `DriverManager.getConnection()` | Autentica e abre a sessão |
+| `Connection.close()` | Libera a conexão (evita *connection leak*) |
+| `testarConexao()` | Abre e fecha uma sessão para checar a disponibilidade |
+| `setLayout(null)` | Layout absoluto — posição por `setBounds` |
+| `setForeground(Color)` | Muda a cor do texto/caractere do componente |
+| `jdbc:mysql://host/banco` | Formato da URL de conexão |
  
 ---
  
