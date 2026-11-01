@@ -23,6 +23,7 @@
 - [Formulários em HTML5](#formulários-em-html5)
 - [Menus Off-Canvas com CSS Puro](#menus-off-canvas-com-css-puro)
 - [Tabelas Avançadas, SEO e Favicon](#tabelas-avançadas-seo-e-favicon)
+- [Projeto Biblioteca Senac — CSS Grid e Modal](#projeto-biblioteca-senac--css-grid-e-modal)
 ---
  
 ## O que é HTML
@@ -2224,8 +2225,436 @@ vertical-align: middle;
  
 ---
  
+## Projeto Biblioteca Senac — CSS Grid e Modal
+ 
+### Ideia principal
+ 
+Estrutura completa de front-end para a landing page da **Biblioteca Senac Tatuapé**: recursos disponíveis, agenda de atividades, indicação de livros e agendamento de espaço. A aula introduz o **CSS Grid** (layout em duas dimensões, usado na grade do calendário) e a estrutura de um **Modal** (janela sobreposta), deixando a página pronta para receber a lógica em JavaScript na etapa seguinte.
+ 
+> **Analogia do Modal:** é como colocar um cartão impresso de aviso sobre a página de um livro. O livro continua lá embaixo, mas a atenção fica presa ao cartão até você fechá-lo.
+ 
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ HEADER: Logo + Título + Menu de Navegação (Flexbox)              │
+├─────────────────────────────────────────────────────────────────┤
+│ SECTION: Recursos (Livros, Jogos, Computadores)                  │
+├─────────────────────────────────────────────────────────────────┤
+│ SECTION: Agenda (Grade CSS Grid de 7 colunas)                    │
+│ ┌────┬────┬────┬────┬────┬────┬────┐                            │
+│ │Dom │Seg │Ter │Qua │Qui │Sex │Sáb │                            │
+│ ├────┼────┼────┼────┼────┼────┼────┤                            │
+│ │ 01 │ 02 │ 03 │ 04 │ 05 │ 06 │ 07 │                            │
+│ └────┴────┴────┴────┴────┴────┴────┘                            │
+├─────────────────────────────────────────────────────────────────┤
+│ MODAL SOBREPOSTO (position: fixed + z-index: 1000)               │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ [X] Título do Evento                                        │ │
+│ │ Data: 15/03/2027                                            │ │
+│ │ Descrição do evento detalhado aqui...                       │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────┘
+```
+ 
+---
+ 
+### CSS Grid vs Flexbox
+ 
+| Critério | CSS Grid (`display: grid`) | Flexbox (`display: flex`) |
+|---|---|---|
+| Dimensão | **2D** — controla linhas e colunas ao mesmo tempo | **1D** — controla alinhamento em uma linha OU em uma coluna |
+| Abordagem | *Grid-first* — define a estrutura antes do conteúdo | *Content-first* — alinha elementos existentes |
+| Uso neste projeto | Grade de 7 colunas do calendário (`.cal-grid`) | Links do menu (`nav ul`) e cabeçalho (`header`) |
+ 
+> 💡 Vale lembrar a seção [Layouts com Flexbox](#layouts-com-flexbox--container-box-e-galeria), já vista: o Flexbox é ótimo para **uma fileira** de itens. Quando é preciso controlar **linhas e colunas juntas** — como um calendário, onde cada dia precisa ficar numa posição exata da grade — o Grid é a ferramenta certa.
+ 
+---
+ 
+### Configurando a grade do calendário
+ 
+```css
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+```
+ 
+| Propriedade | Função |
+|---|---|
+| `display: grid` | Ativa o modelo de grade bidimensional |
+| `grid-template-columns: repeat(7, 1fr)` | Cria **7 colunas de largura igual** — `1fr` = 1 fração do espaço disponível |
+| `gap: 5px` | Espaçamento uniforme entre as células |
+ 
+> 💡 `repeat(7, 1fr)` é um atalho para `1fr 1fr 1fr 1fr 1fr 1fr 1fr`. Como cada coluna recebe exatamente **1 fração**, todas ficam com a **mesma largura**, dividindo o espaço disponível igualmente — perfeito para mapear os 7 dias da semana.
+ 
+```css
+.cal-dia {
+    padding: 10px;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    text-align: center;
+    border-radius: 4px;
+}
+ 
+.cal-dia.semana { font-weight: bold; background-color: #004080; color: #ffffff; }
+.cal-dia.evento { background-color: #ffeb3b; font-weight: bold; cursor: pointer; }
+.cal-dia.vazio  { background-color: transparent; border: none; }
+```
+ 
+| Classe | Representa |
+|---|---|
+| `.cal-dia` | Célula padrão de um dia |
+| `.cal-dia.semana` | Cabeçalho da grade (Dom, Seg, Ter...) |
+| `.cal-dia.evento` | Dia com evento marcado — destacado e clicável |
+| `.cal-dia.vazio` | Célula sem número, usada para alinhar o primeiro dia do mês na coluna certa |
+ 
+> 💡 O `.cal-dia.vazio` resolve um problema clássico de calendários: o dia 1º de um mês quase nunca cai num domingo. As células vazias **preenchem o início da grade** até a coluna do dia da semana correta, sem desenhar nada visível.
+ 
+---
+ 
+### Estrutura HTML — bibliotecasenac.html
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Senac Tatuapé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <header>
+        <div class="logo-container">
+            <img src="logo_senac.png" alt="Logo do Senac">
+            <h1>Biblioteca Senac Tatuapé</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#agenda">Agenda</a></li>
+                <li><a href="#indicacoes">Indicações</a></li>
+                <li><a href="#agendamento">Agendamento</a></li>
+            </ul>
+        </nav>
+    </header>
+ 
+    <main>
+        <section id="recursos">
+            <h2>Recursos Disponíveis</h2>
+            <ul>
+                <li>Livros</li>
+                <li>Jogos e videogame</li>
+                <li>Jogos de tabuleiro</li>
+                <li>Computadores para uso dos alunos</li>
+            </ul>
+        </section>
+ 
+        <section id="agenda">
+            <h2>Agenda de Atividades - 2027</h2>
+            <div id="calendar"></div>
+        </section>
+ 
+        <!-- Estrutura do Modal -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="fecharModal()">&times;</span>
+                <h2 id="modal-titulo"></h2>
+                <p><strong>Data: </strong><span id="modal-data"></span></p>
+                <p id="modal-descricao"></p>
+            </div>
+        </div>
+ 
+        <section id="indicacoes">
+            <h2>Indique um livro</h2>
+            <form id="form-indicacao">
+                <label for="nome">Seu Nome:</label>
+                <input type="text" id="nome" required>
+ 
+                <label for="livro">Título do livro:</label>
+                <input type="text" id="livro" required>
+ 
+                <button type="submit">Enviar</button>
+            </form>
+ 
+            <h3>Indicações recebidas</h3>
+            <ul id="lista-indicacoes"></ul>
+        </section>
+ 
+        <section id="agendamento">
+            <h2>Agendamento de Espaço</h2>
+            <p>O espaço pode ser reservado para atividades das turmas da unidade Tatuapé.</p>
+            <button onclick="alert('Entre em contato com a biblioteca!')">Agendar</button>
+        </section>
+    </main>
+ 
+    <footer>
+        <p>&copy; 2027 Biblioteca Senac Tatuapé</p>
+    </footer>
+ 
+    <script src="script.js"></script>
+</body>
+</html>
+```
+ 
+> 💡 **`&copy;`** é uma *entidade HTML* — a forma segura de escrever o símbolo `©` sem risco de o navegador interpretar o caractere errado dependendo da codificação. `&times;` (usado no botão de fechar) funciona do mesmo jeito para o `×`.
+ 
+---
+ 
+### Estilização — style.css
+ 
+```css
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #f5f5f5;
+    color: #333;
+}
+ 
+header {
+    background-color: #ffffff;
+    color: #004080;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+ 
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+ 
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+ 
+section {
+    padding: 20px;
+    background-color: #ffffff;
+    margin: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+ 
+/* ===== MODAL ===== */
+.modal {
+    display: none;                          /* escondido até o JS ativar */
+    position: fixed;                        /* fixo em relação à janela */
+    z-index: 1000;                          /* por cima de tudo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);   /* cortina escura semitransparente */
+}
+ 
+.modal-content {
+    background-color: #ffffff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+ 
+.close {
+    float: right;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+ 
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #004080;
+    color: #ffffff;
+    margin-top: 20px;
+}
+```
+ 
+---
+ 
+### Desmontando o Modal
+ 
+| Regra | O que faz |
+|---|---|
+| `display: none` | Oculta a janela no carregamento inicial da página |
+| `position: fixed; top: 0; left: 0; width: 100%; height: 100%` | Prende o fundo do modal à **tela inteira**, independentemente da rolagem |
+| `z-index: 1000` | Garante que o modal fique **acima** de cabeçalhos, botões e imagens |
+| `background-color: rgba(0, 0, 0, 0.5)` | Preto (`0,0,0`) com **50% de opacidade** — cria a cortina escura ao redor da caixa |
+ 
+> 💡 `rgba()` tem 4 valores: Vermelho, Verde, Azul e **Alpha** (opacidade, de `0` transparente a `1` opaco). `rgba(0, 0, 0, 0.5)` é preto com metade da opacidade — por isso o fundo da página ainda aparece, só escurecido.
+ 
+#### Caixa branca centralizada — `.modal-content`
+ 
+```css
+margin: 10% auto;
+width: 90%;
+max-width: 500px;
+```
+ 
+| Parte | Função |
+|---|---|
+| `margin: 10% auto` | `10%` empurra a caixa para baixo do topo; `auto` centraliza horizontalmente |
+| `width: 90%` + `max-width: 500px` | Mesmo padrão responsivo já visto nos [Formulários](#formulários-em-html5): ocupa 90% em telas pequenas, para de crescer em 500px |
+ 
+#### O botão de fechar — `.close`
+ 
+```html
+<span class="close" onclick="fecharModal()">&times;</span>
+```
+ 
+| Elemento | Função |
+|---|---|
+| `&times;` | Entidade HTML do símbolo `×` |
+| `onclick="fecharModal()"` | Chama uma função JavaScript (a ser criada na próxima etapa) |
+| `float: right` | Empurra o `×` para o canto superior direito da caixa |
+ 
+> ⚠️ **Erro de sintaxe no CSS da aula:** a regra `.close:hover { color: #red; }` é **inválida** — `#` só vale para cores em hexadecimal (`#ff0000`), e `red` é um nome de cor, não um valor hex. O `#` antes do nome quebra a regra, e o navegador **ignora a linha inteira**, sem avisar erro algum. A forma correta é uma das duas:
+> ```css
+> .close:hover { color: red; }     /* nome da cor, sem # */
+> .close:hover { color: #ff0000; } /* hexadecimal, com # */
+> ```
+ 
+---
+ 
+### Camadas de exibição no front-end
+ 
+| Estrutura | Propriedade-chave | Posição no documento | Função |
+|---|---|---|---|
+| Fluxo normal | `position: static` | Segue a ordem natural das tags | Texto, seções, rodapé |
+| Camada sobreposta (Modal) | `position: fixed` + `z-index: 1000` | Flutua fixo acima de tudo | Avisos e detalhes sem trocar de página |
+ 
+> 💡 Revendo a tabela de `position` já vista nos [Menus Off-Canvas](#menus-off-canvas-com-css-puro): o Modal usa o mesmo `position: fixed` da sidebar — a diferença é que aqui ele cobre a **tela inteira**, e o `z-index` garante que fique por cima mesmo de outros elementos com posicionamento especial.
+ 
+---
+ 
+### Preparando o DOM para o JavaScript
+ 
+A página foi deixada com **IDs únicos** como pontos de encaixe para a lógica que virá na próxima aula:
+ 
+| ID | Onde o JavaScript vai atuar |
+|---|---|
+| `#calendar` | Receberá a grade de dias do mês, montada por um laço de repetição |
+| `#modal` | Terá o `display` alternado entre `none` e `block` ao clicar em um dia com evento |
+| `#modal-titulo`, `#modal-data`, `#modal-descricao` | Preenchidos com os dados do evento clicado |
+| `#form-indicacao`, `#lista-indicacoes` | Capturam e listam os livros indicados pelos usuários |
+ 
+```javascript
+// Prévia de como o JS vai interagir com esses IDs:
+document.getElementById('calendar')   // onde as divs dos dias são criadas
+document.getElementById('modal')      // alterna display: none ↔ block
+ 
+function fecharModal() {
+    document.getElementById('modal').style.display = 'none';
+}
+```
+ 
+> 💡 Como `fecharModal()` já é chamado no `onclick` do HTML, a página está pronta para funcionar assim que essa função existir em `script.js` — é por isso que o arquivo foi criado vazio nesta etapa, só para a ligação (`<script src="script.js">`) não falhar.
+ 
+---
+ 
+### Passo a passo — configurando o projeto
+ 
+```
+1. Criar a pasta bibliotecasenac e abrir no VS Code
+2. Baixar a logo do Senac → logo_senac.png → salvar na pasta do projeto
+3. Criar bibliotecasenac.html
+4. Criar style.css
+5. Criar script.js (vazio por enquanto)
+6. Conferir as ligações no HTML:
+   <link rel="stylesheet" href="style.css">  (no <head>)
+   <script src="script.js"></script>         (antes de </body>)
+```
+ 
+---
+ 
+### Erros Comuns
+ 
+#### Confundir `display` com valor de alinhamento
+ 
+```css
+/* ❌ Incorreto — space-between não é um tipo de display */
+header { display: space-between; }
+ 
+/* ✅ Correto */
+header { display: flex; justify-content: space-between; align-items: center; }
+```
+ 
+#### Atributo errado no `<label>`
+ 
+```html
+<!-- ❌ Incorreto -->
+<label form="nome">Seu Nome:</label>
+ 
+<!-- ✅ Correto — o atributo certo é "for" -->
+<label for="nome">Seu Nome:</label>
+```
+ 
+#### Esquecer o `z-index` no Modal
+ 
+Sem um `z-index` maior que o de outros elementos posicionados (`relative` ou `fixed`), o conteúdo da página pode **vazar por cima** do modal em vez de ficar escondido atrás dele.
+ 
+#### Cor inválida com `#`
+ 
+```css
+/* ❌ Incorreto — # é só para hexadecimal */
+color: #red;
+ 
+/* ✅ Correto */
+color: red;
+```
+ 
+---
+ 
+### Referência rápida — CSS Grid e Modal
+ 
+```css
+/* Calendário de 7 colunas */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+ 
+/* Fundo do modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+```
+ 
+| Conceito | Função |
+|---|---|
+| `display: grid` | Ativa o layout de grade bidimensional |
+| `grid-template-columns: repeat(n, 1fr)` | Cria `n` colunas de largura igual |
+| `gap` | Espaço entre as células da grade |
+| `position: fixed` + `z-index` | Sobrepõe um elemento a toda a tela |
+| `rgba(0,0,0,0.5)` | Preto com 50% de opacidade — cortina do modal |
+| `&times;` / `&copy;` | Entidades HTML para `×` e `©` |
+| `<label for="id">` | Associa o rótulo ao campo de mesmo `id` |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
+
 
 
 
