@@ -25,7 +25,8 @@
 - [Impressão Térmica — Alinhamento e Colunas Manuais](#impressão-térmica--alinhamento-e-colunas-manuais)
 - [Arrays e ArrayList](#arrays-e-arraylist)
 - [Interface Gráfica — Swing, WindowBuilder e FlatLaf](#interface-gráfica--swing-windowbuilder-e-flatlaf)
-- [Integração Java com MySQL via JDBC (Projeto BL-PDV)](#integração-java-com-mysql-via-jdbc-projeto-bl-pdv)
+- [Integração Java com MySQL via JDBC (Projeto GB-PDV)](#integração-java-com-mysql-via-jdbc-projeto-gb-pdv)
+- [Painel Lateral, Refatoração de Escopo e JDialog (Projeto GB-PDV)](#painel-lateral-refatoração-de-escopo-e-jdialog-projeto-gb-pdv)
 ---
  
 ## História do Java
@@ -2735,7 +2736,7 @@ String item2 = lista.get(0);                   // leitura
  
 ### Ideia principal
  
-Até aqui, as aplicações exibiam resultados apenas no **terminal**. Com o **Java Swing** e a ferramenta **WindowBuilder**, é possível construir **janelas visuais** (botões, campos de texto, ícones, menus) de forma *drag-and-drop*. A prática foi o início da interface de um sistema de **PDV** (projeto `blpvd`).
+Até aqui, as aplicações exibiam resultados apenas no **terminal**. Com o **Java Swing** e a ferramenta **WindowBuilder**, é possível construir **janelas visuais** (botões, campos de texto, ícones, menus) de forma *drag-and-drop*. A prática foi o início da interface de um sistema de **PDV** (projeto `gbpdv`).
  
 | Elemento | O que é |
 |---|---|
@@ -2761,11 +2762,11 @@ O ícone do projeto fica cinza/fechado, e o ambiente deixa de carregá-lo.
  
 ---
  
-### Passo a passo — configurando a janela (projeto blpvd)
+### Passo a passo — configurando a janela (projeto gbpdv)
  
 ```
 1. Criar o projeto e o pacote
-   File → New → Java Project → blpvd
+   File → New → Java Project → gbpdv
    Botão direito em src → New → Package → view
  
 2. Criar a janela JFrame com o WindowBuilder
@@ -2838,18 +2839,18 @@ public static void main(String[] args) {
  
 ---
  
-## Integração Java com MySQL via JDBC (Projeto BL-PDV)
+## Integração Java com MySQL via JDBC (Projeto GB-PDV)
  
 ### Ideia principal
  
-Passo importante no sistema **BL-PDV**: a aplicação Java Swing passa a conversar com um banco **MySQL** através do **JDBC** (*Java Database Connectivity*).
+Passo importante no sistema **GB-PDV**: a aplicação Java Swing passa a conversar com um banco **MySQL** através do **JDBC** (*Java Database Connectivity*).
  
 O que foi feito nesta etapa:
  
 | Etapa | O que foi feito |
 |---|---|
 | **Driver** | Adicionado o MySQL Connector/J 8.4.0 à pasta `lib` e ao Build Path |
-| **Banco** | Criados o banco `blpdv` e a tabela `fornecedores` no MySQL Workbench |
+| **Banco** | Criados o banco `gbpdv` e a tabela `fornecedores` no MySQL Workbench |
 | **Classe `Database`** | Métodos para conectar e para testar se o banco está disponível |
 | **Rodapé do `Main`** | Ícone, legenda e um ponto colorido (•) verde/vermelho indicando o status do MySQL |
 | **Cabeçalho** | Início da montagem com os componentes de data (`lblCalendario` e `lblData`) |
@@ -2878,30 +2879,30 @@ O **JDBC** é a especificação padrão do Java para executar instruções SQL e
 ### URL de conexão
  
 ```
-jdbc:mysql://localhost/blpdv
+jdbc:mysql://localhost/gbpdv
 ```
  
 | Parte | Significado |
 |---|---|
 | `jdbc:mysql://` | Protocolo de comunicação |
 | `localhost` | Servidor onde o MySQL roda (a própria máquina) |
-| `blpdv` | Nome **exato** do banco criado no Workbench |
+| `gbpdv` | Nome **exato** do banco criado no Workbench |
  
-> 💡 Como a porta não aparece, vale a **3306** (padrão do MySQL). Ela pode ser escrita de forma explícita: `jdbc:mysql://localhost:3306/blpdv`.
+> 💡 Como a porta não aparece, vale a **3306** (padrão do MySQL). Ela pode ser escrita de forma explícita: `jdbc:mysql://localhost:3306/gbpdv`.
  
-> ⚠️ Nas anotações o nome aparece como **`blpvd`** (projeto e arquivos de imagem) e como **`blpdv`** (banco de dados). Na URL, o que vale é o nome exato do banco criado no Workbench — uma troca de letras gera o erro `Unknown database`.
+> ⚠️ Na URL, o que vale é o nome **exato** do banco criado no Workbench (`gbpdv`). Uma letra trocada ou invertida (por exemplo `gbpvd`) gera o erro `Unknown database`.
  
 ---
  
-### Script do banco — script_blpdv.sql
+### Script do banco — script_gbpdv.sql
  
 ```sql
 -- Banco com suporte a caracteres acentuados (UTF-8)
-CREATE DATABASE blpdv
+CREATE DATABASE gbpdv
 DEFAULT CHARACTER SET utf8
 DEFAULT COLLATE utf8_general_ci;
  
-USE blpdv;
+USE gbpdv;
  
 -- Tabela de fornecedores
 CREATE TABLE fornecedores (
@@ -2937,7 +2938,7 @@ public class Database {
  
     // Dados de acesso ao MySQL
     private String driver = "com.mysql.cj.jdbc.Driver";
-    private String url = "jdbc:mysql://localhost/blpdv";
+    private String url = "jdbc:mysql://localhost/gbpdv";
     private String user = "root";
     private String password = "";   // senha padrão do MySQL do XAMPP é vazia
  
@@ -3070,9 +3071,9 @@ public class Main extends JFrame {
  
     public Main() {
         // Configurações da janela
-        setTitle("BL-PDV");
+        setTitle("GB-PDV");
         setIconImage(Toolkit.getDefaultToolkit()
-                .getImage(Main.class.getResource("/img/blpvd.png")));
+                .getImage(Main.class.getResource("/img/gbpdv.png")));
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 800, 600);
@@ -3206,7 +3207,7 @@ lblMysql.setBounds(32, 533, 130, 18);
 |---|---|---|
 | Driver JDBC | Biblioteca que traduz o Java para o MySQL | `mysql-connector-j-8.4.0.jar` |
 | Nome da classe do driver | Carregada via `Class.forName()` | `com.mysql.cj.jdbc.Driver` |
-| URL de conexão | Endereço do servidor e do banco | `jdbc:mysql://localhost/blpdv` |
+| URL de conexão | Endereço do servidor e do banco | `jdbc:mysql://localhost/gbpdv` |
 | Objeto de conexão | Sessão ativa para enviar consultas | `java.sql.Connection` |
  
 ---
@@ -3232,7 +3233,7 @@ lblData.setText(LocalDate.now().format(formatoData));
 |---|---|---|
 | `ClassNotFoundException: com.mysql.cj.jdbc.Driver` | O `.jar` do MySQL não está no Build Path | Conferir se `mysql-connector-j-8.4.0.jar` aparece em *Referenced Libraries* |
 | Texto cortado na `JLabel` | Largura do `setBounds()` pequena demais para o texto | Definir largura suficiente na criação (mínimo ~120 px para `"MySQL Desconectado"`) |
-| `Unknown database 'blpdv'` | O banco ainda não foi criado, ou o nome da URL está diferente | Rodar `CREATE DATABASE blpdv;` no Workbench e conferir a grafia |
+| `Unknown database 'gbpdv'` | O banco ainda não foi criado, ou o nome da URL está diferente | Rodar `CREATE DATABASE gbpdv;` no Workbench e conferir a grafia |
  
 > ⚠️ O erro do texto cortado só aparece depois: o texto vazio (`""`) não denuncia o problema na hora de desenhar a tela. Ele só aparece quando o código troca o texto para `"MySQL Desconectado"`, por isso a largura precisa ser prevista desde o `setBounds()`.
  
@@ -3247,8 +3248,8 @@ Connection con = DriverManager.getConnection(
 ```
  
 ```sql
-CREATE DATABASE blpdv DEFAULT CHARACTER SET utf8;
-USE blpdv;
+CREATE DATABASE gbpdv DEFAULT CHARACTER SET utf8;
+USE gbpdv;
 CREATE TABLE tabela ( id INT AUTO_INCREMENT PRIMARY KEY );
 ```
  
@@ -3265,8 +3266,352 @@ CREATE TABLE tabela ( id INT AUTO_INCREMENT PRIMARY KEY );
  
 ---
  
+## Painel Lateral, Refatoração de Escopo e JDialog (Projeto GB-PDV)
+ 
+### Ideia principal
+ 
+Evolução da interface do **GB-PDV** em três frentes:
+ 
+| Frente | O que foi feito |
+|---|---|
+| **Escopo de variáveis** | `lblData` deixou de ser variável local e virou **atributo da classe**, permitindo o método `atualizarData()` |
+| **Painel lateral** | Um `JPanel` com layout absoluto virou a barra de navegação: logo, títulos, botões e divisória |
+| **Janela secundária** | A classe `Sobre` (um `JDialog`) mostra logotipo, autor, versão e descrição do sistema |
+ 
+---
+ 
+### Escopo de variáveis em interfaces gráficas
+ 
+Um componente declarado **dentro do construtor** é uma **variável local**: só existe enquanto o construtor executa. Um método fora do construtor, como `atualizarData()`, não consegue enxergá-la.
+ 
+```
+lblData cannot be resolved to a variable.
+```
+ 
+A solução é **promover** o componente a **atributo de classe**: declará-lo no topo da classe e apenas instanciá-lo no construtor.
+ 
+```java
+public class Main extends JFrame {
+ 
+    // ATRIBUTO: visível por todos os métodos da classe
+    private JLabel lblData;
+ 
+    public Main() {
+        lblData = new JLabel("");   // só instancia, não declara de novo
+        atualizarData();
+    }
+ 
+    private void atualizarData() {
+        lblData.setText(...);       // agora o método enxerga lblData
+    }
+}
+```
+ 
+| Característica | Variável local (no construtor) | Atributo de classe (`private`) |
+|---|---|---|
+| Declaração | `JLabel lblData = new JLabel("");` | `private JLabel lblData;` no topo da classe |
+| Escopo | Só durante a execução do construtor | Visível por **todos** os métodos da classe |
+| Alteração posterior | Impossível fora do bloco onde foi criada | Possível por métodos como `atualizarData()` |
+ 
+> 💡 **Regra prática:** todo componente Swing que precisar ter o valor alterado **depois** da criação (por evento de botão, banco de dados ou relógio) deve ser atributo de instância.
+ 
+> ⚠️ Ao promover, é fácil cometer o erro de manter `JLabel` na frente da atribuição dentro do construtor (`JLabel lblData = new JLabel("")`). Isso **cria uma nova variável local** que esconde o atributo, e o atributo continua `null` — o que causa `NullPointerException` em `atualizarData()`. No construtor deve ficar só `lblData = new JLabel("")`.
+ 
+---
+ 
+### O método `atualizarData()`
+ 
+```java
+private void atualizarData() {
+    DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    String data = LocalDate.now().format(formatoData);
+    lblData.setText(data);
+}
+```
+ 
+| Linha | O que faz |
+|---|---|
+| `DateTimeFormatter.ofPattern("dd/MM/yyyy")` | Máscara: dia (2 dígitos), mês (2) e ano (4), separados por barra |
+| `LocalDate.now()` | Data do sistema operacional, sem horário |
+| `.format(formatoData)` | Converte a data em `String` (ex: `"27/10/2026"`) |
+| `lblData.setText(data)` | Escreve no componente, agora acessível por ser atributo |
+ 
+> 💡 O método é chamado **uma vez**, ao final do construtor. Se o sistema ficar aberto passando da meia-noite, a data na tela **não muda sozinha**. Para um cabeçalho sempre atual, o método precisaria ser chamado de novo por um `javax.swing.Timer`.
+ 
+---
+ 
+### Painel lateral — `panelLateral`
+ 
+Um `JPanel` com **layout absoluto** funciona como barra vertical de navegação.
+ 
+```java
+JPanel panelLateral = new JPanel();
+panelLateral.setBackground(new Color(40, 45, 60));   // azul-acinzentado escuro
+panelLateral.setBounds(0, 0, 196, 538);              // x, y, largura, altura
+contentPane.add(panelLateral);
+panelLateral.setLayout(null);
+```
+ 
+| Propriedade | Valor | Efeito |
+|---|---|---|
+| `background` | RGB `(40, 45, 60)` = `#282D3C` | Cor de fundo escura |
+| `bounds` | `0, 0, 196, 538` | Encostado no canto superior esquerdo, 196px de largura |
+| `layout` | `absolute` (`null`) | Os componentes dentro dele são posicionados por `setBounds` |
+ 
+#### Componentes do painel
+ 
+| Componente | Variável | Configuração |
+|---|---|---|
+| Logo | `lblLogo` | `JLabel` com `carrinho.png` (48x48) |
+| Título | `lblGBPDV` | Texto "GB-PDV", Arial Bold 25, branco |
+| Subtítulo | `lblSistema` | "Sistema de PDV", Arial Plain 12, cinza claro |
+| Botão de fornecedores | `btnFornecedores` | `JButton` com `fornecedor.png` (32x32) |
+| Divisória | `lblDivisor` | `JLabel` com uma linha de traços, cor cinza |
+| Botão "Sobre" | `btnSobre` | `JButton` com `sobre.png` (32x32) |
+ 
+```java
+JButton btnFornecedores = new JButton("Fornecedores");
+btnFornecedores.setFont(new Font("Arial", Font.BOLD, 15));
+btnFornecedores.setIcon(new ImageIcon(Main.class.getResource("/img/fornecedor.png")));
+btnFornecedores.setBounds(10, 90, 176, 40);
+btnFornecedores.setBorderPainted(false);   // remove a borda padrão
+panelLateral.add(btnFornecedores);
+```
+ 
+> 💡 **`setBorderPainted(false)`** remove a borda cinza elevada que o Swing desenha por padrão nos botões, deixando um visual **plano** (*flat design*): só ícone, texto e cor de fundo.
+ 
+> 💡 A divisória feita com uma `JLabel` de traços (`"-----------"`) funciona, mas é um improviso. O Swing tem um componente próprio para isso, o **`JSeparator`**, que desenha uma linha de verdade e se ajusta à largura.
+ 
+> ⚠️ **Cor do indicador de status:** nesta versão o ponto verde usa `Color.GREEN` (`0, 255, 0`), um verde muito vivo que **tem pouco contraste** sobre fundo claro. Na versão anterior, o `new Color(0, 150, 0)` era mais legível. Vale manter o verde escuro.
+ 
+---
+ 
+### `JFrame` vs `JDialog`
+ 
+| Característica | `JFrame` | `JDialog` |
+|---|---|---|
+| Tipo de janela | Principal da aplicação | Diálogo / secundária |
+| Fechamento típico | `EXIT_ON_CLOSE` (encerra a aplicação) | `DISPOSE_ON_CLOSE` (fecha só a janela atual) |
+| Modalidade | Não pode ser modal | **Pode ser modal** (`setModal(true)`) |
+| Uso típico | Tela de vendas, dashboard | Tela "Sobre", avisos, formulários pop-up |
+ 
+> **Analogia:** o `JFrame` é a casa inteira (a tela do PDV onde as vendas acontecem). O `JDialog` é um aviso colado na porta (a tela "Sobre" ou uma confirmação de exclusão): aparece para passar uma informação rápida e depois é dispensado.
+ 
+#### O que é uma janela **modal**
+ 
+Uma janela modal assume o foco e **bloqueia a interação** com a janela principal até ser fechada. Sem `setModal(true)`, o usuário poderia clicar no PDV atrás da caixa "Sobre", e a janela de diálogo ficaria escondida atrás do programa principal.
+ 
+---
+ 
+### Classe Sobre — JDialog
+ 
+```java
+package view;
+ 
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.Toolkit;
+ 
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+ 
+/**
+ * Janela secundária (JDialog) com informações do sistema.
+ *
+ * @author Gabriel Bispo
+ */
+public class Sobre extends JDialog {
+ 
+    private static final long serialVersionUID = 1L;
+ 
+    // Execução isolada, só para testar a janela
+    public static void main(String[] args) {
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Sobre dialog = new Sobre();
+                    dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+                    dialog.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+ 
+    public Sobre() {
+        setTitle("Sobre");
+        setIconImage(Toolkit.getDefaultToolkit()
+                .getImage(Sobre.class.getResource("/img/sobre.png")));
+        setModal(true);          // bloqueia a janela principal enquanto aberta
+        setResizable(false);
+        setBounds(100, 100, 270, 370);
+        getContentPane().setLayout(null);
+ 
+        // Título
+        JLabel lblGBPDV = new JLabel("GB-PDV");
+        lblGBPDV.setFont(new Font("Arial", Font.BOLD, 15));
+        lblGBPDV.setHorizontalAlignment(SwingConstants.CENTER);
+        lblGBPDV.setBounds(10, 20, 234, 25);
+        getContentPane().add(lblGBPDV);
+ 
+        // Descrição
+        JLabel lblDescricao = new JLabel("Sistema para gestão em estoque e PDV");
+        lblDescricao.setFont(new Font("Arial", Font.BOLD, 12));
+        lblDescricao.setHorizontalAlignment(SwingConstants.CENTER);
+        lblDescricao.setBounds(10, 55, 234, 20);
+        getContentPane().add(lblDescricao);
+ 
+        // Autor
+        JLabel lblAutor = new JLabel("Autor: Gabriel Bispo");
+        lblAutor.setFont(new Font("Arial", Font.PLAIN, 12));
+        lblAutor.setBounds(20, 100, 200, 20);
+        getContentPane().add(lblAutor);
+ 
+        // Versão
+        JLabel lblVersao = new JLabel("Versão 1.0");
+        lblVersao.setFont(new Font("Arial", Font.PLAIN, 12));
+        lblVersao.setBounds(20, 130, 200, 20);
+        getContentPane().add(lblVersao);
+    }
+}
+```
+ 
+#### Desmontando a janela
+ 
+| Trecho | Função |
+|---|---|
+| `extends JDialog` | A classe é uma janela de diálogo secundária, não um `JFrame` independente |
+| `setModal(true)` | Dá o foco total à janela e impede cliques no `JFrame` principal |
+| `getContentPane().setLayout(null)` | Layout absoluto dentro da área de conteúdo do diálogo |
+| `DISPOSE_ON_CLOSE` | Ao fechar, destrói **só o diálogo**, mantendo o `JFrame` principal rodando |
+ 
+> ⚠️ **O `DISPOSE_ON_CLOSE` está só no `main` de teste.** No código da aula, ele é configurado dentro do `main` da classe `Sobre`, que **não é executado** quando a janela é aberta pelo botão da tela principal (esse caminho usa `new Sobre()` direto). Nesse caso, vale o padrão do `JDialog`, que é `HIDE_ON_CLOSE`: a janela some da tela, mas **não é destruída**, e cada clique em "Sobre" cria mais uma instância que fica na memória. Para corrigir, mova a linha para o **construtor**: `setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);`
+ 
+---
+ 
+### Abrindo o `JDialog` pelo botão "Sobre"
+ 
+```java
+// No construtor da classe Main:
+btnSobre.addActionListener(new java.awt.event.ActionListener() {
+    public void actionPerformed(java.awt.event.ActionEvent e) {
+        Sobre telaSobre = new Sobre();
+        telaSobre.setLocationRelativeTo(null);   // centraliza na tela
+        telaSobre.setVisible(true);
+    }
+});
+```
+ 
+| Trecho | Função |
+|---|---|
+| `addActionListener` | Registra o que acontece quando o botão é clicado |
+| `new Sobre()` | Cria a janela de diálogo |
+| `setLocationRelativeTo(null)` | Centraliza a janela **no monitor** |
+| `setVisible(true)` | Exibe a janela (e, sendo modal, bloqueia a principal) |
+ 
+> 💡 `setLocationRelativeTo(null)` centraliza no **monitor**. Passar a janela principal (`setLocationRelativeTo(Main.this)`) centraliza o diálogo **em cima do PDV**, o que costuma ficar melhor quando a janela principal não está no meio da tela.
+ 
+> 💡 Com Java 8 ou superior, o mesmo evento pode ser escrito em uma linha com **expressão lambda**: `btnSobre.addActionListener(e -> new Sobre().setVisible(true));`
+ 
+> 💡 Uma boa prática é passar o `JFrame` principal como **dono** do diálogo (`super(parent, true)` no construtor). Assim o `JDialog` fica sempre acima do dono e não aparece como uma janela solta na barra de tarefas.
+ 
+---
+ 
+### Passo a passo — painel lateral no WindowBuilder
+ 
+```
+1. Abrir Main.java → aba Design
+2. Paleta Containers → JPanel → clicar dentro do contentPane
+3. Properties:
+   variable:   panelLateral
+   bounds:     X=0, Y=0, largura=196, altura=538
+   background: RGB (40, 45, 60)
+   layout:     absolute
+ 
+4. Dentro do painel:
+   JLabel lblLogo        → carrinho.png
+   JLabel lblGBPDV       → "GB-PDV", Arial Bold 25, branco
+   JLabel lblSistema     → "Sistema de PDV", Arial 12, cinza claro
+ 
+5. Botão Fornecedores (JButton)
+   variable: btnFornecedores · text: "Fornecedores"
+   icon: fornecedor.png (32x32)
+   Show advanced properties → desmarcar borderPainted
+ 
+6. Divisória e botão Sobre
+   JLabel com traços perto do rodapé do painel
+   JButton "Sobre" · icon: sobre.png (32x32) · borderPainted = false
+```
+ 
+### Passo a passo — criando o JDialog no Eclipse
+ 
+```
+1. Botão direito no pacote view → New → Other...
+2. WindowBuilder → Swing Designer → JDialog → Next
+3. Nome da classe: Sobre → Finish
+ 
+4. Na aba Design:
+   - Apagar os botões OK e Cancel que o WindowBuilder cria
+   - javax.swing.JDialog → bounds: 270 x 370
+   - title: "Sobre"
+   - iconImage: sobre.png
+   - layout do getContentPane(): absolute
+ 
+5. Adicionar os textos (JLabel)
+   lblGBPDV      → "GB-PDV", centralizado, Arial Bold 15
+   lblDescricao  → "Sistema para gestão em estoque e PDV", Arial Bold 12
+   lblAutor      → "Autor: Gabriel Bispo", Arial Plain 12
+   lblVersao     → "Versão 1.0", Arial Plain 12
+```
+ 
+> 💡 O WindowBuilder gera por padrão uma barra inferior com os botões **OK** e **Cancel**. Em uma janela puramente informativa como a "Sobre", eles só poluem — por isso são apagados na aba Design.
+ 
+---
+ 
+### Erros Comuns
+ 
+| Erro | Causa | Solução |
+|---|---|---|
+| `lblData cannot be resolved to a variable` | O `JLabel` é local ao construtor e foi usado em outro método | Declarar `private JLabel lblData;` no topo e só instanciar no construtor |
+| Botões OK/Cancel sobrando no `JDialog` | O WindowBuilder os cria por padrão | Selecionar e apagar na aba Design |
+| Janela "Sobre" escondida atrás do PDV | `setModal(true)` não foi configurado | Definir `setModal(true)` antes de exibir |
+ 
+---
+ 
+### Referência rápida — painel lateral e JDialog
+ 
+```java
+// Capturando e formatando a data atual
+DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+String dataHoje = LocalDate.now().format(formato);
+lblData.setText(dataHoje);
+ 
+// Abrindo um JDialog a partir de um evento de botão
+Sobre tela = new Sobre();
+tela.setLocationRelativeTo(null);   // centraliza na tela
+tela.setVisible(true);
+```
+ 
+| Conceito | Função |
+|---|---|
+| Atributo de classe (`private JLabel lblData`) | Permite alterar o componente em qualquer método |
+| `atualizarData()` | Lê a data do sistema e escreve em `lblData` |
+| `JPanel` + layout absoluto | Painel lateral posicionado por `setBounds` |
+| `setBorderPainted(false)` | Botão com visual plano, sem borda |
+| `JDialog` | Janela secundária / de diálogo |
+| `setModal(true)` | Bloqueia a janela principal enquanto aberta |
+| `DISPOSE_ON_CLOSE` | Fecha só o diálogo, sem encerrar o programa |
+| `setLocationRelativeTo(null)` | Centraliza a janela no monitor |
+| `JSeparator` | Linha divisória própria do Swing |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
+
+
 
 
 
