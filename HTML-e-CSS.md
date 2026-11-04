@@ -24,6 +24,7 @@
 - [Menus Off-Canvas com CSS Puro](#menus-off-canvas-com-css-puro)
 - [Tabelas Avançadas, SEO e Favicon](#tabelas-avançadas-seo-e-favicon)
 - [Projeto Biblioteca Senac — CSS Grid e Modal](#projeto-biblioteca-senac--css-grid-e-modal)
+- [JavaScript Dinâmico: DOM, Eventos e Modais (Projeto Biblioteca Senac)](#javascript-dinâmico-dom-eventos-e-modais-projeto-biblioteca-senac)
 ---
  
 ## O que é HTML
@@ -2650,6 +2651,330 @@ color: red;
  
 ---
  
+## JavaScript Dinâmico: DOM, Eventos e Modais (Projeto Biblioteca Senac)
+
+### Ideia principal
+
+Nesta etapa, a interface estática da Biblioteca Senac ganha vida. O JavaScript (JS) atua como o motor de controle da página: ele escuta ações do usuário (eventos) e altera a estrutura visual (DOM) em tempo real, permitindo adicionar livros à lista, calcular os dias do calendário e abrir modais interativos **sem recarregar o navegador**.
+
+| Pilar | Função na página | Como o JS interage |
+|---|---|---|
+| **Formulário** | Cadastro de indicação de livros | Captura o envio e insere um novo item na lista |
+| **Calendário** | Visualização da agenda de 2027 | Calcula e desenha a grade de dias e os meses dinamicamente |
+| **Modal** | Exibição de detalhes de um evento | Alterna de invisível para visível sobre a tela ao clicar num dia |
+
+> **Analogia:** Pense no HTML e CSS como uma maquete de papelão de uma casa. Sem JavaScript, a maquete é estática. Com o JavaScript, colocamos fios e um controle remoto: quando apertamos um botão no controle (evento), uma lâmpada da maquete acende ou uma porta abre (manipulação do DOM).
+
+---
+
+### Conceitos Fundamentais
+
+#### Manipulação do DOM (Document Object Model)
+
+O DOM é uma interface de programação que o navegador cria para representar o HTML como uma árvore de objetos.
+
+| Comando | O que faz | Quando usar |
+|---|---|---|
+| `document.getElementById("id")` | Seleciona um elemento único da página pelo seu `id` | Para capturar um campo de texto, botão ou container existente no HTML |
+| `document.createElement("tag")` | Cria um novo nó de elemento HTML na memória | Para gerar elementos que ainda não existem na tela (ex: novo `<li>` na lista) |
+| `pai.appendChild(filho)` | Anexa um elemento como o último filho de um container | Para inserir visualmente na tela um elemento criado pelo `createElement` |
+| `elemento.textContent` | Altera ou lê o texto interno | Para atualizar um título ou preencher um parágrafo. Não interpreta tags HTML (texto puro) |
+| `elemento.innerHTML` | Altera ou lê a marcação interna | Para inserir blocos HTML complexos em texto (ex: os botões do cabeçalho do calendário) |
+
+#### Objeto Date
+
+Objeto nativo do JavaScript para gerenciar operações de data e hora.
+
+> ⚠️ **Atenção:** No JavaScript, **os meses começam no índice 0**.
+> Janeiro = `0`, Fevereiro = `1`, até Dezembro = `11`. Essa regra é fonte frequente de confusão e bugs ao montar ou ler datas no código.
+
+| Método | O que retorna | Exemplo de retorno |
+|---|---|---|
+| `getDate()` | O dia do mês (1 a 31) | `15` |
+| `getDay()` | O dia da semana (0 a 6). **0 = Domingo** | `1` (Segunda-feira) |
+| `getMonth()` | O mês do ano (0 a 11) | `1` (Fevereiro) |
+| `getFullYear()` | O ano com 4 dígitos | `2027` |
+
+> 💡 **Truque do último dia do mês:** `new Date(ano, mes + 1, 0).getDate()`
+> Passar `0` como dia significa "o dia anterior ao dia 1". Como estamos apontando para o mês seguinte (`mes + 1`), pedir o dia `0` faz o JavaScript calcular automaticamente e devolver o último dia do mês atual (28, 30 ou 31), sem precisar de listas fixas.
+
+#### Eventos e Iteração
+
+| Conceito | Função | Exemplo prático |
+|---|---|---|
+| `.addEventListener("tipo", funcao)` | Fica "escutando" e dispara a função quando algo acontece | O clique no botão ou envio de um formulário |
+| `e.preventDefault()` | Interrompe o recarregamento padrão da página | Necessário em formulários, para que os dados sejam processados via script |
+| `.find(condicao)` | Varre um array e devolve o **primeiro** objeto que satisfaça o critério | Buscar na base de dados se existe evento cadastrado para a data gerada |
+| `.padStart(tamanho, "caractere")` | Preenche a string à esquerda até atingir um limite | Transformar o número `5` na string `"05"`, padronizando formato de data |
+
+---
+
+### Fluxo da Aplicação
+
+```
+Carregar script.js
+      │
+      ├─► gerarCalendario(0, 2027)  ──► desenha cabeçalho + grade de dias
+      │                                     │
+      │                                     └─► dia com evento? ──► addEventListener("click")
+      │                                                                    │
+      │                                                                    ▼
+      │                                                            abrirModal(evento)
+      │                                                       (preenche textos + display: block)
+      │
+      ├─► botões ⇦ ⇨  ──► mudarMes(±1) ──► gerarCalendario(novo mês)
+      │
+      └─► submit do formulário ──► preventDefault ──► cria <li> ──► appendChild ──► reset()
+```
+
+---
+
+### Código: JavaScript (`script.js`)
+
+Abaixo, a lógica dividida que dá vida à página da biblioteca.
+
+```javascript
+/* =================================================== */
+/* 1. CADASTRO DE INDICAÇÕES DE LIVROS                 */
+/* =================================================== */
+// Escuta o envio do formulário de indicação
+document.getElementById("form-indicacao").addEventListener("submit", function(e) {
+    // Evita o recarregamento padrão da página ao enviar
+    e.preventDefault();
+
+    // Captura os valores digitados nos campos de texto
+    const nome = document.getElementById("nome").value;
+    const livro = document.getElementById("livro").value;
+
+    // Seleciona a lista ul onde as indicações serão exibidas
+    const lista = document.getElementById("lista-indicacoes");
+
+    // Cria um novo item de lista <li> dinamicamente na memória
+    const item = document.createElement("li");
+
+    // Template Literals (crase) para interpolar variáveis no texto
+    item.textContent = `${nome} indicou: ${livro}`;
+
+    // Adiciona o novo <li> dentro da <ul> no HTML
+    lista.appendChild(item);
+
+    // Limpa os campos do formulário para a próxima indicação
+    document.getElementById("form-indicacao").reset();
+});
+
+/* =================================================== */
+/* 2. BASE DE DADOS DE EVENTOS DA BIBLIOTECA (2027)    */
+/* =================================================== */
+const eventos2027 = [
+    {
+        data: "2027-02-15",
+        titulo: "Semana de Jogos de Tabuleiro",
+        descricao: "Venha participar de partidas abertas de Catan, Carcassonne e xadrez na sala principal da biblioteca."
+    },
+    {
+        data: "2027-03-10",
+        titulo: "Oficina de Pesquisa Acadêmica",
+        descricao: "Aprenda a utilizar bases de dados científicas e as normas ABNT para TCCs."
+    }
+    // (outros eventos omitidos para brevidade)
+];
+
+/* =================================================== */
+/* 3. LÓGICA DE CONSTRUÇÃO DO CALENDÁRIO               */
+/* =================================================== */
+let mesAtual = 0;  // Janeiro = 0, Fevereiro = 1...
+let anoAtual = 2027;
+
+function gerarCalendario(mes, ano) {
+    const calendario = document.getElementById("calendar");
+
+    // Limpa o conteúdo anterior do calendário antes de desenhar o novo mês
+    calendario.innerHTML = "";
+
+    const data = new Date(ano, mes);
+    const primeiroDia = new Date(ano, mes, 1).getDay();    // Dia da semana do dia 1 (0-6)
+    const diasNoMes = new Date(ano, mes + 1, 0).getDate(); // Total de dias no mês
+
+    // 3.1. Criação do Cabeçalho de Navegação (Mês/Ano e Botões de Troca)
+    const header = document.createElement("div");
+    header.className = "cal-header";
+    header.innerHTML = `
+        <button onclick="mudarMes(-1)">⇦</button>
+        <span>${data.toLocaleString("pt-BR", { month: "long" }).toUpperCase()} ${ano}</span>
+        <button onclick="mudarMes(1)">⇨</button>
+    `;
+    calendario.appendChild(header);
+
+    // 3.2. Criação da Grade do Calendário (container pai CSS Grid)
+    const grid = document.createElement("div");
+    grid.className = "cal-grid";
+
+    // 3.3. Inserção dos Dias da Semana no Cabeçalho da Grade
+    const diasSemana = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+    diasSemana.forEach(d => {
+        const dia = document.createElement("div");
+        dia.className = "cal-dia semana";
+        dia.textContent = d;
+        grid.appendChild(dia);
+    });
+
+    // 3.4. Preenchimento de Células Vazias antes do 1º dia do Mês
+    for (let i = 0; i < primeiroDia; i++) {
+        const vazio = document.createElement("div");
+        vazio.className = "cal-dia vazio";
+        grid.appendChild(vazio);
+    }
+
+    // 3.5. Renderização dos Dias do Mês e Mapeamento de Eventos
+    for (let dia = 1; dia <= diasNoMes; dia++) {
+        const cell = document.createElement("div");
+        cell.className = "cal-dia";
+        cell.textContent = dia;
+
+        // Formata a data atual da célula no formato YYYY-MM-DD
+        const dataStr = `${ano}-${String(mes + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+
+        // Verifica se existe um evento cadastrado para esta data exata
+        const evento = eventos2027.find(e => e.data === dataStr);
+
+        if (evento) {
+            cell.classList.add("evento");
+            cell.title = evento.titulo;
+
+            // Atribui o evento de clique na célula para abrir a janela Modal
+            cell.addEventListener("click", () => abrirModal(evento));
+        }
+
+        grid.appendChild(cell);
+    }
+
+    // Adiciona a grade completa ao container principal
+    calendario.appendChild(grid);
+}
+
+// Função para avançar ou voltar os meses no calendário
+function mudarMes(delta) {
+    mesAtual += delta;
+
+    if (mesAtual < 0) {
+        mesAtual = 11;
+        anoAtual--;
+    } else if (mesAtual > 11) {
+        mesAtual = 0;
+        anoAtual++;
+    }
+
+    gerarCalendario(mesAtual, anoAtual);
+}
+
+/* =================================================== */
+/* 4. CONTROLE DA JANELA MODAL (FLUTUANTE)             */
+/* =================================================== */
+// Abre a janela modal e preenche com as informações do evento clicado
+function abrirModal(evento) {
+    const modal = document.getElementById("modal");
+
+    // Converte a data do formato YYYY-MM-DD para o formato brasileiro DD/MM/YYYY
+    const partesData = evento.data.split("-");
+    const dataFormatada = `${partesData[2]}/${partesData[1]}/${partesData[0]}`;
+
+    // Popula o HTML interno do Modal com as informações resgatadas
+    document.getElementById("modal-titulo").textContent = evento.titulo;
+    document.getElementById("modal-data").textContent = dataFormatada;
+    document.getElementById("modal-descricao").textContent = evento.descricao;
+
+    // Exibe na tela (sobrepondo tudo)
+    modal.style.display = "block";
+}
+
+// Esconde a janela modal (Essa função é chamada no 'onclick' do [X] no HTML)
+function fecharModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+/* =================================================== */
+/* 5. INICIALIZAÇÃO DA APLICAÇÃO                       */
+/* =================================================== */
+// Renderiza o calendário inicial ao carregar o arquivo JS pela primeira vez
+gerarCalendario(mesAtual, anoAtual);
+```
+
+---
+
+### Como o HTML se conecta ao JavaScript
+
+O script só funciona se os `id` usados no JS existirem no HTML. Se um `id` estiver errado, `getElementById` devolve `null` e o console mostra `Cannot read properties of null`.
+
+| `id` no JS | Elemento no HTML | Usado em |
+|---|---|---|
+| `form-indicacao` | `<form>` de indicação de livros | Evento `submit` e `reset()` |
+| `nome` e `livro` | `<input>` do formulário | Leitura de `.value` |
+| `lista-indicacoes` | `<ul>` que recebe os `<li>` | `appendChild` |
+| `calendar` | `<div>` vazio da agenda | Container do calendário |
+| `modal` | `<div>` da janela sobreposta (começa com `display: none`) | Abrir e fechar |
+| `modal-titulo`, `modal-data`, `modal-descricao` | Elementos de texto dentro do modal | `textContent` |
+
+Para o JS enxergar o HTML, carregue o script no **final do `<body>`** (ou use `defer`):
+
+```html
+    <script src="script.js"></script>
+</body>
+```
+
+---
+
+### Passo a passo do cálculo do calendário
+
+Exemplo: **Fevereiro de 2027** (`mes = 1`, `ano = 2027`).
+
+| Passo | Código | Resultado |
+|---|---|---|
+| 1. Dia da semana do dia 1 | `new Date(2027, 1, 1).getDay()` | `1` (segunda-feira) |
+| 2. Células vazias antes do dia 1 | `for (i = 0; i < 1; i++)` | 1 célula vazia (domingo) |
+| 3. Total de dias do mês | `new Date(2027, 2, 0).getDate()` | `28` |
+| 4. Data da célula do dia 15 | `` `2027-${"02"}-${"15"}` `` | `"2027-02-15"` |
+| 5. Busca de evento | `eventos2027.find(e => e.data === "2027-02-15")` | Objeto "Semana de Jogos de Tabuleiro" |
+| 6. Clique na célula | `abrirModal(evento)` | Modal exibido com título, data `15/02/2027` e descrição |
+
+---
+
+### Erros Comuns
+
+| Erro | Causa | Como corrigir |
+|---|---|---|
+| Página recarrega ao enviar o formulário | Faltou `e.preventDefault()` | Chamar `e.preventDefault()` no início da função do `submit` |
+| `Cannot read properties of null` | `id` inexistente ou script carregado antes do HTML | Conferir os `id` e colocar o `<script>` no fim do `<body>` |
+| Mês exibido errado (um a mais ou a menos) | Esqueceu que os meses começam em `0` | Usar `mes + 1` apenas ao formatar a data em texto |
+| Data aparece como `2027-2-5` | Faltou o `padStart` | `String(mes + 1).padStart(2, "0")` |
+| Calendário se repete a cada troca de mês | Faltou limpar o container | `calendario.innerHTML = ""` antes de redesenhar |
+| `mudarMes is not defined` | Função declarada dentro de outro escopo ou `<script type="module">` | Declarar a função no escopo global do `script.js` |
+| Modal nunca aparece | CSS do modal sem `position: fixed` ou `display` não alterado | Conferir `modal.style.display = "block"` e o CSS do `#modal` |
+| Texto com tags aparece "quebrado" ou injeta HTML | Uso de `innerHTML` com dados digitados pelo usuário | Para dados do usuário, usar `textContent` (como no `<li>` da indicação) |
+
+> 💡 **Segurança:** `innerHTML` interpreta tags. Por isso o código usa `textContent` para tudo que vem do usuário ou da base de eventos e reserva o `innerHTML` apenas para o cabeçalho do calendário, que é montado pelo próprio programador.
+
+---
+
+### Referência Rápida
+
+| Conceito | Função |
+|---|---|
+| `getElementById` | Seleciona um elemento pelo `id` |
+| `createElement` + `appendChild` | Cria e insere um elemento na página |
+| `textContent` / `innerHTML` | Texto puro / marcação HTML interna |
+| `addEventListener("submit", fn)` | Reage ao envio do formulário |
+| `e.preventDefault()` | Cancela o comportamento padrão do navegador |
+| `form.reset()` | Limpa todos os campos do formulário |
+| `new Date(ano, mes, dia)` | Cria uma data (mês começa em `0`) |
+| `new Date(ano, mes + 1, 0).getDate()` | Último dia do mês |
+| `getDay()` | Dia da semana (0 = domingo) |
+| `.find()` | Primeiro item do array que atende à condição |
+| `.padStart(2, "0")` | Completa com zero à esquerda |
+| `toLocaleString("pt-BR", { month: "long" })` | Nome do mês em português |
+| `style.display = "block" / "none"` | Mostra ou esconde um elemento (modal) |
+
+---
+
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
  
 
