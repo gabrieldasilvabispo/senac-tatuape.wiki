@@ -27,7 +27,8 @@
 - [Interface Gráfica — Swing, WindowBuilder e FlatLaf](#interface-gráfica--swing-windowbuilder-e-flatlaf)
 - [Integração Java com MySQL via JDBC (Projeto GB-PDV)](#integração-java-com-mysql-via-jdbc-projeto-gb-pdv)
 - [Painel Lateral, Refatoração de Escopo e JDialog (Projeto GB-PDV)](#painel-lateral-refatoração-de-escopo-e-jdialog-projeto-gb-pdv)
-- [Eventos de Interface, Integração com o SO, Formulário de Fornecedores e Padrão Model (Projeto BL-PDV)](#eventos-de-interface-integração-com-o-so-formulário-de-fornecedores-e-padrão-model-projeto-bl-pdv)
+- [Eventos de Interface, Integração com o SO, Formulário de Fornecedores e Padrão Model (Projeto GB-PDV)](#eventos-de-interface-integração-com-o-so-formulário-de-fornecedores-e-padrão-model-projeto-gb-pdv)
+- [Validação de Campos (PlainDocument), Camada Controller (CRUD) e Inserção de Dados via JDBC (Projeto GB-PDV)](#validação-de-campos-plaindocument-camada-controller-crud-e-inserção-de-dados-via-jdbc-projeto-gb-pdv)
 ---
  
 ## História do Java
@@ -3609,11 +3610,11 @@ tela.setVisible(true);
  
 ---
  
-## Eventos de Interface, Integração com o SO, Formulário de Fornecedores e Padrão Model (Projeto BL-PDV)
+## Eventos de Interface, Integração com o SO, Formulário de Fornecedores e Padrão Model (Projeto GB-PDV)
  
 ### Ideia principal
  
-Nesta aula a interface do **BL-PDV** ganhou **interatividade** e a arquitetura ganhou uma nova camada:
+Nesta aula a interface do **GB-PDV** ganhou **interatividade** e a arquitetura ganhou uma nova camada:
  
 | Frente | O que foi feito |
 |---|---|
@@ -3669,7 +3670,7 @@ O pacote `model` representa a **camada de dados**. A classe `Fornecedor` é um *
 |---|---|
 | `dispose()` | Libera os recursos gráficos e fecha **apenas a janela atual**. Diferente de `System.exit(0)`, que encerra o programa inteiro |
 | `setLocationRelativeTo(null)` | No construtor de um `JFrame`/`JDialog`, centraliza a janela no monitor |
-| `java.net.URI` | *Uniform Resource Identifier*: representa e valida a sintaxe do endereço web (ex.: `"https://github.com/lbruss"`) |
+| `java.net.URI` | *Uniform Resource Identifier*: representa e valida a sintaxe do endereço web (ex.: `"https://github.com/gabrieldasilvabispo"`) |
 | `Desktop.getDesktop().browse(uri)` | Abre o navegador padrão do SO e carrega a URI informada |
 | `setEnabled(false)` | Desabilita o componente. No `FrmFornecedor`, aplicado a `textID` e `lblID`, pois a chave primária (`idFornecedor`) é gerada pelo banco via `AUTO_INCREMENT` |
  
@@ -3700,7 +3701,7 @@ import com.formdev.flatlaf.FlatDarkLaf;
 /**
  * Janela de diálogo 'Sobre' com interatividade de links e modo escuro.
  * 
- * @author Bruss Loza
+ * @author Gabriel Bispo
  */
 public class Sobre extends JDialog {
 
@@ -3732,18 +3733,18 @@ public class Sobre extends JDialog {
         getContentPane().setLayout(null);
 
         // Rótulos do Cabeçalho
-        JLabel lblBLPDV = new JLabel("BL-PDV");
-        lblBLPDV.setHorizontalAlignment(SwingConstants.CENTER);
-        lblBLPDV.setFont(new Font("Arial", Font.BOLD, 15));
-        lblBLPDV.setBounds(74, 11, 90, 24);
-        getContentPane().add(lblBLPDV);
+        JLabel lblGBPDV = new JLabel("GB-PDV");
+        lblGBPDV.setHorizontalAlignment(SwingConstants.CENTER);
+        lblGBPDV.setFont(new Font("Arial", Font.BOLD, 15));
+        lblGBPDV.setBounds(74, 11, 90, 24);
+        getContentPane().add(lblGBPDV);
 
         JLabel lblDescricao = new JLabel("Sistema para gestão de estoque e PDV");
         lblDescricao.setFont(new Font("Arial", Font.BOLD, 12));
         lblDescricao.setBounds(10, 46, 235, 14);
         getContentPane().add(lblDescricao);
 
-        JLabel lblAutor = new JLabel("Autor: Bruss Loza");
+        JLabel lblAutor = new JLabel("Autor: Gabriel Bispo");
         lblAutor.setFont(new Font("Arial", Font.BOLD, 12));
         lblAutor.setBounds(10, 71, 150, 14);
         getContentPane().add(lblAutor);
@@ -3765,7 +3766,7 @@ public class Sobre extends JDialog {
         getContentPane().add(lblGithub);
 
         // Hiperlink do GitHub com Evento de Clique do Mouse
-        JLabel lblRepositorio = new JLabel("github.com/lbruss");
+        JLabel lblRepositorio = new JLabel("github.com/gabrieldasilvabispo");
         lblRepositorio.setFont(new Font("Tahoma", Font.PLAIN, 11));
         lblRepositorio.setBounds(50, 233, 150, 17);
         
@@ -3773,7 +3774,7 @@ public class Sobre extends JDialog {
         lblRepositorio.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                link("https://github.com/lbruss");
+                link("https://github.com/gabrieldasilvabispo");
             }
         });
         getContentPane().add(lblRepositorio);
@@ -3864,8 +3865,8 @@ public class Main extends JFrame {
     }
 
     public Main() {
-        setTitle("BL-PDV");
-        setIconImage(Toolkit.getDefaultToolkit().getImage(Main.class.getResource("/img/blpvd.png")));
+        setTitle("GB-PDV");
+        setIconImage(Toolkit.getDefaultToolkit().getImage(Main.class.getResource("/img/gbpdv.png")));
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 800, 600);
@@ -3884,15 +3885,15 @@ public class Main extends JFrame {
         panelLateral.setLayout(null);
 
         JLabel lblLogo = new JLabel("");
-        lblLogo.setIcon(new ImageIcon(Main.class.getResource("/img/blpvd.png")));
+        lblLogo.setIcon(new ImageIcon(Main.class.getResource("/img/gbpdv.png")));
         lblLogo.setBounds(10, 11, 64, 54);
         panelLateral.add(lblLogo);
 
-        JLabel lblBLPDV = new JLabel("BL-PDV");
-        lblBLPDV.setForeground(new Color(240, 248, 255));
-        lblBLPDV.setFont(new Font("Arial", Font.BOLD, 25));
-        lblBLPDV.setBounds(85, 23, 101, 30);
-        panelLateral.add(lblBLPDV);
+        JLabel lblGBPDV = new JLabel("GB-PDV");
+        lblGBPDV.setForeground(new Color(240, 248, 255));
+        lblGBPDV.setFont(new Font("Arial", Font.BOLD, 25));
+        lblGBPDV.setBounds(85, 23, 101, 30);
+        panelLateral.add(lblGBPDV);
 
         JLabel lblSistema = new JLabel("Sistema de PDV");
         lblSistema.setForeground(new Color(255, 255, 255));
@@ -4095,7 +4096,7 @@ package model;
 /**
  * JavaBean que representa o Modelo de Dados da tabela 'fornecedores'.
  * 
- * @author Bruss Loza
+ * @author Gabriel Bispo
  */
 public class Fornecedor {
 
@@ -4198,7 +4199,7 @@ btnOK.addActionListener(new ActionListener() {
 1. Na aba **Design** de `Sobre.java`, selecione o rótulo `lblRepositorio`.
 2. Botão direito ➔ **Add event handler** ➔ **mouse** ➔ **mouseClicked**.
 3. O Eclipse cria o método `mouseClicked(MouseEvent e)` no código-fonte.
-4. Dentro dele, insira: `link("https://github.com/lbruss");`.
+4. Dentro dele, insira: `link("https://github.com/gabrieldasilvabispo");`.
  
 ### Passo a passo — criando o formulário `FrmFornecedor`
  
@@ -4267,7 +4268,7 @@ Essa separação impede que o código de banco fique misturado com os botões da
  
 | Tarefa | Código |
 |---|---|
-| Abrir URL no navegador | `Desktop.getDesktop().browse(new URI("https://github.com/lbruss"));` |
+| Abrir URL no navegador | `Desktop.getDesktop().browse(new URI("https://github.com/gabrieldasilvabispo"));` |
 | Fechar janela secundária | `dispose();` |
 | Centralizar janela na tela | `setLocationRelativeTo(null);` |
 | Evento de botão | `btn.addActionListener(...)` com `actionPerformed()` |
@@ -4283,6 +4284,733 @@ Essa separação impede que o código de banco fique misturado com os botões da
 - `FrmFornecedor` (`JDialog`) recebe os dados cadastrais de fornecedores.
 - `textID` fica desabilitado por ser `AUTO_INCREMENT`.
 - O pacote `model` guarda JavaBeans que mapeiam as tabelas do banco.
+ 
+---
+
+## Validação de Campos (PlainDocument), Camada Controller (CRUD) e Inserção de Dados via JDBC (Projeto GB-PDV)
+ 
+### Visão Geral
+ 
+Nesta aula, deu-se um salto fundamental na arquitetura do sistema GB-PDV: foi implementada a camada de negócio (**Controller**) e o formulário de fornecedores foi conectado ao banco de dados MySQL para realizar a primeira operação de um CRUD (*Create, Read, Update, Delete*) — a inserção de dados (**Create**).
+ 
+Para garantir a integridade dos dados antes mesmo que cheguem ao banco, foi criada uma classe utilitária personalizada (`Validador`) que estende `PlainDocument`. Ela limita a quantidade máxima de caracteres e restringe o tipo de dado digitado nos campos de texto (`JTextField`).
+ 
+Além disso:
+ 
+- criação da classe `FornecedorController` no pacote `controller`, utilizando `PreparedStatement` com comandos SQL parametrizados para evitar falhas de segurança;
+- conexão da tela `FrmFornecedor` à camada Controller, com validações de campos obrigatórios usando `isBlank()` e `requestFocus()`;
+- janela do formulário configurada em modo modal (`setModal(true)`), bloqueando a janela principal enquanto o cadastro está aberto;
+- melhoria de UX com cursor de mãozinha (`HAND_CURSOR`) e textos de dica (`ToolTipText`) nos botões;
+- validação da persistência com `SELECT * FROM fornecedores;` no MySQL Workbench.
+ 
+---
+ 
+### Entendendo o Conceito
+ 
+#### Validação de entrada com `PlainDocument`
+ 
+No Java Swing, o comportamento padrão de um `JTextField` permite que o usuário digite quantos caracteres quiser. Se o campo de telefone no banco suporta no máximo 20 caracteres e o usuário digita 25, o banco dispara uma exceção de estouro de limite (*Data truncation*).
+ 
+Para evitar isso, usamos a classe `PlainDocument`, que intercepta cada caractere antes de ele ser desenhado na tela.
+ 
+> 💡 **Analogia da Catraca Inteligente:** o `PlainDocument` funciona como uma catraca com contador e detector de metal na entrada de um evento. Se a catraca atingir o limite de pessoas (número máximo de caracteres) ou detectar um item não permitido (letras onde só deveriam entrar números), ela simplesmente não gira e a entrada é bloqueada na hora.
+ 
+#### O padrão MVC em ação (Model-View-Controller)
+ 
+Nesta aula, a arquitetura em três camadas do sistema ficou totalmente funcional:
+ 
+```
++---------------------+           +---------------------+           +--------------------------+
+|     CAMADA VIEW     |  (Objeto) |    CAMADA MODEL     |  (Objeto) |    CAMADA CONTROLLER     |
+|   (FrmFornecedor)   | --------> |    (Fornecedor)     | --------> |  (FornecedorController)  |
+|  [Interface Visual] |           | [Transporte Dados]  |           |   [Regra de Negócio/SQL] |
++---------------------+           +---------------------+           +--------------------------+
+                                                                                |
+                                                                                | (PreparedStatement)
+                                                                                v
+                                                                  +--------------------------+
+                                                                  |     BANCO DE DADOS       |
+                                                                  |     (MySQL - gbpdv)      |
+                                                                  +--------------------------+
+```
+ 
+| Camada | Responsabilidade |
+|---|---|
+| **View** (`FrmFornecedor`) | Captura os dados digitados, valida se os obrigatórios foram preenchidos e monta o objeto `Fornecedor` |
+| **Model** (`Fornecedor`) | Carrega os dados encapsulados via *getters* e *setters* |
+| **Controller** (`FornecedorController`) | Recebe o objeto Model, abre a conexão com o banco, monta a query SQL parametrizada (`?`) e executa o salvamento |
+ 
+#### Segurança no banco com `PreparedStatement`
+ 
+Em vez de concatenar Strings diretamente no SQL (ex.: `"INSERT INTO ... VALUES ('" + nome + "')"`), utilizamos a interface `PreparedStatement` com curingas (`?`).
+ 
+> 💡 **Analogia dos Envelopes Numerados:** imagine a instrução SQL com `?` como uma carta enviada ao banco com envelopes numerados e lacrados (?1, ?2, ?3, ?4). O banco compila o comando SQL primeiro e só depois insere o conteúdo dos envelopes nas posições certas. Isso impede que comandos maliciosos digitados pelo usuário sejam executados como código SQL (prevenção contra **SQL Injection**).
+ 
+---
+ 
+### Conceitos Fundamentais
+ 
+| Conceito | O que faz |
+|---|---|
+| `insertString(int ofs, String str, AttributeSet a)` | Método do `PlainDocument` disparado sempre que um caractere é inserido no campo. Com `super.insertString()` o texto é aceito e exibido; com um `return` antecipado, o caractere é descartado |
+| `str.matches("[0-9]+")` | RegEx que permite apenas números inteiros de 0 a 9 |
+| `novoTexto.matches("[0-9]*([,.][0-9]*)?")` | RegEx que permite apenas números com no máximo um separador decimal (ponto ou vírgula) |
+| `text.getText().isBlank()` | Verifica se o campo está vazio ou só tem espaços em branco (recurso do Java 11+) |
+| `text.requestFocus()` | Coloca o cursor piscando diretamente no campo incorreto, agilizando o operador |
+| `setModal(true)` | Em um `JDialog`, a janela assume o controle total: o usuário não consegue clicar na janela principal (`Main`) até fechar a modal |
+ 
+---
+ 
+### Código — Arquivo 1: classe utilitária de validação (`Validador.java`)
+ 
+```java
+package utils;
+
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.PlainDocument;
+
+/**
+ * Classe utilitária para limitação de caracteres e filtro de tipos em JTextFields.
+ * 
+ * @author Gabriel Bispo
+ */
+public class Validador extends PlainDocument {
+
+    private static final long serialVersionUID = 1L;
+    private int limite;
+    private String tipo;
+
+    /**
+     * Construtor para limitação simples de caracteres (tipo padrão: texto).
+     * 
+     * @param limite Quantidade máxima de caracteres permitidos
+     */
+    public Validador(int limite) {
+        super();
+        this.limite = limite;
+        this.tipo = "texto";
+    }
+
+    /**
+     * Construtor para limitação de caracteres e tipo específico.
+     * 
+     * @param limite Quantidade máxima de caracteres
+     * @param tipo Tipo de validação ("texto", "inteiro", "decimal")
+     */
+    public Validador(int limite, String tipo) {
+        super();
+        this.limite = limite;
+        this.tipo = tipo;
+    }
+
+    @Override
+    public void insertString(int ofs, String str, AttributeSet a) throws BadLocationException {
+        // Se o texto inserido for nulo, encerra a execução
+        if (str == null) {
+            return;
+        }
+
+        // Verifica se o tamanho atual + novo texto excede o limite estipulado
+        if (getLength() + str.length() > limite) {
+            return;
+        }
+
+        // Validação por tipo de conteúdo
+        if (tipo.equals("texto")) {
+            super.insertString(ofs, str, a);
+            
+        } else if (tipo.equals("inteiro")) {
+            // Aceita somente dígitos numéricos de 0 a 9 (não aceita números negativos)
+            if (str.matches("[0-9]+")) {
+                super.insertString(ofs, str, a);
+            }
+            
+        } else if (tipo.equals("decimal")) {
+            // Monta o texto como ficaria após a inserção para validar a máscara
+            String textoAtual = getText(0, getLength());
+            String novoTexto = textoAtual.substring(0, ofs) + str + textoAtual.substring(ofs);
+
+            // Permite dígitos e apenas um ponto ou vírgula como separador decimal
+            if (novoTexto.matches("[0-9]*([,.][0-9]*)?")) {
+                super.insertString(ofs, str, a);
+            }
+        }
+    }
+}
+```
+ 
+### Código — Arquivo 2: camada Controller do fornecedor (`FornecedorController.java`)
+ 
+```java
+package controller;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+import database.Database;
+import model.Fornecedor;
+
+/**
+ * Classe responsável por intermediar as regras de negócio e operações CRUD de Fornecedores.
+ * 
+ * @author Gabriel Bispo
+ */
+public class FornecedorController {
+
+    // Instanciação da classe de banco de dados
+    private Database database = new Database();
+
+    // =========================================================================
+    // MÉTODO CRUD: ADICIONAR FORNECEDOR
+    // =========================================================================
+    
+    /**
+     * Insere um novo registro de Fornecedor na tabela 'fornecedores' do MySQL.
+     * 
+     * @param fornecedor Objeto Model preenchido com os dados da tela
+     */
+    public void adicionar(Fornecedor fornecedor) {
+        // SQL com parâmetros posicionais (?) para prevenção de SQL Injection
+        String sql = """
+            INSERT INTO fornecedores (nome, fone, email, site) VALUES (?, ?, ?, ?)
+            """;
+
+        try {
+            Connection con = database.conectar();
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            // Substituição dos parâmetros ? pelos valores do objeto Model
+            stmt.setString(1, fornecedor.getNome());
+            stmt.setString(2, fornecedor.getFone());
+            stmt.setString(3, fornecedor.getEmail());
+            stmt.setString(4, fornecedor.getSite());
+
+            // Executa o comando de inserção no banco de dados
+            stmt.executeUpdate();
+
+            // Encerra os recursos de conexão
+            stmt.close();
+            con.close();
+
+        } catch (Exception e) {
+            System.err.println("Erro ao adicionar fornecedor no banco: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+```
+ 
+### Código — Arquivo 3: formulário de cadastro de fornecedor (`FrmFornecedor.java`)
+ 
+```java
+package view;
+
+import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+import controller.FornecedorController;
+import model.Fornecedor;
+import utils.Validador;
+
+/**
+ * Formulário Modal para Cadastro de Fornecedores.
+ */
+public class FrmFornecedor extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+    private JLabel lblID;
+    private JTextField textID;
+    private JTextField textNome;
+    private JLabel lblNome;
+    private JTextField textFone;
+    private JTextField textEmail;
+    private JLabel lblFone;
+    private JLabel lblEmail;
+    private JTextField textSite;
+    private JLabel lblSite;
+    private JButton btnAdicionar;
+
+    /**
+     * Teste de execução direta da janela.
+     */
+    public static void main(String[] args) {
+        FlatDarkLaf.setup();
+
+        try {
+            FrmFornecedor dialog = new FrmFornecedor();
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            dialog.setVisible(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Construtor da tela de fornecedores.
+     */
+    public FrmFornecedor() {
+        setModal(true); // Bloqueia a janela principal enquanto esta estiver aberta
+        setResizable(false);
+        setTitle("Fornecedores");
+        setIconImage(Toolkit.getDefaultToolkit().getImage(FrmFornecedor.class.getResource("/img/fornecedor.png")));
+        setBounds(100, 100, 680, 480);
+        getContentPane().setLayout(null);
+        setLocationRelativeTo(null); // Centraliza a janela na tela
+
+        // Instanciação dos objetos da camada MVC
+        FornecedorController controller = new FornecedorController();
+        Fornecedor fornecedor = new Fornecedor();
+
+        // Componentes do Campo ID
+        lblID = new JLabel("ID");
+        lblID.setEnabled(false);
+        lblID.setFont(new Font("Arial", Font.BOLD, 14));
+        lblID.setBounds(10, 11, 19, 17);
+        getContentPane().add(lblID);
+
+        textID = new JTextField();
+        textID.setEnabled(false);
+        textID.setBounds(29, 10, 96, 20);
+        getContentPane().add(textID);
+        textID.setColumns(10);
+
+        // Componentes do Campo Nome + Validação
+        lblNome = new JLabel("Nome");
+        lblNome.setFont(new Font("Arial", Font.BOLD, 14));
+        lblNome.setBounds(10, 44, 48, 17);
+        getContentPane().add(lblNome);
+
+        textNome = new JTextField();
+        textNome.setColumns(10);
+        textNome.setBounds(57, 43, 281, 20);
+        getContentPane().add(textNome);
+        textNome.setDocument(new Validador(50, "texto")); // Máximo 50 caracteres
+
+        // Componentes do Campo Fone + Validação
+        lblFone = new JLabel("Fone");
+        lblFone.setFont(new Font("Arial", Font.BOLD, 14));
+        lblFone.setBounds(10, 72, 48, 17);
+        getContentPane().add(lblFone);
+
+        textFone = new JTextField();
+        textFone.setColumns(10);
+        textFone.setBounds(57, 71, 121, 20);
+        getContentPane().add(textFone);
+        textFone.setDocument(new Validador(20)); // Máximo 20 caracteres
+
+        // Componentes do Campo Email + Validação
+        lblEmail = new JLabel("Email");
+        lblEmail.setFont(new Font("Arial", Font.BOLD, 14));
+        lblEmail.setBounds(10, 103, 48, 17);
+        getContentPane().add(lblEmail);
+
+        textEmail = new JTextField();
+        textEmail.setColumns(10);
+        textEmail.setBounds(57, 102, 281, 20);
+        getContentPane().add(textEmail);
+        textEmail.setDocument(new Validador(50)); // Máximo 50 caracteres
+
+        // Componentes do Campo Site
+        lblSite = new JLabel("Site");
+        lblSite.setFont(new Font("Arial", Font.BOLD, 14));
+        lblSite.setBounds(10, 138, 32, 17);
+        getContentPane().add(lblSite);
+
+        textSite = new JTextField();
+        textSite.setColumns(10);
+        textSite.setBounds(57, 137, 281, 20);
+        getContentPane().add(textSite);
+
+        // BOTÃO ADICIONAR E EVENTO DE SALVAMENTO
+        btnAdicionar = new JButton("");
+        btnAdicionar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // Validação de campos obrigatórios
+                if (textNome.getText().isBlank()) {
+                    JOptionPane.showMessageDialog(null, "Preencha o nome do fornecedor.");
+                    textNome.requestFocus(); // Aponta o foco para o campo Nome
+                } else if (textFone.getText().isBlank()) {
+                    JOptionPane.showMessageDialog(null, "Preencha o telefone do fornecedor.");
+                    textFone.requestFocus();
+                } else {
+                    // Transferência dos dados da tela para o objeto Model
+                    fornecedor.setNome(textNome.getText());
+                    fornecedor.setFone(textFone.getText());
+                    fornecedor.setEmail(textEmail.getText());
+                    fornecedor.setSite(textSite.getText());
+
+                    // Envio do objeto Model para a camada Controller
+                    controller.adicionar(fornecedor);
+
+                    // Mensagem de confirmação
+                    JOptionPane.showMessageDialog(null, "Fornecedor adicionado com sucesso.");
+                }
+            }
+        });
+        btnAdicionar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnAdicionar.setToolTipText("Adicionar");
+        btnAdicionar.setIcon(new ImageIcon(FrmFornecedor.class.getResource("/img/adicionar.png")));
+        btnAdicionar.setBounds(29, 338, 89, 73);
+        getContentPane().add(btnAdicionar);
+    }
+}
+```
+ 
+### Código — Arquivo 4: janela principal com integração do menu (`Main.java`)
+ 
+```java
+package view;
+
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+
+import com.formdev.flatlaf.FlatLightLaf;
+import database.Database;
+
+/**
+ * Tela principal conectada à abertura de formulários do sistema.
+ */
+public class Main extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+    private JLabel lblData;
+    private JButton btnSobre;
+
+    Database db = new Database();
+
+    public static void main(String[] args) {
+        FlatLightLaf.setup();
+
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Main frame = new Main();
+                    frame.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    public Main() {
+        setTitle("GB-PDV");
+        setIconImage(Toolkit.getDefaultToolkit().getImage(Main.class.getResource("/img/gbpdv.png")));
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+
+        contentPane = new JPanel();
+        contentPane.setForeground(Color.RED);
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+
+        // Painel Lateral de Navegação
+        JPanel panelLateral = new JPanel();
+        panelLateral.setBorder(null);
+        panelLateral.setBackground(new Color(72, 61, 139));
+        panelLateral.setBounds(0, 0, 196, 538);
+        contentPane.add(panelLateral);
+        panelLateral.setLayout(null);
+
+        JLabel lblLogo = new JLabel("");
+        lblLogo.setIcon(new ImageIcon(Main.class.getResource("/img/gbpdv.png")));
+        lblLogo.setBounds(10, 11, 64, 54);
+        panelLateral.add(lblLogo);
+
+        JLabel lblGBPDV = new JLabel("GB-PDV");
+        lblGBPDV.setForeground(new Color(240, 248, 255));
+        lblGBPDV.setFont(new Font("Arial", Font.BOLD, 25));
+        lblGBPDV.setBounds(85, 23, 101, 30);
+        panelLateral.add(lblGBPDV);
+
+        // BOTÃO FORNECEDORES COM CURSOR E EVENTO DE ABERTURA
+        JButton btnFornecedores = new JButton("Fornecedores");
+        btnFornecedores.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // Instancia e abre o formulário de Fornecedores em modo modal
+                FrmFornecedor fornecedor = new FrmFornecedor();
+                fornecedor.setVisible(true);
+            }
+        });
+        btnFornecedores.setToolTipText("Fornecedor");
+        btnFornecedores.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnFornecedores.setBorderPainted(false);
+        btnFornecedores.setForeground(Color.BLACK);
+        btnFornecedores.setBackground(new Color(123, 104, 238));
+        btnFornecedores.setFont(new Font("Arial", Font.BOLD, 15));
+        btnFornecedores.setIcon(new ImageIcon(Main.class.getResource("/img/fornecedor.png")));
+        btnFornecedores.setBounds(10, 102, 176, 41);
+        panelLateral.add(btnFornecedores);
+
+        JLabel lblSistema = new JLabel("Sistema de PDV");
+        lblSistema.setForeground(Color.WHITE);
+        lblSistema.setBounds(84, 45, 100, 30);
+        panelLateral.add(lblSistema);
+
+        JLabel lblDivisor = new JLabel("-------------------------------------");
+        lblDivisor.setForeground(Color.WHITE);
+        lblDivisor.setBounds(18, 457, 168, 23);
+        panelLateral.add(lblDivisor);
+
+        // BOTÃO SOBRE
+        btnSobre = new JButton("Sobre");
+        btnSobre.setToolTipText("Sobre");
+        btnSobre.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnSobre.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                Sobre sobre = new Sobre();
+                sobre.setVisible(true);
+            }
+        });
+        btnSobre.setBackground(new Color(106, 90, 205));
+        btnSobre.setFont(new Font("Arial", Font.BOLD, 13));
+        btnSobre.setBorderPainted(false);
+        btnSobre.setHorizontalAlignment(SwingConstants.LEADING);
+        btnSobre.setIcon(new ImageIcon(Main.class.getResource("/img/sobre.png")));
+        btnSobre.setBounds(10, 479, 176, 48);
+        panelLateral.add(btnSobre);
+
+        // Rodapé e Cabeçalho
+        JLabel lblDataBase = new JLabel("");
+        lblDataBase.setIcon(new ImageIcon(Main.class.getResource("/img/banco.png")));
+        lblDataBase.setBounds(206, 534, 20, 27);
+        contentPane.add(lblDataBase);
+
+        JLabel lblMysql = new JLabel("");
+        lblMysql.setBounds(231, 534, 130, 27);
+        contentPane.add(lblMysql);
+
+        JLabel lblStatus = new JLabel("•");
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+        lblStatus.setForeground(Color.RED);
+        lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 16));
+        lblStatus.setBounds(365, 534, 20, 27);
+        contentPane.add(lblStatus);
+
+        JLabel lblCalendario = new JLabel("");
+        lblCalendario.setIcon(new ImageIcon(Main.class.getResource("/img/calendario.png")));
+        lblCalendario.setBounds(682, 0, 24, 36);
+        contentPane.add(lblCalendario);
+
+        lblData = new JLabel("");
+        lblData.setBounds(710, 0, 70, 36);
+        contentPane.add(lblData);
+
+        if (db.testarConexao()) {
+            lblMysql.setText("MySQL Conectado");
+            lblStatus.setForeground(Color.GREEN);
+        } else {
+            lblMysql.setText("MySQL Desconectado");
+            lblStatus.setForeground(Color.RED);
+        }
+
+        atualizarData();
+    }
+
+    private void atualizarData() {
+        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        String data = LocalDate.now().format(formatoData);
+        lblData.setText(data);
+    }
+}
+```
+ 
+---
+ 
+### Desmontando o código
+ 
+#### `PreparedStatement` no `FornecedorController`
+ 
+```java
+String sql = "INSERT INTO fornecedores (nome, fone, email, site) VALUES (?, ?, ?, ?)";
+PreparedStatement stmt = con.prepareStatement(sql);
+ 
+stmt.setString(1, fornecedor.getNome());
+stmt.setString(2, fornecedor.getFone());
+stmt.setString(3, fornecedor.getEmail());
+stmt.setString(4, fornecedor.getSite());
+ 
+stmt.executeUpdate();
+```
+ 
+| Trecho | Função |
+|---|---|
+| `VALUES (?, ?, ?, ?)` | Os pontos de interrogação reservam espaço na instrução compilada no banco |
+| `stmt.setString(1, fornecedor.getNome());` | Substitui o **primeiro `?`** pela String de `getNome()`. No JDBC, os índices começam em **1**, e não em 0 |
+| `stmt.executeUpdate();` | Executa comandos que modificam a base (`INSERT`, `UPDATE`, `DELETE`). Retorna a quantidade de linhas afetadas |
+| `stmt.close(); con.close();` | Libera o objeto de instrução e fecha a sessão TCP com o servidor MySQL |
+ 
+#### Evento do botão Adicionar em `FrmFornecedor`
+ 
+```java
+if (textNome.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha o nome do fornecedor.");
+    textNome.requestFocus();
+} else {
+    fornecedor.setNome(textNome.getText());
+    // ...
+    controller.adicionar(fornecedor);
+    JOptionPane.showMessageDialog(null, "Fornecedor adicionado com sucesso.");
+}
+```
+ 
+| Trecho | Função |
+|---|---|
+| `textNome.getText().isBlank()` | Impede cadastrar fornecedor sem nome ou só com espaços |
+| `textNome.requestFocus()` | Coloca o cursor piscando na caixa `textNome` |
+| `fornecedor.setNome(...)` | Lê os componentes da View e transfere o conteúdo para a classe Model |
+| `controller.adicionar(fornecedor)` | Chama o método da camada de controle passando o modelo preenchido |
+| `JOptionPane.showMessageDialog(...)` | Exibe uma caixa de diálogo avisando que a operação foi concluída |
+ 
+---
+ 
+### Passo a passo — teste completo de inserção e verificação no Workbench
+ 
+1. **Executar a aplicação no Eclipse:** abra a classe `Main.java` e pressione `Ctrl + F11`.
+2. **Navegar até o cadastro:** na tela principal, passe o mouse sobre o botão **Fornecedores** (o cursor muda para a mãozinha `HAND_CURSOR`) e clique.
+3. **Preencher o formulário modal:**
+   - tente clicar na janela principal atrás (o `FrmFornecedor` bloqueia o clique por ser modal);
+   - digite o nome do fornecedor (ex.: "Distribuidora Tatuapé") e tente passar de 50 caracteres (o `Validador` impede o 51º);
+   - preencha o telefone (ex.: "11 2222-3333"), e-mail e site.
+4. **Confirmar o salvamento:** clique em **Adicionar** e observe a mensagem "Fornecedor adicionado com sucesso.".
+5. **Validar no MySQL Workbench:** conecte-se à base local e, na aba Query, execute com `Ctrl + Shift + Enter`:
+ 
+```sql
+USE gbpdv;
+SELECT * FROM fornecedores;
+```
+ 
+**Resultado esperado:** a tabela exibirá o fornecedor cadastrado com o `idFornecedor` autoincrementado (ex.: ID 1), confirmando a integração entre View, Model, Controller e Banco de Dados.
+ 
+---
+ 
+### Tabelas comparativas
+ 
+#### Tipos de validação suportados pela classe `Validador`
+ 
+| Tipo configurado | RegEx utilizada | Comportamento no campo de texto |
+|---|---|---|
+| `"texto"` | (sem filtro de tipo) | Permite letras, números, símbolos e acentos até o limite de caracteres |
+| `"inteiro"` | `"[0-9]+"` | Apenas dígitos de 0 a 9. Rejeita letras, espaços e sinal de menos (`-`) |
+| `"decimal"` | `"[0-9]*([,.][0-9]*)?"` | Dígitos e no máximo um ponto ou vírgula como separador decimal |
+ 
+#### `executeUpdate()` vs. `executeQuery()` em JDBC
+ 
+| Método JDBC | Para quais comandos SQL serve? | O que retorna? |
+|---|---|---|
+| `executeUpdate()` | `INSERT`, `UPDATE`, `DELETE` | Um `int` com a quantidade de linhas alteradas na tabela |
+| `executeQuery()` | `SELECT` | Um objeto `ResultSet` com os dados consultados |
+ 
+---
+ 
+### Erros Comuns e Cuidados
+ 
+#### Erro de índice em `PreparedStatement` (`SQLIndexOutOfBoundsException`)
+ 
+No JDBC, a contagem dos parâmetros `?` começa em 1 (e não em 0, como nos vetores do Java).
+ 
+```java
+// INCORRETO (dispara exceção Parameter index out of bounds):
+stmt.setString(0, fornecedor.getNome());
+ 
+// CORRETO (primeiro parâmetro '?' da query):
+stmt.setString(1, fornecedor.getNome());
+```
+ 
+| Erro | Causa / Correção |
+|---|---|
+| Esquecer de tratar o erro no `catch` do Controller | No rascunho original, o `catch` trazia `System.out.println(2);`, o que esconde a falha do desenvolvedor. Substitua por `e.printStackTrace();` ou `System.err.println(...)` para ver a mensagem real do SQL no console do Eclipse |
+| Extensão da imagem errada (`.jpg` vs `.png`) | Ao carregar `getResource("/img/adicionar.jpg")` com o arquivo gravado como `.png`, o Java não encontra a imagem e o botão fica sem ícone. Confira a extensão exata dos arquivos na pasta `img` |
+ 
+---
+ 
+### Aprofundamento — limpando os campos após o cadastro
+ 
+Após salvar um fornecedor com sucesso, uma boa prática de UX é limpar os campos e reposicionar o foco em `textNome`, permitindo um novo cadastro sem apagar o texto antigo à mão:
+ 
+```java
+// Método utilitário para incluir na classe FrmFornecedor.java:
+private void limparCampos() {
+    textID.setText("");
+    textNome.setText("");
+    textFone.setText("");
+    textEmail.setText("");
+    textSite.setText("");
+    textNome.requestFocus(); // Coloca o cursor piscando no campo Nome
+}
+ 
+// Como chamar dentro da ação do botão Adicionar:
+controller.adicionar(fornecedor);
+JOptionPane.showMessageDialog(null, "Fornecedor adicionado com sucesso.");
+limparCampos(); // Limpa a tela para o próximo cadastro
+```
+ 
+---
+ 
+### Referência rápida
+ 
+#### Inserção de dados via JDBC (`PreparedStatement`)
+ 
+```java
+String sql = "INSERT INTO tabela (c1, c2) VALUES (?, ?)";
+PreparedStatement stmt = con.prepareStatement(sql);
+stmt.setString(1, model.getCampo1());
+stmt.setString(2, model.getCampo2());
+stmt.executeUpdate();
+stmt.close();
+```
+ 
+#### Aplicando validação no `JTextField`
+ 
+```java
+// Limita a 50 caracteres do tipo texto
+textCampo.setDocument(new Validador(50, "texto"));
+ 
+// Limita a 10 dígitos inteiros
+textCampo.setDocument(new Validador(10, "inteiro"));
+```
+ 
+**Resumo relâmpago**
+ 
+- A classe `Validador` estende `PlainDocument` para limitar caracteres e filtrar tipos em `JTextField`.
+- A interceptação ocorre em `insertString()`, antes da exibição na tela.
+- A camada `controller.FornecedorController` contém a regra de negócio e os métodos de banco (CRUD).
+- `PreparedStatement` com parâmetros `?` impede ataques de SQL Injection.
+- Os índices dos parâmetros `?` iniciam em 1 (`stmt.setString(1, ...)`).
+- `stmt.executeUpdate()` executa `INSERT`, `UPDATE` e `DELETE`.
+- `isBlank()` verifica se um campo está vazio ou só com espaços.
+- `requestFocus()` posiciona o cursor diretamente no campo desejado.
+- Janelas modais (`setModal(true)`) bloqueiam outras telas até o diálogo ser fechado.
+- O teste final com `SELECT * FROM fornecedores;` no Workbench confirma a gravação.
  
 ---
 
