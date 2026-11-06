@@ -25,6 +25,7 @@
 - [Tabelas Avançadas, SEO e Favicon](#tabelas-avançadas-seo-e-favicon)
 - [Projeto Biblioteca Senac — CSS Grid e Modal](#projeto-biblioteca-senac--css-grid-e-modal)
 - [JavaScript Dinâmico: DOM, Eventos e Modais (Projeto Biblioteca Senac)](#javascript-dinâmico-dom-eventos-e-modais-projeto-biblioteca-senac)
+- [E-Commerce Multi-páginas: Estrutura HTML5, Componentes Globais, Vitrines Temáticas e Painéis de Gestão (StyleStore)](#e-commerce-multi-páginas-estrutura-html5-componentes-globais-vitrines-temáticas-e-painéis-de-gestão-stylestore)
 ---
  
 ## O que é HTML
@@ -2975,122 +2976,675 @@ Exemplo: **Fevereiro de 2027** (`mes = 1`, `ano = 2027`).
 
 ---
 
-*Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
+## E-Commerce Multi-páginas: Estrutura HTML5, Componentes Globais, Vitrines Temáticas e Painéis de Gestão (StyleStore)
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+### Visão Geral
+ 
+Nesta aula foi desenvolvida a arquitetura front-end da **StyleStore**, uma loja virtual multi-páginas dividida em:
+ 
+- **páginas públicas** de navegação: Home, Feminina, Masculina e Infantil;
+- **áreas restritas** com controle de sessão: Área do Cliente e Painel do Vendedor.
+ 
+Foram estruturados componentes reaproveitáveis (cabeçalho global, vitrine de produtos, carrinho flutuante e modal de finalização de pedidos) mantendo a consistência entre as telas. O HTML também foi preparado para interações avançadas em JavaScript: carrossel automático de banners, renderização dinâmica de produtos por categoria, estado do carrinho e exportação de relatórios em CSV, Excel e PDF.
+ 
+---
+ 
+### Entendendo o Conceito
+ 
+#### Arquitetura de E-Commerce Multi-páginas (MPA)
+ 
+**Ideia principal:** é a estrutura tradicional de uma loja online em que cada seção principal (capa, roupas femininas, roupas masculinas, área de login) possui seu próprio arquivo HTML. O visual e as funcionalidades essenciais (como o carrinho) continuam iguais em todas as telas.
+ 
+**Definição técnica:** em uma aplicação multi-páginas (*Multi-Page Application*, MPA), o navegador faz uma requisição HTTP para carregar um novo documento HTML a cada mudança de rota no menu. Para manter a continuidade da experiência, os scripts globais (`main.js`) e as folhas de estilo universais (`style.css`) são compartilhados por todos os arquivos HTML, e os dados persistentes (itens do carrinho, estado da sessão) ficam no armazenamento local do navegador (`localStorage`).
+ 
+> 💡 **Analogia do Shopping Center:** cada página HTML (`feminina.html`, `masculina.html`) é uma ala ou andar diferente do shopping. O cabeçalho é a fachada do prédio (igual em todas as entradas) e o carrinho flutuante é o carrinho de rodinhas que você leva por qualquer andar.
+ 
+```
++------------------------------------------------------------------------+
+|  HEADER GLOBAL (Style Store + Links de Navegação com Classe Active)    |
++------------------------------------------------------------------------+
+|  PÁGINAS DO SISTEMA:                                                   |
+|  +- index.html     -> Carrossel Banners + Destaques da Loja            |
+|  +- feminina.html  -> Vitrine Específica da Coleção Feminina           |
+|  +- masculina.html -> Vitrine Específica da Coleção Masculina          |
+|  +- infantil.html  -> Vitrine Específica da Coleção Infantil           |
+|  +- cliente.html   -> Login + Histórico de Pedidos Pessoais            |
+|  +- vendedor.html  -> Login + Dashboard + Exportação de Relatórios     |
++------------------------------------------------------------------------+
+|  COMPONENTES FIXOS EM TODAS AS PÁGINAS:                                |
+|  +- Carrinho Flutuante com Contador (#carrinho-qtd)                    |
+|  +- Modal de Checkout (#modal-carrinho)                                |
++------------------------------------------------------------------------+
+```
+ 
+---
+ 
+### Conceitos Fundamentais
+ 
+| Conceito | O que faz |
+|---|---|
+| **Organização de pastas** | Dentro da raiz `loja/`: `css/` guarda `style.css`; `js/` guarda a lógica (`main.js`); `img/` guarda banners e imagens de produtos |
+| **Indicador de página ativa (`class="active"`)** | No menu do `<header>`, indica ao cliente em qual seção da loja ele está, melhorando a usabilidade (UX) |
+| **`onmouseenter="pausarCarrossel()"`** | Pausa a rotação automática dos slides quando o mouse entra sobre o banner |
+| **`onmouseleave="iniciarCarrosselAuto()"`** | Retoma a transição automática quando o mouse sai do banner |
+| **Painéis por autenticação** | Em `cliente.html` e `vendedor.html`, o formulário de login (`#box-login`) e o painel (`#painel-cliente` / `#painel-vendedor`) coexistem no mesmo arquivo. O painel começa com a classe `painel-escondido` (`display: none`); após a validação em JS, o formulário é ocultado e o painel aparece |
+| **`DOMContentLoaded`** | Garante que o JavaScript só busque elementos no DOM depois que todo o HTML foi lido e construído pelo navegador |
+ 
+---
+ 
+### Código — Arquivo 1: `index.html` (Página Principal)
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleStore - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho Principal com Navegação -->
+    <header>
+        <div class="header-container">
+            <h1>Style Store</h1>
+            <nav>
+                <a href="index.html" class="active">Home</a>
+                <a href="feminina.html">Feminina</a>
+                <a href="masculina.html">Masculina</a>
+                <a href="infantil.html">Infantil</a>
+                <a href="cliente.html">Área do cliente</a>
+                <a href="vendedor.html">Área do vendedor</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Banner Carrossel com Imagens Promocionais -->
+        <section class="carrossel-container" onmouseenter="pausarCarrossel()" onmouseleave="iniciarCarrosselAuto()">
+            <div class="carrossel-wrapper" id="carrossel-slides">
+                <!-- Slides gerados automaticamente pelo JS -->
+            </div>
+            <!-- Botões de Navegação Anterior/Próximo -->
+            <button class="carrossel-btn btn-prev" onclick="mudarSlide(-1)" aria-label="Slide Anterior">&#10094;</button>
+            <button class="carrossel-btn btn-next" onclick="mudarSlide(1)" aria-label="Próximo Slide">&#10095;</button>
+
+            <!-- Indicadores (Bullets) -->
+            <div class="carrossel-indicadores" id="carrossel-indicadores">
+                <!-- Bullets gerados dinamicamente -->
+            </div>
+        </section>
+
+        <!-- Vitrine de Produtos em Destaque -->
+        <section>
+            <h2 class="titulo-secao">Destaques da Loja</h2>
+            <div id="grid-destaque" class="grid-produtos"></div>
+        </section>
+    </main>
+
+    <!-- Botão Flutuante do Carrinho de Compras -->
+    <div class="carrinho-flutuante" onclick="abrirModalCarrinho()">
+        Carrinho <span id="carrinho-qtd">0</span>
+    </div>
+
+    <!-- Modal do Carrinho de Compras -->
+    <div id="modal-carrinho" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Seu Carrinho de Compras</h2>
+                <span class="fechar" onclick="fecharModalCarrinho()">&times;</span>
+            </div>
+            <div id="carrinho-itens" class="carrinho-corpo"></div>
+            <div class="carrinho-rodape">
+                <h3>Total: R$ <span id="carrinho-total">0.00</span></h3>
+                <button class="btn-primary" onclick="finalizarCompra()">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 StyleStore - Projeto Aula Front-End (HTML, CSS, JS)</p>
+    </footer>
+
+    <!-- Script JavaScript Principal -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            iniciarCarrosselBanners();
+            renderizarDestaques();
+        });
+    </script>
+
+</body>
+</html>
+```
+ 
+### Código — Arquivo 2: `feminina.html` (Coleção Feminina)
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleStore - Moda Feminina</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho Principal com Navegação -->
+    <header>
+        <div class="header-container">
+            <h1>Style Store</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="feminina.html" class="active">Feminina</a>
+                <a href="masculina.html">Masculina</a>
+                <a href="infantil.html">Infantil</a>
+                <a href="cliente.html">Área do cliente</a>
+                <a href="vendedor.html">Área do vendedor</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="titulo-secao">Coleção Moda Feminina</h2>
+        <div id="grid-feminina" class="grid-produtos"></div>
+    </main>
+
+    <!-- Botão Flutuante do Carrinho de Compras -->
+    <div class="carrinho-flutuante" onclick="abrirModalCarrinho()">
+        Carrinho <span id="carrinho-qtd">0</span>
+    </div>
+
+    <!-- Modal do Carrinho de Compras -->
+    <div id="modal-carrinho" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Seu Carrinho de Compras</h2>
+                <span class="fechar" onclick="fecharModalCarrinho()">&times;</span>
+            </div>
+            <div id="carrinho-itens" class="carrinho-corpo"></div>
+            <div class="carrinho-rodape">
+                <h3>Total: R$ <span id="carrinho-total">0.00</span></h3>
+                <button class="btn-primary" onclick="finalizarCompra()">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 StyleStore - Moda Feminina</p>
+    </footer>
+
+    <!-- Script JavaScript Principal -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarCategoria('feminina');
+        });
+    </script>
+
+</body>
+</html>
+```
+ 
+### Código — Arquivo 3: `masculina.html` (Coleção Masculina)
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleStore - Moda Masculina</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho Principal com Navegação -->
+    <header>
+        <div class="header-container">
+            <h1>Style Store</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="feminina.html">Feminina</a>
+                <a href="masculina.html" class="active">Masculina</a>
+                <a href="infantil.html">Infantil</a>
+                <a href="cliente.html">Área do cliente</a>
+                <a href="vendedor.html">Área do vendedor</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="titulo-secao">Coleção Moda Masculina</h2>
+        <div id="grid-masculina" class="grid-produtos"></div>
+    </main>
+
+    <!-- Botão Flutuante do Carrinho de Compras -->
+    <div class="carrinho-flutuante" onclick="abrirModalCarrinho()">
+        Carrinho <span id="carrinho-qtd">0</span>
+    </div>
+
+    <!-- Modal do Carrinho de Compras -->
+    <div id="modal-carrinho" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Seu Carrinho de Compras</h2>
+                <span class="fechar" onclick="fecharModalCarrinho()">&times;</span>
+            </div>
+            <div id="carrinho-itens" class="carrinho-corpo"></div>
+            <div class="carrinho-rodape">
+                <h3>Total: R$ <span id="carrinho-total">0.00</span></h3>
+                <button class="btn-primary" onclick="finalizarCompra()">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 StyleStore - Moda Masculina</p>
+    </footer>
+
+    <!-- Script JavaScript Principal -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarCategoria('masculina');
+        });
+    </script>
+
+</body>
+</html>
+```
+ 
+### Código — Arquivo 4: `infantil.html` (Coleção Infantil)
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleStore - Moda Infantil</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho Principal com Navegação -->
+    <header>
+        <div class="header-container">
+            <h1>Style Store</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="feminina.html">Feminina</a>
+                <a href="masculina.html">Masculina</a>
+                <a href="infantil.html" class="active">Infantil</a>
+                <a href="cliente.html">Área do cliente</a>
+                <a href="vendedor.html">Área do vendedor</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="titulo-secao">Coleção Moda Infantil</h2>
+        <div id="grid-infantil" class="grid-produtos"></div>
+    </main>
+
+    <!-- Botão Flutuante do Carrinho de Compras -->
+    <div class="carrinho-flutuante" onclick="abrirModalCarrinho()">
+        Carrinho <span id="carrinho-qtd">0</span>
+    </div>
+
+    <!-- Modal do Carrinho de Compras -->
+    <div id="modal-carrinho" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Seu Carrinho de Compras</h2>
+                <span class="fechar" onclick="fecharModalCarrinho()">&times;</span>
+            </div>
+            <div id="carrinho-itens" class="carrinho-corpo"></div>
+            <div class="carrinho-rodape">
+                <h3>Total: R$ <span id="carrinho-total">0.00</span></h3>
+                <button class="btn-primary" onclick="finalizarCompra()">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 StyleStore - Moda Infantil</p>
+    </footer>
+
+    <!-- Script JavaScript Principal -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarCategoria('infantil');
+        });
+    </script>
+
+</body>
+</html>
+```
+ 
+### Código — Arquivo 5: `cliente.html` (Portal do Consumidor)
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleStore - Área do Cliente</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho Principal com Navegação -->
+    <header>
+        <div class="header-container">
+            <h1>Style Store</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="feminina.html">Feminina</a>
+                <a href="masculina.html">Masculina</a>
+                <a href="infantil.html">Infantil</a>
+                <a href="cliente.html" class="active">Área do cliente</a>
+                <a href="vendedor.html">Área do vendedor</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Formulário de Autenticação -->
+        <div id="box-login" class="card-form">
+            <h2>Login do Cliente</h2>
+            <form onsubmit="realizarLoginCliente(event)">
+                <div class="form-group">
+                    <label for="cliente-email">E-mail:</label>
+                    <input type="email" id="cliente-email" required placeholder="seuemail@exemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="cliente-senha">Senha:</label>
+                    <input type="password" id="cliente-senha" required placeholder="Digite sua senha">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Entrar</button>
+            </form>
+        </div>
+
+        <!-- Painel de Acompanhamento (Exibido após Login) -->
+        <div id="painel-cliente" class="painel-escondido">
+            <div class="topo-painel">
+                <h2>Bem-vindo(a), <span id="nome-usuario-logado">Cliente</span>!</h2>
+                <button class="btn-secundario" onclick="realizarLogoutCliente()">Sair</button>
+            </div>
+
+            <h3 class="subtitulo-painel">Meus Pedidos Realizados</h3>
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nº Pedido</th>
+                            <th>Data</th>
+                            <th>Item(s)</th>
+                            <th>Total</th>
+                            <th>Status de Acompanhamento</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-pedidos-cliente"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 StyleStore - Área do Cliente</p>
+    </footer>
+
+    <!-- Script JavaScript Principal -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarSessaoCliente();
+        });
+    </script>
+
+</body>
+</html>
+```
+ 
+### Código — Arquivo 6: `vendedor.html` (Módulo Administrativo)
+ 
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleStore - Área do Vendedor</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho Principal com Navegação -->
+    <header>
+        <div class="header-container">
+            <h1>Style Store - Painel Gerencial</h1>
+            <nav>
+                <a href="index.html">Sair do Painel</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Tela de Login do Vendedor -->
+        <div id="box-login-vendedor" class="card-form">
+            <h2>Login do Vendedor</h2>
+            <form onsubmit="realizarLoginVendedor(event)">
+                <div class="form-group">
+                    <label for="vendedor-user">Usuário / E-mail:</label>
+                    <input type="text" id="vendedor-user" required placeholder="vendedor@loja.com">
+                </div>
+                <div class="form-group">
+                    <label for="vendedor-pass">Senha:</label>
+                    <input type="password" id="vendedor-pass" required placeholder="123456">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Acessar Painel</button>
+            </form>
+        </div>
+
+        <!-- Dashboard Administrativo (Exibido após o Login) -->
+        <div id="painel-vendedor" class="painel-escondido">
+            <div class="topo-painel">
+                <h2>Painel de Controle de Vendas</h2>
+                <button class="btn-secundario" onclick="realizarLogoutVendedor()">Sair</button>
+            </div>
+
+            <!-- Botões de Exportação de Relatórios -->
+            <section class="card-relatorio">
+                <h3>Gerar Relatórios de Vendas</h3>
+                <p>Selecione o formato desejado para exportação instantânea:</p>
+                <div class="acoes-relatorio">
+                    <button class="btn-relatorio btn-csv" onclick="exportarCSV()">Exportar CSV</button>
+                    <button class="btn-relatorio btn-excel" onclick="exportarExcel()">Exportar Excel</button>
+                    <button class="btn-relatorio btn-pdf" onclick="exportarPDF()">Exportar PDF</button>
+                </div>
+            </section>
+
+            <!-- Tabela Geral de Vendas para Impressão e Visualização -->
+            <section id="area-relatorio-impressao">
+                <div class="cabecalhos-relatorio-pdf">
+                    <h2>Style Store - Relatório Oficial de Vendas</h2>
+                    <p>Emissão: <span id="data-relatorio"></span></p>
+                </div>
+
+                <h3>Histórico de Pedidos Registrados</h3>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Pedido</th>
+                                <th>Cliente</th>
+                                <th>E-mail</th>
+                                <th>Data</th>
+                                <th>Total (R$)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-vendas-vendedor"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 StyleStore - Módulo Administrativo</p>
+    </footer>
+
+    <!-- Script JavaScript Principal -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarSessaoVendedor();
+        });
+    </script>
+
+</body>
+</html>
+```
+ 
+---
+ 
+### Desmontando o código
+ 
+#### Carrossel e eventos inline (`index.html`)
+ 
+| Atributo | O que faz | Por que está ali |
+|---|---|---|
+| `onmouseenter="pausarCarrossel()"` | Detecta a entrada do mouse na `<section>` e dispara a função que pausa o temporizador (`clearInterval`) | O cliente consegue ler o banner sem o slide mudar sozinho |
+| `onmouseleave="iniciarCarrosselAuto()"` | Detecta a saída do mouse e reativa o `setInterval` | Retoma a rotação automática |
+ 
+#### Funções específicas por página
+ 
+- Em `index.html`: `renderizarDestaques()` preenche a `div#grid-destaque`.
+- Em `feminina.html`, `masculina.html` e `infantil.html`: `renderizarCategoria('nome_da_categoria')` filtra a base de produtos e injeta o HTML só dos itens daquela categoria no contêiner correspondente (`#grid-feminina`, `#grid-masculina`, `#grid-infantil`).
+ 
+#### Área administrativa (`vendedor.html`)
+ 
+`<section id="area-relatorio-impressao">` agrupa a tabela e o cabeçalho oficial do relatório. O ID dedicado é fundamental para que `exportarPDF()` selecione apenas esse bloco, ignorando botões e menus do site.
+ 
+---
+ 
+### Passo a passo — estrutura inicial do projeto no VS Code
+ 
+1. Crie a pasta principal `loja`. Dentro dela, crie as subpastas `css`, `img` e `js`.
+2. Baixe 6 banners promocionais retangulares (`banner1.jpg` a `banner6.jpg`) e coloque-os em `img/`.
+3. Na raiz de `loja`, crie `index.html`, `feminina.html`, `masculina.html`, `infantil.html`, `cliente.html` e `vendedor.html`.
+4. Em `css/`, crie `style.css`. Em `js/`, crie `main.js`.
+5. No `<head>` de cada HTML, vincule o CSS: `<link rel="stylesheet" href="css/style.css">`.
+6. Antes de `</body>`, vincule o script: `<script src="js/main.js"></script>`.
+ 
+---
+ 
+### Tabelas comparativas
+ 
+#### Estrutura das páginas da StyleStore
+ 
+| Arquivo HTML | Função principal | Elementos-chave | Chamadas no `DOMContentLoaded` |
+|---|---|---|---|
+| `index.html` | Portal de entrada e ofertas gerais | Carrossel de banners + grid de destaques | `iniciarCarrosselBanners()`, `renderizarDestaques()` |
+| `feminina.html` | Vitrine da coleção feminina | Grid `#grid-feminina` | `renderizarCategoria('feminina')` |
+| `masculina.html` | Vitrine da coleção masculina | Grid `#grid-masculina` | `renderizarCategoria('masculina')` |
+| `infantil.html` | Vitrine da coleção infantil | Grid `#grid-infantil` | `renderizarCategoria('infantil')` |
+| `cliente.html` | Autenticação e acompanhamento de compras | Login + tabela de pedidos | `verificarSessaoCliente()` |
+| `vendedor.html` | Dashboard gerencial e emissão de dados | Login + tabela geral + botões CSV/Excel/PDF | `verificarSessaoVendedor()` |
+ 
+#### Formatos de exportação do painel do vendedor
+ 
+| Formato | Botão / Evento | Tipo de dado gerado | Vantagem de uso |
+|---|---|---|---|
+| CSV | `exportarCSV()` | Arquivo de texto separado por vírgulas (`.csv`) | Leve, compatível com qualquer banco de dados ou planilha |
+| Excel | `exportarExcel()` | Planilha formatada em XML/XLSX (`.xls`) | Ideal para contabilidade e análise de vendas |
+| PDF | `exportarPDF()` | Documento impresso / visual (`.pdf`) | Layout fixo para apresentação oficial de relatórios |
+ 
+---
+ 
+### Erros Comuns e Cuidados
+ 
+| Erro | Causa / Correção |
+|---|---|
+| `document.addEventListener('DOMAContentLoader', ...)` | Nome de evento inválido. Correto: `document.addEventListener('DOMContentLoaded', ...)` |
+| `class="active"` copiado em todas as páginas | Mover a classe para o link da página atual em cada arquivo (em `feminina.html`, o `active` fica no link `feminina.html`) |
+| `renderizarDestaqes()` ou `VerificarSessaoCliente()` | Erros de digitação nos nomes das funções. Correto: `renderizarDestaques()` e `verificarSessaoCliente()` (camelCase) |
+| Arquivo criado como `femenina.html` e link para `feminina.html` | Os nomes dos arquivos no sistema devem coincidir 100% com o `href` |
+ 
+---
+ 
+### Aprofundamento e boas práticas
+ 
+#### Persistência de dados com `localStorage`
+ 
+Em uma MPA, ao mudar de página (ex.: de `index.html` para `feminina.html`) o navegador zera as variáveis da memória. Para o carrinho não esvaziar, `main.js` deve usar `localStorage`:
+ 
+```javascript
+// Salvando o carrinho no navegador antes de mudar de página
+localStorage.setItem('carrinhoStyleStore', JSON.stringify(carrinho));
+ 
+// Lendo o carrinho salvo ao carregar qualquer página HTML
+const carrinhoSalvo = JSON.parse(localStorage.getItem('carrinhoStyleStore')) || [];
+```
+ 
+#### Acessibilidade em botões de controle (`aria-label`)
+ 
+No carrossel, os botões que têm apenas caracteres especiais (como `&#10094;`) usam `aria-label="Slide Anterior"` para que leitores de tela expliquem a função do botão a usuários com deficiência visual.
+ 
+---
+ 
+### Referência rápida
+ 
+| Tarefa | Código |
+|---|---|
+| Carregamento seguro do DOM | `document.addEventListener('DOMContentLoaded', () => { ... });` |
+| Vincular CSS na subpasta | `<link rel="stylesheet" href="css/style.css">` |
+| Vincular JS na subpasta | `<script src="js/main.js"></script>` |
+| Link ativo no menu | `<a href="pagina.html" class="active">Texto</a>` |
+| Mudar slide do carrossel | `<button onclick="mudarSlide(-1)">` ou `<button onclick="mudarSlide(1)">` |
+| Formulário sem recarregar a página | `<form onsubmit="funcao(event)">` com `event.preventDefault()` no JS |
+| Ocultar painel privado via CSS | `.painel-escondido { display: none; }` |
+ 
+**Resumo relâmpago**
+ 
+- A StyleStore é uma aplicação de e-commerce multi-páginas (MPA) organizada na pasta `loja`.
+- A separação em `css/`, `img/` e `js/` garante a organização modular dos recursos.
+- Cabeçalho e links de navegação são compartilhados por todas as páginas, mantendo a consistência visual.
+- A classe `active` indica a seção em que o cliente está.
+- O carrossel da Home usa `onmouseenter` e `onmouseleave` para pausar e retomar a rotação.
+- As páginas de categoria acionam a renderização dinâmica de produtos por filtro.
+- O botão flutuante e o modal do carrinho ficam acessíveis em todas as páginas públicas.
+- As telas de cliente e vendedor usam formulários de autenticação que alternam a exibição dos painéis privados.
+- O painel do vendedor exporta o histórico de vendas em CSV, Excel e PDF.
+- `DOMContentLoaded` garante a execução segura das funções JS após a montagem do DOM.
+ 
+---
+
+*Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
