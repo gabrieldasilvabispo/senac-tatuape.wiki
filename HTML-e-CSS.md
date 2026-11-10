@@ -26,6 +26,7 @@
 - [Projeto Biblioteca Senac — CSS Grid e Modal](#projeto-biblioteca-senac--css-grid-e-modal)
 - [JavaScript Dinâmico: DOM, Eventos e Modais (Projeto Biblioteca Senac)](#javascript-dinâmico-dom-eventos-e-modais-projeto-biblioteca-senac)
 - [E-Commerce Multi-páginas: Estrutura HTML5, Componentes Globais, Vitrines Temáticas e Painéis de Gestão (StyleStore)](#e-commerce-multi-páginas-estrutura-html5-componentes-globais-vitrines-temáticas-e-painéis-de-gestão-stylestore)
+- [CSS Global da StyleStore: Variáveis, Reset Universal, Cabeçalho e Carrossel (style.css)](#css-global-da-stylestore-variáveis-reset-universal-cabeçalho-e-carrossel-stylecss)
 ---
  
 ## O que é HTML
@@ -3644,6 +3645,413 @@ No carrossel, os botões que têm apenas caracteres especiais (como `&#10094;`) 
 - As telas de cliente e vendedor usam formulários de autenticação que alternam a exibição dos painéis privados.
 - O painel do vendedor exporta o histórico de vendas em CSV, Excel e PDF.
 - `DOMContentLoaded` garante a execução segura das funções JS após a montagem do DOM.
+ 
+---
+
+## CSS Global da StyleStore: Variáveis, Reset Universal, Cabeçalho e Carrossel (style.css)
+ 
+### Visão Geral
+ 
+Nesta aula começou a estilização da **StyleStore** em um único arquivo, `css/style.css`, vinculado a todas as páginas HTML da loja. O arquivo cobre quatro blocos:
+ 
+| Bloco | O que resolve |
+|---|---|
+| **Variáveis (`:root`)** | Paleta de cores definida uma única vez e reutilizada em todo o CSS |
+| **Reset universal (`*`)** | Remove margens e preenchimentos padrão do navegador e padroniza fonte e cálculo de tamanho |
+| **Layout base (`body` e `.container`)** | Estrutura da página em coluna e área central com largura máxima |
+| **Cabeçalho e carrossel** | Barra de navegação superior e banner rotativo da Home |
+ 
+---
+ 
+### Entendendo o Conceito
+ 
+#### Variáveis CSS (Custom Properties)
+ 
+**Ideia principal:** em vez de repetir `#e63946` em dez lugares, guardamos a cor em um nome (`--accent-color`) e usamos esse nome sempre que precisar. Para trocar a cor da loja inteira, basta mudar **uma linha**.
+ 
+**Definição técnica:** propriedades personalizadas começam com dois hífens (`--nome`) e são lidas com a função `var(--nome)`. Declaradas em `:root` (o elemento `<html>`), ficam disponíveis para todo o documento.
+ 
+> 💡 **Analogia da Paleta do Pintor:** o `:root` é a paleta de tintas do pintor. Ele não inventa a cor a cada pincelada; mistura uma vez, dá um nome a ela e volta à paleta sempre que precisar.
+ 
+#### O Box Model e `box-sizing: border-box`
+ 
+Por padrão, a `width` de um elemento mede só o conteúdo, e o `padding` e a `border` são somados por fora, deixando a caixa maior que o esperado. Com `border-box`, a largura declarada **já inclui** o padding e a borda.
+ 
+```
+content-box (padrão)                      border-box (usado no projeto)
++--------------------------+              +--------------------------+
+| width: 300px             |              | width: 300px             |
+|  + padding: 20px x2      |              |  (padding e borda        |
+|  + border: 2px x2        |              |   cabem DENTRO dos 300)  |
+|  = 344px na tela         |              |  = 300px na tela         |
++--------------------------+              +--------------------------+
+```
+ 
+---
+ 
+### Código completo — `css/style.css`
+ 
+```css
+/* Configurações gerais e variaveis */
+/* Definição de Cores para serem reutilizadas */
+/* :root => O root, representa o elemento raiz da pagina HTML <html>*/
+/* Ficando disponivel para a toda a pagina HTML */
+
+:root {
+    --prymary-color: #1a1a2e;
+    --accent-color: #e63946;
+    --bg-color: #f8f9fa;
+    --card-bg:#ffffff;
+    --text-color:#2b2d42;
+    --border-color:#e0e0e0;
+    --success-color:#2a9d8f; 
+}
+
+/* Estilos basicos para todos os elementos da pagina */
+/* O asterico '*' é o seletor universal, ele seleciona todos os elementos da pagina */
+
+* {
+    box-sizing: border-box; /* Controla como o navegador calcula a largura e altura dos elementos*/
+    margin: 0; /* Remove as margens externas padrão */
+    padding: 0; /* Remove os espaçamentos internos padrão */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex; /* Transforma um elemento container flexivel, facilitando o alinhamento e distribuição dos elementos de um pagina*/
+    flex-direction: column; /* Organiza os elementos de cima para baixo, muito utilizado para formularios, menus ferticais, barras laterais etc. */
+    min-width: 100vh; /* Define a altura minima de um elemento HTML como 100% da altura da janela do navegador */
+    /* vh = viewport Height = altura da área visivel da tela do navegador */
+}
+
+/* Trabalhando a Classe .container */
+/* A Classe container é normalmente usada para centralizar e organizar o conteudo principal da pagina */
+.container{
+    max-width: 1200px;/* Define a largura maxima do elemento */
+    margin: 2rem auto; /* Define margens externas */
+    /* rem é uma unidade baseada no tamanho da fonte raiz, exemplo: 1rem = 16px entao 2rem = 32px */
+    padding: 0 1rem; /* Define espaço interno - 0px em cima e embaixo - 1rem = 16px nas laterais */
+    flex: 1; /* Ocupe todo o espaço disponivel */
+}
+
+/* Cabeçalho e Navegação */
+header{
+    background-color: var(--prymary-color);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.header-container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Quebra de linha  quando não houver espaço suficiente */
+}
+
+header h1{
+    font-size: 1.8rem;
+    letter-spacing: 1px; /* Controla  o espaçamento entre os caracteres (letras) de um texto */
+}
+
+nav a{
+    color: #edf2f4;
+    text-decoration: none;
+    margin-left: 1.2rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active{
+    color: var(--accent-color);
+}
+
+/* Banner Carrosseal */
+
+.carrossel-container{
+    position: relative;/* Referencia do alinhamento*/
+    width: 100%;/* Ocupar 100% da largura do elemento */
+    max-width: 1200px;/* Carrossel com limite maximo de 1200px*/
+    height: 380px;/* A altura do elemento*/
+    margin-bottom: 2.5rem;/* Adicionar um espaço abaixo do carrossel */
+    border-radius: 19px;/* Arredonda os cantos*/
+    overflow: hidden;/* Esconde qualquer conteudo que ultrapasse os limites do carrossel*/
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    background-color: #1a1a2e;
+}
+
+.carrossel-wrapper{
+    /* Esta Classe guarda todos os slides do carrossel*/
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);/* transform 0.6s = Animação dura 0.6s 
+    (animação suave, por ex = 0.2s muito rápida e 1.5s = lenta*/
+    /* cubic-bezier = controla a velocidade da animação  */
+}
+
+.carrossel-slide{/*Será criada javaScript*/
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carrossel-slide img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;/*Controla como uma imagem ou video se ajusta ao espaço disponivel */
+                      /* Cover = faz com que a imagem ou video preencha todo o espaço sem deformar */
+    position: absolute; /*Permite posicionar o elemento exatamente onde desejo*/
+    top: 0; /* Posiciona o elemento ao topo*/
+    left: 0; /*Posiociona o elemento an borda esquerda*/   
+    z-index: 1; /* Controla qual elemento aparece na frente dos outros */               
+}
+
+.carrossel-overlay{
+    
+}
+```
+ 
+---
+ 
+### Explicação linha por linha
+ 
+#### 1. Comentários iniciais (linhas 1 a 4)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 1 | `/* Configurações gerais e variaveis */` | Comentário de CSS: tudo entre `/*` e `*/` é ignorado pelo navegador. Serve para organizar o arquivo em seções |
+| 2 | `/* Definição de Cores ... */` | Explica que as cores abaixo serão reaproveitadas |
+| 3 | `/* :root => ... <html> */` | Lembra que `:root` representa o elemento raiz da página, o `<html>` |
+| 4 | `/* Ficando disponivel ... */` | As variáveis definidas no `:root` valem para todo o documento |
+ 
+#### 2. Variáveis de cor (linhas 6 a 14)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 6 | `:root {` | Seletor da pseudo-classe que aponta para `<html>`. Abre o bloco de declarações |
+| 7 | `--prymary-color: #1a1a2e;` | Cor principal: azul-marinho bem escuro, usada no fundo do cabeçalho. O nome começa com `--`, que marca uma variável CSS |
+| 8 | `--accent-color: #e63946;` | Cor de destaque (vermelho), usada em links ativos e hover |
+| 9 | `--bg-color: #f8f9fa;` | Fundo geral da página (cinza muito claro) |
+| 10 | `--card-bg:#ffffff;` | Fundo de cartões, como os produtos (branco) |
+| 11 | `--text-color:#2b2d42;` | Cor padrão do texto (cinza-azulado escuro) |
+| 12 | `--border-color:#e0e0e0;` | Cor das bordas e divisórias (cinza claro) |
+| 13 | `--success-color:#2a9d8f;` | Cor de sucesso (verde-água), para mensagens de confirmação |
+| 14 | `}` | Fecha o bloco `:root` |
+ 
+> ⚠️ **Atenção ao nome:** `--prymary-color` está com `y` no lugar de `i`. Isso não gera erro, desde que o nome seja escrito **igual** em todos os `var(--prymary-color)`. Se um arquivo usar `--primary-color`, a cor não será encontrada. O ideal é corrigir para `--primary-color` em todos os lugares.
+ 
+#### 3. Reset universal — `*` (linhas 16 a 24)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 16-17 | Comentários | O asterisco `*` é o **seletor universal**: aplica as regras a todos os elementos da página |
+| 19 | `* {` | Abre o bloco do seletor universal |
+| 20 | `box-sizing: border-box;` | Padding e borda passam a ser contados **dentro** da largura e altura declaradas |
+| 21 | `margin: 0;` | Zera as margens externas padrão do navegador |
+| 22 | `padding: 0;` | Zera os espaçamentos internos padrão |
+| 23 | `font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;` | Lista de fontes por prioridade. Se `Segoe UI` não existir no computador, tenta `Tahoma`, e assim por diante. `sans-serif` é o plano B genérico |
+| 24 | `}` | Fecha o bloco |
+ 
+#### 4. Corpo da página — `body` (linhas 26 a 33)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 26 | `body{` | Seletor de elemento: afeta o `<body>` |
+| 27 | `background-color: var(--bg-color);` | Fundo da página usando a variável (`#f8f9fa`) |
+| 28 | `color: var(--text-color);` | Cor do texto herdada por todos os filhos (`#2b2d42`) |
+| 29 | `display: flex;` | Transforma o `body` em um container flexível |
+| 30 | `flex-direction: column;` | Empilha os filhos (cabeçalho, conteúdo, rodapé) de cima para baixo |
+| 31 | `min-width: 100vh;` | Ver alerta abaixo |
+| 32 | Comentário | `vh` = *viewport height*, a altura da área visível do navegador |
+| 33 | `}` | Fecha o bloco |
+ 
+> ⚠️ **Provável erro de propriedade:** o comentário da aula diz "altura mínima", mas a propriedade escrita é `min-width` (**largura** mínima). Como `100vh` é uma medida de altura, o certo para o objetivo descrito é `min-height: 100vh;`. Com `min-width: 100vh`, em celulares na vertical a página ganha rolagem horizontal, pois a largura mínima passa a ser a altura da tela.
+ 
+#### 5. Container central — `.container` (linhas 35 a 43)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 35-36 | Comentários | Classes (`.`) são reutilizáveis: servem para centralizar e organizar o conteúdo principal |
+| 37 | `.container{` | Seletor de **classe**: afeta qualquer elemento com `class="container"` |
+| 38 | `max-width: 1200px;` | Largura máxima. Em telas menores, o elemento encolhe sozinho |
+| 39 | `margin: 2rem auto;` | `2rem` (32px) em cima e embaixo; `auto` nas laterais centraliza horizontalmente |
+| 40 | Comentário | `rem` é relativo à fonte raiz: 1rem = 16px, então 2rem = 32px |
+| 41 | `padding: 0 1rem;` | `0` em cima e embaixo; `1rem` (16px) nas laterais, para o conteúdo não encostar na borda da tela |
+| 42 | `flex: 1;` | Como o `body` é flex em coluna, o container cresce e ocupa todo o espaço livre, empurrando o rodapé para baixo |
+| 43 | `}` | Fecha o bloco |
+ 
+#### 6. Cabeçalho — `header` e `.header-container` (linhas 46 a 60)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 46 | `header{` | Seletor da tag `<header>` |
+| 47 | `background-color: var(--prymary-color);` | Fundo azul-marinho da paleta |
+| 48 | `color: white;` | Texto branco para contraste com o fundo escuro |
+| 49 | `padding: 1rem 0;` | 16px de espaço interno em cima e embaixo, nenhum nas laterais |
+| 50 | `box-shadow: 0 4px 10px rgba(0,0,0,0.1);` | Sombra: `0` deslocamento horizontal, `4px` vertical, `10px` de desfoque e preto com 10% de opacidade (`rgba`) |
+| 53 | `.header-container{` | Caixa interna do cabeçalho, que alinha o conteúdo com o restante da página |
+| 54 | `max-width: 1200px;` | Mesma largura máxima do `.container`, para o alinhamento bater |
+| 55 | `margin: 0 auto;` | Centraliza horizontalmente |
+| 56 | `padding: 0 1rem;` | Folga lateral de 16px |
+| 57 | `display: flex;` | Coloca logo e menu lado a lado |
+| 58 | `justify-content: space-between;` | Joga o primeiro item (logo) para a esquerda e o último (menu) para a direita |
+| 59 | `align-items: center;` | Centraliza os itens verticalmente |
+| 60 | `flex-wrap: wrap;` | Se não couber, o menu quebra para a linha de baixo em vez de estourar a tela |
+ 
+#### 7. Título e links do menu (linhas 63 a 77)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 63 | `header h1{` | Seletor descendente: só o `<h1>` que está **dentro** de `<header>` |
+| 64 | `font-size: 1.8rem;` | Tamanho do logo (28,8px) |
+| 65 | `letter-spacing: 1px;` | Espaço extra de 1px entre as letras |
+| 68 | `nav a{` | Todos os links `<a>` dentro de `<nav>` |
+| 69 | `color: #edf2f4;` | Branco levemente acinzentado |
+| 70 | `text-decoration: none;` | Remove o sublinhado padrão dos links |
+| 71 | `margin-left: 1.2rem;` | Afasta cada link do vizinho da esquerda |
+| 72 | `font-weight: 500;` | Peso médio da fonte, entre normal (400) e negrito (700) |
+| 73 | `transition: color 0.3s;` | Em vez de trocar de cor na hora, faz a mudança suave em 0,3 segundo |
+| 76 | `nav a:hover, nav a.active{` | A vírgula agrupa dois seletores: link com o mouse em cima (`:hover`) **e** link da página atual (classe `active`) |
+| 77 | `color: var(--accent-color);` | Ambos ficam vermelhos, indicando interação e página ativa |
+ 
+#### 8. Carrossel — container (linhas 80 a 91)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 80 | Comentário | Abre a seção do banner rotativo |
+| 82 | `.carrossel-container{` | Moldura fixa do carrossel |
+| 83 | `position: relative;` | Cria o ponto de referência para elementos filhos com `position: absolute` (como as imagens e os botões) |
+| 84 | `width: 100%;` | Ocupa toda a largura disponível do pai |
+| 85 | `max-width: 1200px;` | Mas nunca passa de 1200px |
+| 86 | `height: 380px;` | Altura fixa do banner |
+| 87 | `margin-bottom: 2.5rem;` | Espaço de 40px abaixo, separando dos produtos |
+| 88 | `border-radius: 19px;` | Cantos arredondados |
+| 89 | `overflow: hidden;` | Esconde tudo que sair da moldura, essencial: os slides ficam lado a lado e só um aparece |
+| 90 | `box-shadow: 0 10px 25px rgba(0,0,0,0.15);` | Sombra mais profunda que a do cabeçalho, dando efeito de elevação |
+| 91 | `background-color: #1a1a2e;` | Cor de fundo enquanto a imagem não carrega (mesmo valor da cor principal, escrito direto) |
+ 
+#### 9. Carrossel — faixa de slides (linhas 94 a 102)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 95 | Comentário | `.carrossel-wrapper` é a "esteira" que guarda todos os slides |
+| 96 | `display: flex;` | Os slides ficam **lado a lado** em uma única fila |
+| 97 | `width: 100%;` | Mesma largura da moldura |
+| 98 | `height: 100%;` | Mesma altura da moldura |
+| 99 | `transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);` | O JS move a esteira com `transform: translateX(...)`; esta linha anima o movimento em **0,6 s**. `cubic-bezier` define a curva de velocidade: aqui começa rápido e termina suave |
+ 
+#### 10. Carrossel — slide e imagem (linhas 104 a 121)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 104 | `.carrossel-slide{` | Cada slide individual (os elementos são criados pelo JavaScript) |
+| 105 | `min-width: 100%;` | Cada slide ocupa 100% da moldura e **não encolhe**, mesmo com vários na fila |
+| 106 | `height: 100%;` | Altura total |
+| 107 | `position: relative;` | Referência para elementos posicionados dentro do slide, como textos sobre a imagem |
+| 108 | `display: flex;` | Container flexível para centralizar o conteúdo |
+| 109 | `align-items: center;` | Centraliza na vertical |
+| 110 | `justify-content: center;` | Centraliza na horizontal |
+| 113 | `.carrossel-slide img{` | Imagens dentro do slide |
+| 114 | `width: 100%;` | Largura total do slide |
+| 115 | `height: 100%;` | Altura total do slide |
+| 116 | `object-fit: cover;` | A imagem preenche o espaço **sem deformar**; o excedente é cortado nas bordas |
+| 118 | `position: absolute;` | Tira a imagem do fluxo normal para posicioná-la com precisão |
+| 119 | `top: 0;` | Cola no topo do slide |
+| 120 | `left: 0;` | Cola na borda esquerda |
+| 121 | `z-index: 1;` | Camada de empilhamento. Quanto maior o número, mais à frente. A imagem fica na camada 1 |
+ 
+#### 11. Camada sobre o banner — `.carrossel-overlay` (linhas 124 a 126)
+ 
+| Linha | Código | Explicação |
+|---|---|---|
+| 124 | `.carrossel-overlay{` | Seletor da camada que ficará **sobre** a imagem (para texto e botão do banner) |
+| 125-126 | `}` | O bloco está **vazio**: a regra foi iniciada e será completada na próxima aula |
+ 
+> 💡 **Dica:** para o overlay aparecer sobre a imagem (que está em `z-index: 1`), ele precisará de `position: absolute` e `z-index: 2` ou maior.
+ 
+---
+ 
+### Tabelas comparativas
+ 
+#### Unidades usadas no arquivo
+ 
+| Unidade | Referência | Exemplo no código | Valor real |
+|---|---|---|---|
+| `px` | Pixel fixo | `max-width: 1200px` | 1200 pixels sempre |
+| `rem` | Tamanho da fonte da raiz (16px) | `margin: 2rem auto` | 32px |
+| `%` | Tamanho do elemento pai | `width: 100%` | Toda a largura do pai |
+| `vh` | 1% da altura da janela | `100vh` | Toda a altura visível da tela |
+ 
+#### Tipos de seletores usados
+ 
+| Seletor | Exemplo | O que seleciona |
+|---|---|---|
+| Universal | `*` | Todos os elementos |
+| Pseudo-classe raiz | `:root` | O elemento `<html>` |
+| Elemento | `body`, `header` | Todas as tags com esse nome |
+| Classe | `.container` | Elementos com `class="container"` |
+| Descendente | `nav a`, `header h1` | Um elemento dentro de outro |
+| Grupo | `nav a:hover, nav a.active` | Vários seletores com a mesma regra (separados por vírgula) |
+| Composto | `nav a.active` | Um `<a>` que também tenha a classe `active` |
+| Estado | `:hover` | Elemento quando o mouse está sobre ele |
+ 
+#### `position` no carrossel
+ 
+| Valor | Efeito | Onde foi usado |
+|---|---|---|
+| `relative` | Mantém o elemento no fluxo e vira referência para filhos absolutos | `.carrossel-container` e `.carrossel-slide` |
+| `absolute` | Sai do fluxo e se posiciona em relação ao ancestral `relative` mais próximo | `.carrossel-slide img` |
+ 
+---
+ 
+### Erros Comuns e Cuidados
+ 
+| Erro | Causa / Correção |
+|---|---|
+| `min-width: 100vh` no `body` | Propriedade errada para o objetivo. Para ocupar toda a altura da tela use `min-height: 100vh` |
+| `--prymary-color` em um arquivo e `--primary-color` em outro | O nome da variável deve ser idêntico em todos os usos; caso contrário a cor não é aplicada |
+| Esquecer `overflow: hidden` no carrossel | Todos os slides ficam visíveis ao lado uns dos outros e a página ganha rolagem horizontal |
+| Imagem do slide sem `position: relative` no pai | A imagem com `position: absolute` se posiciona em relação à página inteira e não ao slide |
+| Esquecer de fechar `}` | Todas as regras seguintes deixam de funcionar |
+| `.carrossel-overlay` vazio | Não causa erro, mas não faz nada. Preencha as propriedades antes de usar a classe |
+ 
+---
+ 
+### Referência rápida
+ 
+| Tarefa | Código |
+|---|---|
+| Declarar variável global | `:root { --cor: #e63946; }` |
+| Usar variável | `color: var(--cor);` |
+| Resetar margens e preenchimentos | `* { margin: 0; padding: 0; box-sizing: border-box; }` |
+| Centralizar bloco horizontalmente | `margin: 0 auto;` (com `max-width`) |
+| Distribuir itens nas pontas | `display: flex; justify-content: space-between;` |
+| Centralizar itens na vertical | `align-items: center;` |
+| Quebrar linha quando faltar espaço | `flex-wrap: wrap;` |
+| Transição suave | `transition: color 0.3s;` |
+| Imagem preenchendo sem deformar | `object-fit: cover;` |
+| Esconder o que ultrapassa | `overflow: hidden;` |
+ 
+**Resumo relâmpago**
+ 
+- `:root` guarda as variáveis de cor e `var(--nome)` as utiliza.
+- O seletor `*` zera margens e preenchimentos e aplica `box-sizing: border-box` a todos os elementos.
+- O `body` é flex em coluna e o `.container` usa `flex: 1` para ocupar o espaço livre.
+- `.container` usa `max-width` e `margin: auto` para centralizar o conteúdo.
+- O cabeçalho usa `flex` com `space-between` para separar logo e menu.
+- Links do menu ficam vermelhos no `:hover` e na classe `active`, com `transition` suave.
+- O carrossel usa `overflow: hidden` na moldura e uma esteira `flex` com slides de `min-width: 100%`.
+- A imagem usa `object-fit: cover` e `position: absolute` para preencher o slide.
+- Revisar `min-width: 100vh` (trocar por `min-height`) e o nome `--prymary-color`.
  
 ---
 
