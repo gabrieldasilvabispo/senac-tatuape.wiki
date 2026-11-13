@@ -30,6 +30,7 @@
 - [Eventos de Interface, Integração com o SO, Formulário de Fornecedores e Padrão Model (Projeto GB-PDV)](#eventos-de-interface-integração-com-o-so-formulário-de-fornecedores-e-padrão-model-projeto-gb-pdv)
 - [Validação de Campos (PlainDocument), Camada Controller (CRUD) e Inserção de Dados via JDBC (Projeto GB-PDV)](#validação-de-campos-plaindocument-camada-controller-crud-e-inserção-de-dados-via-jdbc-projeto-gb-pdv)
 - [Operações CRUD: Pesquisa (Read), Edição (Update) e Limpeza de Formulário em Java Swing (Projeto GB-PDV)](#operações-crud-pesquisa-read-edição-update-e-limpeza-de-formulário-em-java-swing-projeto-gb-pdv)
+- [Conclusão do CRUD: Exclusão de Registros (Delete) com Confirmação Visual em Java Swing (Projeto GB-PDV)](#conclusão-do-crud-exclusão-de-registros-delete-com-confirmação-visual-em-java-swing-projeto-gb-pdv)
 ---
  
 ## História do Java
@@ -5634,6 +5635,634 @@ stmt.executeUpdate(); // Executa o UPDATE
 - A chave primária é convertida com `Integer.parseInt(textID.getText())`.
 - O `WHERE` é obrigatório no `UPDATE`, senão todas as linhas da tabela são alteradas.
 - O teste final no Workbench com `SELECT * FROM fornecedores;` confirma a gravação.
+ 
+---
+
+## Conclusão do CRUD: Exclusão de Registros (Delete) com Confirmação Visual em Java Swing (Projeto GB-PDV)
+ 
+### Visão Geral
+ 
+Nesta aula foi finalizado o ciclo completo do CRUD (*Create, Read, Update, Delete*) no cadastro de fornecedores do GB-PDV, com a funcionalidade de **Exclusão de Registros (Delete)**:
+ 
+| Item | O que foi feito |
+|---|---|
+| **`btnExcluir`** | Botão de exclusão em `FrmFornecedor.java`, com caixa de confirmação (`JOptionPane.showConfirmDialog()`) |
+| **`excluir(int idFornecedor)`** | Método em `FornecedorController.java` que executa `DELETE FROM fornecedores WHERE idFornecedor = ?` via `PreparedStatement` |
+| **Validação end-to-end** | Teste do fluxo View ➔ Controller ➔ Banco: busca, confirmação, limpeza da tela e conferência no MySQL Workbench |
+ 
+> O que já foi explicado nas aulas anteriores (`PreparedStatement`, `setInt`, `executeUpdate()`, `WHERE` obrigatório, `isBlank()`, `Integer.parseInt()`, `limparCampos()`, `ResultSet`) não é repetido aqui. Os comentários dentro do código seguem o padrão curto, e a explicação longa fica só para as linhas novas.
+ 
+---
+ 
+### Entendendo o Conceito
+ 
+#### Operações destrutivas e caixas de confirmação
+ 
+A exclusão física de um registro é **irreversível**. Se o operador clicar em "Excluir" por engano, o dado se perde para sempre. Por isso nunca executamos o `DELETE` direto no clique: usamos uma caixa de confirmação, e o sistema só envia o comando ao banco se o usuário escolher explicitamente **Sim** (`YES_OPTION`).
+ 
+> 💡 **Analogia da Lixeira do Sistema Operacional:** ao apertar `Delete` em um arquivo importante, o sistema pergunta "Tem certeza que deseja mover este arquivo para a lixeira?". O `JOptionPane.showConfirmDialog` faz o mesmo papel desse aviso.
+ 
+```
+              [Clique em Excluir]
+                      |
+       textID ou textNome vazio?
+          /                    \
+        SIM                    NAO
+         |                      |
+   Avisa "Selecione..."   Abre showConfirmDialog
+   e para aqui                  |
+                      +---------+---------+
+                      |                   |
+                  [ SIM ]         [ NAO / X da janela ]
+                      |                   |
+            controller.excluir()    Nada acontece
+            limparCampos()          (nenhum SQL enviado)
+            Mensagem de sucesso
+```
+ 
+---
+ 
+### Conceitos Fundamentais
+ 
+| Conceito | O que faz |
+|---|---|
+| `JOptionPane.showConfirmDialog(parent, mensagem, titulo, tipoOpcao, tipoMensagem)` | Exibe um pop-up de decisão e **devolve um `int`** com a escolha do usuário |
+| `JOptionPane.YES_NO_OPTION` | Tipo de opção: mostra os botões **Sim** e **Não** |
+| `JOptionPane.QUESTION_MESSAGE` | Tipo de mensagem: mostra o ícone de interrogação na caixa |
+| `JOptionPane.YES_OPTION` | Constante que representa o clique em **Sim**. É o valor que comparamos com a resposta |
+| `DELETE FROM tabela WHERE ...` | Comando SQL que remove linhas. O `WHERE` pelo `idFornecedor` garante que apenas **um** registro seja apagado |
+| Exclusão pela chave primária | Diferente da busca (que usa o nome), a exclusão usa o **ID**, garantindo que só o registro exato carregado na tela seja removido |
+ 
+---
+ 
+### Código — Arquivo 1: camada Controller com CRUD completo (`FornecedorController.java`)
+ 
+```java
+package controller; // Pacote da camada Controller
+
+import java.sql.Connection; // Conexão com o MySQL
+import java.sql.PreparedStatement; // Comando SQL parametrizado
+import java.sql.ResultSet; // Resultado do SELECT
+
+import database.Database; // Abre a conexão
+import model.Fornecedor; // Model com os dados
+
+/**
+ * Controller responsável pelo processamento do CRUD completo da tabela 'fornecedores'.
+ * 
+ * @author Gabriel Bispo
+ */
+public class FornecedorController {
+
+    private Database database = new Database(); // Fornece a conexão
+
+    // =========================================================================
+    // 1. CRUD CREATE - ADICIONAR FORNECEDOR
+    // =========================================================================
+    public void adicionar(Fornecedor fornecedor) { // Recebe o Model preenchido
+        String sql = """
+            INSERT INTO fornecedores (nome, fone, email, site) VALUES (?, ?, ?, ?)
+            """; // INSERT com 4 curingas
+
+        try {
+            Connection con = database.conectar(); // Abre a conexão
+            PreparedStatement stmt = con.prepareStatement(sql); // Compila o SQL
+
+            stmt.setString(1, fornecedor.getNome()); // 1º "?" -> nome
+            stmt.setString(2, fornecedor.getFone()); // 2º "?" -> fone
+            stmt.setString(3, fornecedor.getEmail()); // 3º "?" -> email
+            stmt.setString(4, fornecedor.getSite()); // 4º "?" -> site
+
+            stmt.executeUpdate(); // Executa o INSERT
+
+            stmt.close(); // Libera o comando
+            con.close(); // Fecha a conexão
+
+        } catch (Exception e) {
+            System.err.println("Erro ao adicionar fornecedor: " + e.getMessage()); // Mensagem curta
+            e.printStackTrace(); // Detalhes no console
+        }
+    }
+
+    // =========================================================================
+    // 2. CRUD READ - BUSCAR FORNECEDOR POR NOME
+    // =========================================================================
+    public Fornecedor buscar(String nome) { // Devolve o Fornecedor ou null
+        String sql = """
+            SELECT idFornecedor, nome, fone, email, site
+            FROM fornecedores
+            WHERE nome LIKE ?
+            """; // Busca parcial pelo nome
+        
+        Fornecedor fornecedor = null; // Começa como "não encontrado"
+
+        try {
+            Connection con = database.conectar(); // Abre a conexão
+            PreparedStatement stmt = con.prepareStatement(sql); // Compila o SELECT
+
+            stmt.setString(1, "%" + nome + "%"); // Coringas nas duas pontas
+
+            ResultSet rs = stmt.executeQuery(); // Executa o SELECT
+
+            if (rs.next()) { // Achou ao menos uma linha
+                fornecedor = new Fornecedor(); // Cria o Model
+                fornecedor.setIdFornecedor(rs.getInt("idFornecedor")); // Coluna inteira
+                fornecedor.setNome(rs.getString("nome")); // Coluna de texto
+                fornecedor.setFone(rs.getString("fone")); // Coluna de texto
+                fornecedor.setEmail(rs.getString("email")); // Coluna de texto
+                fornecedor.setSite(rs.getString("site")); // Coluna de texto
+            }
+
+            rs.close(); // 1º fecha o ResultSet
+            stmt.close(); // 2º fecha o comando
+            con.close(); // 3º fecha a conexão
+
+            return fornecedor; // Preenchido ou null
+
+        } catch (Exception e) {
+            System.err.println("Erro ao buscar fornecedor: " + e.getMessage()); // Mensagem curta
+            e.printStackTrace(); // Detalhes no console
+            return null; // Erro = "não encontrado"
+        }
+    }
+
+    // =========================================================================
+    // 3. CRUD UPDATE - EDITAR FORNECEDOR EXISTENTE
+    // =========================================================================
+    public void editarFornecedor(Fornecedor fornecedor) { // Recebe os dados novos
+        String sql = """
+            UPDATE fornecedores
+            SET nome = ?, fone = ?, email = ?, site = ?
+            WHERE idFornecedor = ?
+            """; // WHERE limita a UM registro
+
+        try {
+            Connection con = database.conectar(); // Abre a conexão
+            PreparedStatement stmt = con.prepareStatement(sql); // Compila o UPDATE
+
+            stmt.setString(1, fornecedor.getNome()); // 1º "?" -> nome
+            stmt.setString(2, fornecedor.getFone()); // 2º "?" -> fone
+            stmt.setString(3, fornecedor.getEmail()); // 3º "?" -> email
+            stmt.setString(4, fornecedor.getSite()); // 4º "?" -> site
+            stmt.setInt(5, fornecedor.getIdFornecedor()); // 5º "?" -> id do WHERE
+
+            stmt.executeUpdate(); // Executa o UPDATE
+
+            stmt.close(); // Libera o comando
+            con.close(); // Fecha a conexão
+
+        } catch (Exception e) {
+            System.err.println("Erro ao editar fornecedor: " + e.getMessage()); // Mensagem curta
+            e.printStackTrace(); // Detalhes no console
+        }
+    }
+
+    // =========================================================================
+    // 4. CRUD DELETE - EXCLUIR FORNECEDOR POR ID
+    // =========================================================================
+    public void excluir(int idFornecedor) { // NOVO: recebe só a chave primária (int)
+        String sql = """
+            DELETE FROM fornecedores
+            WHERE idFornecedor = ?
+            """; // Apaga somente a linha com esse ID
+
+        try {
+            Connection con = database.conectar(); // Abre a conexão
+            PreparedStatement stmt = con.prepareStatement(sql); // Compila o DELETE
+
+            // Define a chave primária a ser removida
+            stmt.setInt(1, idFornecedor); // 1º "?" -> id do registro
+
+            // Executa a instrução DELETE no MySQL
+            stmt.executeUpdate(); // Remove a linha
+
+            // Encerra os recursos de banco de dados
+            stmt.close(); // Libera o comando
+            con.close(); // Fecha a conexão
+
+        } catch (Exception e) {
+            System.err.println("Erro ao excluir fornecedor: " + e.getMessage()); // Mensagem curta
+            e.printStackTrace(); // Detalhes no console
+        }
+    }
+}
+```
+ 
+#### Explicação das linhas importantes do Controller
+ 
+**`public void excluir(int idFornecedor)`** — diferente de `adicionar` e `editarFornecedor`, que recebem o objeto `Fornecedor` inteiro, o `excluir` recebe **só um `int`**. Para apagar, o banco só precisa saber *quem* apagar, e essa identidade é a chave primária. Receber o objeto inteiro seria desnecessário e abriria espaço para enviar dados que não serão usados.
+ 
+**`DELETE FROM fornecedores WHERE idFornecedor = ?`** — o `?` é preenchido pelo `setInt(1, idFornecedor)`. Como o `WHERE` filtra pela chave primária (valor único), o comando remove no máximo uma linha.
+ 
+---
+ 
+### Código — Arquivo 2: formulário modal com CRUD completo (`FrmFornecedor.java`)
+ 
+```java
+package view; // Pacote da camada View
+
+import java.awt.Cursor; // Cursor do mouse
+import java.awt.Font; // Fonte dos rótulos
+import java.awt.Toolkit; // Ícone da janela
+import java.awt.event.ActionEvent; // Evento de clique
+import java.awt.event.ActionListener; // Ouvinte de clique
+
+import javax.swing.ImageIcon; // Ícone dos botões
+import javax.swing.JButton; // Botão
+import javax.swing.JDialog; // Janela de diálogo
+import javax.swing.JLabel; // Rótulo
+import javax.swing.JOptionPane; // Caixas de mensagem e confirmação
+import javax.swing.JTextField; // Campo de texto
+
+import com.formdev.flatlaf.FlatDarkLaf; // Tema escuro
+
+import controller.FornecedorController; // Camada Controller
+import model.Fornecedor; // Camada Model
+import utils.Validador; // Limita caracteres e tipo
+
+/**
+ * Interface Gráfica com Suporte Completo ao CRUD de Fornecedores.
+ */
+public class FrmFornecedor extends JDialog { // Janela secundária
+
+    private static final long serialVersionUID = 1L; // Versão da classe
+    private JLabel lblID; // Rótulo "ID"
+    private JTextField textID; // Campo do ID (somente leitura)
+    private JTextField textNome; // Campo do nome
+    private JLabel lblNome; // Rótulo "Nome"
+    private JTextField textFone; // Campo do telefone
+    private JTextField textEmail; // Campo do e-mail
+    private JLabel lblFone; // Rótulo "Fone"
+    private JLabel lblEmail; // Rótulo "Email"
+    private JTextField textSite; // Campo do site
+    private JLabel lblSite; // Rótulo "Site"
+
+    // Botões de Ação do CRUD
+    private JButton btnAdicionar; // Create
+    private JButton btnLimpar; // Limpa a tela
+    private JButton btnBuscar; // Read
+    private JButton btnEditar; // Update
+    private JButton btnExcluir; // NOVO: Delete
+
+    public static void main(String[] args) { // Testa só esta tela
+        FlatDarkLaf.setup(); // Tema escuro
+
+        try {
+            FrmFornecedor dialog = new FrmFornecedor(); // Cria a janela
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE); // Fechar libera a janela
+            dialog.setVisible(true); // Exibe
+        } catch (Exception e) {
+            e.printStackTrace(); // Mostra o erro
+        }
+    }
+
+    public FrmFornecedor() { // Construtor: monta a tela
+        setModal(true); // Bloqueia a janela principal
+        setResizable(false); // Tamanho fixo
+        setTitle("Fornecedores"); // Título
+        setIconImage(Toolkit.getDefaultToolkit().getImage(FrmFornecedor.class.getResource("/img/fornecedor.png"))); // Ícone da barra
+        setBounds(100, 100, 680, 480); // x, y, largura, altura
+        getContentPane().setLayout(null); // Layout absoluto
+        setLocationRelativeTo(null); // Centraliza no monitor
+
+        // Instanciação da camada de controle e modelo
+        FornecedorController controller = new FornecedorController(); // Controller
+        Fornecedor fornecedor = new Fornecedor(); // Model
+
+        // --- COMPONENTES VISUAIS DA TELA ---
+        lblID = new JLabel("ID"); // Rótulo
+        lblID.setEnabled(false); // Desabilitado
+        lblID.setFont(new Font("Arial", Font.BOLD, 14)); // Fonte
+        lblID.setBounds(10, 11, 19, 17); // Posição e tamanho
+        getContentPane().add(lblID); // Adiciona à janela
+
+        textID = new JTextField(); // Campo do ID
+        textID.setEnabled(false); // Gerado pelo banco
+        textID.setBounds(29, 10, 96, 20); // Posição e tamanho
+        getContentPane().add(textID); // Adiciona à janela
+        textID.setColumns(10); // Largura em colunas
+
+        lblNome = new JLabel("Nome"); // Rótulo
+        lblNome.setFont(new Font("Arial", Font.BOLD, 14)); // Fonte
+        lblNome.setBounds(10, 44, 48, 17); // Posição e tamanho
+        getContentPane().add(lblNome); // Adiciona à janela
+
+        textNome = new JTextField(); // Campo do nome
+        textNome.setColumns(10); // Largura em colunas
+        textNome.setBounds(57, 43, 281, 20); // Posição e tamanho
+        getContentPane().add(textNome); // Adiciona à janela
+        textNome.setDocument(new Validador(50, "texto")); // Máx. 50, tipo texto
+
+        lblFone = new JLabel("Fone"); // Rótulo
+        lblFone.setFont(new Font("Arial", Font.BOLD, 14)); // Fonte
+        lblFone.setBounds(10, 72, 48, 17); // Posição e tamanho
+        getContentPane().add(lblFone); // Adiciona à janela
+
+        textFone = new JTextField(); // Campo do telefone
+        textFone.setColumns(10); // Largura em colunas
+        textFone.setBounds(57, 71, 121, 20); // Posição e tamanho
+        getContentPane().add(textFone); // Adiciona à janela
+        textFone.setDocument(new Validador(20)); // Máx. 20
+
+        lblEmail = new JLabel("Email"); // Rótulo
+        lblEmail.setFont(new Font("Arial", Font.BOLD, 14)); // Fonte
+        lblEmail.setBounds(10, 103, 48, 17); // Posição e tamanho
+        getContentPane().add(lblEmail); // Adiciona à janela
+
+        textEmail = new JTextField(); // Campo do e-mail
+        textEmail.setColumns(10); // Largura em colunas
+        textEmail.setBounds(57, 102, 281, 20); // Posição e tamanho
+        getContentPane().add(textEmail); // Adiciona à janela
+        textEmail.setDocument(new Validador(50)); // Máx. 50
+
+        lblSite = new JLabel("Site"); // Rótulo
+        lblSite.setFont(new Font("Arial", Font.BOLD, 14)); // Fonte
+        lblSite.setBounds(10, 138, 32, 17); // Posição e tamanho
+        getContentPane().add(lblSite); // Adiciona à janela
+
+        textSite = new JTextField(); // Campo do site
+        textSite.setColumns(10); // Largura em colunas
+        textSite.setBounds(57, 137, 281, 20); // Posição e tamanho
+        getContentPane().add(textSite); // Adiciona à janela
+
+        // --- BOTÃO BUSCAR (CRUD READ) ---
+        btnBuscar = new JButton("Buscar"); // Botão com texto
+        btnBuscar.addActionListener(new ActionListener() { // Ouvinte do clique
+            public void actionPerformed(ActionEvent e) { // Roda ao clicar ou Enter
+                if (textNome.getText().isBlank()) { // Nome vazio?
+                    JOptionPane.showMessageDialog(null, "Informe o nome do fornecedor"); // Avisa
+                    textNome.requestFocus(); // Cursor no Nome
+                } else {
+                    String nome = textNome.getText(); // Lê o nome
+                    Fornecedor f = controller.buscar(nome); // Pede a busca
+
+                    if (f != null) { // Achou
+                        textID.setText(String.valueOf(f.getIdFornecedor())); // int -> String
+                        textNome.setText(f.getNome()); // Preenche o nome
+                        textFone.setText(f.getFone()); // Preenche o fone
+                        textEmail.setText(f.getEmail()); // Preenche o e-mail
+                        textSite.setText(f.getSite()); // Preenche o site
+
+                        // Bloqueia adição de registros duplicados
+                        btnAdicionar.setEnabled(false); // Modo Edição
+                    } else { // Não achou
+                        JOptionPane.showMessageDialog(null, "Fornecedor não cadastrado"); // Avisa
+                        limparCampos(); // Modo Inserção
+                    }
+                }
+            }
+        });
+        getRootPane().setDefaultButton(btnBuscar); // Tecla Enter associada à Busca
+        btnBuscar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // Mãozinha
+        btnBuscar.setIcon(new ImageIcon(FrmFornecedor.class.getResource("/img/buscar.png"))); // Ícone
+        btnBuscar.setBounds(368, 37, 126, 33); // Posição e tamanho
+        getContentPane().add(btnBuscar); // Adiciona à janela
+
+        // --- BOTÃO ADICIONAR (CRUD CREATE) ---
+        btnAdicionar = new JButton(""); // Só ícone
+        btnAdicionar.addActionListener(new ActionListener() { // Ouvinte do clique
+            public void actionPerformed(ActionEvent e) { // Roda ao clicar
+                if (textNome.getText().isBlank()) { // Nome obrigatório
+                    JOptionPane.showMessageDialog(null, "Preencha o nome do fornecedor."); // Avisa
+                    textNome.requestFocus(); // Cursor no Nome
+                } else if (textFone.getText().isBlank()) { // Fone obrigatório
+                    JOptionPane.showMessageDialog(null, "Preencha o telefone do fornecedor."); // Avisa
+                    textFone.requestFocus(); // Cursor no Fone
+                } else {
+                    fornecedor.setNome(textNome.getText()); // Tela -> Model
+                    fornecedor.setFone(textFone.getText()); // Tela -> Model
+                    fornecedor.setEmail(textEmail.getText()); // Tela -> Model
+                    fornecedor.setSite(textSite.getText()); // Tela -> Model
+
+                    controller.adicionar(fornecedor); // Grava no banco
+                    JOptionPane.showMessageDialog(null, "Fornecedor adicionado com sucesso."); // Confirma
+                    limparCampos(); // Novo cadastro
+                }
+            }
+        });
+        btnAdicionar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // Mãozinha
+        btnAdicionar.setToolTipText("Adicionar"); // Dica
+        btnAdicionar.setIcon(new ImageIcon(FrmFornecedor.class.getResource("/img/adicionar.png"))); // Ícone
+        btnAdicionar.setBounds(29, 338, 89, 73); // Posição e tamanho
+        getContentPane().add(btnAdicionar); // Adiciona à janela
+
+        // --- BOTÃO EDITAR (CRUD UPDATE) ---
+        btnEditar = new JButton(""); // Só ícone
+        btnEditar.addActionListener(new ActionListener() { // Ouvinte do clique
+            public void actionPerformed(ActionEvent e) { // Roda ao clicar
+                if (textNome.getText().isBlank()) { // Nome obrigatório
+                    JOptionPane.showMessageDialog(null, "Preencha o nome do fornecedor"); // Avisa
+                    textNome.requestFocus(); // Cursor no Nome
+                } else if (textFone.getText().isBlank()) { // Fone obrigatório
+                    JOptionPane.showMessageDialog(null, "Preencha o telefone do fornecedor"); // Avisa
+                    textFone.requestFocus(); // Cursor no Fone
+                } else {
+                    fornecedor.setIdFornecedor(Integer.parseInt(textID.getText())); // String -> int
+                    fornecedor.setNome(textNome.getText()); // Tela -> Model
+                    fornecedor.setFone(textFone.getText()); // Tela -> Model
+                    fornecedor.setEmail(textEmail.getText()); // Tela -> Model
+                    fornecedor.setSite(textSite.getText()); // Tela -> Model
+
+                    controller.editarFornecedor(fornecedor); // UPDATE no banco
+                    JOptionPane.showMessageDialog(null, "Dados do fornecedor alterados com sucesso."); // Confirma
+                    limparCampos(); // Modo Inserção
+                }
+            }
+        });
+        btnEditar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // Mãozinha
+        btnEditar.setToolTipText("Editar"); // Dica
+        btnEditar.setIcon(new ImageIcon(FrmFornecedor.class.getResource("/img/editar.png"))); // Ícone
+        btnEditar.setBounds(135, 338, 89, 73); // Posição e tamanho
+        getContentPane().add(btnEditar); // Adiciona à janela
+
+        // --- BOTÃO EXCLUIR (CRUD DELETE) ---
+        btnExcluir = new JButton(""); // NOVO: só ícone
+        btnExcluir.addActionListener(new ActionListener() { // Ouvinte do clique
+            public void actionPerformed(ActionEvent e) { // Roda ao clicar
+                // Validação: Garante que um fornecedor foi selecionado/buscado previamente
+                if (textNome.getText().isBlank() || textID.getText().isBlank()) { // Falta nome OU id?
+                    JOptionPane.showMessageDialog(null, "Selecione ou busque um fornecedor para excluir."); // Avisa
+                    textNome.requestFocus(); // Cursor no Nome
+                } else {
+                    // Resgata a chave primária
+                    int idFornecedor = Integer.parseInt(textID.getText()); // String -> int
+
+                    // Caixa de confirmação de exclusão
+                    int resposta = JOptionPane.showConfirmDialog( // Pop-up Sim/Não; guarda a escolha
+                        null, // Sem janela "pai" fixa
+                        "Deseja realmente excluir este fornecedor?", // Pergunta exibida
+                        "Atenção!", // Título do pop-up
+                        JOptionPane.YES_NO_OPTION, // Botões Sim e Não
+                        JOptionPane.QUESTION_MESSAGE // Ícone de interrogação
+                    );
+
+                    // Executa a exclusão somente se a confirmação for positiva
+                    if (resposta == JOptionPane.YES_OPTION) { // Clicou em Sim?
+                        controller.excluir(idFornecedor); // DELETE no banco
+                        limparCampos(); // Limpa a tela
+                        JOptionPane.showMessageDialog(null, "Fornecedor excluído com sucesso."); // Confirma
+                    }
+                }
+            }
+        });
+        btnExcluir.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // Mãozinha
+        btnExcluir.setToolTipText("Excluir"); // Dica
+        btnExcluir.setIcon(new ImageIcon(FrmFornecedor.class.getResource("/img/excluir.png"))); // Ícone
+        btnExcluir.setBounds(241, 338, 89, 73); // Posição e tamanho
+        getContentPane().add(btnExcluir); // Adiciona à janela
+
+        // --- BOTÃO LIMPAR CAMPOS ---
+        btnLimpar = new JButton(""); // Só ícone
+        btnLimpar.addActionListener(new ActionListener() { // Ouvinte do clique
+            public void actionPerformed(ActionEvent e) { // Roda ao clicar
+                limparCampos(); // Reseta o formulário
+            }
+        });
+        btnLimpar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // Mãozinha
+        btnLimpar.setToolTipText("Limpar campos"); // Dica
+        btnLimpar.setIcon(new ImageIcon(FrmFornecedor.class.getResource("/img/limpar.png"))); // Ícone
+        btnLimpar.setBounds(347, 338, 89, 73); // Posição e tamanho (deslocado para abrir espaço ao Excluir)
+        getContentPane().add(btnLimpar); // Adiciona à janela
+    }
+
+    /**
+     * Reseta os campos do formulário e restaura a interface para o modo Inserção.
+     */
+    void limparCampos() { // Volta ao modo Inserção
+        textID.setText(null); // Apaga o ID
+        textNome.setText(null); // Apaga o nome
+        textFone.setText(null); // Apaga o fone
+        textEmail.setText(null); // Apaga o e-mail
+        textSite.setText(null); // Apaga o site
+        btnAdicionar.setEnabled(true); // Reabilita o Adicionar
+        textNome.requestFocus(); // Cursor no Nome
+    }
+}
+```
+ 
+#### Explicação das linhas importantes do formulário
+ 
+**`if (textNome.getText().isBlank() || textID.getText().isBlank())`** — o operador `||` (OU) faz o aviso aparecer se **qualquer um** dos dois campos estiver vazio. Checar o `textID` é o que impede o `NumberFormatException`: um ID vazio significa que nenhum fornecedor foi buscado antes. Esse é o mesmo problema da aula anterior, que aqui já nasce resolvido.
+ 
+**`int resposta = JOptionPane.showConfirmDialog(...)`** — o método **pausa a execução** até o usuário responder e devolve um `int` com a escolha. Os 5 parâmetros, na ordem:
+ 
+| Posição | Valor usado | Função |
+|---|---|---|
+| 1 | `null` | Janela "pai" sobre a qual o pop-up aparece (`null` centraliza na tela) |
+| 2 | `"Deseja realmente excluir este fornecedor?"` | Pergunta exibida |
+| 3 | `"Atenção!"` | Título da janelinha |
+| 4 | `JOptionPane.YES_NO_OPTION` | Quais botões aparecem (Sim e Não) |
+| 5 | `JOptionPane.QUESTION_MESSAGE` | Ícone exibido (interrogação) |
+ 
+**`if (resposta == JOptionPane.YES_OPTION)`** — a linha de segurança de toda a funcionalidade. Se o usuário clicar em **Não** ou fechar no **X**, o `if` é ignorado e nada é apagado. Compare sempre com a constante, nunca com o número (`== 0`).
+ 
+**Ordem `excluir` ➔ `limparCampos` ➔ mensagem** — a tela é limpa **antes** da mensagem de sucesso, para impedir que o operador tente editar ou excluir de novo um registro que já não existe no banco.
+ 
+**`btnLimpar.setBounds(347, 338, ...)`** — o `x` do Limpar passou de `241` para `347`, porque o `btnExcluir` ocupou a posição `241`. Cada botão tem 89 de largura e um espaço de 17 entre eles.
+ 
+---
+ 
+### Passo a passo — testando a exclusão completa
+ 
+1. **Iniciar o sistema:** execute `Main.java` (`Ctrl + F11`) e clique em **Fornecedores**.
+2. **Localizar o fornecedor:** digite o nome de um fornecedor de teste no campo **Nome** e pressione **Enter**. Confirme que os dados e o código em `textID` foram carregados.
+3. **Disparar a exclusão:** clique em **Excluir** e leia a pergunta "Deseja realmente excluir este fornecedor?".
+4. **Testar o cancelamento:** clique em **Não**. Os dados continuam na tela e nenhum SQL foi enviado.
+5. **Confirmar a exclusão:** clique em **Excluir** de novo e agora em **Sim**. Aparece "Fornecedor excluído com sucesso.", os campos são limpos e o **Adicionar** volta a ficar ativo.
+6. **Validar no MySQL Workbench:**
+ 
+```sql
+USE gbpdv;
+SELECT * FROM fornecedores;
+```
+ 
+**Resultado esperado:** o registro com o `idFornecedor` removido não aparece mais na tabela.
+ 
+---
+ 
+### Tabelas comparativas
+ 
+#### Quadro resumo do CRUD completo do GB-PDV
+ 
+| Operação | Método no Controller | Comando SQL | Método JDBC | Ação na View |
+|---|---|---|---|---|
+| **Create** (criar) | `adicionar(fornecedor)` | `INSERT INTO fornecedores ...` | `executeUpdate()` | Botão `btnAdicionar` |
+| **Read** (ler) | `buscar(nome)` | `SELECT ... WHERE nome LIKE ?` | `executeQuery()` | Botão `btnBuscar` / Enter |
+| **Update** (editar) | `editarFornecedor(fornecedor)` | `UPDATE ... WHERE idFornecedor = ?` | `executeUpdate()` | Botão `btnEditar` |
+| **Delete** (excluir) | `excluir(idFornecedor)` | `DELETE FROM ... WHERE idFornecedor = ?` | `executeUpdate()` | Botão `btnExcluir` |
+ 
+#### Tipos de caixas de mensagem do `JOptionPane`
+ 
+| Método | Objetivo | Retorno |
+|---|---|---|
+| `showMessageDialog(...)` | Exibe um aviso informativo ou mensagem de erro simples | `void` (fecha ao clicar em OK) |
+| `showConfirmDialog(...)` | Pede uma decisão ao usuário (Sim, Não, Cancelar) | `int` (`YES_OPTION`, `NO_OPTION`, `CANCEL_OPTION`) |
+| `showInputDialog(...)` | Pede a digitação de um texto | `String` (texto digitado ou `null`) |
+ 
+---
+ 
+### Erros Comuns e Cuidados
+ 
+| Erro | Causa / Correção |
+|---|---|
+| `DELETE FROM fornecedores;` sem `WHERE` | Apaga **todos** os registros da tabela. Use sempre `WHERE idFornecedor = ?` |
+| Excluir com `textID` vazio | `Integer.parseInt("")` gera `NumberFormatException`. Valide `textID.getText().isBlank()` antes de converter |
+| `if (resposta == 0)` | Número fixo deixa o código frágil. Use a constante `JOptionPane.YES_OPTION` |
+| Executar o `DELETE` direto no clique | Sem confirmação, um clique acidental apaga o dado para sempre. Sempre use o `showConfirmDialog` |
+ 
+---
+ 
+### Aprofundamento — Exclusão Física (Hard Delete) vs. Exclusão Lógica (Soft Delete)
+ 
+Neste módulo foi implementada a **Exclusão Física (Hard Delete)**: a linha é removida de fato do servidor MySQL pelo `DELETE`.
+ 
+Em sistemas corporativos é comum a **Exclusão Lógica (Soft Delete)**:
+ 
+1. A tabela ganha uma coluna indicadora `ativo` (`TINYINT` / `BOOLEAN`).
+2. Em vez de `DELETE`, a aplicação roda `UPDATE fornecedores SET ativo = false WHERE idFornecedor = ?`.
+3. O registro deixa de aparecer para o operador, mas o histórico financeiro e fiscal da empresa é preservado.
+ 
+| Característica | Hard Delete | Soft Delete |
+|---|---|---|
+| Comando SQL | `DELETE` | `UPDATE ... SET ativo = false` |
+| Dado no banco | Removido | Mantido, marcado como inativo |
+| Reversível | Não | Sim |
+| Histórico | Perdido | Preservado |
+ 
+---
+ 
+### Referência rápida
+ 
+#### Exclusão SQL com `PreparedStatement`
+ 
+```java
+String sql = "DELETE FROM fornecedores WHERE idFornecedor = ?"; // WHERE obrigatório
+PreparedStatement stmt = con.prepareStatement(sql); // Compila o comando
+stmt.setInt(1, idFornecedor); // 1º "?" -> chave primária
+stmt.executeUpdate(); // Executa o DELETE
+stmt.close(); // Libera o comando
+```
+ 
+#### Caixa de confirmação em Java Swing
+ 
+```java
+int resposta = JOptionPane.showConfirmDialog(null, "Deseja excluir?", "Atenção", JOptionPane.YES_NO_OPTION); // Pergunta Sim/Não
+if (resposta == JOptionPane.YES_OPTION) { // Só continua se clicou em Sim
+    // Executa a exclusão
+}
+```
+ 
+**Resumo relâmpago**
+ 
+- O ciclo CRUD foi concluído com o método de exclusão (Delete).
+- A exclusão exige caixa de confirmação (`JOptionPane.showConfirmDialog`).
+- A constante `JOptionPane.YES_OPTION` valida se o usuário confirmou.
+- O método `excluir(int idFornecedor)` recebe apenas a chave primária.
+- O `DELETE FROM fornecedores WHERE idFornecedor = ?` remove a linha no banco.
+- A omissão do `WHERE` em um `DELETE` apaga toda a tabela.
+- `stmt.executeUpdate()` dispara o `DELETE` no MySQL.
+- Depois da exclusão, `limparCampos()` reseta a interface.
+- O `SELECT * FROM fornecedores;` no Workbench confirma a remoção.
  
 ---
 
