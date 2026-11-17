@@ -1,3 +1,5 @@
+# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
+ 
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
  
 ---
@@ -31,6 +33,7 @@
 - [Validação de Campos (PlainDocument), Camada Controller (CRUD) e Inserção de Dados via JDBC (Projeto GB-PDV)](#validação-de-campos-plaindocument-camada-controller-crud-e-inserção-de-dados-via-jdbc-projeto-gb-pdv)
 - [Operações CRUD: Pesquisa (Read), Edição (Update) e Limpeza de Formulário em Java Swing (Projeto GB-PDV)](#operações-crud-pesquisa-read-edição-update-e-limpeza-de-formulário-em-java-swing-projeto-gb-pdv)
 - [Conclusão do CRUD: Exclusão de Registros (Delete) com Confirmação Visual em Java Swing (Projeto GB-PDV)](#conclusão-do-crud-exclusão-de-registros-delete-com-confirmação-visual-em-java-swing-projeto-gb-pdv)
+- [Cadastro de Produtos: Tela frmProduto, ComboBox de Fornecedores e Modelo Produto (Projeto GB-PDV)](#cadastro-de-produtos-tela-frmproduto-combobox-de-fornecedores-e-modelo-produto-projeto-gb-pdv)
 ---
  
 ## História do Java
@@ -4996,6 +4999,7 @@ Em sistemas corporativos é comum a **exclusão lógica (Soft Delete)**:
 1. A tabela ganha uma coluna `ativo` (`TINYINT` / `BOOLEAN`).
 2. Em vez de `DELETE`, roda-se `UPDATE fornecedores SET ativo = false WHERE idFornecedor = ?`.
 3. O registro some da tela, mas o histórico fiscal e financeiro continua no banco.
+ 
 | Característica | Hard Delete | Soft Delete |
 |---|---|---|
 | Comando | `DELETE` | `UPDATE ... SET ativo = false` |
@@ -5030,6 +5034,319 @@ if (resposta == JOptionPane.YES_OPTION) {
 | `excluir(int id)` | Recebe só a chave primária |
 | Hard Delete | Remoção definitiva |
 | Soft Delete | Marcação de inativo, reversível |
+ 
+## Cadastro de Produtos: Tela frmProduto, ComboBox de Fornecedores e Modelo Produto (Projeto GB-PDV)
+ 
+### Ideia principal
+ 
+Esta aula deu início ao módulo de **produtos** do GB-PDV. A tela `frmProduto` é um `JDialog` modal com campos validados, e o campo de fornecedor é um `JComboBox` alimentado com os dados do banco.
+ 
+| Frente | O que foi feito |
+|---|---|
+| **Tela `frmProduto`** | `JDialog` modal com campos de texto, ComboBox e botões com ícones |
+| **Validação dos campos** | `Validador` em cada campo (texto, inteiro e decimal) |
+| **Modelo `Produto`** | Classe no pacote `model`, com atributos privados, getters e setters |
+| **Controller `ProdutoController`** | Classe esqueleto no pacote `controller`, com a conexão com o banco |
+| **ComboBox de fornecedores** | Lista preenchida com `listarFornecedores()` e o ID do fornecedor escolhido copiado para um campo |
+| **Tema e posição** | `FlatLightLaf.setup()` no `main` e `setLocationRelativeTo(null)` no construtor |
+ 
+---
+ 
+### Ajustes de tela
+ 
+| Ajuste | Código | Motivo |
+|---|---|---|
+| Tipar o ComboBox | `JComboBox<String> cboFornecedor = new JComboBox<>();` | Sem o tipo, o Eclipse mostra aviso (*raw type*). Com `<String>`, o `getSelectedItem()` devolve `String`, e não `Object` |
+| Tema claro | `FlatLightLaf.setup();` no início do `main` | Aplica o visual antes de criar os componentes |
+| Centralizar | `setLocationRelativeTo(null);` no construtor | Centraliza a janela no monitor |
+ 
+> 💡 O `<>` vazio (*diamond*) faz o Java inferir o tipo a partir da declaração à esquerda. É a forma recomendada desde o Java 7.
+ 
+---
+ 
+### Validação dos campos
+ 
+| Campo | Validador | Motivo |
+|---|---|---|
+| `textDescricao` | `new Validador(100)` | Descrição do produto, texto livre até 100 caracteres |
+| `textCategoria` | `new Validador(50)` | Categoria, texto até 50 caracteres |
+| `textPrecoCusto` | `new Validador(10, "decimal")` | Aceita dígitos e um separador decimal |
+| `textPrecoVenda` | `new Validador(10, "decimal")` | Mesma regra do preço de custo |
+| `textQuantidade` | `new Validador(10, "inteiro")` | Só dígitos, sem sinal negativo |
+| `textEstoqueMinimo` | `new Validador(10, "inteiro")` | Só dígitos |
+ 
+---
+ 
+### Declarações no topo da classe
+ 
+As três camadas são instanciadas como **atributos**, para que os métodos e os listeners as enxerguem:
+ 
+```java
+public class frmProduto extends JDialog {
+ 
+    // Camada Controller (acesso ao banco)
+    FornecedorController controllerFornecedor = new FornecedorController();
+    ProdutoController controllerProduto = new ProdutoController();
+ 
+    // Camada Model (dados em memória)
+    Fornecedor fornecedor = new Fornecedor();
+    Produto produto = new Produto();
+ 
+    // ... componentes da tela ...
+}
+```
+ 
+| Declaração | Função |
+|---|---|
+| `controllerFornecedor` | Lista os fornecedores para o ComboBox |
+| `controllerProduto` | Reservado para as operações de produto (ainda vazio) |
+| `fornecedor` / `produto` | Objetos Model que vão transportar os dados da tela para o banco |
+ 
+---
+ 
+### Modelo Produto — pacote model
+ 
+Atributos privados, com os mesmos nomes das colunas da futura tabela `produtos`. Os getters e setters foram gerados pelo Eclipse (botão direito → **Source** → **Generate Getters and Setters**).
+ 
+```java
+package model;
+ 
+public class Produto {
+ 
+    // Atributos privados (encapsulamento)
+    private int idProduto;
+    private String codigoBarras;
+    private String descricao;
+    private String categoria;
+    private double precoCusto;
+    private double precoVenda;
+    private int quantidade;
+    private int estoqueMinimo;
+    private int idFornecedor;
+ 
+    // --- GETTERS E SETTERS ---
+ 
+    public int getIdProduto() { return idProduto; }
+    public void setIdProduto(int idProduto) { this.idProduto = idProduto; }
+ 
+    public String getCodigoBarras() { return codigoBarras; }
+    public void setCodigoBarras(String codigoBarras) { this.codigoBarras = codigoBarras; }
+ 
+    public String getDescricao() { return descricao; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
+ 
+    public String getCategoria() { return categoria; }
+    public void setCategoria(String categoria) { this.categoria = categoria; }
+ 
+    public double getPrecoCusto() { return precoCusto; }
+    public void setPrecoCusto(double precoCusto) { this.precoCusto = precoCusto; }
+ 
+    public double getPrecoVenda() { return precoVenda; }
+    public void setPrecoVenda(double precoVenda) { this.precoVenda = precoVenda; }
+ 
+    public int getQuantidade() { return quantidade; }
+    public void setQuantidade(int quantidade) { this.quantidade = quantidade; }
+ 
+    public int getEstoqueMinimo() { return estoqueMinimo; }
+    public void setEstoqueMinimo(int estoqueMinimo) { this.estoqueMinimo = estoqueMinimo; }
+ 
+    public int getIdFornecedor() { return idFornecedor; }
+    public void setIdFornecedor(int idFornecedor) { this.idFornecedor = idFornecedor; }
+}
+```
+ 
+> ⚠️ **Preço em `double`:** serve para a aula, mas para dinheiro o ideal é `BigDecimal`, pelo mesmo motivo do `DECIMAL(8,2)` visto na wiki de Banco de Dados (ponto flutuante acumula pequenos erros de arredondamento).
+ 
+---
+ 
+### ProdutoController — esqueleto
+ 
+```java
+package controller;
+ 
+import database.Database;
+ 
+public class ProdutoController {
+    Database database = new Database();   // conexão que será usada pelos métodos CRUD de produto
+}
+```
+ 
+> 💡 A classe nasce só com a conexão. Os métodos de produto (adicionar, buscar, editar, excluir) seguem o mesmo padrão do `FornecedorController`, e entram nas próximas aulas.
+ 
+---
+ 
+### Listando fornecedores — FornecedorController
+ 
+Método novo, que lê `idFornecedor` e `nome` e devolve uma lista:
+ 
+```java
+//==============
+//Listar fornecedores -> Produtos
+//==============
+public ArrayList<Fornecedor> listarFornecedores() {
+    ArrayList<Fornecedor> lista = new ArrayList<>();
+    try {
+        String sql = """
+                select idFornecedor, nome
+                from fornecedores
+                order by nome
+                """;
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+        ResultSet rs = stmt.executeQuery();
+ 
+        while (rs.next()) {                                        // percorre todas as linhas
+            Fornecedor fornecedor = new Fornecedor();
+            fornecedor.setIdFornecedor(rs.getInt("idFornecedor"));
+            fornecedor.setNome(rs.getString("nome"));
+            lista.add(fornecedor);                                 // guarda na lista
+        }
+ 
+        rs.close();
+        stmt.close();
+        con.close();
+ 
+    } catch (Exception e) {
+        System.out.println(e);
+    }
+    return lista;
+}
+```
+ 
+| Trecho | Função |
+|---|---|
+| `while (rs.next())` | Repete para cada linha. Diferente do `if` usado na busca, aqui queremos **todos** os registros |
+| `order by nome` | Ordena a lista alfabeticamente no ComboBox |
+| `return lista` | Devolve a lista mesmo se der erro: vazia em caso de falha |
+ 
+---
+ 
+### Preenchendo o ComboBox — carregarFornecedor()
+ 
+```java
+//==================== Preencher o comboBox com a lista de fornecedores
+private void carregarFornecedor() {
+    cboFornecedor.removeAllItems();                            // limpa o ComboBox
+    cboFornecedor.addItem("Selecione");                        // opção padrão
+ 
+    ArrayList<Fornecedor> lista = controllerFornecedor.listarFornecedores();
+ 
+    for (Fornecedor fornecedor : lista) {
+        // Cada item vira um texto no formato "ID - Nome"
+        cboFornecedor.addItem(fornecedor.getIdFornecedor() + " - " + fornecedor.getNome());
+    }
+}
+```
+ 
+O método é chamado uma vez, no fim do construtor, depois que o ComboBox já existe.
+ 
+---
+ 
+### Copiando o ID do fornecedor escolhido — listener do ComboBox
+ 
+```java
+cboFornecedor = new JComboBox<>();
+cboFornecedor.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        String selecionado = (String) cboFornecedor.getSelectedItem();
+ 
+        if (selecionado != null && !selecionado.equals("Selecione")) {
+            String id = selecionado.split(" - ")[0];           // "3 - Distribuidora X" -> "3"
+            textIDFornecedor.setText(id);
+        } else {
+            textIDFornecedor.setText("");                      // limpa quando volta para "Selecione"
+        }
+    }
+});
+```
+ 
+#### Desmontando o listener
+ 
+| Trecho | Função |
+|---|---|
+| `(String) cboFornecedor.getSelectedItem()` | Lê o item escolhido. O cast é seguro porque o ComboBox é `JComboBox<String>` |
+| `split(" - ")[0]` | Separa no hífen com espaços e pega a primeira parte, que é o ID |
+| `textIDFornecedor.setText(id)` | Mostra o ID no campo desabilitado, que vai para o `Produto` na hora de salvar |
+ 
+> ⚠️ **Bug na comparação:** o item padrão é `"Selecione"`, mas o listener compara com `"Selecionado"`. Com isso, ao escolher "Selecione", a condição dá verdadeiro e o `split` grava a palavra `"Selecione"` no campo do ID. A correção é a que já está no código acima: `!selecionado.equals("Selecione")`.
+ 
+---
+ 
+### Botão Adicionar — situação atual
+ 
+```java
+btnAdicionarProduto.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        if (textBarcode.getText().isBlank()) {
+            JOptionPane.showMessageDialog(null, "Preencha o codigo de barras");
+            textBarcode.requestFocus();
+        } else if (textDescricao.getText().isBlank()) {
+            JOptionPane.showMessageDialog(null, "Preencha o nome do produto");
+            textDescricao.requestFocus();
+        }
+        // ainda não grava no banco: o método adicionar() de ProdutoController vem na próxima aula
+    }
+});
+```
+ 
+> ⚠️ Por enquanto o botão só valida código de barras e descrição. Nenhum produto é salvo no banco.
+ 
+---
+ 
+### Passo a passo
+ 
+```
+1. Criar a janela frmProduto: botão direito no pacote view → New → Other → JDialog
+2. Criar o pacote model e a classe Produto; declarar os atributos privados
+3. Botão direito no editor → Source → Generate Getters and Setters
+4. Criar o pacote controller e a classe ProdutoController com a conexão
+5. Em frmProduto, declarar os controllers e os models no topo da classe
+6. Adicionar listarFornecedores() no FornecedorController
+7. Criar carregarFornecedor() e chamá-lo no fim do construtor
+8. Vincular o listener ao ComboBox e conferir o ID copiado para o campo
+9. Executar: botão Produtos da Main abre a janela, e o ComboBox lista os fornecedores
+```
+ 
+---
+ 
+### Erros comuns
+ 
+| Erro | Causa / correção |
+|---|---|
+| Aviso amarelo no `JComboBox` | Falta o tipo. Use `JComboBox<String>` e `new JComboBox<>()` |
+| ComboBox vazio | Verifique se `carregarFornecedor()` é chamado e se há fornecedores cadastrados |
+| "Selecione" aparece no campo do ID | Comparação com o texto errado (`"Selecionado"`). Use `"Selecione"` |
+| `frmProduto` como nome de classe | Fora do padrão PascalCase. O correto é `FrmProduto`, como em `FrmFornecedor` |
+ 
+---
+ 
+### Referência rápida
+ 
+```java
+// ComboBox tipado e preenchido
+JComboBox<String> cbo = new JComboBox<>();
+cbo.addItem("Selecione");
+cbo.addItem(id + " - " + nome);
+ 
+// Lendo o item escolhido e extraindo o ID
+String item = (String) cbo.getSelectedItem();
+String id = item.split(" - ")[0];
+ 
+// Tema e posição
+FlatLightLaf.setup();                  // no main, antes dos componentes
+setLocationRelativeTo(null);           // no construtor
+```
+ 
+| Conceito | Função |
+|---|---|
+| `JComboBox<String>` | Lista suspensa tipada com texto |
+| `getSelectedItem()` | Devolve o item escolhido |
+| `split(" - ")` | Separa o texto "ID - Nome" |
+| `while (rs.next())` | Lê todas as linhas do resultado |
+| `FlatLightLaf.setup()` | Aplica o tema claro do FlatLaf |
+| `setLocationRelativeTo(null)` | Centraliza a janela |
+ 
+---
  
 ---
  
