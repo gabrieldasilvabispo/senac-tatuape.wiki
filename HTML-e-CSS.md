@@ -1,3 +1,5 @@
+# 📄 HTML e CSS — Curso Técnico de Informática | Senac Tatuapé
+ 
 > Estrutura básica, elementos semânticos, listas, imagens, mídias, tabelas, navegação, boas práticas de HTML5 e introdução ao CSS.
  
 ---
@@ -24,9 +26,8 @@
 - [Menus Off-Canvas com CSS Puro](#menus-off-canvas-com-css-puro)
 - [Tabelas Avançadas, SEO e Favicon](#tabelas-avançadas-seo-e-favicon)
 - [Projeto Biblioteca Senac — CSS Grid e Modal](#projeto-biblioteca-senac--css-grid-e-modal)
-- [JavaScript Dinâmico: DOM, Eventos e Modais (Projeto Biblioteca Senac)](#javascript-dinâmico-dom-eventos-e-modais-projeto-biblioteca-senac)
-- [E-Commerce Multi-páginas: Estrutura HTML5, Componentes Globais, Vitrines Temáticas e Painéis de Gestão (StyleStore)](#e-commerce-multi-páginas-estrutura-html5-componentes-globais-vitrines-temáticas-e-painéis-de-gestão-stylestore)
-- [CSS Global da StyleStore: Variáveis, Reset Universal, Cabeçalho e Carrossel (style.css)](#css-global-da-stylestore-variáveis-reset-universal-cabeçalho-e-carrossel-stylecss)
+- [CSS da StyleStore — Continuação: Carrossel, Vitrine, Formulários, Relatórios e Impressão](#css-da-stylestore--continuação-carrossel-vitrine-formulários-relatórios-e-impressão)
+- [JavaScript da StyleStore: Geradores de Banners e Fotos em SVG (main.js)](#javascript-da-stylestore-geradores-de-banners-e-fotos-em-svg-mainjs)
 ---
  
 ## O que é HTML
@@ -2651,1408 +2652,808 @@ color: red;
 | `&times;` / `&copy;` | Entidades HTML para `×` e `©` |
 | `<label for="id">` | Associa o rótulo ao campo de mesmo `id` |
  
----
+## CSS da StyleStore — Continuação: Carrossel, Vitrine, Formulários, Relatórios e Impressão
  
-## JavaScript Dinâmico: DOM, Eventos e Modais (Projeto Biblioteca Senac)
-
 ### Ideia principal
-
-Nesta etapa, a interface estática da Biblioteca Senac ganha vida. O JavaScript (JS) atua como o motor de controle da página: ele escuta ações do usuário (eventos) e altera a estrutura visual (DOM) em tempo real, permitindo adicionar livros à lista, calcular os dias do calendário e abrir modais interativos **sem recarregar o navegador**.
-
-| Pilar | Função na página | Como o JS interage |
-|---|---|---|
-| **Formulário** | Cadastro de indicação de livros | Captura o envio e insere um novo item na lista |
-| **Calendário** | Visualização da agenda de 2027 | Calcula e desenha a grade de dias e os meses dinamicamente |
-| **Modal** | Exibição de detalhes de um evento | Alterna de invisível para visível sobre a tela ao clicar num dia |
-
-> **Analogia:** Pense no HTML e CSS como uma maquete de papelão de uma casa. Sem JavaScript, a maquete é estática. Com o JavaScript, colocamos fios e um controle remoto: quando apertamos um botão no controle (evento), uma lâmpada da maquete acende ou uma porta abre (manipulação do DOM).
-
----
-
-### Conceitos Fundamentais
-
-#### Manipulação do DOM (Document Object Model)
-
-O DOM é uma interface de programação que o navegador cria para representar o HTML como uma árvore de objetos.
-
-| Comando | O que faz | Quando usar |
-|---|---|---|
-| `document.getElementById("id")` | Seleciona um elemento único da página pelo seu `id` | Para capturar um campo de texto, botão ou container existente no HTML |
-| `document.createElement("tag")` | Cria um novo nó de elemento HTML na memória | Para gerar elementos que ainda não existem na tela (ex: novo `<li>` na lista) |
-| `pai.appendChild(filho)` | Anexa um elemento como o último filho de um container | Para inserir visualmente na tela um elemento criado pelo `createElement` |
-| `elemento.textContent` | Altera ou lê o texto interno | Para atualizar um título ou preencher um parágrafo. Não interpreta tags HTML (texto puro) |
-| `elemento.innerHTML` | Altera ou lê a marcação interna | Para inserir blocos HTML complexos em texto (ex: os botões do cabeçalho do calendário) |
-
-#### Objeto Date
-
-Objeto nativo do JavaScript para gerenciar operações de data e hora.
-
-> ⚠️ **Atenção:** No JavaScript, **os meses começam no índice 0**.
-> Janeiro = `0`, Fevereiro = `1`, até Dezembro = `11`. Essa regra é fonte frequente de confusão e bugs ao montar ou ler datas no código.
-
-| Método | O que retorna | Exemplo de retorno |
-|---|---|---|
-| `getDate()` | O dia do mês (1 a 31) | `15` |
-| `getDay()` | O dia da semana (0 a 6). **0 = Domingo** | `1` (Segunda-feira) |
-| `getMonth()` | O mês do ano (0 a 11) | `1` (Fevereiro) |
-| `getFullYear()` | O ano com 4 dígitos | `2027` |
-
-> 💡 **Truque do último dia do mês:** `new Date(ano, mes + 1, 0).getDate()`
-> Passar `0` como dia significa "o dia anterior ao dia 1". Como estamos apontando para o mês seguinte (`mes + 1`), pedir o dia `0` faz o JavaScript calcular automaticamente e devolver o último dia do mês atual (28, 30 ou 31), sem precisar de listas fixas.
-
-#### Eventos e Iteração
-
-| Conceito | Função | Exemplo prático |
-|---|---|---|
-| `.addEventListener("tipo", funcao)` | Fica "escutando" e dispara a função quando algo acontece | O clique no botão ou envio de um formulário |
-| `e.preventDefault()` | Interrompe o recarregamento padrão da página | Necessário em formulários, para que os dados sejam processados via script |
-| `.find(condicao)` | Varre um array e devolve o **primeiro** objeto que satisfaça o critério | Buscar na base de dados se existe evento cadastrado para a data gerada |
-| `.padStart(tamanho, "caractere")` | Preenche a string à esquerda até atingir um limite | Transformar o número `5` na string `"05"`, padronizando formato de data |
-
----
-
-### Fluxo da Aplicação
-
-```
-Carregar script.js
-      │
-      ├─► gerarCalendario(0, 2027)  ──► desenha cabeçalho + grade de dias
-      │                                     │
-      │                                     └─► dia com evento? ──► addEventListener("click")
-      │                                                                    │
-      │                                                                    ▼
-      │                                                            abrirModal(evento)
-      │                                                       (preenche textos + display: block)
-      │
-      ├─► botões ⇦ ⇨  ──► mudarMes(±1) ──► gerarCalendario(novo mês)
-      │
-      └─► submit do formulário ──► preventDefault ──► cria <li> ──► appendChild ──► reset()
-```
-
----
-
-### Código: JavaScript (`script.js`)
-
-Abaixo, a lógica dividida que dá vida à página da biblioteca.
-
-```javascript
-/* =================================================== */
-/* 1. CADASTRO DE INDICAÇÕES DE LIVROS                 */
-/* =================================================== */
-// Escuta o envio do formulário de indicação
-document.getElementById("form-indicacao").addEventListener("submit", function(e) {
-    // Evita o recarregamento padrão da página ao enviar
-    e.preventDefault();
-
-    // Captura os valores digitados nos campos de texto
-    const nome = document.getElementById("nome").value;
-    const livro = document.getElementById("livro").value;
-
-    // Seleciona a lista ul onde as indicações serão exibidas
-    const lista = document.getElementById("lista-indicacoes");
-
-    // Cria um novo item de lista <li> dinamicamente na memória
-    const item = document.createElement("li");
-
-    // Template Literals (crase) para interpolar variáveis no texto
-    item.textContent = `${nome} indicou: ${livro}`;
-
-    // Adiciona o novo <li> dentro da <ul> no HTML
-    lista.appendChild(item);
-
-    // Limpa os campos do formulário para a próxima indicação
-    document.getElementById("form-indicacao").reset();
-});
-
-/* =================================================== */
-/* 2. BASE DE DADOS DE EVENTOS DA BIBLIOTECA (2027)    */
-/* =================================================== */
-const eventos2027 = [
-    {
-        data: "2027-02-15",
-        titulo: "Semana de Jogos de Tabuleiro",
-        descricao: "Venha participar de partidas abertas de Catan, Carcassonne e xadrez na sala principal da biblioteca."
-    },
-    {
-        data: "2027-03-10",
-        titulo: "Oficina de Pesquisa Acadêmica",
-        descricao: "Aprenda a utilizar bases de dados científicas e as normas ABNT para TCCs."
-    }
-    // (outros eventos omitidos para brevidade)
-];
-
-/* =================================================== */
-/* 3. LÓGICA DE CONSTRUÇÃO DO CALENDÁRIO               */
-/* =================================================== */
-let mesAtual = 0;  // Janeiro = 0, Fevereiro = 1...
-let anoAtual = 2027;
-
-function gerarCalendario(mes, ano) {
-    const calendario = document.getElementById("calendar");
-
-    // Limpa o conteúdo anterior do calendário antes de desenhar o novo mês
-    calendario.innerHTML = "";
-
-    const data = new Date(ano, mes);
-    const primeiroDia = new Date(ano, mes, 1).getDay();    // Dia da semana do dia 1 (0-6)
-    const diasNoMes = new Date(ano, mes + 1, 0).getDate(); // Total de dias no mês
-
-    // 3.1. Criação do Cabeçalho de Navegação (Mês/Ano e Botões de Troca)
-    const header = document.createElement("div");
-    header.className = "cal-header";
-    header.innerHTML = `
-        <button onclick="mudarMes(-1)">⇦</button>
-        <span>${data.toLocaleString("pt-BR", { month: "long" }).toUpperCase()} ${ano}</span>
-        <button onclick="mudarMes(1)">⇨</button>
-    `;
-    calendario.appendChild(header);
-
-    // 3.2. Criação da Grade do Calendário (container pai CSS Grid)
-    const grid = document.createElement("div");
-    grid.className = "cal-grid";
-
-    // 3.3. Inserção dos Dias da Semana no Cabeçalho da Grade
-    const diasSemana = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
-    diasSemana.forEach(d => {
-        const dia = document.createElement("div");
-        dia.className = "cal-dia semana";
-        dia.textContent = d;
-        grid.appendChild(dia);
-    });
-
-    // 3.4. Preenchimento de Células Vazias antes do 1º dia do Mês
-    for (let i = 0; i < primeiroDia; i++) {
-        const vazio = document.createElement("div");
-        vazio.className = "cal-dia vazio";
-        grid.appendChild(vazio);
-    }
-
-    // 3.5. Renderização dos Dias do Mês e Mapeamento de Eventos
-    for (let dia = 1; dia <= diasNoMes; dia++) {
-        const cell = document.createElement("div");
-        cell.className = "cal-dia";
-        cell.textContent = dia;
-
-        // Formata a data atual da célula no formato YYYY-MM-DD
-        const dataStr = `${ano}-${String(mes + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
-
-        // Verifica se existe um evento cadastrado para esta data exata
-        const evento = eventos2027.find(e => e.data === dataStr);
-
-        if (evento) {
-            cell.classList.add("evento");
-            cell.title = evento.titulo;
-
-            // Atribui o evento de clique na célula para abrir a janela Modal
-            cell.addEventListener("click", () => abrirModal(evento));
-        }
-
-        grid.appendChild(cell);
-    }
-
-    // Adiciona a grade completa ao container principal
-    calendario.appendChild(grid);
-}
-
-// Função para avançar ou voltar os meses no calendário
-function mudarMes(delta) {
-    mesAtual += delta;
-
-    if (mesAtual < 0) {
-        mesAtual = 11;
-        anoAtual--;
-    } else if (mesAtual > 11) {
-        mesAtual = 0;
-        anoAtual++;
-    }
-
-    gerarCalendario(mesAtual, anoAtual);
-}
-
-/* =================================================== */
-/* 4. CONTROLE DA JANELA MODAL (FLUTUANTE)             */
-/* =================================================== */
-// Abre a janela modal e preenche com as informações do evento clicado
-function abrirModal(evento) {
-    const modal = document.getElementById("modal");
-
-    // Converte a data do formato YYYY-MM-DD para o formato brasileiro DD/MM/YYYY
-    const partesData = evento.data.split("-");
-    const dataFormatada = `${partesData[2]}/${partesData[1]}/${partesData[0]}`;
-
-    // Popula o HTML interno do Modal com as informações resgatadas
-    document.getElementById("modal-titulo").textContent = evento.titulo;
-    document.getElementById("modal-data").textContent = dataFormatada;
-    document.getElementById("modal-descricao").textContent = evento.descricao;
-
-    // Exibe na tela (sobrepondo tudo)
-    modal.style.display = "block";
-}
-
-// Esconde a janela modal (Essa função é chamada no 'onclick' do [X] no HTML)
-function fecharModal() {
-    document.getElementById("modal").style.display = "none";
-}
-
-/* =================================================== */
-/* 5. INICIALIZAÇÃO DA APLICAÇÃO                       */
-/* =================================================== */
-// Renderiza o calendário inicial ao carregar o arquivo JS pela primeira vez
-gerarCalendario(mesAtual, anoAtual);
-```
-
----
-
-### Como o HTML se conecta ao JavaScript
-
-O script só funciona se os `id` usados no JS existirem no HTML. Se um `id` estiver errado, `getElementById` devolve `null` e o console mostra `Cannot read properties of null`.
-
-| `id` no JS | Elemento no HTML | Usado em |
-|---|---|---|
-| `form-indicacao` | `<form>` de indicação de livros | Evento `submit` e `reset()` |
-| `nome` e `livro` | `<input>` do formulário | Leitura de `.value` |
-| `lista-indicacoes` | `<ul>` que recebe os `<li>` | `appendChild` |
-| `calendar` | `<div>` vazio da agenda | Container do calendário |
-| `modal` | `<div>` da janela sobreposta (começa com `display: none`) | Abrir e fechar |
-| `modal-titulo`, `modal-data`, `modal-descricao` | Elementos de texto dentro do modal | `textContent` |
-
-Para o JS enxergar o HTML, carregue o script no **final do `<body>`** (ou use `defer`):
-
-```html
-    <script src="script.js"></script>
-</body>
-```
-
----
-
-### Passo a passo do cálculo do calendário
-
-Exemplo: **Fevereiro de 2027** (`mes = 1`, `ano = 2027`).
-
-| Passo | Código | Resultado |
-|---|---|---|
-| 1. Dia da semana do dia 1 | `new Date(2027, 1, 1).getDay()` | `1` (segunda-feira) |
-| 2. Células vazias antes do dia 1 | `for (i = 0; i < 1; i++)` | 1 célula vazia (domingo) |
-| 3. Total de dias do mês | `new Date(2027, 2, 0).getDate()` | `28` |
-| 4. Data da célula do dia 15 | `` `2027-${"02"}-${"15"}` `` | `"2027-02-15"` |
-| 5. Busca de evento | `eventos2027.find(e => e.data === "2027-02-15")` | Objeto "Semana de Jogos de Tabuleiro" |
-| 6. Clique na célula | `abrirModal(evento)` | Modal exibido com título, data `15/02/2027` e descrição |
-
----
-
-### Erros Comuns
-
-| Erro | Causa | Como corrigir |
-|---|---|---|
-| Página recarrega ao enviar o formulário | Faltou `e.preventDefault()` | Chamar `e.preventDefault()` no início da função do `submit` |
-| `Cannot read properties of null` | `id` inexistente ou script carregado antes do HTML | Conferir os `id` e colocar o `<script>` no fim do `<body>` |
-| Mês exibido errado (um a mais ou a menos) | Esqueceu que os meses começam em `0` | Usar `mes + 1` apenas ao formatar a data em texto |
-| Data aparece como `2027-2-5` | Faltou o `padStart` | `String(mes + 1).padStart(2, "0")` |
-| Calendário se repete a cada troca de mês | Faltou limpar o container | `calendario.innerHTML = ""` antes de redesenhar |
-| `mudarMes is not defined` | Função declarada dentro de outro escopo ou `<script type="module">` | Declarar a função no escopo global do `script.js` |
-| Modal nunca aparece | CSS do modal sem `position: fixed` ou `display` não alterado | Conferir `modal.style.display = "block"` e o CSS do `#modal` |
-| Texto com tags aparece "quebrado" ou injeta HTML | Uso de `innerHTML` com dados digitados pelo usuário | Para dados do usuário, usar `textContent` (como no `<li>` da indicação) |
-
-> 💡 **Segurança:** `innerHTML` interpreta tags. Por isso o código usa `textContent` para tudo que vem do usuário ou da base de eventos e reserva o `innerHTML` apenas para o cabeçalho do calendário, que é montado pelo próprio programador.
-
----
-
-### Referência Rápida
-
-| Conceito | Função |
-|---|---|
-| `getElementById` | Seleciona um elemento pelo `id` |
-| `createElement` + `appendChild` | Cria e insere um elemento na página |
-| `textContent` / `innerHTML` | Texto puro / marcação HTML interna |
-| `addEventListener("submit", fn)` | Reage ao envio do formulário |
-| `e.preventDefault()` | Cancela o comportamento padrão do navegador |
-| `form.reset()` | Limpa todos os campos do formulário |
-| `new Date(ano, mes, dia)` | Cria uma data (mês começa em `0`) |
-| `new Date(ano, mes + 1, 0).getDate()` | Último dia do mês |
-| `getDay()` | Dia da semana (0 = domingo) |
-| `.find()` | Primeiro item do array que atende à condição |
-| `.padStart(2, "0")` | Completa com zero à esquerda |
-| `toLocaleString("pt-BR", { month: "long" })` | Nome do mês em português |
-| `style.display = "block" / "none"` | Mostra ou esconde um elemento (modal) |
-
----
-
-## E-Commerce Multi-páginas: Estrutura HTML5, Componentes Globais, Vitrines Temáticas e Painéis de Gestão (StyleStore)
  
-### Visão Geral
- 
-Nesta aula foi desenvolvida a arquitetura front-end da **StyleStore**, uma loja virtual multi-páginas dividida em:
- 
-- **páginas públicas** de navegação: Home, Feminina, Masculina e Infantil;
-- **áreas restritas** com controle de sessão: Área do Cliente e Painel do Vendedor.
- 
-Foram estruturados componentes reaproveitáveis (cabeçalho global, vitrine de produtos, carrinho flutuante e modal de finalização de pedidos) mantendo a consistência entre as telas. O HTML também foi preparado para interações avançadas em JavaScript: carrossel automático de banners, renderização dinâmica de produtos por categoria, estado do carrinho e exportação de relatórios em CSV, Excel e PDF.
- 
----
- 
-### Entendendo o Conceito
- 
-#### Arquitetura de E-Commerce Multi-páginas (MPA)
- 
-**Ideia principal:** é a estrutura tradicional de uma loja online em que cada seção principal (capa, roupas femininas, roupas masculinas, área de login) possui seu próprio arquivo HTML. O visual e as funcionalidades essenciais (como o carrinho) continuam iguais em todas as telas.
- 
-**Definição técnica:** em uma aplicação multi-páginas (*Multi-Page Application*, MPA), o navegador faz uma requisição HTTP para carregar um novo documento HTML a cada mudança de rota no menu. Para manter a continuidade da experiência, os scripts globais (`main.js`) e as folhas de estilo universais (`style.css`) são compartilhados por todos os arquivos HTML, e os dados persistentes (itens do carrinho, estado da sessão) ficam no armazenamento local do navegador (`localStorage`).
- 
-> 💡 **Analogia do Shopping Center:** cada página HTML (`feminina.html`, `masculina.html`) é uma ala ou andar diferente do shopping. O cabeçalho é a fachada do prédio (igual em todas as entradas) e o carrinho flutuante é o carrinho de rodinhas que você leva por qualquer andar.
- 
-```
-+------------------------------------------------------------------------+
-|  HEADER GLOBAL (Style Store + Links de Navegação com Classe Active)    |
-+------------------------------------------------------------------------+
-|  PÁGINAS DO SISTEMA:                                                   |
-|  +- index.html     -> Carrossel Banners + Destaques da Loja            |
-|  +- feminina.html  -> Vitrine Específica da Coleção Feminina           |
-|  +- masculina.html -> Vitrine Específica da Coleção Masculina          |
-|  +- infantil.html  -> Vitrine Específica da Coleção Infantil           |
-|  +- cliente.html   -> Login + Histórico de Pedidos Pessoais            |
-|  +- vendedor.html  -> Login + Dashboard + Exportação de Relatórios     |
-+------------------------------------------------------------------------+
-|  COMPONENTES FIXOS EM TODAS AS PÁGINAS:                                |
-|  +- Carrinho Flutuante com Contador (#carrinho-qtd)                    |
-|  +- Modal de Checkout (#modal-carrinho)                                |
-+------------------------------------------------------------------------+
-```
- 
----
- 
-### Conceitos Fundamentais
- 
-| Conceito | O que faz |
-|---|---|
-| **Organização de pastas** | Dentro da raiz `loja/`: `css/` guarda `style.css`; `js/` guarda a lógica (`main.js`); `img/` guarda banners e imagens de produtos |
-| **Indicador de página ativa (`class="active"`)** | No menu do `<header>`, indica ao cliente em qual seção da loja ele está, melhorando a usabilidade (UX) |
-| **`onmouseenter="pausarCarrossel()"`** | Pausa a rotação automática dos slides quando o mouse entra sobre o banner |
-| **`onmouseleave="iniciarCarrosselAuto()"`** | Retoma a transição automática quando o mouse sai do banner |
-| **Painéis por autenticação** | Em `cliente.html` e `vendedor.html`, o formulário de login (`#box-login`) e o painel (`#painel-cliente` / `#painel-vendedor`) coexistem no mesmo arquivo. O painel começa com a classe `painel-escondido` (`display: none`); após a validação em JS, o formulário é ocultado e o painel aparece |
-| **`DOMContentLoaded`** | Garante que o JavaScript só busque elementos no DOM depois que todo o HTML foi lido e construído pelo navegador |
- 
----
- 
-### Código — Arquivo 1: `index.html` (Página Principal)
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StyleStore - Home</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <!-- Cabeçalho Principal com Navegação -->
-    <header>
-        <div class="header-container">
-            <h1>Style Store</h1>
-            <nav>
-                <a href="index.html" class="active">Home</a>
-                <a href="feminina.html">Feminina</a>
-                <a href="masculina.html">Masculina</a>
-                <a href="infantil.html">Infantil</a>
-                <a href="cliente.html">Área do cliente</a>
-                <a href="vendedor.html">Área do vendedor</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Conteúdo Principal -->
-    <main class="container">
-        <!-- Banner Carrossel com Imagens Promocionais -->
-        <section class="carrossel-container" onmouseenter="pausarCarrossel()" onmouseleave="iniciarCarrosselAuto()">
-            <div class="carrossel-wrapper" id="carrossel-slides">
-                <!-- Slides gerados automaticamente pelo JS -->
-            </div>
-            <!-- Botões de Navegação Anterior/Próximo -->
-            <button class="carrossel-btn btn-prev" onclick="mudarSlide(-1)" aria-label="Slide Anterior">&#10094;</button>
-            <button class="carrossel-btn btn-next" onclick="mudarSlide(1)" aria-label="Próximo Slide">&#10095;</button>
-
-            <!-- Indicadores (Bullets) -->
-            <div class="carrossel-indicadores" id="carrossel-indicadores">
-                <!-- Bullets gerados dinamicamente -->
-            </div>
-        </section>
-
-        <!-- Vitrine de Produtos em Destaque -->
-        <section>
-            <h2 class="titulo-secao">Destaques da Loja</h2>
-            <div id="grid-destaque" class="grid-produtos"></div>
-        </section>
-    </main>
-
-    <!-- Botão Flutuante do Carrinho de Compras -->
-    <div class="carrinho-flutuante" onclick="abrirModalCarrinho()">
-        Carrinho <span id="carrinho-qtd">0</span>
-    </div>
-
-    <!-- Modal do Carrinho de Compras -->
-    <div id="modal-carrinho" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Seu Carrinho de Compras</h2>
-                <span class="fechar" onclick="fecharModalCarrinho()">&times;</span>
-            </div>
-            <div id="carrinho-itens" class="carrinho-corpo"></div>
-            <div class="carrinho-rodape">
-                <h3>Total: R$ <span id="carrinho-total">0.00</span></h3>
-                <button class="btn-primary" onclick="finalizarCompra()">Finalizar Compra</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Rodapé -->
-    <footer>
-        <p>&copy; 2026 StyleStore - Projeto Aula Front-End (HTML, CSS, JS)</p>
-    </footer>
-
-    <!-- Script JavaScript Principal -->
-    <script src="js/main.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            iniciarCarrosselBanners();
-            renderizarDestaques();
-        });
-    </script>
-
-</body>
-</html>
-```
- 
-### Código — Arquivo 2: `feminina.html` (Coleção Feminina)
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StyleStore - Moda Feminina</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <!-- Cabeçalho Principal com Navegação -->
-    <header>
-        <div class="header-container">
-            <h1>Style Store</h1>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="feminina.html" class="active">Feminina</a>
-                <a href="masculina.html">Masculina</a>
-                <a href="infantil.html">Infantil</a>
-                <a href="cliente.html">Área do cliente</a>
-                <a href="vendedor.html">Área do vendedor</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="container">
-        <h2 class="titulo-secao">Coleção Moda Feminina</h2>
-        <div id="grid-feminina" class="grid-produtos"></div>
-    </main>
-
-    <!-- Botão Flutuante do Carrinho de Compras -->
-    <div class="carrinho-flutuante" onclick="abrirModalCarrinho()">
-        Carrinho <span id="carrinho-qtd">0</span>
-    </div>
-
-    <!-- Modal do Carrinho de Compras -->
-    <div id="modal-carrinho" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Seu Carrinho de Compras</h2>
-                <span class="fechar" onclick="fecharModalCarrinho()">&times;</span>
-            </div>
-            <div id="carrinho-itens" class="carrinho-corpo"></div>
-            <div class="carrinho-rodape">
-                <h3>Total: R$ <span id="carrinho-total">0.00</span></h3>
-                <button class="btn-primary" onclick="finalizarCompra()">Finalizar Compra</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Rodapé -->
-    <footer>
-        <p>&copy; 2026 StyleStore - Moda Feminina</p>
-    </footer>
-
-    <!-- Script JavaScript Principal -->
-    <script src="js/main.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            renderizarCategoria('feminina');
-        });
-    </script>
-
-</body>
-</html>
-```
- 
-### Código — Arquivo 3: `masculina.html` (Coleção Masculina)
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StyleStore - Moda Masculina</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <!-- Cabeçalho Principal com Navegação -->
-    <header>
-        <div class="header-container">
-            <h1>Style Store</h1>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="feminina.html">Feminina</a>
-                <a href="masculina.html" class="active">Masculina</a>
-                <a href="infantil.html">Infantil</a>
-                <a href="cliente.html">Área do cliente</a>
-                <a href="vendedor.html">Área do vendedor</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="container">
-        <h2 class="titulo-secao">Coleção Moda Masculina</h2>
-        <div id="grid-masculina" class="grid-produtos"></div>
-    </main>
-
-    <!-- Botão Flutuante do Carrinho de Compras -->
-    <div class="carrinho-flutuante" onclick="abrirModalCarrinho()">
-        Carrinho <span id="carrinho-qtd">0</span>
-    </div>
-
-    <!-- Modal do Carrinho de Compras -->
-    <div id="modal-carrinho" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Seu Carrinho de Compras</h2>
-                <span class="fechar" onclick="fecharModalCarrinho()">&times;</span>
-            </div>
-            <div id="carrinho-itens" class="carrinho-corpo"></div>
-            <div class="carrinho-rodape">
-                <h3>Total: R$ <span id="carrinho-total">0.00</span></h3>
-                <button class="btn-primary" onclick="finalizarCompra()">Finalizar Compra</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Rodapé -->
-    <footer>
-        <p>&copy; 2026 StyleStore - Moda Masculina</p>
-    </footer>
-
-    <!-- Script JavaScript Principal -->
-    <script src="js/main.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            renderizarCategoria('masculina');
-        });
-    </script>
-
-</body>
-</html>
-```
- 
-### Código — Arquivo 4: `infantil.html` (Coleção Infantil)
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StyleStore - Moda Infantil</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <!-- Cabeçalho Principal com Navegação -->
-    <header>
-        <div class="header-container">
-            <h1>Style Store</h1>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="feminina.html">Feminina</a>
-                <a href="masculina.html">Masculina</a>
-                <a href="infantil.html" class="active">Infantil</a>
-                <a href="cliente.html">Área do cliente</a>
-                <a href="vendedor.html">Área do vendedor</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="container">
-        <h2 class="titulo-secao">Coleção Moda Infantil</h2>
-        <div id="grid-infantil" class="grid-produtos"></div>
-    </main>
-
-    <!-- Botão Flutuante do Carrinho de Compras -->
-    <div class="carrinho-flutuante" onclick="abrirModalCarrinho()">
-        Carrinho <span id="carrinho-qtd">0</span>
-    </div>
-
-    <!-- Modal do Carrinho de Compras -->
-    <div id="modal-carrinho" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Seu Carrinho de Compras</h2>
-                <span class="fechar" onclick="fecharModalCarrinho()">&times;</span>
-            </div>
-            <div id="carrinho-itens" class="carrinho-corpo"></div>
-            <div class="carrinho-rodape">
-                <h3>Total: R$ <span id="carrinho-total">0.00</span></h3>
-                <button class="btn-primary" onclick="finalizarCompra()">Finalizar Compra</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Rodapé -->
-    <footer>
-        <p>&copy; 2026 StyleStore - Moda Infantil</p>
-    </footer>
-
-    <!-- Script JavaScript Principal -->
-    <script src="js/main.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            renderizarCategoria('infantil');
-        });
-    </script>
-
-</body>
-</html>
-```
- 
-### Código — Arquivo 5: `cliente.html` (Portal do Consumidor)
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StyleStore - Área do Cliente</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <!-- Cabeçalho Principal com Navegação -->
-    <header>
-        <div class="header-container">
-            <h1>Style Store</h1>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="feminina.html">Feminina</a>
-                <a href="masculina.html">Masculina</a>
-                <a href="infantil.html">Infantil</a>
-                <a href="cliente.html" class="active">Área do cliente</a>
-                <a href="vendedor.html">Área do vendedor</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="container">
-        <!-- Formulário de Autenticação -->
-        <div id="box-login" class="card-form">
-            <h2>Login do Cliente</h2>
-            <form onsubmit="realizarLoginCliente(event)">
-                <div class="form-group">
-                    <label for="cliente-email">E-mail:</label>
-                    <input type="email" id="cliente-email" required placeholder="seuemail@exemplo.com">
-                </div>
-                <div class="form-group">
-                    <label for="cliente-senha">Senha:</label>
-                    <input type="password" id="cliente-senha" required placeholder="Digite sua senha">
-                </div>
-                <button type="submit" class="btn-primary btn-block">Entrar</button>
-            </form>
-        </div>
-
-        <!-- Painel de Acompanhamento (Exibido após Login) -->
-        <div id="painel-cliente" class="painel-escondido">
-            <div class="topo-painel">
-                <h2>Bem-vindo(a), <span id="nome-usuario-logado">Cliente</span>!</h2>
-                <button class="btn-secundario" onclick="realizarLogoutCliente()">Sair</button>
-            </div>
-
-            <h3 class="subtitulo-painel">Meus Pedidos Realizados</h3>
-            <div class="tabela-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Nº Pedido</th>
-                            <th>Data</th>
-                            <th>Item(s)</th>
-                            <th>Total</th>
-                            <th>Status de Acompanhamento</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabela-pedidos-cliente"></tbody>
-                </table>
-            </div>
-        </div>
-    </main>
-
-    <!-- Rodapé -->
-    <footer>
-        <p>&copy; 2026 StyleStore - Área do Cliente</p>
-    </footer>
-
-    <!-- Script JavaScript Principal -->
-    <script src="js/main.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            verificarSessaoCliente();
-        });
-    </script>
-
-</body>
-</html>
-```
- 
-### Código — Arquivo 6: `vendedor.html` (Módulo Administrativo)
- 
-```html
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StyleStore - Área do Vendedor</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <!-- Cabeçalho Principal com Navegação -->
-    <header>
-        <div class="header-container">
-            <h1>Style Store - Painel Gerencial</h1>
-            <nav>
-                <a href="index.html">Sair do Painel</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="container">
-        <!-- Tela de Login do Vendedor -->
-        <div id="box-login-vendedor" class="card-form">
-            <h2>Login do Vendedor</h2>
-            <form onsubmit="realizarLoginVendedor(event)">
-                <div class="form-group">
-                    <label for="vendedor-user">Usuário / E-mail:</label>
-                    <input type="text" id="vendedor-user" required placeholder="vendedor@loja.com">
-                </div>
-                <div class="form-group">
-                    <label for="vendedor-pass">Senha:</label>
-                    <input type="password" id="vendedor-pass" required placeholder="123456">
-                </div>
-                <button type="submit" class="btn-primary btn-block">Acessar Painel</button>
-            </form>
-        </div>
-
-        <!-- Dashboard Administrativo (Exibido após o Login) -->
-        <div id="painel-vendedor" class="painel-escondido">
-            <div class="topo-painel">
-                <h2>Painel de Controle de Vendas</h2>
-                <button class="btn-secundario" onclick="realizarLogoutVendedor()">Sair</button>
-            </div>
-
-            <!-- Botões de Exportação de Relatórios -->
-            <section class="card-relatorio">
-                <h3>Gerar Relatórios de Vendas</h3>
-                <p>Selecione o formato desejado para exportação instantânea:</p>
-                <div class="acoes-relatorio">
-                    <button class="btn-relatorio btn-csv" onclick="exportarCSV()">Exportar CSV</button>
-                    <button class="btn-relatorio btn-excel" onclick="exportarExcel()">Exportar Excel</button>
-                    <button class="btn-relatorio btn-pdf" onclick="exportarPDF()">Exportar PDF</button>
-                </div>
-            </section>
-
-            <!-- Tabela Geral de Vendas para Impressão e Visualização -->
-            <section id="area-relatorio-impressao">
-                <div class="cabecalhos-relatorio-pdf">
-                    <h2>Style Store - Relatório Oficial de Vendas</h2>
-                    <p>Emissão: <span id="data-relatorio"></span></p>
-                </div>
-
-                <h3>Histórico de Pedidos Registrados</h3>
-                <div class="tabela-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID Pedido</th>
-                                <th>Cliente</th>
-                                <th>E-mail</th>
-                                <th>Data</th>
-                                <th>Total (R$)</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabela-vendas-vendedor"></tbody>
-                    </table>
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <!-- Rodapé -->
-    <footer>
-        <p>&copy; 2026 StyleStore - Módulo Administrativo</p>
-    </footer>
-
-    <!-- Script JavaScript Principal -->
-    <script src="js/main.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            verificarSessaoVendedor();
-        });
-    </script>
-
-</body>
-</html>
-```
- 
----
- 
-### Desmontando o código
- 
-#### Carrossel e eventos inline (`index.html`)
- 
-| Atributo | O que faz | Por que está ali |
-|---|---|---|
-| `onmouseenter="pausarCarrossel()"` | Detecta a entrada do mouse na `<section>` e dispara a função que pausa o temporizador (`clearInterval`) | O cliente consegue ler o banner sem o slide mudar sozinho |
-| `onmouseleave="iniciarCarrosselAuto()"` | Detecta a saída do mouse e reativa o `setInterval` | Retoma a rotação automática |
- 
-#### Funções específicas por página
- 
-- Em `index.html`: `renderizarDestaques()` preenche a `div#grid-destaque`.
-- Em `feminina.html`, `masculina.html` e `infantil.html`: `renderizarCategoria('nome_da_categoria')` filtra a base de produtos e injeta o HTML só dos itens daquela categoria no contêiner correspondente (`#grid-feminina`, `#grid-masculina`, `#grid-infantil`).
- 
-#### Área administrativa (`vendedor.html`)
- 
-`<section id="area-relatorio-impressao">` agrupa a tabela e o cabeçalho oficial do relatório. O ID dedicado é fundamental para que `exportarPDF()` selecione apenas esse bloco, ignorando botões e menus do site.
- 
----
- 
-### Passo a passo — estrutura inicial do projeto no VS Code
- 
-1. Crie a pasta principal `loja`. Dentro dela, crie as subpastas `css`, `img` e `js`.
-2. Baixe 6 banners promocionais retangulares (`banner1.jpg` a `banner6.jpg`) e coloque-os em `img/`.
-3. Na raiz de `loja`, crie `index.html`, `feminina.html`, `masculina.html`, `infantil.html`, `cliente.html` e `vendedor.html`.
-4. Em `css/`, crie `style.css`. Em `js/`, crie `main.js`.
-5. No `<head>` de cada HTML, vincule o CSS: `<link rel="stylesheet" href="css/style.css">`.
-6. Antes de `</body>`, vincule o script: `<script src="js/main.js"></script>`.
- 
----
- 
-### Tabelas comparativas
- 
-#### Estrutura das páginas da StyleStore
- 
-| Arquivo HTML | Função principal | Elementos-chave | Chamadas no `DOMContentLoaded` |
-|---|---|---|---|
-| `index.html` | Portal de entrada e ofertas gerais | Carrossel de banners + grid de destaques | `iniciarCarrosselBanners()`, `renderizarDestaques()` |
-| `feminina.html` | Vitrine da coleção feminina | Grid `#grid-feminina` | `renderizarCategoria('feminina')` |
-| `masculina.html` | Vitrine da coleção masculina | Grid `#grid-masculina` | `renderizarCategoria('masculina')` |
-| `infantil.html` | Vitrine da coleção infantil | Grid `#grid-infantil` | `renderizarCategoria('infantil')` |
-| `cliente.html` | Autenticação e acompanhamento de compras | Login + tabela de pedidos | `verificarSessaoCliente()` |
-| `vendedor.html` | Dashboard gerencial e emissão de dados | Login + tabela geral + botões CSV/Excel/PDF | `verificarSessaoVendedor()` |
- 
-#### Formatos de exportação do painel do vendedor
- 
-| Formato | Botão / Evento | Tipo de dado gerado | Vantagem de uso |
-|---|---|---|---|
-| CSV | `exportarCSV()` | Arquivo de texto separado por vírgulas (`.csv`) | Leve, compatível com qualquer banco de dados ou planilha |
-| Excel | `exportarExcel()` | Planilha formatada em XML/XLSX (`.xls`) | Ideal para contabilidade e análise de vendas |
-| PDF | `exportarPDF()` | Documento impresso / visual (`.pdf`) | Layout fixo para apresentação oficial de relatórios |
- 
----
- 
-### Erros Comuns e Cuidados
- 
-| Erro | Causa / Correção |
-|---|---|
-| `document.addEventListener('DOMAContentLoader', ...)` | Nome de evento inválido. Correto: `document.addEventListener('DOMContentLoaded', ...)` |
-| `class="active"` copiado em todas as páginas | Mover a classe para o link da página atual em cada arquivo (em `feminina.html`, o `active` fica no link `feminina.html`) |
-| `renderizarDestaqes()` ou `VerificarSessaoCliente()` | Erros de digitação nos nomes das funções. Correto: `renderizarDestaques()` e `verificarSessaoCliente()` (camelCase) |
-| Arquivo criado como `femenina.html` e link para `feminina.html` | Os nomes dos arquivos no sistema devem coincidir 100% com o `href` |
- 
----
- 
-### Aprofundamento e boas práticas
- 
-#### Persistência de dados com `localStorage`
- 
-Em uma MPA, ao mudar de página (ex.: de `index.html` para `feminina.html`) o navegador zera as variáveis da memória. Para o carrinho não esvaziar, `main.js` deve usar `localStorage`:
- 
-```javascript
-// Salvando o carrinho no navegador antes de mudar de página
-localStorage.setItem('carrinhoStyleStore', JSON.stringify(carrinho));
- 
-// Lendo o carrinho salvo ao carregar qualquer página HTML
-const carrinhoSalvo = JSON.parse(localStorage.getItem('carrinhoStyleStore')) || [];
-```
- 
-#### Acessibilidade em botões de controle (`aria-label`)
- 
-No carrossel, os botões que têm apenas caracteres especiais (como `&#10094;`) usam `aria-label="Slide Anterior"` para que leitores de tela expliquem a função do botão a usuários com deficiência visual.
- 
----
- 
-### Referência rápida
- 
-| Tarefa | Código |
-|---|---|
-| Carregamento seguro do DOM | `document.addEventListener('DOMContentLoaded', () => { ... });` |
-| Vincular CSS na subpasta | `<link rel="stylesheet" href="css/style.css">` |
-| Vincular JS na subpasta | `<script src="js/main.js"></script>` |
-| Link ativo no menu | `<a href="pagina.html" class="active">Texto</a>` |
-| Mudar slide do carrossel | `<button onclick="mudarSlide(-1)">` ou `<button onclick="mudarSlide(1)">` |
-| Formulário sem recarregar a página | `<form onsubmit="funcao(event)">` com `event.preventDefault()` no JS |
-| Ocultar painel privado via CSS | `.painel-escondido { display: none; }` |
- 
-**Resumo relâmpago**
- 
-- A StyleStore é uma aplicação de e-commerce multi-páginas (MPA) organizada na pasta `loja`.
-- A separação em `css/`, `img/` e `js/` garante a organização modular dos recursos.
-- Cabeçalho e links de navegação são compartilhados por todas as páginas, mantendo a consistência visual.
-- A classe `active` indica a seção em que o cliente está.
-- O carrossel da Home usa `onmouseenter` e `onmouseleave` para pausar e retomar a rotação.
-- As páginas de categoria acionam a renderização dinâmica de produtos por filtro.
-- O botão flutuante e o modal do carrinho ficam acessíveis em todas as páginas públicas.
-- As telas de cliente e vendedor usam formulários de autenticação que alternam a exibição dos painéis privados.
-- O painel do vendedor exporta o histórico de vendas em CSV, Excel e PDF.
-- `DOMContentLoaded` garante a execução segura das funções JS após a montagem do DOM.
- 
----
-
-## CSS Global da StyleStore: Variáveis, Reset Universal, Cabeçalho e Carrossel (style.css)
- 
-### Visão Geral
- 
-Nesta aula começou a estilização da **StyleStore** em um único arquivo, `css/style.css`, vinculado a todas as páginas HTML da loja. O arquivo cobre quatro blocos:
+Continuação do `css/style.css`. A aula completou o carrossel, criou a vitrine de produtos, o carrinho flutuante, o modal, os formulários de login, o painel do vendedor e a regra de impressão do relatório.
  
 | Bloco | O que resolve |
 |---|---|
-| **Variáveis (`:root`)** | Paleta de cores definida uma única vez e reutilizada em todo o CSS |
-| **Reset universal (`*`)** | Remove margens e preenchimentos padrão do navegador e padroniza fonte e cálculo de tamanho |
-| **Layout base (`body` e `.container`)** | Estrutura da página em coluna e área central com largura máxima |
-| **Cabeçalho e carrossel** | Barra de navegação superior e banner rotativo da Home |
+| **Overlay do banner** | Caixa de texto translúcida sobre a imagem, com efeito de desfoque (`backdrop-filter`) |
+| **Botões e bolinhas** | Setas laterais e indicadores de slide, posicionados sobre o carrossel |
+| **Vitrine** | Grade responsiva de produtos e cartões com efeito de elevação ao passar o mouse |
+| **Carrinho e modal** | Botão flutuante fixo e janela de carrinho com corpo rolável |
+| **Formulários e painéis** | Cartão de login e painel privado escondido com `display: none` |
+| **Tabelas e impressão** | Tabela com rolagem horizontal e regra `@media print` que imprime só o relatório |
+ 
+> ⚠️ **Os nomes das classes não batem entre CSS e HTML.** Vários estilos não são aplicados porque o nome escrito no CSS é diferente do usado no HTML. A lista completa está na seção **Nomes de classes divergentes**, no fim deste bloco.
  
 ---
  
-### Entendendo o Conceito
- 
-#### Variáveis CSS (Custom Properties)
- 
-**Ideia principal:** em vez de repetir `#e63946` em dez lugares, guardamos a cor em um nome (`--accent-color`) e usamos esse nome sempre que precisar. Para trocar a cor da loja inteira, basta mudar **uma linha**.
- 
-**Definição técnica:** propriedades personalizadas começam com dois hífens (`--nome`) e são lidas com a função `var(--nome)`. Declaradas em `:root` (o elemento `<html>`), ficam disponíveis para todo o documento.
- 
-> 💡 **Analogia da Paleta do Pintor:** o `:root` é a paleta de tintas do pintor. Ele não inventa a cor a cada pincelada; mistura uma vez, dá um nome a ela e volta à paleta sempre que precisar.
- 
-#### O Box Model e `box-sizing: border-box`
- 
-Por padrão, a `width` de um elemento mede só o conteúdo, e o `padding` e a `border` são somados por fora, deixando a caixa maior que o esperado. Com `border-box`, a largura declarada **já inclui** o padding e a borda.
- 
-```
-content-box (padrão)                      border-box (usado no projeto)
-+--------------------------+              +--------------------------+
-| width: 300px             |              | width: 300px             |
-|  + padding: 20px x2      |              |  (padding e borda        |
-|  + border: 2px x2        |              |   cabem DENTRO dos 300)  |
-|  = 344px na tela         |              |  = 300px na tela         |
-+--------------------------+              +--------------------------+
-```
- 
----
- 
-### Código completo — `css/style.css`
+### Overlay do banner
  
 ```css
-/* Configurações gerais e variaveis */
-/* Definição de Cores para serem reutilizadas */
-/* :root => O root, representa o elemento raiz da pagina HTML <html>*/
-/* Ficando disponivel para a toda a pagina HTML */
-
-:root {
-    --prymary-color: #1a1a2e;
-    --accent-color: #e63946;
-    --bg-color: #f8f9fa;
-    --card-bg:#ffffff;
-    --text-color:#2b2d42;
-    --border-color:#e0e0e0;
-    --success-color:#2a9d8f; 
-}
-
-/* Estilos basicos para todos os elementos da pagina */
-/* O asterico '*' é o seletor universal, ele seleciona todos os elementos da pagina */
-
-* {
-    box-sizing: border-box; /* Controla como o navegador calcula a largura e altura dos elementos*/
-    margin: 0; /* Remove as margens externas padrão */
-    padding: 0; /* Remove os espaçamentos internos padrão */
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-body{
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    display: flex; /* Transforma um elemento container flexivel, facilitando o alinhamento e distribuição dos elementos de um pagina*/
-    flex-direction: column; /* Organiza os elementos de cima para baixo, muito utilizado para formularios, menus ferticais, barras laterais etc. */
-    min-width: 100vh; /* Define a altura minima de um elemento HTML como 100% da altura da janela do navegador */
-    /* vh = viewport Height = altura da área visivel da tela do navegador */
-}
-
-/* Trabalhando a Classe .container */
-/* A Classe container é normalmente usada para centralizar e organizar o conteudo principal da pagina */
-.container{
-    max-width: 1200px;/* Define a largura maxima do elemento */
-    margin: 2rem auto; /* Define margens externas */
-    /* rem é uma unidade baseada no tamanho da fonte raiz, exemplo: 1rem = 16px entao 2rem = 32px */
-    padding: 0 1rem; /* Define espaço interno - 0px em cima e embaixo - 1rem = 16px nas laterais */
-    flex: 1; /* Ocupe todo o espaço disponivel */
-}
-
-/* Cabeçalho e Navegação */
-header{
-    background-color: var(--prymary-color);
-    color: white;
-    padding: 1rem 0;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-.header-container{
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap; /* Quebra de linha  quando não houver espaço suficiente */
-}
-
-header h1{
-    font-size: 1.8rem;
-    letter-spacing: 1px; /* Controla  o espaçamento entre os caracteres (letras) de um texto */
-}
-
-nav a{
-    color: #edf2f4;
-    text-decoration: none;
-    margin-left: 1.2rem;
-    font-weight: 500;
-    transition: color 0.3s;
-}
-
-nav a:hover, nav a.active{
-    color: var(--accent-color);
-}
-
-/* Banner Carrosseal */
-
-.carrossel-container{
-    position: relative;/* Referencia do alinhamento*/
-    width: 100%;/* Ocupar 100% da largura do elemento */
-    max-width: 1200px;/* Carrossel com limite maximo de 1200px*/
-    height: 380px;/* A altura do elemento*/
-    margin-bottom: 2.5rem;/* Adicionar um espaço abaixo do carrossel */
-    border-radius: 19px;/* Arredonda os cantos*/
-    overflow: hidden;/* Esconde qualquer conteudo que ultrapasse os limites do carrossel*/
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    background-color: #1a1a2e;
-}
-
-.carrossel-wrapper{
-    /* Esta Classe guarda todos os slides do carrossel*/
-    display: flex;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);/* transform 0.6s = Animação dura 0.6s 
-    (animação suave, por ex = 0.2s muito rápida e 1.5s = lenta*/
-    /* cubic-bezier = controla a velocidade da animação  */
-}
-
-.carrossel-slide{/*Será criada javaScript*/
-    min-width: 100%;
-    height: 100%;
+.carrossel-overlay{
     position: relative;
+    z-index: 2;                                    /* fica acima da imagem (z-index: 1) */
+    background: rgba(0, 0, 0, 0.45);               /* preto com 45% de opacidade */
+    backdrop-filter: blur(4px);                    /* desfoca o que está atrás da caixa */
+    padding: 2.2rem 3rem;
+    border-radius: 16px;
+    text-align: center;
+    color: white;
+    max-width: 720px;
+    margin: 0 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+ 
+.carrossel-overlay h2{
+    font-size: 2.3rem;
+    margin-bottom: 0.8rem;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+ 
+.carrossel-overlay p{
+    font-size: 1.15rem;
+    margin-bottom: 1.4rem;
+    opacity: 0.95;
+    line-height: 1.4;
+}
+ 
+.carrossel-overlay .btn-banner{
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.7rem 1.8rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+}
+ 
+.carrossel-overlay .btn-banner:hover{
+    background-color: #ff4d5a;
+    transform: translateY(-2px);                   /* negativo = sobe */
+    box-shadow: 0 6px 16px rgba(230, 57, 70, 0.6);
+}
+```
+ 
+#### Desmontando o overlay
+ 
+| Regra | Efeito |
+|---|---|
+| `backdrop-filter: blur(4px)` | Desfoca a imagem atrás da caixa, deixando o texto legível |
+| `rgba(0, 0, 0, 0.45)` | Escurece a área do texto sem esconder a imagem |
+| `text-shadow` | Sombra no título para destacar sobre fundos claros |
+| `transition: transform 0.3s, ...` | Anima o botão ao passar o mouse |
+ 
+> ⚠️ **Transição inválida no botão.** No código da aula, `transition: transform 0.3, backgroud-color 0.3s, box-shadow 0.3;` tem três problemas: falta a unidade `s` em `0.3`, `backgroud-color` está escrito errado e a propriedade está com `backgroud` no lugar de `background-color`. Com um valor inválido, o navegador **ignora a declaração inteira** e a animação não acontece. A forma correta é a do bloco acima.
+ 
+> ⚠️ **Efeito de subir o botão.** O comentário diz "valor positivo = sobe", mas o valor `-2px` com `translate()` sem eixo move só na horizontal. Para subir o botão, use `translateY(-2px)`.
+ 
+---
+ 
+### Botões laterais e indicadores (bolinhas)
+ 
+```css
+.carrossel-btn{
+    position: absolute;
+    top: 50%;
+    transform: translate(-50px);                   /* ⚠️ ver aviso abaixo */
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 1.4rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background 0.3s, transform 0.2s;
 }
-
-.carrossel-slide img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;/*Controla como uma imagem ou video se ajusta ao espaço disponivel */
-                      /* Cover = faz com que a imagem ou video preencha todo o espaço sem deformar */
-    position: absolute; /*Permite posicionar o elemento exatamente onde desejo*/
-    top: 0; /* Posiciona o elemento ao topo*/
-    left: 0; /*Posiociona o elemento an borda esquerda*/   
-    z-index: 1; /* Controla qual elemento aparece na frente dos outros */               
+ 
+.carrossel-btn:hover{
+    background: var(--accent-color);
+    transform: translate(-50%) scale(1.1);         /* ⚠️ ver aviso abaixo */
 }
-
-.carrossel-overlay{
-    
+ 
+.btn-prev{left: 15px;}
+.btn-next{right: 15px;}
+ 
+.carrossel-indicadores{
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translate(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+ 
+.dot{
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;                     /* ⚠️ estava escrito "transform: all" */
+}
+ 
+.dot.active, .dot:hover{
+    background-color: var(--accent-color);
+    transform: scale(1.2);
+    width: 26px;
+    border-radius: 12px;
 }
 ```
  
----
+> ⚠️ **Setas fora do centro vertical.** `top: 50%` joga a seta para a metade da altura, mas ela só fica centralizada se o deslocamento vertical for `-50%`. Com `translate(-50px)` (um único valor, eixo X), a seta sobe ou desce no lugar errado. O hover `translate(-50%) scale(1.1)` também deveria ser `translateY(-50%) scale(1.1)`. Forma correta:
+> ```css
+> .carrossel-btn { transform: translateY(-50%); }
+> .carrossel-btn:hover { transform: translateY(-50%) scale(1.1); }
+> ```
  
-### Explicação linha por linha
- 
-#### 1. Comentários iniciais (linhas 1 a 4)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 1 | `/* Configurações gerais e variaveis */` | Comentário de CSS: tudo entre `/*` e `*/` é ignorado pelo navegador. Serve para organizar o arquivo em seções |
-| 2 | `/* Definição de Cores ... */` | Explica que as cores abaixo serão reaproveitadas |
-| 3 | `/* :root => ... <html> */` | Lembra que `:root` representa o elemento raiz da página, o `<html>` |
-| 4 | `/* Ficando disponivel ... */` | As variáveis definidas no `:root` valem para todo o documento |
- 
-#### 2. Variáveis de cor (linhas 6 a 14)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 6 | `:root {` | Seletor da pseudo-classe que aponta para `<html>`. Abre o bloco de declarações |
-| 7 | `--prymary-color: #1a1a2e;` | Cor principal: azul-marinho bem escuro, usada no fundo do cabeçalho. O nome começa com `--`, que marca uma variável CSS |
-| 8 | `--accent-color: #e63946;` | Cor de destaque (vermelho), usada em links ativos e hover |
-| 9 | `--bg-color: #f8f9fa;` | Fundo geral da página (cinza muito claro) |
-| 10 | `--card-bg:#ffffff;` | Fundo de cartões, como os produtos (branco) |
-| 11 | `--text-color:#2b2d42;` | Cor padrão do texto (cinza-azulado escuro) |
-| 12 | `--border-color:#e0e0e0;` | Cor das bordas e divisórias (cinza claro) |
-| 13 | `--success-color:#2a9d8f;` | Cor de sucesso (verde-água), para mensagens de confirmação |
-| 14 | `}` | Fecha o bloco `:root` |
- 
-> ⚠️ **Atenção ao nome:** `--prymary-color` está com `y` no lugar de `i`. Isso não gera erro, desde que o nome seja escrito **igual** em todos os `var(--prymary-color)`. Se um arquivo usar `--primary-color`, a cor não será encontrada. O ideal é corrigir para `--primary-color` em todos os lugares.
- 
-#### 3. Reset universal — `*` (linhas 16 a 24)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 16-17 | Comentários | O asterisco `*` é o **seletor universal**: aplica as regras a todos os elementos da página |
-| 19 | `* {` | Abre o bloco do seletor universal |
-| 20 | `box-sizing: border-box;` | Padding e borda passam a ser contados **dentro** da largura e altura declaradas |
-| 21 | `margin: 0;` | Zera as margens externas padrão do navegador |
-| 22 | `padding: 0;` | Zera os espaçamentos internos padrão |
-| 23 | `font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;` | Lista de fontes por prioridade. Se `Segoe UI` não existir no computador, tenta `Tahoma`, e assim por diante. `sans-serif` é o plano B genérico |
-| 24 | `}` | Fecha o bloco |
- 
-#### 4. Corpo da página — `body` (linhas 26 a 33)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 26 | `body{` | Seletor de elemento: afeta o `<body>` |
-| 27 | `background-color: var(--bg-color);` | Fundo da página usando a variável (`#f8f9fa`) |
-| 28 | `color: var(--text-color);` | Cor do texto herdada por todos os filhos (`#2b2d42`) |
-| 29 | `display: flex;` | Transforma o `body` em um container flexível |
-| 30 | `flex-direction: column;` | Empilha os filhos (cabeçalho, conteúdo, rodapé) de cima para baixo |
-| 31 | `min-width: 100vh;` | Ver alerta abaixo |
-| 32 | Comentário | `vh` = *viewport height*, a altura da área visível do navegador |
-| 33 | `}` | Fecha o bloco |
- 
-> ⚠️ **Provável erro de propriedade:** o comentário da aula diz "altura mínima", mas a propriedade escrita é `min-width` (**largura** mínima). Como `100vh` é uma medida de altura, o certo para o objetivo descrito é `min-height: 100vh;`. Com `min-width: 100vh`, em celulares na vertical a página ganha rolagem horizontal, pois a largura mínima passa a ser a altura da tela.
- 
-#### 5. Container central — `.container` (linhas 35 a 43)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 35-36 | Comentários | Classes (`.`) são reutilizáveis: servem para centralizar e organizar o conteúdo principal |
-| 37 | `.container{` | Seletor de **classe**: afeta qualquer elemento com `class="container"` |
-| 38 | `max-width: 1200px;` | Largura máxima. Em telas menores, o elemento encolhe sozinho |
-| 39 | `margin: 2rem auto;` | `2rem` (32px) em cima e embaixo; `auto` nas laterais centraliza horizontalmente |
-| 40 | Comentário | `rem` é relativo à fonte raiz: 1rem = 16px, então 2rem = 32px |
-| 41 | `padding: 0 1rem;` | `0` em cima e embaixo; `1rem` (16px) nas laterais, para o conteúdo não encostar na borda da tela |
-| 42 | `flex: 1;` | Como o `body` é flex em coluna, o container cresce e ocupa todo o espaço livre, empurrando o rodapé para baixo |
-| 43 | `}` | Fecha o bloco |
- 
-#### 6. Cabeçalho — `header` e `.header-container` (linhas 46 a 60)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 46 | `header{` | Seletor da tag `<header>` |
-| 47 | `background-color: var(--prymary-color);` | Fundo azul-marinho da paleta |
-| 48 | `color: white;` | Texto branco para contraste com o fundo escuro |
-| 49 | `padding: 1rem 0;` | 16px de espaço interno em cima e embaixo, nenhum nas laterais |
-| 50 | `box-shadow: 0 4px 10px rgba(0,0,0,0.1);` | Sombra: `0` deslocamento horizontal, `4px` vertical, `10px` de desfoque e preto com 10% de opacidade (`rgba`) |
-| 53 | `.header-container{` | Caixa interna do cabeçalho, que alinha o conteúdo com o restante da página |
-| 54 | `max-width: 1200px;` | Mesma largura máxima do `.container`, para o alinhamento bater |
-| 55 | `margin: 0 auto;` | Centraliza horizontalmente |
-| 56 | `padding: 0 1rem;` | Folga lateral de 16px |
-| 57 | `display: flex;` | Coloca logo e menu lado a lado |
-| 58 | `justify-content: space-between;` | Joga o primeiro item (logo) para a esquerda e o último (menu) para a direita |
-| 59 | `align-items: center;` | Centraliza os itens verticalmente |
-| 60 | `flex-wrap: wrap;` | Se não couber, o menu quebra para a linha de baixo em vez de estourar a tela |
- 
-#### 7. Título e links do menu (linhas 63 a 77)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 63 | `header h1{` | Seletor descendente: só o `<h1>` que está **dentro** de `<header>` |
-| 64 | `font-size: 1.8rem;` | Tamanho do logo (28,8px) |
-| 65 | `letter-spacing: 1px;` | Espaço extra de 1px entre as letras |
-| 68 | `nav a{` | Todos os links `<a>` dentro de `<nav>` |
-| 69 | `color: #edf2f4;` | Branco levemente acinzentado |
-| 70 | `text-decoration: none;` | Remove o sublinhado padrão dos links |
-| 71 | `margin-left: 1.2rem;` | Afasta cada link do vizinho da esquerda |
-| 72 | `font-weight: 500;` | Peso médio da fonte, entre normal (400) e negrito (700) |
-| 73 | `transition: color 0.3s;` | Em vez de trocar de cor na hora, faz a mudança suave em 0,3 segundo |
-| 76 | `nav a:hover, nav a.active{` | A vírgula agrupa dois seletores: link com o mouse em cima (`:hover`) **e** link da página atual (classe `active`) |
-| 77 | `color: var(--accent-color);` | Ambos ficam vermelhos, indicando interação e página ativa |
- 
-#### 8. Carrossel — container (linhas 80 a 91)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 80 | Comentário | Abre a seção do banner rotativo |
-| 82 | `.carrossel-container{` | Moldura fixa do carrossel |
-| 83 | `position: relative;` | Cria o ponto de referência para elementos filhos com `position: absolute` (como as imagens e os botões) |
-| 84 | `width: 100%;` | Ocupa toda a largura disponível do pai |
-| 85 | `max-width: 1200px;` | Mas nunca passa de 1200px |
-| 86 | `height: 380px;` | Altura fixa do banner |
-| 87 | `margin-bottom: 2.5rem;` | Espaço de 40px abaixo, separando dos produtos |
-| 88 | `border-radius: 19px;` | Cantos arredondados |
-| 89 | `overflow: hidden;` | Esconde tudo que sair da moldura, essencial: os slides ficam lado a lado e só um aparece |
-| 90 | `box-shadow: 0 10px 25px rgba(0,0,0,0.15);` | Sombra mais profunda que a do cabeçalho, dando efeito de elevação |
-| 91 | `background-color: #1a1a2e;` | Cor de fundo enquanto a imagem não carrega (mesmo valor da cor principal, escrito direto) |
- 
-#### 9. Carrossel — faixa de slides (linhas 94 a 102)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 95 | Comentário | `.carrossel-wrapper` é a "esteira" que guarda todos os slides |
-| 96 | `display: flex;` | Os slides ficam **lado a lado** em uma única fila |
-| 97 | `width: 100%;` | Mesma largura da moldura |
-| 98 | `height: 100%;` | Mesma altura da moldura |
-| 99 | `transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);` | O JS move a esteira com `transform: translateX(...)`; esta linha anima o movimento em **0,6 s**. `cubic-bezier` define a curva de velocidade: aqui começa rápido e termina suave |
- 
-#### 10. Carrossel — slide e imagem (linhas 104 a 121)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 104 | `.carrossel-slide{` | Cada slide individual (os elementos são criados pelo JavaScript) |
-| 105 | `min-width: 100%;` | Cada slide ocupa 100% da moldura e **não encolhe**, mesmo com vários na fila |
-| 106 | `height: 100%;` | Altura total |
-| 107 | `position: relative;` | Referência para elementos posicionados dentro do slide, como textos sobre a imagem |
-| 108 | `display: flex;` | Container flexível para centralizar o conteúdo |
-| 109 | `align-items: center;` | Centraliza na vertical |
-| 110 | `justify-content: center;` | Centraliza na horizontal |
-| 113 | `.carrossel-slide img{` | Imagens dentro do slide |
-| 114 | `width: 100%;` | Largura total do slide |
-| 115 | `height: 100%;` | Altura total do slide |
-| 116 | `object-fit: cover;` | A imagem preenche o espaço **sem deformar**; o excedente é cortado nas bordas |
-| 118 | `position: absolute;` | Tira a imagem do fluxo normal para posicioná-la com precisão |
-| 119 | `top: 0;` | Cola no topo do slide |
-| 120 | `left: 0;` | Cola na borda esquerda |
-| 121 | `z-index: 1;` | Camada de empilhamento. Quanto maior o número, mais à frente. A imagem fica na camada 1 |
- 
-#### 11. Camada sobre o banner — `.carrossel-overlay` (linhas 124 a 126)
- 
-| Linha | Código | Explicação |
-|---|---|---|
-| 124 | `.carrossel-overlay{` | Seletor da camada que ficará **sobre** a imagem (para texto e botão do banner) |
-| 125-126 | `}` | O bloco está **vazio**: a regra foi iniciada e será completada na próxima aula |
- 
-> 💡 **Dica:** para o overlay aparecer sobre a imagem (que está em `z-index: 1`), ele precisará de `position: absolute` e `z-index: 2` ou maior.
+> ⚠️ **Propriedade errada nos dots.** `transform: all 0.3s ease` tem `all` e `0.3s` no lugar de um valor de transformação. O correto é `transition: all 0.3s ease;`. Como está, o navegador ignora a linha e a animação não existe.
  
 ---
  
-### Tabelas comparativas
+### Título de seção e vitrine de produtos
  
-#### Unidades usadas no arquivo
+```css
+.titulo-secao{
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid var(--accent-color);
+    padding-left: 0.8rem;
+}
  
-| Unidade | Referência | Exemplo no código | Valor real |
+.grid-produto{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.8rem;
+}
+ 
+.card-produto{
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+ 
+.card-produto:hover{
+    transform: translateY(-6px);                   /* ⚠️ estava translate(-6px) */
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+}
+ 
+.card-produto img{
+    width: 100%;                                   /* ⚠️ estava width: 100 (sem unidade) */
+    height: 260px;
+    object-fit: cover;
+    background-color: #f0f0f0;
+}
+ 
+.card-info{
+    padding: 1.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+ 
+.card-info h3{
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+ 
+.card-info .preco{
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    margin: 0.8rem 0;
+}
+```
+ 
+#### Por que a grade se ajusta sozinha
+ 
+`repeat(auto-fill, minmax(250px, 1fr))` cria o maior número de colunas que caiba na tela, com largura mínima de 250px e máxima de uma fração do espaço. Quando a tela diminui, as colunas quebram para a linha de baixo sem nenhum media query.
+ 
+> ⚠️ **Classe errada na grade.** O CSS define `.grid-produto` (singular), mas o HTML usa `class="grid-produtos"` (plural). Como os nomes não batem, a grade **não recebe nenhum estilo**: os cards ficam empilhados em vez de formar colunas. Corrija o nome no CSS ou no HTML, mas use o mesmo nos dois.
+ 
+> ⚠️ **`translate` sem eixo no hover do card.** `translate(-6px)` move o card para a esquerda, e não para cima. Para o efeito de elevação, use `translateY(-6px)`.
+ 
+---
+ 
+### Botões, carrinho e modal
+ 
+```css
+.btn-primary{
+    background-color: var(--prymary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;                   /* ⚠️ estava 0.3 sem unidade */
+}
+ 
+.btn-primary:hover{
+    background-color: var(--accent-color);
+}
+ 
+.btn-secundario{
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+ 
+.btn-block{
+    width: 100%;
+}
+ 
+.carrinho-flutuante{
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 1rem 1.6rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+}
+ 
+.modal-content{
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 550px;
+    width: 90%;
+    max-height: 85vh;                              /* nunca passa de 85% da altura da tela */
+    display: flex;
+    flex-direction: column;
+}
+ 
+.modal-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+ 
+.fechar{
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+ 
+.carrinho-corpo{
+    flex: 1;
+    overflow-y: auto;                              /* rolagem vertical só quando passar da altura */
+    margin: 1rem 0;
+}
+ 
+.carrinho-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #f0f0f0;              /* ⚠️ estava border-radius: 1px solid */
+}
+ 
+.carrinho-rodape{
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+```
+ 
+> ⚠️ **O modal do carrinho não se esconde.** O HTML usa `class="modal"` no `#modal-carrinho`, mas essa classe **não tem regra no CSS**. Sem `display: none`, o modal aparece o tempo todo, cobrindo a página. Falta acrescentar:
+> ```css
+> .modal{
+>     display: none;
+>     position: fixed;
+>     z-index: 1000;
+>     left: 0; top: 0;
+>     width: 100%; height: 100%;
+>     background-color: rgba(0, 0, 0, 0.5);
+>     align-items: center;
+>     justify-content: center;
+> }
+> ```
+> Com `display: flex` ligado pelo JavaScript, o modal volta a aparecer centralizado (o `.modal-content` já tem `display: flex` e largura de 90%).
+ 
+> ⚠️ **Border-radius no lugar de border.** `border-radius: 1px solid #f0f0f0;` não é uma propriedade de borda. Como o valor não faz sentido para `border-radius`, a regra é descartada e o separador entre itens não aparece. Use `border-bottom`.
+ 
+---
+ 
+### Formulários e painéis privados
+ 
+```css
+.card-form{
+    max-width: 420px;
+    margin: 3rem auto;
+    background: white;
+    padding: 2.5rem;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.8);
+}
+ 
+.card-form h2{
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+ 
+.form-group{
+    margin-bottom: 1.2rem;
+}
+ 
+.form-group label{
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+}
+ 
+.form-group input{
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+ 
+.painel-escondido{
+    display: none;
+}
+ 
+.topo-painel{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+```
+ 
+> 💡 **Como o login mostra o painel.** Os dois blocos existem no HTML desde o início. O painel começa com a classe `painel-escondido` (`display: none`). Quando o JavaScript valida o login, ele remove essa classe do painel e adiciona `display: none` ao cartão de login. A página não troca de endereço: só mostra e esconde blocos.
+ 
+---
+ 
+### Tabelas, relatórios e impressão
+ 
+```css
+.tabela-container{
+    overflow-x: auto;                              /* rolagem horizontal quando a tabela é larga */
+}
+ 
+.table{
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+ 
+th, td{
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);  /* ⚠️ falta o ponto e vírgula */
+}
+ 
+th{
+    background-color: var(--prymary-color);
+    color: white;
+}
+ 
+.card-relatorios{
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+ 
+.acoes-relatorios{
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+ 
+.btn-relatorio{
+    padding: 0.8rem 1.4rem;
+    border-radius: 6px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+ 
+.btn-csv{background-color: #2196f3;}
+.btn-excel{background-color: #4caf50;}
+.btn-pdf{background-color: #e91e63;}
+ 
+.cabecalho-relatorio-pdf{
+    display: none;                                 /* some da tela; só aparece na impressão */
+}
+ 
+footer{
+    background-color: var(--prymary-color);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+}
+```
+ 
+#### Regra de impressão
+ 
+```css
+@media print{
+    body *{
+        visibility: hidden;                        /* esconde tudo */
+    }
+ 
+    #area-relatorio-impressao, #area-relatorio-impressao *{
+        visibility: visible;                       /* mostra só o relatório e o que está dentro dele */
+    }
+ 
+    #area-relatorio-impressao{
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+ 
+    .cabecalho-relatorio-pdf{
+        display: block;                            /* o cabeçalho do relatório aparece na impressão */
+        margin-bottom: 20px;
+        text-align: center;
+    }
+}
+```
+ 
+> 💡 **Por que `visibility` e não `display`.** `visibility: hidden` esconde o elemento mas mantém o espaço dele. Como o relatório é posicionado com `position: absolute` e `top: 0`, o resto da página não atrapalha a impressão. Usar `display: none` no `body *` quebraria a estrutura, porque os filhos do relatório também sumiriam.
+ 
+> ⚠️ **A regra `@media print` só funciona se o cabeçalho tiver o mesmo nome.** O CSS usa `.cabecalho-relatorio-pdf`, mas o HTML da aula usa `cabecalhos-relatorio-pdf` (com `s`). Com o nome errado, o cabeçalho continua escondido e não aparece no PDF.
+ 
+---
+ 
+### Nomes de classes divergentes
+ 
+Esta é a lista de classes que aparecem no HTML ou no CSS com nomes diferentes. Cada linha é um estilo que **não é aplicado**:
+ 
+| No HTML | No CSS | Efeito | Correção |
 |---|---|---|---|
-| `px` | Pixel fixo | `max-width: 1200px` | 1200 pixels sempre |
-| `rem` | Tamanho da fonte da raiz (16px) | `margin: 2rem auto` | 32px |
-| `%` | Tamanho do elemento pai | `width: 100%` | Toda a largura do pai |
-| `vh` | 1% da altura da janela | `100vh` | Toda a altura visível da tela |
+| `grid-produtos` | `.grid-produto` | A vitrine não vira grade | Usar o mesmo nome nos dois |
+| `cabecalhos-relatorio-pdf` | `.cabecalho-relatorio-pdf` | Cabeçalho do PDF não aparece | Usar o mesmo nome nos dois |
+| `acoes-relatorio` | `.acoes-relatorios` | Botões de relatório sem espaçamento | Usar o mesmo nome nos dois |
+| `card-relatorio` | `.card-relatorios` | Cartão de relatório sem borda e sombra | Usar o mesmo nome nos dois |
+| `modal` (sem regra) | — | Carrinho aparece o tempo todo | Acrescentar `.modal { display: none; ... }` |
+| (tabelas sem classe) | `.table` | Estilo da tabela não é aplicado | Adicionar `class="table"` no `<table>` ou usar `table` no CSS |
  
-#### Tipos de seletores usados
- 
-| Seletor | Exemplo | O que seleciona |
-|---|---|---|
-| Universal | `*` | Todos os elementos |
-| Pseudo-classe raiz | `:root` | O elemento `<html>` |
-| Elemento | `body`, `header` | Todas as tags com esse nome |
-| Classe | `.container` | Elementos com `class="container"` |
-| Descendente | `nav a`, `header h1` | Um elemento dentro de outro |
-| Grupo | `nav a:hover, nav a.active` | Vários seletores com a mesma regra (separados por vírgula) |
-| Composto | `nav a.active` | Um `<a>` que também tenha a classe `active` |
-| Estado | `:hover` | Elemento quando o mouse está sobre ele |
- 
-#### `position` no carrossel
- 
-| Valor | Efeito | Onde foi usado |
-|---|---|---|
-| `relative` | Mantém o elemento no fluxo e vira referência para filhos absolutos | `.carrossel-container` e `.carrossel-slide` |
-| `absolute` | Sai do fluxo e se posiciona em relação ao ancestral `relative` mais próximo | `.carrossel-slide img` |
+> 💡 **Dica para evitar isso:** antes de terminar uma página, pesquise no CSS cada classe usada no HTML (`Ctrl + F`). Um nome que não aparece no CSS é um estilo que não vai funcionar.
  
 ---
  
-### Erros Comuns e Cuidados
+### Erros comuns
  
-| Erro | Causa / Correção |
+| Erro | Causa / correção |
 |---|---|
-| `min-width: 100vh` no `body` | Propriedade errada para o objetivo. Para ocupar toda a altura da tela use `min-height: 100vh` |
-| `--prymary-color` em um arquivo e `--primary-color` em outro | O nome da variável deve ser idêntico em todos os usos; caso contrário a cor não é aplicada |
-| Esquecer `overflow: hidden` no carrossel | Todos os slides ficam visíveis ao lado uns dos outros e a página ganha rolagem horizontal |
-| Imagem do slide sem `position: relative` no pai | A imagem com `position: absolute` se posiciona em relação à página inteira e não ao slide |
-| Esquecer de fechar `}` | Todas as regras seguintes deixam de funcionar |
-| `.carrossel-overlay` vazio | Não causa erro, mas não faz nada. Preencha as propriedades antes de usar a classe |
+| Valor sem unidade (`width: 100`, `transition: ... 0.3`) | CSS exige unidade em medidas de tempo (`s`, `ms`) e de tamanho (`px`, `%`, `rem`). Sem ela, a declaração é ignorada |
+| `transform` com um valor só | `translate(-6px)` move no eixo X. Para vertical, `translateY(...)` |
+| Propriedade trocada | `border-radius: 1px solid` deveria ser `border-bottom` |
+| Ponto e vírgula faltando | `border-bottom: 1px solid ...` sem `;` antes de outra regra quebra a seguinte |
+| Classe com nome diferente | O estilo não é aplicado. Conferir com `Ctrl + F` |
  
 ---
  
 ### Referência rápida
  
-| Tarefa | Código |
+```css
+/* Overlay sobre a imagem */
+.carrossel-overlay{ position: relative; z-index: 2; backdrop-filter: blur(4px); }
+ 
+/* Seta centralizada na vertical */
+.carrossel-btn{ position: absolute; top: 50%; transform: translateY(-50%); }
+ 
+/* Grade responsiva de produtos */
+.grid-produtos{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.8rem; }
+ 
+/* Modal escondido até o JS abrir */
+.modal{ display: none; position: fixed; z-index: 1000; }
+ 
+/* Imprimir só o relatório */
+@media print{ body *{ visibility: hidden; } #area-relatorio-impressao, #area-relatorio-impressao *{ visibility: visible; } }
+```
+ 
+| Conceito | Função |
 |---|---|
-| Declarar variável global | `:root { --cor: #e63946; }` |
-| Usar variável | `color: var(--cor);` |
-| Resetar margens e preenchimentos | `* { margin: 0; padding: 0; box-sizing: border-box; }` |
-| Centralizar bloco horizontalmente | `margin: 0 auto;` (com `max-width`) |
-| Distribuir itens nas pontas | `display: flex; justify-content: space-between;` |
-| Centralizar itens na vertical | `align-items: center;` |
-| Quebrar linha quando faltar espaço | `flex-wrap: wrap;` |
-| Transição suave | `transition: color 0.3s;` |
-| Imagem preenchendo sem deformar | `object-fit: cover;` |
-| Esconder o que ultrapassa | `overflow: hidden;` |
+| `backdrop-filter` | Desfoca o fundo atrás de um elemento |
+| `translateY(-50%)` | Centraliza na vertical um elemento posicionado com `top: 50%` |
+| `repeat(auto-fill, minmax(...))` | Colunas que se ajustam à largura da tela |
+| `overflow-y: auto` | Rolagem vertical só quando o conteúdo passa da altura |
+| `visibility` na impressão | Esconde tudo sem alterar o layout |
  
-**Resumo relâmpago**
+## JavaScript da StyleStore: Geradores de Banners e Fotos em SVG (main.js)
  
-- `:root` guarda as variáveis de cor e `var(--nome)` as utiliza.
-- O seletor `*` zera margens e preenchimentos e aplica `box-sizing: border-box` a todos os elementos.
-- O `body` é flex em coluna e o `.container` usa `flex: 1` para ocupar o espaço livre.
-- `.container` usa `max-width` e `margin: auto` para centralizar o conteúdo.
-- O cabeçalho usa `flex` com `space-between` para separar logo e menu.
-- Links do menu ficam vermelhos no `:hover` e na classe `active`, com `transition` suave.
-- O carrossel usa `overflow: hidden` na moldura e uma esteira `flex` com slides de `min-width: 100%`.
-- A imagem usa `object-fit: cover` e `position: absolute` para preencher o slide.
-- Revisar `min-width: 100vh` (trocar por `min-height`) e o nome `--prymary-color`.
+### Ideia principal
+ 
+O `js/main.js` da StyleStore começou com dois **geradores de imagem em código**. Em vez de depender de arquivos prontos, o JavaScript desenha um banner e as fotos dos produtos como **SVG**, gerado como texto e transformado em uma URL (`data:`) que pode ir direto para uma tag `<img>`.
+ 
+| Função | O que gera |
+|---|---|
+| `gerarBannerSVG(titulo, subtitulo, index)` | Fundo do banner: gradiente, textura de bolinhas e dois círculos translúcidos |
+| `gerarImagensSVG(nomeProduto, categoria, id)` | Foto de produto: gradiente da categoria, silhueta e o nome do produto |
+| `BANNERS_DATA` | Lista com os 6 banners do carrossel (título, texto, link e imagem) |
+| `iniciarCarrosselBanners()` | Monta os slides do carrossel no HTML (em andamento) |
+ 
+> **Analogia:** um SVG é uma receita em texto ("trace uma linha até x=65, y=40; preencha com azul"). O navegador lê a receita e desenha a imagem na hora. Por isso ele não perde qualidade ao ser ampliado, diferente de JPEG ou PNG.
  
 ---
-
+ 
+### Conceitos fundamentais
+ 
+| Conceito | O que faz |
+|---|---|
+| **SVG** | Gráfico vetorial descrito em XML. Escalável sem perder nitidez |
+| `<linearGradient>` | Degradê entre cores, definido em `<defs>` e reutilizado com `url(#id)` |
+| `<pattern>` | Padrão que se repete (aqui, bolinhas) |
+| `<path d="...">` | Forma desenhada por comandos: `M` (move sem desenhar), `L` (linha até um ponto), `Z` (fecha a forma) |
+| `data:image/svg+xml;charset=utf-8,...` | Coloca o SVG direto na URL, sem arquivo |
+| `encodeURIComponent(svg)` | Converte caracteres como `<`, `>` e `"` para que a URL seja válida |
+| `index % tamanho` | Operador de resto. Faz as paletas se repetirem em ciclo |
+ 
+---
+ 
+### Código — gerarBannerSVG
+ 
+```javascript
+function gerarBannerSVG(titulo, subtitulo, index){
+    const paletasBanner = [
+        ['#0f2027', '#203a43', '#2c5364'],   // 1. Dark Cyan e Navy
+        ['#833ab4', '#fd1d1d', '#fcb045'],   // 2. Sunset Orange e Violet
+        ['#11998e', '#38ef7d', '#0575e6'],   // 3. Tropical Blue
+        ['#d31027', '#ea384d', '#7b4397'],   // 4. Red & Purple
+        ['#000428', '#004e92', '#00c6ff'],   // 5. Deep Royal Blue
+        ['#4568dc', '#b06ab3', '#e84393'],   // 6. Magenta & Soft Indigo
+    ];
+ 
+    const cores = paletasBanner[index % paletasBanner.length];
+ 
+    const svg = `
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+<defs>
+  <linearGradient id="bannerGrad-${index}" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%"   stop-color="${cores[0]}"/>
+    <stop offset="50%"  stop-color="${cores[1]}"/>
+    <stop offset="100%" stop-color="${cores[2]}"/>
+  </linearGradient>
+  <pattern id="pat-${index}" width="40" height="40" patternUnits="userSpaceOnUse">
+    <circle cx="20" cy="20" r="2" fill="white" opacity="0.15"/>
+  </pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#bannerGrad-${index})"/>
+<rect width="100%" height="100%" fill="url(#pat-${index})"/>
+<circle cx="1100" cy="80"  r="180" fill="white" opacity="0.85"/>
+<circle cx="1100" cy="320" r="140" fill="white" opacity="0.85"/>
+</svg>`;
+ 
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+```
+ 
+#### Desmontando o banner
+ 
+| Camada | Elemento | Função |
+|---|---|---|
+| 1 | `<rect ... fill="url(#bannerGrad)">` | Fundo com o degradê da paleta |
+| 2 | `<rect ... fill="url(#pat)">` | Textura de bolinhas brancas quase invisíveis (`opacity="0.15"`) |
+| 3 | `<circle cx="1100" cy="80" r="180">` | Círculo grande translúcido no canto superior direito |
+| 4 | `<circle cx="1100" cy="320" r="140">` | Círculo menor no canto inferior direito |
+ 
+> 💡 `index % paletasBanner.length` faz o banner 7 usar a paleta 1 de novo. Assim, o número de paletas não limita quantos banners podem ser gerados.
+ 
+> ⚠️ **Atributos quebrados no SVG.** No código da aula, as duas `<rect>` estão com `width="100% height="100%"`, sem a aspas que fecha `100%`. O XML fica inválido e o navegador não desenha o fundo. A forma correta é `width="100%" height="100%"`. Também faltava a letra `n` em `patternUnits` (estava `patterUnits`).
+ 
+> ⚠️ **Os parâmetros `titulo` e `subtitulo` não são usados.** A função recebe os textos, mas o SVG não desenha nenhum texto. Os textos aparecem no HTML (`.carrossel-overlay`), não na imagem. Ou os parâmetros são removidos, ou o SVG passa a desenhar o texto.
+ 
+> ⚠️ **Comentário com caractere estranho.** A paleta 4 está com `Red &' Purple`. Num comentário não dá erro, mas o correto seria `Red & Purple`.
+ 
+---
+ 
+### Código — gerarImagensSVG
+ 
+```javascript
+function gerarImagensSVG(nomeProduto, categoria, id){
+    const paletas = {
+        feminina:  ['#e84383', '#fd79a8', '#6c5ce7', '#d63031'],
+        masculina: ['#0984e3', '#74b9ff', '#2d3436', '#00cec9'],
+        infantil:  ['#00b894', '#55efc4', '#fdcb6e', '#e17055']
+    };
+ 
+    const cores = paletas[categoria] || ['#6c5ce7', '#a29bfe'];
+    const cor1 = cores[id % cores.length];         // ⚠️ estava id & cores.length
+    const cor2 = cores[(id + 1) % cores.length];
+ 
+    let icone = '';
+    if (categoria === 'feminina') {
+        icone = `<path d="M65,40 L95,40 L105,70 L115,150 L45,150 L70,70 Z" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else if (categoria === 'masculina') {
+        icone = `<path d="M50,40 L70,55 L80,40 L100,40 L110,55 L130,40 L140,80 L125,85 L125,150 L55,150 L55,85 L40,80 Z" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else {
+        icone = `<path d="M55,45 L75,55 L105,55 L125,45 L135,75 L120,80 L120,150 L60,150 L60,80 L45,75 Z" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                 <circle cx="90" cy="100" r="10" fill="white" opacity="0.8"/>`;
+    }
+ 
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="320" viewBox="0 0 180 190">
+        <defs>
+            <linearGradient id="grad-${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="${cor1}"/>
+                <stop offset="100%" stop-color="${cor2}"/>
+            </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grad-${id})"/>
+        <g>${icone}</g>
+        <text x="90" y="175" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="bold" fill="white" text-anchor="middle" opacity="0.95">${nomeProduto}</text>
+    </svg>`;
+ 
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+```
+ 
+#### Desmontando a foto do produto
+ 
+| Trecho | Função |
+|---|---|
+| `paletas[categoria] \|\| [...]` | Escolhe a paleta da categoria. Se a categoria não existir, usa uma paleta padrão |
+| `cores[id % cores.length]` | Seleciona uma cor da paleta de forma previsível a partir do `id` do produto |
+| `cores[(id + 1) % cores.length]` | A segunda cor é a vizinha da primeira, para o degradê ficar harmônico |
+| `icone` | Silhueta de roupa diferente por categoria, desenhada com `path` |
+| `<text>` | Escreve o nome do produto na parte de baixo da imagem |
+ 
+> ⚠️ **Operador errado.** A linha `cores[id & cores.length]` usa `&` (E bit a bit), e não `%` (resto da divisão). Isso gera índices fora do esperado: com 4 cores, `id & 4` vale `0` ou `4`, e o `4` estoura o array (vira `undefined`). A correção é `%`, como está no bloco acima. O comentário da aula também dizia que `%` "calcula o tamanho do Array", o que está errado: `%` devolve o **resto** da divisão.
+ 
+> ⚠️ **Caminho de desenho quebrado no vestido.** O primeiro `path` estava escrito como `icone = \`path d="M65,40 ... 70,70 2" fill="nome" ...\`:
+> - falta o `<` no início da tag;
+> - `fill="nome"` deveria ser `fill="none"`;
+> - o final `70,70 2"` não é um comando válido de `d`. Use `Z` para fechar a forma.
+ 
+> ⚠️ **Ícone sem a tag `<g>` correta.** A aula usa `<g transform="translate(0, 0)">`. Funciona, mas o `translate(0, 0)` não move nada. Pode ser retirado sem efeito visual.
+ 
+> 💡 **O `id` precisa ser único por página.** Os IDs `grad-${id}` dos gradientes são usados dentro do SVG. Se duas imagens da mesma página usarem o mesmo `id`, o navegador pode aplicar o gradiente errado. Como cada produto tem seu próprio `id`, o problema não ocorre.
+ 
+---
+ 
+### Código — BANNERS_DATA (carrossel)
+ 
+```javascript
+const BANNERS_DATA = [
+    {
+        titulo: "Coleção Exclusiva 2026",
+        subtitulo: "Descubra as principais tendências da moda com frete grátis para todo o Brasil",
+        link: "feminina.html",
+        textoBtn: "Ver moda Feminina",
+        imagem: "img/banner1.png"
+    },
+    // ... banners 2 a 5 seguem o mesmo formato ...
+    {
+        titulo: "Elegância & Alfaiataria",
+        subtitulo: "Blazers, saias e ternos sob medida para ocasiões especiais e trabalho",
+        link: "feminina.html",
+        textoBtn: "Ver Coleção Festas",
+        imagem: "img/banner6.png"
+    }
+];
+```
+ 
+> ⚠️ **Textos com erros de digitação.** Esses textos aparecem na tela do cliente, então vale corrigir:
+> - "Aproveita descontos imperdiveis de  até 40% OFF" → "Aproveite descontos imperdíveis de até 40% OFF"
+> - "Blazers, salas e ternos" → "Blazers, saias e ternos" (saias, não salas)
+> - "ocasiôes especias" → "ocasiões especiais"
+> - "Elegância & Alfaitaria" → "Elegância & Alfaiataria"
+ 
+---
+ 
+### Código — iniciarCarrosselBanners (em andamento)
+ 
+```javascript
+let slideAtual = 0;
+let intervaloCarrossel = null;
+ 
+function iniciarCarrosselBanners(){
+    const wrapper = document.getElementById("carrossel-slides");
+    const indicadores = document.getElementById("carrossel-indicadores");
+ 
+    if (!wrapper || indicadores) return;               // ⚠️ ver aviso abaixo
+ 
+    wrapper.innerHTML = BANNERS_DATA.map((b, i) => `
+        <div class="carrossel-slide">
+            <img src="${b.imagem}" alt="${b.titulo}"
+                 onerror="this.onerror=null; this.src=gerarBannersSVG(encodeURIComponent('${b.titulo}'), encodeURIComponent('${b.subtitulo}'), ${i});">
+            <div class="carrossel-overlay">
+                <h2>${b.titulo}</h2>
+                <p>${b.subtitulo}</p>
+                <a href="${b.link}" class="btn-banner">${b.textoBtn}</a>
+            </div>
+        </div>
+    `).join('');
+ 
+    // Renderizar os 6 indicadores: ainda não escrito
+}
+```
+ 
+#### Desmontando o carrossel
+ 
+| Trecho | Função |
+|---|---|
+| `getElementById(...)` | Busca os dois contêineres no HTML pelo `id` |
+| `BANNERS_DATA.map((b, i) => ...)` | Percorre o array e gera um `<div class="carrossel-slide">` por banner. `i` é a posição |
+| `.join('')` | Junta os 6 blocos em uma única string, para inserir de uma vez no `innerHTML` |
+| `onerror="..."` | Se a imagem `img/bannerN.png` não existir, troca pelo banner gerado em SVG |
+| `<a href="${b.link}">` | Botão do banner que leva à categoria certa |
+ 
+> ⚠️ **A condição do `if` está invertida.** A linha `if (!wrapper || indicadores) return;` faz a função **parar** quando o indicador **existe** (o que é o caso normal). O correto é verificar se o indicador **não existe**: `if (!wrapper || !indicadores) return;`. Com o erro, o carrossel nunca é montado.
+ 
+> ⚠️ **Nome de função errado no `onerror`.** O atributo chama `gerarBannersSVG` (com `s`), mas a função criada se chama `gerarBannerSVG` (sem `s`). Quando a imagem não carrega, o navegador tenta chamar uma função inexistente e o erro aparece no console. Além disso, o `onerror` passa o título **já codificado** com `encodeURIComponent`, e a função não usa esses parâmetros (ver aviso acima).
+ 
+> ⚠️ **Aspas dentro do atributo.** O `onerror` usa aspas simples dentro de aspas duplas (`'${b.titulo}'`). Se um título tiver apóstrofo (por exemplo "Criança's"), a sintaxe quebra. Para evitar, escape o texto ou gere a imagem sem passar o título pelo HTML.
+ 
+> 💡 **Ainda faltam** os indicadores (bolinhas), as funções `mudarSlide()`, `pausarCarrossel()` e `iniciarCarrosselAuto()`, e `renderizarDestaques()`, `renderizarCategoria()` e as funções de sessão. Todas são chamadas pelo HTML das páginas e serão escritas nas próximas aulas.
+ 
+---
+ 
+### Erros comuns
+ 
+| Erro | Causa / correção |
+|---|---|
+| Imagem não aparece | Atributo `width` ou `height` com aspas quebradas. Conferir `"100%"` com aspas nos dois lados |
+| SVG com `&` cru | Em XML, `&` precisa ser `&amp;`. O `encodeURIComponent` já resolve isso no caminho da URL |
+| Índice `undefined` na paleta | Usar `&` em vez de `%`. Conferir o operador |
+| Carrossel vazio | Condição `if` invertida. Usar `!indicadores` |
+| `Uncaught ReferenceError: gerarBannersSVG is not defined` | Nome da função com `s` sobrando |
+ 
+---
+ 
+### Referência rápida
+ 
+```javascript
+// Resto da divisão: cicla pelas paletas
+const cor = paletas[index % paletas.length];
+ 
+// Transformar um SVG em URL usável em <img src>
+const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+ 
+// Gerar HTML de vários itens de uma vez
+const html = lista.map(item => `<div>${item.nome}</div>`).join('');
+```
+ 
+| Conceito | Função |
+|---|---|
+| SVG | Imagem vetorial desenhada por código |
+| `data:` URL | Imagem embutida na própria string |
+| `encodeURIComponent` | Torna o SVG seguro para ir dentro de uma URL |
+| `%` | Resto da divisão (cicla índices) |
+| `&` | E bit a bit. Não use para índices de array |
+| `.map().join('')` | Gera o HTML de uma lista |
+ 
+---
+ 
 *Documentação produzida durante o Curso Técnico de Informática — Senac Tatuapé*
+ 
