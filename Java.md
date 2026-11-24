@@ -1,3 +1,5 @@
+# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
+
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
 
 ---
@@ -33,6 +35,7 @@
 - [Conclusão do CRUD: Exclusão de Registros (Delete) com Confirmação Visual em Java Swing (Projeto GB-PDV)](#conclusão-do-crud-exclusão-de-registros-delete-com-confirmação-visual-em-java-swing-projeto-gb-pdv)
 - [Cadastro de Produtos: Tela frmProduto, ComboBox de Fornecedores e Modelo Produto (Projeto GB-PDV)](#cadastro-de-produtos-tela-frmproduto-combobox-de-fornecedores-e-modelo-produto-projeto-gb-pdv)
 - [Cadastro de Produtos: Campos Obrigatórios, Create e Read por Código de Barras (Projeto GB-PDV)](#cadastro-de-produtos-campos-obrigatórios-create-e-read-por-código-de-barras-projeto-gb-pdv)
+- [CRUD de Produtos: Exclusão (Delete) e Atualização (Update) sem Supervisão (Projeto GB-PDV)](#crud-de-produtos-exclusão-delete-e-atualização-update-sem-supervisão-projeto-gb-pdv)
 
 ---
 
@@ -5746,6 +5749,317 @@ String sql = "select * from produtos where codigoBarras = ?";
 | `where codigoBarras = ?` | Busca exata pelo código |
 
 ---
+
+## CRUD de Produtos: Exclusão (Delete) e Atualização (Update) sem Supervisão (Projeto GB-PDV)
+
+### Ideia principal
+
+Nesta aula o CRUD de produtos foi completado com **Delete** e **Update**. Diferente das aulas anteriores, esta foi feita sem acompanhamento direto da professora: a turma implementou as operações por conta própria, seguindo o padrão já usado em fornecedores.
+
+| Operação | Método no `ProdutoController` | Botão no `frmProduto` | Comando SQL |
+|---|---|---|---|
+| **Create** | `adicionar(Produto)` | Adicionar | `INSERT INTO produtos ...` |
+| **Read** | `buscarCodigoBarras(String)` | Tecla Enter no campo de código | `SELECT ... WHERE codigoBarras = ?` |
+| **Update** | `editarProduto(Produto)` | Editar | `UPDATE produtos SET ... WHERE idProduto = ?` |
+| **Delete** | `delete(int)` | Excluir | `DELETE FROM produtos WHERE idProduto = ?` |
+
+> 💡 O Update e o Delete usam o **ID** do produto (`idProduto`), e não o código de barras. Por isso a busca pelo código precisa vir antes: ela carrega o ID no campo `textIdProduto`, e é esse campo que os botões usam.
+
+---
+
+### Delete — ProdutoController.delete()
+
+```java
+public void delete(int idProduto) {
+    try {
+        String sql = """
+                delete from produtos
+                where idProduto = ?
+                """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        stmt.setInt(1, idProduto);                     // apaga só a linha com esse ID
+        stmt.executeUpdate();
+
+        stmt.close();
+        con.close();
+    } catch (Exception e) {
+        System.out.println("Erro ao excluir produto: " + e);
+    }
+}
+```
+
+### Delete — botão Excluir no frmProduto
+
+```java
+btnExcluirProd = new JButton("");
+btnExcluirProd.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        if (textIdProduto.getText().isBlank()) {       // nenhum produto carregado
+            JOptionPane.showMessageDialog(null, "Busque o produto pelo código de barras antes de excluir");
+            textBarcode.requestFocus();
+        } else {
+            int idProduto = Integer.parseInt(textIdProduto.getText());
+
+            int conf = JOptionPane.showConfirmDialog(null,
+                    "Deseja realmente excluir este produto?",
+                    "Atenção!",
+                    JOptionPane.YES_NO_OPTION);
+
+            if (conf == JOptionPane.YES_OPTION) {
+                controllerProduto.delete(idProduto);
+                limparCampos();
+                JOptionPane.showMessageDialog(null, "Produto excluído com sucesso");
+            }
+        }
+    }
+});
+btnExcluirProd.setBorderPainted(false);
+btnExcluirProd.setIcon(new ImageIcon(frmProduto.class.getResource("/img/limpar3.png")));
+btnExcluirProd.setBounds(84, 370, 89, 65);
+getContentPane().add(btnExcluirProd);
+```
+
+#### Desmontando o Delete
+
+| Trecho | Função |
+|---|---|
+| `textIdProduto.getText().isBlank()` | Impede excluir sem produto carregado. Sem essa checagem, o `parseInt("")` lançaria `NumberFormatException` |
+| `showConfirmDialog(..., YES_NO_OPTION)` | Pergunta antes de apagar. Só `YES_OPTION` segue para o `delete` |
+| `controllerProduto.delete(idProduto)` | Envia só o ID, que é a chave primária |
+| `limparCampos()` antes da mensagem | A tela é limpa antes do aviso de sucesso |
+
+> ⚠️ **Falha silenciosa no delete.** O método `delete` devolve `void` e engole a exceção: o `catch` só imprime no console. Se o produto estiver ligado a uma venda (tabela `itens_venda`, com chave estrangeira sem `ON DELETE CASCADE`), o banco recusa a exclusão. O botão, porém, mostra "Produto excluído com sucesso" de qualquer forma. A correção é fazer o método devolver `boolean`, como o `adicionar`, e a tela decidir a mensagem:
+> ```java
+> public boolean delete(int idProduto) {
+>     try {
+>         // ... mesmo código ...
+>         stmt.executeUpdate();
+>         stmt.close();
+>         con.close();
+>         return true;
+>     } catch (Exception e) {
+>         System.out.println("Erro ao excluir produto: " + e);
+>         return false;
+>     }
+> }
+> ```
+> ```java
+> if (controllerProduto.delete(idProduto)) {
+>     limparCampos();
+>     JOptionPane.showMessageDialog(null, "Produto excluído com sucesso");
+> } else {
+>     JOptionPane.showMessageDialog(null, "Não foi possível excluir o produto.\nEle pode estar vinculado a uma venda.");
+> }
+> ```
+
+> ⚠️ **ID antigo continua na tela.** O `limparCampos()` não apaga `textIdProduto`. Depois de excluir, o campo ID continua com o número do produto que já não existe. Como o botão Excluir só verifica se o campo está vazio, clicar de novo tenta apagar esse ID e mostra "excluído com sucesso" mesmo sem nenhuma linha afetada. Acrescente essa linha ao `limparCampos()`:
+> ```java
+> textIdProduto.setText(null);
+> ```
+
+> ⚠️ **Ícone errado.** O botão Excluir usa `limpar3.png`, que é o nome de um ícone de limpar. Confira se existe um ícone de lixeira na pasta `img` e use o nome certo.
+
+---
+
+### Update — ProdutoController.editarProduto()
+
+```java
+public void editarProduto(Produto produto) {
+    try {
+        String sql = """
+                update produtos
+                set codigoBarras = ?, descricao = ?, categoria = ?, precoCusto = ?, precoVenda = ?,
+                    quantidade = ?, estoqueMinimo = ?, idFornecedor = ?
+                where idProduto = ?
+                """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        if (produto.getCodigoBarras().isBlank()) {
+            stmt.setNull(1, java.sql.Types.VARCHAR);
+        } else {
+            stmt.setString(1, produto.getCodigoBarras());
+        }
+
+        stmt.setString(2, produto.getDescricao());
+        stmt.setString(3, produto.getCategoria());
+        stmt.setDouble(4, produto.getPrecoCusto());
+        stmt.setDouble(5, produto.getPrecoVenda());
+        stmt.setInt(6, produto.getQuantidade());
+        stmt.setInt(7, produto.getEstoqueMinimo());
+        stmt.setInt(8, produto.getIdFornecedor());
+        stmt.setInt(9, produto.getIdProduto());        // 9º "?" -> WHERE
+
+        stmt.executeUpdate();
+
+        stmt.close();
+        con.close();
+
+    } catch (Exception e) {
+        System.out.println("Erro ao editar o produto: " + e);
+    }
+}
+```
+
+#### Desmontando o Update
+
+| Parte | Função |
+|---|---|
+| 8 colunas no `SET` + 1 no `WHERE` | São 9 parâmetros. O último (`setInt(9, ...)`) é a chave do `WHERE` |
+| `setNull(1, Types.VARCHAR)` | Código de barras vazio é gravado como `NULL`, que a coluna aceita |
+| `setDouble` para os preços | Os valores já chegam convertidos da tela |
+
+> ⚠️ **Sucesso mesmo com erro.** Assim como o delete, o `editarProduto` devolve `void`. Quando o código de barras novo já existe em outro produto (`UNIQUE`), o banco recusa, a exceção é só impressa, e a tela mostra "Dados do produto alterado". O usuário acha que salvou e não salvou. A correção é a mesma do delete: `boolean` no método e mensagem condicional na tela.
+
+> ⚠️ **Campo de ID não é validado antes do `parseInt`.** Na tela, o botão Editar testa todos os campos obrigatórios, mas não testa `textIdProduto`. Como o campo de ID só é preenchido pela busca, o botão pode ser clicado antes de qualquer busca e o `Integer.parseInt("")` lança exceção. A primeira checagem do método é a certa: `if (textIdProduto.getText().isBlank())`, que já existe no código.
+
+---
+
+### Update — botão Editar no frmProduto
+
+```java
+btnupdateProd = new JButton("");
+btnupdateProd.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        if (textIdProduto.getText().isBlank()) {
+            JOptionPane.showMessageDialog(null, "Busque o produto antes de atualizar");
+            textBarcode.requestFocus();
+        } else if (textBarcode.getText().isBlank()) {
+            // ... demais validações, uma para cada campo obrigatório ...
+        } else {
+            produto.setIdProduto(Integer.parseInt(textIdProduto.getText()));
+            produto.setCodigoBarras(textBarcode.getText());
+            produto.setDescricao(textDescricao.getText());
+            produto.setCategoria(textCategoria.getText());
+            produto.setPrecoCusto(Double.parseDouble(textPrecoCusto.getText().replace(",", ".")));
+            produto.setPrecoVenda(Double.parseDouble(textPrecoVenda.getText().replace(",", ".")));
+            produto.setQuantidade(Integer.parseInt(textQuantidade.getText()));
+            produto.setEstoqueMinimo(Integer.parseInt(textEstoqueMinimo.getText()));
+            produto.setIdFornecedor(Integer.parseInt(textIDFornecedor.getText()));
+
+            controllerProduto.editarProduto(produto);
+            JOptionPane.showMessageDialog(null, "Dados do produto alterado");
+            limparCampos();
+        }
+    }
+});
+btnupdateProd.setBorderPainted(false);
+btnupdateProd.setIcon(new ImageIcon(frmProduto.class.getResource("/img/update (1).png")));
+btnupdateProd.setBounds(173, 359, 83, 76);
+getContentPane().add(btnupdateProd);
+```
+
+> ⚠️ **Nome de arquivo com espaço e parênteses.** `update (1).png` funciona no código, mas nomes com espaço costumam dar problema em sistemas de build e em repositórios. Renomeie o arquivo para `update.png` e atualize o caminho.
+
+> ⚠️ **Posição fora do padrão.** Os outros botões da linha de ações estão em `y = 370` com 65 px de altura. O botão Editar está em `y = 359` com 76 px, por isso ele fica desalinhado dos vizinhos. Ajuste para `setBounds(173, 370, 83, 65)` para ficar na mesma linha.
+
+---
+
+### Limpar campos — versão completa
+
+```java
+void limparCampos() {
+    textIdProduto.setText(null);                   // ⚠️ linha que faltava
+    textBarcode.setText(null);
+    textDescricao.setText(null);
+    textCategoria.setText(null);
+    textPrecoCusto.setText(null);
+    textPrecoVenda.setText(null);
+    textQuantidade.setText(null);
+    textEstoqueMinimo.setText(null);
+    textIDFornecedor.setText(null);
+    cboFornecedor.setSelectedItem("Selecione");
+    textBarcode.requestFocus();
+    btnAdicionarProduto.setEnabled(true);          // reabilita o Adicionar
+}
+```
+
+> ⚠️ Além do `textIdProduto`, vale checar o botão Editar e o Excluir: como o ID é limpo, eles passam a exigir uma nova busca. Isso é o comportamento esperado.
+
+---
+
+### Ajustes pequenos no código
+
+| Trecho | Observação |
+|---|---|
+| `import com.lowagie.text.pdf.Barcode;` | Import não usado. Pode ser removido |
+| `protected ProdutoController controller;` | Campo não usado (já existe `controllerProduto`). Pode ser removido |
+| `Produto produto = controllerProduto...` dentro do listener do código de barras | Cria uma variável local que esconde o campo `produto`. Funciona, mas um nome diferente (ex.: `encontrado`) evita confusão |
+| `setIcon(... "limpar3.png")` no botão Excluir | Ver aviso acima sobre ícone |
+
+---
+
+### Passo a passo — teste de Delete e Update
+
+```
+1. Executar frmProduto (Ctrl + F11)
+2. Cadastrar um produto de teste com código de barras novo
+3. Digitar o mesmo código no campo de código e apertar Enter
+   → campos preenchidos, Adicionar desabilitado, fornecedor selecionado
+4. Alterar um preço e clicar em Editar
+   → mensagem "Dados do produto alterado", campos limpos
+5. Buscar de novo e confirmar a alteração no MySQL Workbench:
+```
+
+```sql
+USE gbpdv;
+SELECT * FROM produtos;
+```
+
+```
+6. Buscar o produto, clicar em Excluir e confirmar com Sim
+   → mensagem de sucesso, campos limpos (com a correção do textIdProduto)
+7. Clicar em Excluir de novo sem buscar
+   → deve aparecer o aviso "Busque o produto..." e não a mensagem de sucesso
+8. Testar a exclusão de um produto ligado a uma venda
+   → com a correção de boolean, deve aparecer a mensagem de falha
+```
+
+---
+
+### Erros comuns
+
+| Erro | Causa / correção |
+|---|---|
+| "Excluído com sucesso" mas o produto continua no banco | `delete` engole a exceção (FK ou erro de SQL). Retornar `boolean` |
+| "Alterado com sucesso" mas nada mudou | `editarProduto` engole a exceção (ex.: código de barras duplicado). Retornar `boolean` |
+| Excluir sem buscar dá erro de número | `parseInt("")`. Checar `isBlank()` antes |
+| Botão Excluir apaga um produto que não estava na tela | ID antigo não foi limpo. Acrescentar `textIdProduto.setText(null)` |
+| Editar com barra de código de outro produto | `UNIQUE` recusa. Só aparece no console sem a correção de `boolean` |
+
+---
+
+### Referência rápida
+
+```java
+// Delete pela chave primária
+String sql = "delete from produtos where idProduto = ?";
+stmt.setInt(1, idProduto);
+stmt.executeUpdate();
+
+// Update de todos os campos pela chave
+String sql = "update produtos set descricao = ?, precoVenda = ? where idProduto = ?";
+stmt.setString(1, descricao);
+stmt.setDouble(2, precoVenda);
+stmt.setInt(3, idProduto);
+stmt.executeUpdate();
+
+// Confirmação antes de apagar
+int conf = JOptionPane.showConfirmDialog(null, "Excluir?", "Atenção!", JOptionPane.YES_NO_OPTION);
+if (conf == JOptionPane.YES_OPTION) { /* executa */ }
+```
+
+| Conceito | Função |
+|---|---|
+| `delete ... where idProduto = ?` | Remove um produto pela chave |
+| `update ... set ... where idProduto = ?` | Altera um produto pela chave |
+| `executeUpdate()` | Executa `INSERT`, `UPDATE` e `DELETE` |
+| Retorno `boolean` | Permite a tela saber se a operação deu certo |
+| `textIdProduto` | Guarda o ID carregado pela busca |
 
 ---
 
