@@ -1,5 +1,3 @@
-# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
-
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
 
 ---
@@ -36,6 +34,7 @@
 - [Cadastro de Produtos: Tela frmProduto, ComboBox de Fornecedores e Modelo Produto (Projeto GB-PDV)](#cadastro-de-produtos-tela-frmproduto-combobox-de-fornecedores-e-modelo-produto-projeto-gb-pdv)
 - [Cadastro de Produtos: Campos Obrigatórios, Create e Read por Código de Barras (Projeto GB-PDV)](#cadastro-de-produtos-campos-obrigatórios-create-e-read-por-código-de-barras-projeto-gb-pdv)
 - [CRUD de Produtos: Exclusão (Delete) e Atualização (Update) sem Supervisão (Projeto GB-PDV)](#crud-de-produtos-exclusão-delete-e-atualização-update-sem-supervisão-projeto-gb-pdv)
+- [Botões Editar, Deletar, Limpar e Relatório de Produtos (Projeto GB-PDV)](#botões-editar-deletar-limpar-e-relatório-de-produtos-projeto-gb-pdv)
 
 ---
 
@@ -6060,6 +6059,452 @@ if (conf == JOptionPane.YES_OPTION) { /* executa */ }
 | `executeUpdate()` | Executa `INSERT`, `UPDATE` e `DELETE` |
 | Retorno `boolean` | Permite a tela saber se a operação deu certo |
 | `textIdProduto` | Guarda o ID carregado pela busca |
+
+## Botões Editar, Deletar, Limpar e Relatório de Produtos (Projeto GB-PDV)
+
+### Ideia principal
+
+Esta aula adicionou os botões de ação ao `frmProduto`: **Editar**, **Deletar**, **Buscar por descrição**, **Limpar campos** e **Gerar relatório**. Cada botão usa ícones para indicar a função, e o texto ficou reduzido ao mínimo.
+
+| Botão | Variável no projeto | Ícone | Método chamado |
+|---|---|---|---|
+| Editar | `btnupdateProd` | `update (1).png` | `controllerProduto.editarProduto(produto)` |
+| Deletar | `btnExcluirProd` | `excluir2.png` | `controllerProduto.delete(idProduto)` |
+| Buscar | `btnBuscarProd` | `BuscarProd.png` | `controllerProduto.buscarProd(descricao)` |
+| Limpar | `btnLimparProdutos` | `limpar3.png` | `limparProd()` |
+| Relatório | `btnRelatorioProd` | `relatorio.png` | `controllerProduto.gerarRelatorioProduto()` |
+
+> ⚠️ **Nomes diferentes da anotação original.** A anotação usava `btnUpdate`, `btnDelete`, `btnBuscar`, `btnLimpar` e `btnRelatorio`. No projeto, os nomes são os da tabela acima. Use sempre os nomes reais: o compilador só reconhece o nome que foi declarado.
+
+> ⚠️ **Nome do método.** A anotação chama o método de limpeza de `limparCampos()`. No projeto ele se chama `limparProd()`. O mesmo vale para `editar()` (no projeto é `editarProduto()`), `deletar()` (no projeto é `delete()`) e `buscarProduto()` (no projeto é `buscarProd()`).
+
+---
+
+### Editar — validação e transferência para o objeto
+
+O botão Editar confere os campos obrigatórios em sequência. No primeiro vazio, aparece o aviso e o foco vai para o campo:
+
+```java
+if (textIdProduto.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Busque o produto antes de atualizar");
+    textBarcode.requestFocus();
+} else if (textBarcode.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha o codigo de barras");
+    textBarcode.requestFocus();
+} else if (textDescricao.getText().isBlank()) {
+    // ... demais validações: categoria, preço de custo, preço de venda,
+    //     quantidade, estoque mínimo e fornecedor ...
+} else {
+    // transferência dos dados da tela para o objeto produto
+}
+```
+
+No último `else`, os dados são copiados para o objeto `produto`:
+
+```java
+produto.setIdProduto(Integer.parseInt(textIdProduto.getText()));
+produto.setCodigoBarras(textBarcode.getText());
+produto.setDescricao(textDescricao.getText());
+produto.setCategoria(textCategoria.getText());
+produto.setPrecoCusto(Double.parseDouble(textPrecoCusto.getText().replace(",", ".")));
+produto.setPrecoVenda(Double.parseDouble(textPrecoVenda.getText().replace(",", ".")));
+produto.setQuantidade(Integer.parseInt(textQuantidade.getText()));   // a anotação escrevia setQuatidade
+produto.setEstoqueMinimo(Integer.parseInt(textEstoqueMinimo.getText()));
+produto.setIdFornecedor(Integer.parseInt(textIDFornecedor.getText()));
+
+controllerProduto.editarProduto(produto);
+JOptionPane.showMessageDialog(null, "Dados do produto alterado");
+limparProd();
+```
+
+| Comando | Função |
+|---|---|
+| `setIdProduto()` | Informa qual registro será atualizado. O ID é a chave do `WHERE` |
+| `setCodigoBarras()` ... `setIdFornecedor()` | Atualizam os demais campos do produto |
+| `setPrecoCusto()` e `setPrecoVenda()` | Recebem o preço convertido para `double`, com a vírgula trocada por ponto |
+| `editarProduto(produto)` | Envia o objeto ao controller, que executa o `UPDATE` |
+
+> ⚠️ **Erro de digitação corrigido.** A anotação escreve `setQuatidade`, e o nome correto é `setQuantidade`. O mesmo erro aparece dentro de `buscarProd` na anotação de busca.
+
+> ⚠️ **Sucesso mesmo com falha.** Hoje, `editarProduto` devolve `void` e engole a exceção. A tela mostra "Dados do produto alterado" mesmo quando o `UPDATE` não é executado (por exemplo, código de barras que já existe em outro produto). A anotação descreve um método que devolve `boolean`, mas o código do projeto ainda não faz isso. A correção está no bloco do controller, abaixo.
+
+> ⚠️ **Campo de ID sem checagem.** Se o botão for clicado antes de uma busca, a primeira condição (`textIdProduto.getText().isBlank()`) evita o `parseInt("")`. Não remova essa condição.
+
+---
+
+#### Controller — editarProduto com retorno boolean
+
+```java
+public boolean editarProduto(Produto produto) {
+    try {
+        String sql = """
+                update produtos
+                set codigoBarras = ?, descricao = ?, categoria = ?, precoCusto = ?, precoVenda = ?,
+                    quantidade = ?, estoqueMinimo = ?, idFornecedor = ?
+                where idProduto = ?
+                """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        if (produto.getCodigoBarras().isBlank()) {
+            stmt.setNull(1, java.sql.Types.VARCHAR);
+        } else {
+            stmt.setString(1, produto.getCodigoBarras());
+        }
+        stmt.setString(2, produto.getDescricao());
+        stmt.setString(3, produto.getCategoria());
+        stmt.setDouble(4, produto.getPrecoCusto());
+        stmt.setDouble(5, produto.getPrecoVenda());
+        stmt.setInt(6, produto.getQuantidade());
+        stmt.setInt(7, produto.getEstoqueMinimo());
+        stmt.setInt(8, produto.getIdFornecedor());
+        stmt.setInt(9, produto.getIdProduto());
+
+        stmt.executeUpdate();
+        stmt.close();
+        con.close();
+        return true;
+
+    } catch (Exception e) {
+        System.out.println("Erro ao editar o produto: " + e);
+        return false;
+    }
+}
+```
+
+Com esse método, a tela pode decidir a mensagem:
+
+```java
+if (controllerProduto.editarProduto(produto)) {
+    JOptionPane.showMessageDialog(null, "Produto editado com sucesso!");
+    limparProd();
+} else {
+    JOptionPane.showMessageDialog(null,
+            "Não foi possível editar o produto.\nVerifique se o código de barras já existe em outro produto.");
+    textBarcode.requestFocus();
+}
+```
+
+> ⚠️ A mensagem fala só em código de barras duplicado, mas uma falha de conexão ou de outra restrição do banco também cai nesse caminho. Para diferenciar, é preciso tratar a exceção de forma separada.
+
+---
+
+### Deletar — exclusão com confirmação
+
+```java
+btnExcluirProd.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        if (textIdProduto.getText().isBlank()) {
+            JOptionPane.showMessageDialog(null, "Busque o produto pelo código de barras antes de excluir");
+            textBarcode.requestFocus();
+        } else {
+            int idProduto = Integer.parseInt(textIdProduto.getText());
+            int conf = JOptionPane.showConfirmDialog(null,
+                    "Deseja realmente excluir este produto?", "Atenção!", JOptionPane.YES_NO_OPTION);
+
+            if (conf == JOptionPane.YES_OPTION) {
+                controllerProduto.delete(idProduto);
+                limparProd();
+                JOptionPane.showMessageDialog(null, "Produto excluído com sucesso");
+            }
+        }
+    }
+});
+```
+
+No controller, o método recebe só o ID e remove a linha:
+
+```java
+public void delete(int idProduto) {
+    try {
+        String sql = """
+                delete from produtos
+                where idProduto = ?
+                """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setInt(1, idProduto);
+        stmt.executeUpdate();
+        stmt.close();
+        con.close();
+    } catch (Exception e) {
+        System.out.println("Erro ao excluir produto: " + e);
+    }
+}
+```
+
+> ⚠️ **Falha silenciosa.** O `delete` devolve `void`. Se o produto estiver ligado a uma venda (chave estrangeira em `itens_venda`), o banco recusa e a tela mostra "Produto excluído com sucesso" mesmo assim. A correção é a mesma do Editar: devolver `boolean` e mostrar a mensagem de acordo.
+
+> ⚠️ **ID antigo continua na tela.** O `limparProd()` não apaga `textIdProduto`. Depois de excluir, o campo continua com o ID de um produto que não existe mais. Clicar de novo em Deletar gera outra mensagem de sucesso sem apagar nada. Acrescente `textIdProduto.setText(null);` ao método `limparProd()` (ver seção de limpar).
+
+---
+
+### Buscar por descrição
+
+Na anotação original, a busca é feita pela descrição com comparação exata. No projeto, o método já usa `LIKE`, então a busca encontra o produto mesmo com parte do nome.
+
+#### Controller
+
+```java
+public Produto buscarProd(String descricao) {
+    try {
+        String sql = """
+                select idProduto, codigoBarras, descricao, categoria, precoCusto, precoVenda,
+                       quantidade, estoqueMinimo, idFornecedor
+                from produtos
+                where descricao like ?
+                """;
+
+        Produto produto = null;
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        stmt.setString(1, "%" + descricao.trim() + "%");
+        ResultSet rs = stmt.executeQuery();
+
+        if (rs.next()) {
+            produto = new Produto();
+            produto.setIdProduto(rs.getInt("idProduto"));
+            produto.setCodigoBarras(rs.getString("codigoBarras"));
+            produto.setDescricao(rs.getString("descricao"));
+            produto.setCategoria(rs.getString("categoria"));
+            produto.setPrecoCusto(rs.getDouble("precoCusto"));
+            produto.setPrecoVenda(rs.getDouble("precoVenda"));
+            produto.setQuantidade(rs.getInt("quantidade"));
+            produto.setEstoqueMinimo(rs.getInt("estoqueMinimo"));
+            produto.setIdFornecedor(rs.getInt("idFornecedor"));
+        }
+
+        rs.close();
+        stmt.close();
+        con.close();
+        return produto;
+
+    } catch (Exception e) {
+        System.out.println("Erro em buscarProd: " + e);
+        return null;
+    }
+}
+```
+
+| Trecho | Função |
+|---|---|
+| `"%" + descricao.trim() + "%"` | Busca parcial: "café" encontra "Café em pó", "Café solúvel" etc. |
+| `if (rs.next())` | Pega só o primeiro resultado. Se houver mais de um, o restante é ignorado |
+| `return null` | Indica "não encontrado" para a tela |
+
+#### Botão Buscar
+
+```java
+btnBuscarProd.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        if (textDescricao.getText().isBlank()) {
+            JOptionPane.showMessageDialog(null, "Informe o nome do produto");
+            textDescricao.requestFocus();
+        } else {
+            Produto produtoEncontrado = controllerProduto.buscarProd(textDescricao.getText());
+
+            if (produtoEncontrado != null) {
+                produto = produtoEncontrado;
+                textIdProduto.setText(String.valueOf(produtoEncontrado.getIdProduto()));
+                textBarcode.setText(produtoEncontrado.getCodigoBarras() != null
+                        ? produtoEncontrado.getCodigoBarras() : "");
+                textCategoria.setText(produtoEncontrado.getCategoria());
+                // ... demais campos com String.valueOf ...
+
+                for (int i = 0; i < cboFornecedor.getItemCount(); i++) {
+                    if (cboFornecedor.getItemAt(i).startsWith(produtoEncontrado.getIdFornecedor() + " - ")) {
+                        cboFornecedor.setSelectedIndex(i);
+                        break;
+                    }
+                }
+                btnAdicionarProduto.setEnabled(false);
+            } else {
+                JOptionPane.showMessageDialog(null, "Produto não cadastrado");
+                limparProd();
+            }
+        }
+    }
+});
+```
+
+| Comando | Função |
+|---|---|
+| `String.valueOf(x)` | Converte número em texto, porque `setText` só aceita `String` |
+| `getItemAt(i)` / `getItemCount()` | Percorrem os itens do ComboBox |
+| `startsWith(id + " - ")` | Reconhece o fornecedor pelo ID, já que cada item é "ID - Nome" |
+| `setEnabled(false)` | Impede cadastrar de novo um produto que já existe |
+
+> ⚠️ **Editar e Deletar não são controlados.** A anotação diz que, depois da busca, os botões Editar e Deletar são habilitados, e que o Limpar os desabilita. O código do projeto não faz isso: os dois botões ficam sempre ativos, mesmo sem produto carregado. Para seguir a anotação, acrescente:
+> ```java
+> btnupdateProd.setEnabled(true);    // dentro do if (produtoEncontrado != null)
+> btnExcluirProd.setEnabled(true);
+> ```
+> e no `limparProd()`:
+> ```java
+> btnupdateProd.setEnabled(false);
+> btnExcluirProd.setEnabled(false);
+> ```
+
+> ⚠️ **Variável local esconde o campo.** No listener do código de barras, a linha `Produto produto = controllerProduto.buscarCodigoBarras(barcode);` cria uma variável local com o mesmo nome do campo `produto`. Funciona, mas dentro desse bloco o campo fica inacessível. Um nome diferente, como `encontrado`, evita a confusão.
+
+---
+
+### Limpar campos
+
+```java
+void limparProd() {
+    textBarcode.setText(null);
+    textDescricao.setText(null);
+    textCategoria.setText(null);
+    textPrecoCusto.setText(null);
+    textPrecoVenda.setText(null);
+    textQuantidade.setText(null);
+    textEstoqueMinimo.setText(null);
+    textIDFornecedor.setText(null);
+    cboFornecedor.setSelectedItem("Selecione");
+    textBarcode.requestFocus();
+    btnAdicionarProduto.setEnabled(true);
+}
+```
+
+O botão Limpar só chama esse método:
+
+```java
+btnLimparProdutos.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        limparProd();
+    }
+});
+btnLimparProdutos.setToolTipText("limparProd");
+btnLimparProdutos.setIcon(new ImageIcon(frmProduto.class.getResource("/img/limpar3.png")));
+btnLimparProdutos.setBounds(357, 359, 89, 76);
+```
+
+> ⚠️ **Tooltip com nome de método.** O texto que aparece ao passar o mouse é `"limparProd"`, que é o nome do método e não o que o usuário entende. Use `"Limpar campos"`.
+
+> ⚠️ **O ID não é limpo.** A anotação diz que o método "apaga o ID do produto", mas `limparProd()` não tem `textIdProduto.setText(null);`. Essa linha precisa ser incluída, pelo mesmo motivo da seção de Deletar.
+
+> ⚠️ **Editar e Deletar não são desabilitados.** A anotação diz que o método desabilita Editar e Deletar. O código não faz isso (ver a seção de busca).
+
+---
+
+### Relatório de produtos
+
+O botão Relatório chama o método do controller:
+
+```java
+btnRelatorioProd.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        controllerProduto.gerarRelatorioProduto();
+    }
+});
+btnRelatorioProd.setIcon(new ImageIcon(frmProduto.class.getResource("/img/relatorio.png")));
+btnRelatorioProd.setBounds(260, 359, 89, 76);
+```
+
+> ⚠️ **Nome do método.** A anotação usa `gerarRelatorioProdutos()` (com `s`), mas o método do projeto se chama `gerarRelatorioProduto()`. Os dois nomes precisam ser idênticos na declaração e na chamada.
+
+#### O que o método faz
+
+O método `gerarRelatorioProduto()` consulta a tabela `produtos`, monta um PDF com OpenPDF e abre o arquivo no leitor padrão:
+
+| Etapa | Código | Função |
+|---|---|---|
+| Consulta | `select ... from produtos order by descricao` | Lista os produtos em ordem alfabética |
+| Documento | `new Document(PageSize.A4)` e `PdfWriter.getInstance(...)` | Cria o PDF em A4 no arquivo `produtos.pdf` |
+| Título | `Paragraph("RELATÓRIO DOS PRODUTOS", fonteTitulo)` | Título centralizado e em negrito |
+| Data | `DateTimeFormatter.ofPattern("dd/MM/yy HH:mm")` | Data e hora da emissão |
+| Tabela | `new PdfPTable(4)` | Tabela de colunas |
+| Linhas | `while (rs.next())` com `tabela.addCell(...)` | Preenche as células |
+| Total | `"Total de produtos: " + quantidadeProd` | Contagem de registros, alinhada à direita |
+| Abertura | `Desktop.getDesktop().open(arquivo)` | Abre o PDF |
+
+> ⚠️ **Tabela com número de colunas errado.** O cabeçalho tem **9** títulos (`idProduto`, `codigoBarras`, `descricao`, `categoria`, `precoCusto`, `precoVenda`, `quantidade`, `estoqueMinimo`, `idFornecedor`), mas a tabela é criada com `new PdfPTable(4)` e `setWidths` com 4 valores. Com isso, as células se espalham em linhas erradas e o relatório fica desalinhado. Corrija para 9 colunas:
+> ```java
+> PdfPTable tabela = new PdfPTable(9);
+> tabela.setWidths(new float[] {2f, 3f, 4f, 3f, 2f, 2f, 2f, 2f, 2f});
+> ```
+
+> ⚠️ **Ordem das células diferente do cabeçalho.** No `while`, as células são adicionadas na ordem `idProduto, codigoBarras, descricao, precoCusto, precoVenda, quantidade, estoqueMinimo, idFornecedor, categoria`. O cabeçalho segue `... precoCusto, precoVenda, quantidade, estoqueMinimo, idFornecedor` e termina em `categoria`. Ou seja, `categoria` aparece em posições diferentes no cabeçalho e nas linhas. Mantenha a mesma ordem nos dois. Exemplo:
+> ```java
+> // no cabeçalho e no while, nesta ordem:
+> // idProduto, codigoBarras, descricao, categoria, precoCusto, precoVenda, quantidade, estoqueMinimo, idFornecedor
+> tabela.addCell(rs.getString("idProduto"));
+> tabela.addCell(rs.getString("codigoBarras"));
+> tabela.addCell(rs.getString("descricao"));
+> tabela.addCell(rs.getString("categoria"));
+> tabela.addCell(rs.getString("precoCusto"));
+> tabela.addCell(rs.getString("precoVenda"));
+> tabela.addCell(rs.getString("quantidade"));
+> tabela.addCell(rs.getString("estoqueMinimo"));
+> tabela.addCell(rs.getString("idFornecedor"));
+> ```
+
+> ⚠️ **Nove colunas são muitas para A4 em retrato.** Com nove colunas, o texto fica apertado. Se o relatório for para impressão, considere `PageSize.A4.rotate()` (paisagem).
+
+> ⚠️ **Arquivo fica aberto se houver erro.** O `documento.close()` está no fim do método. Se uma exceção acontecer antes, o `catch` imprime o erro e o `Document` não é fechado. Mova o fechamento para um bloco `finally`, como indica a anotação.
+
+> ⚠️ **Caminho relativo.** `produtos.pdf` é gravado na pasta de trabalho da aplicação, que normalmente é a pasta do projeto no Eclipse. Se não encontrar o arquivo, confira essa pasta.
+
+---
+
+### Passo a passo de teste
+
+```
+1. Executar frmProduto (Ctrl + F11)
+2. Cadastrar um produto de teste
+3. Digitar o código de barras e apertar Enter → campos preenchidos
+4. Alterar um preço e clicar em Editar → mensagem de alteração e campos limpos
+5. Buscar pela descrição (parte do nome) e clicar em Buscar → campos preenchidos
+6. Clicar em Deletar, confirmar com Sim → mensagem de sucesso
+7. Clicar em Deletar de novo → deve aparecer "Busque o produto..." (depende da correção do ID)
+8. Clicar em Limpar → campos vazios, ID vazio (depende da correção)
+9. Clicar em Relatório → PDF abre com as 9 colunas e os produtos em ordem alfabética
+```
+
+---
+
+### Resumo do CRUD com os nomes reais
+
+| Operação | Método do controller | Botão | Retorno hoje | Retorno recomendado |
+|---|---|---|---|---|
+| Create | `adicionar(Produto)` | Adicionar | `boolean` | `boolean` ✅ |
+| Read (código) | `buscarCodigoBarras(String)` | Enter no campo de código | `Produto` ou `null` | ✅ |
+| Read (descrição) | `buscarProd(String)` | Buscar | `Produto` ou `null` | ✅ |
+| Update | `editarProduto(Produto)` | Editar | `void` | `boolean` |
+| Delete | `delete(int)` | Deletar | `void` | `boolean` |
+| Relatório | `gerarRelatorioProduto()` | Relatório | `void` | — |
+
+---
+
+### Referência rápida
+
+```java
+// Buscar por descrição (parte do nome)
+stmt.setString(1, "%" + descricao.trim() + "%");
+
+// Atualizar pela chave
+stmt.setInt(9, produto.getIdProduto());
+
+// Apagar pela chave
+stmt.setInt(1, idProduto);
+
+// Converter número para texto na tela
+textPrecoVenda.setText(String.valueOf(produto.getPrecoVenda()));
+
+// Limpar a chave e os campos
+textIdProduto.setText(null);
+```
+
+| Conceito | Função |
+|---|---|
+| `setEnabled(true/false)` | Liga ou desliga um botão |
+| `startsWith()` | Reconhece o item do ComboBox pelo ID |
+| `PdfPTable(n)` | Cria uma tabela PDF com `n` colunas |
+| `Desktop.getDesktop().open()` | Abre o arquivo no programa padrão |
 
 ---
 
