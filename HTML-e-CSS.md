@@ -1,3 +1,5 @@
+# 📄 HTML e CSS — Curso Técnico de Informática | Senac Tatuapé
+ 
 > Estrutura básica, elementos semânticos, listas, imagens, mídias, tabelas, navegação, boas práticas de HTML5 e introdução ao CSS.
  
 ---
@@ -26,6 +28,7 @@
 - [Projeto Biblioteca Senac — CSS Grid e Modal](#projeto-biblioteca-senac--css-grid-e-modal)
 - [CSS da StyleStore — Continuação: Carrossel, Vitrine, Formulários, Relatórios e Impressão](#css-da-stylestore--continuação-carrossel-vitrine-formulários-relatórios-e-impressão)
 - [JavaScript da StyleStore: Geradores de Banners e Fotos em SVG (main.js)](#javascript-da-stylestore-geradores-de-banners-e-fotos-em-svg-mainjs)
+- [JavaScript da StyleStore — Continuação: Carrossel, Catálogo, Carrinho e LocalStorage (main.js)](#javascript-da-stylestore--continuação-carrossel-catálogo-carrinho-e-localstorage-mainjs)
 ---
  
 ## O que é HTML
@@ -3450,6 +3453,293 @@ const html = lista.map(item => `<div>${item.nome}</div>`).join('');
 | `%` | Resto da divisão (cicla índices) |
 | `&` | E bit a bit. Não use para índices de array |
 | `.map().join('')` | Gera o HTML de uma lista |
+ 
+## JavaScript da StyleStore — Continuação: Carrossel, Catálogo, Carrinho e LocalStorage (main.js)
+ 
+### Continuação
+ 
+Esta seção continua o `main.js` a partir do `iniciarCarrosselBanners()`. Os geradores de SVG já documentados acima foram revisados nesta versão e os erros de aspas, `patterUnits`, `&` no índice e o caminho do vestido estão corrigidos.
+ 
+| Bloco | Funções |
+|---|---|
+| Controle do carrossel | `atualizarPosicaoCarrossel`, `mudarSlide`, `irParaSlide`, `iniciarCarrosselAuto`, `pausarCarrossel` |
+| Catálogo | `gerarProdutos` (60 produtos: 20 por categoria) |
+| Vitrine | `renderizarDestaques`, `renderizarCategoria`, `montarHTMLProdutos` |
+| Carrinho | `adicionarAoCarrinho`, `atualizarContadorCarrinho`, `abrirModalCarrinho`, `fecharModalCarrinho` |
+| Persistência | `carrinho` e `pedidosRegistrados` com `localStorage` |
+ 
+---
+ 
+### Controle do carrossel
+ 
+```javascript
+function atualizarPosicaoCarrossel(){
+    const wrapper = document.getElementById("carrossel-slides");
+    const dots = document.querySelectorAll(".carrossel-indicadores .dot");
+    if (!wrapper) return;
+ 
+    wrapper.style.transform = `translateX(-${slideAtual * 100}%)`;
+ 
+    dots.forEach((dot, index) => {
+        if (index === slideAtual) {
+            dot.classList.add("active");
+        } else {
+            dot.classList.remove("active");
+        }
+    });
+}
+ 
+function mudarSlide(direcao) {
+    slideAtual += direcao;
+    if (slideAtual >= BANNERS_DATA.length) {
+        slideAtual = 0;
+    } else if (slideAtual < 0) {
+        slideAtual = BANNERS_DATA.length - 1;
+    }
+    atualizarPosicaoCarrossel();
+}
+ 
+function irParaSlide(index) {
+    slideAtual = index;
+    atualizarPosicaoCarrossel();
+}
+ 
+function iniciarCarrosselAuto() {
+    pausarCarrossel();
+    intervaloCarrossel = setInterval(() => {
+        mudarSlide(1);
+    }, 4500);                                   // troca a cada 4,5 segundos
+}
+ 
+function pausarCarrossel() {
+    if (intervaloCarrossel) {
+        clearInterval(intervaloCarrossel);      // ⚠️ ver aviso abaixo
+        intervaloCarrossel = null;
+    }
+}
+```
+ 
+#### Desmontando o carrossel
+ 
+| Trecho | Função |
+|---|---|
+| `translateX(-${slideAtual * 100}%)` | Desloca a faixa de slides. Cada slide ocupa 100% da largura, então o índice vira porcentagem |
+| `% BANNERS_DATA.length` (com `if`) | Volta ao primeiro slide depois do último, e vice-versa |
+| `setInterval(..., 4500)` | Troca automática. O `pausarCarrossel()` é chamado pelo `onmouseenter` do HTML |
+| `dot.classList.add("active")` | Marca a bolinha do slide atual |
+ 
+> ⚠️ **Nome de variável diferente.** A variável declarada no topo é `intervaloCarrossel`, mas `pausarCarrossel` usa `intervaloCarrosel` (sem o `s` do meio). Como a variável não existe com esse nome, `if (intervaloCarrosel)` é sempre falso e o `clearInterval` nunca roda. O carrossel continua trocando mesmo com o mouse em cima, e cada chamada cria mais um timer. Correção:
+> ```javascript
+> function pausarCarrossel() {
+>     if (intervaloCarrossel) {
+>         clearInterval(intervaloCarrossel);
+>         intervaloCarrossel = null;
+>     }
+> }
+> ```
+ 
+---
+ 
+### Catálogo — gerarProdutos
+ 
+A função cria 60 produtos em um único Array, com 20 de cada categoria. Cada produto recebe uma imagem SVG gerada por `gerarImagemSVG`:
+ 
+```javascript
+function gerarProdutos(){
+    const lista = [];
+ 
+    const nomesFem = [
+        "Vestido Midi Floral", "Blazer Alfaiataria", /* ... 20 nomes ... */
+    ];
+    nomesFem.forEach((nome, i) => {
+        const id = 100 + i;
+        lista.push({
+            id: id,
+            nome: nome,
+            categoria: "feminina",
+            preco: parseFloat((89.90 + i * 12.50).toFixed(2)),
+            imagem: gerarImagemSVG(nome, "feminina", id)
+        });
+    });
+ 
+    // masculina: ids 200 + i, preço 79.90 + i * 14.00
+    // infantil:  ids 300 + i, preço 49.90 + i * 10.00
+ 
+    return lista;
+}
+ 
+const PRODUTOS = gerarProdutos();
+```
+ 
+> 💡 **Faixas de id.** Feminina usa 100 a 119, masculina 200 a 219 e infantil 300 a 319. Essa separação evita que um id de categoria seja confundido com outro. A função `renderizarDestaques` usa posições fixas do array (`PRODUTOS[20]`, `PRODUTOS[40]`), então ela depende da ordem em que as categorias são geradas.
+ 
+---
+ 
+### Vitrine — renderizarDestaques, renderizarCategoria e montarHTMLProdutos
+ 
+```javascript
+function renderizarDestaques(){
+    const container = document.getElementById("grid-destaques");
+    if (!container) return;                      // ⚠️ ver aviso abaixo
+ 
+    const destaques = [
+        PRODUTOS[0], PRODUTOS[1],
+        PRODUTOS[20], PRODUTOS[21],
+        PRODUTOS[40], PRODUTOS[41],
+        PRODUTOS[5], PRODUTOS[25],
+    ];
+ 
+    container.innerHTML = montarHTMLProdutos(destaques);
+    atualizarContadorCarrinho();
+}
+ 
+function renderizarCategoria(categoria, idContainer){
+    const container = document.getElementById(idContainer);
+    if (!container) return;
+ 
+    const filtrados = PRODUTOS.filter(p => p.categoria === categoria);
+    container.innerHTML = montarHTMLProdutos(filtrados);
+    atualizarContadorCarrinho();
+}
+ 
+function montarHTMLProdutos(lista){
+    return lista.map(p => `
+        <div class="card-produto">
+            <img src="${p.imagem}" alt="${p.nome}">
+            <div class="card-info">
+                <h3>${p.nome}</h3>
+                <div class="preco">R$ ${p.preco.toFixed(2)}</div>
+                <button class="btn-primary btn-block" onclick="adicionarAoCarrinho(${p.id})">
+                    Adicionar ao Carrinho
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+```
+ 
+#### Desmontando a vitrine
+ 
+| Trecho | Função |
+|---|---|
+| `PRODUTOS.filter(p => p.categoria === categoria)` | Cria um novo Array só com os itens da categoria |
+| `montarHTMLProdutos(lista)` | Recebe qualquer Array de produtos e devolve o HTML pronto |
+| `.map(...).join('')` | Gera um bloco por produto e junta tudo em uma string |
+| `onclick="adicionarAoCarrinho(${p.id})"` | Passa o id do produto para a função do carrinho |
+| `p.preco.toFixed(2)` | Mostra o preço com duas casas decimais |
+ 
+> ⚠️ **Função declarada duas vezes.** Existe uma versão de `renderizarDestaques` mais acima, que sorteia 20 produtos com `Math.random`. Como as duas têm o mesmo nome, a segunda declaração substitui a primeira. Remova uma delas para o código ficar claro.
+ 
+> ⚠️ **id do container diferente do HTML.** A função procura `grid-destaques` (com `s`), mas o `index.html` usa `id="grid-destaque"` (sem `s`). `getElementById` devolve `null`, o `if (!container) return;` encerra a função e a vitrine da Home fica vazia. Use o mesmo id nos dois lugares.
+ 
+> ⚠️ **`renderizarCategoria` recebe só um argumento nas páginas de categoria.** O `feminina.html`, por exemplo, chama `renderizarCategoria('feminina')`, sem o segundo argumento (`idContainer`). Com isso, `getElementById(undefined)` devolve `null` e a página não mostra nenhum produto. A chamada correta é:
+> ```javascript
+> renderizarCategoria('feminina', 'grid-feminina');
+> ```
+> O mesmo vale para `masculina` (`grid-masculina`) e `infantil` (`grid-infantil`).
+ 
+---
+ 
+### Carrinho — adicionar, contador e modal
+ 
+```javascript
+function adicionarAoCarrinho(idProduto){
+    const produto = PRODUTOS.find(p => p.id === idProduto);
+    const itemNoCarrinho = carrinho.find(i => i.id === idProduto);
+ 
+    if (itemNoCarrinho) {
+        itemNoCarrinho.qtd += 1;                 // já existe: só soma 1 na quantidade
+    } else {
+        carrinho.push({ id: produto.id, nome: produto.nome, preco: produto.preco, qtd: 1 });
+    }
+ 
+    salvarDadosLocal();
+    alert(`"${produto.nome}" foi adicionado ao carrinho`);
+}
+ 
+function atualizarContadorCarrinho(){
+    const countEl = document.getElementById("carrinho-qtd");
+    if (countEl) {
+        const totalItens = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+        countEl.innerText = totalItens;
+    }
+}
+ 
+function abrirModalCarrinho(){
+    renderizarItensModal();
+    document.getElementById("modal-carrinho").style.display = "flex";
+}
+ 
+function fecharModalCarrinho(){
+    document.getElementById("modal-carrinho").style.display = "none";
+}
+ 
+function renderizarItensModal(){
+    // ⚠️ função ainda vazia (ver aviso abaixo)
+}
+```
+ 
+#### Desmontando o carrinho
+ 
+| Trecho | Função |
+|---|---|
+| `PRODUTOS.find(p => p.id === idProduto)` | Localiza o produto pelo id. Retorna `undefined` se não existir |
+| `carrinho.find(i => i.id === idProduto)` | Verifica se o produto já está no carrinho |
+| `carrinho.push({...})` | Adiciona um item novo com quantidade 1 |
+| `reduce((acc, item) => acc + item.qtd, 0)` | Soma as quantidades de todos os itens. O `0` é o valor inicial |
+| `style.display = "flex"` | Mostra o modal. O CSS usa `display: none` como estado padrão |
+ 
+> ⚠️ **`renderizarItensModal` está vazia.** Ao abrir o carrinho, o modal aparece sem nenhum item e sem total. O `#carrinho-total` do HTML nunca é atualizado. Essa função precisa montar a lista de itens e somar o total.
+ 
+> ⚠️ **`finalizarCompra()` ainda não existe.** O botão "Finalizar Compra" do HTML chama essa função, que não foi declarada. O clique gera erro no console e nada acontece.
+ 
+> ⚠️ **Nome de pedido com ponto e vírgula faltando e texto com erro.** No primeiro item de `pedidosRegistrados` o status está escrito `"Em trasnporte"` (deveria ser "Em transporte"), e em `itens` aparece `"Camisa Polo Cottom"` (deveria ser "Cotton").
+ 
+---
+ 
+### Persistência com localStorage
+ 
+```javascript
+let carrinho = JSON.parse(localStorage.getItem("carrinho_store")) || [];
+let pedidosRegistrados = JSON.parse(localStorage.getItem("pedidos_store")) || [
+    { id: 1001, cliente: "Maria Silva", email: "maria@email.com", data: "2026-11-01",
+      total: 189.90, status: "Em transporte", itens: "Vestido Midi Floral (1x)" },
+    { id: 1002, cliente: "João Souza", email: "joao@email.com", data: "2026-11-02",
+      total: 249.90, status: "Aprovado", itens: "Camisa Polo Cotton (2x)" }
+];
+ 
+function salvarDadosLocal(){
+    localStorage.setItem("carrinho_store", JSON.stringify(carrinho));
+    localStorage.setItem("pedido_store", JSON.stringify(pedidosRegistrados));  // ⚠️ chave diferente
+    atualizarContadorCarrinho();
+}
+```
+ 
+#### Desmontando a persistência
+ 
+| Trecho | Função |
+|---|---|
+| `localStorage.getItem(...)` | Lê o texto salvo no navegador. Devolve `null` se a chave não existir |
+| `JSON.parse(...)` | Transforma o texto de volta em Array ou objeto |
+| `|| [...]` | Se não houver nada salvo, usa a lista padrão |
+| `JSON.stringify(...)` | Transforma o Array em texto antes de salvar, porque `localStorage` só guarda texto |
+ 
+> ⚠️ **Chave de pedidos diferente.** A leitura usa `"pedidos_store"` e a gravação usa `"pedido_store"` (sem o `s`). Os pedidos gravados nunca são lidos de volta: a cada recarga, a página volta à lista padrão. Use a mesma chave nos dois lugares: `"pedidos_store"`.
+ 
+> 💡 **Por que o carrinho precisa de localStorage.** Em um site com várias páginas, cada página HTML é carregada de novo e as variáveis em memória se perdem. O `localStorage` mantém o carrinho entre as páginas, porque ele fica salvo no navegador.
+ 
+---
+ 
+### Pendências desta parte
+ 
+| Item | Situação |
+|---|---|
+| `renderizarItensModal()` | Função vazia. Precisa listar os itens e atualizar `#carrinho-total` |
+| `finalizarCompra()` | Não declarada. O botão do modal chama essa função |
+| `mudarSlide` / `irParaSlide` nos dots | Já funcionam; faltou ligar o `onclick` dos dots no HTML gerado (já está no `iniciarCarrosselBanners`) |
+| Links `Masculina.html` e `Infantil.html` | Com letra maiúscula, mas os arquivos são `masculina.html` e `infantil.html`. Em servidores Linux, o link quebra |
+| Título "Lança,emtos de verão" | Vírgula no lugar do "ç" e erro de digitação. Use "Lançamentos de verão" |
+| Botão "Comprar" da vitrine antiga | Texto com "carrrinho" e alerta com o id do produto. A versão atual usa "Adicionar ao Carrinho" |
  
 ---
  
