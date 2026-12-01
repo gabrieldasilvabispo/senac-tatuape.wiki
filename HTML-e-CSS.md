@@ -1,5 +1,3 @@
-# 📄 HTML e CSS — Curso Técnico de Informática | Senac Tatuapé
- 
 > Estrutura básica, elementos semânticos, listas, imagens, mídias, tabelas, navegação, boas práticas de HTML5 e introdução ao CSS.
  
 ---
