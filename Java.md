@@ -1,3 +1,5 @@
+# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
+
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
 
 ---
@@ -35,6 +37,7 @@
 - [Cadastro de Produtos: Campos Obrigatórios, Create e Read por Código de Barras (Projeto GB-PDV)](#cadastro-de-produtos-campos-obrigatórios-create-e-read-por-código-de-barras-projeto-gb-pdv)
 - [CRUD de Produtos: Exclusão (Delete) e Atualização (Update) sem Supervisão (Projeto GB-PDV)](#crud-de-produtos-exclusão-delete-e-atualização-update-sem-supervisão-projeto-gb-pdv)
 - [Botões Editar, Deletar, Limpar e Relatório de Produtos (Projeto GB-PDV)](#botões-editar-deletar-limpar-e-relatório-de-produtos-projeto-gb-pdv)
+- [Dashboard e Botão Sair na Tela Principal (Projeto GB-PDV)](#dashboard-e-botão-sair-na-tela-principal-projeto-gb-pdv)
 
 ---
 
@@ -6505,6 +6508,253 @@ textIdProduto.setText(null);
 | `startsWith()` | Reconhece o item do ComboBox pelo ID |
 | `PdfPTable(n)` | Cria uma tabela PDF com `n` colunas |
 | `Desktop.getDesktop().open()` | Abre o arquivo no programa padrão |
+
+## Dashboard e Botão Sair na Tela Principal (Projeto GB-PDV)
+
+### Ideia principal
+
+Esta aula colocou três cards na tela principal (`Main`) para mostrar, de relance, a situação do estoque:
+
+| Card | O que mostra | Método do controller | Label no Main |
+|---|---|---|---|
+| **Produtos** | Total de produtos cadastrados | `contarProdutos()` | `lblDashQuantidade` |
+| **Estoque Baixo** | Produtos com quantidade igual ou abaixo do mínimo, mas não zerada | `contarEstoqueBaixo()` | `lblDashRepor` |
+| **Sem Estoque** | Produtos com quantidade igual a zero | `contarEstoqueZerado()` | `lblDashZerado` |
+
+Além dos cards, a aula adicionou o evento do botão **Sair**, que pede confirmação antes de fechar o programa.
+
+---
+
+### Controller — contagens com COUNT(*)
+
+Cada card usa uma consulta com `count(*)`, que devolve um único número. Os três métodos seguem o mesmo padrão:
+
+```java
+public int contarProdutos() {
+    try {
+        String sql = """
+                select count(*) as total from produtos
+                """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+        ResultSet rs = stmt.executeQuery();
+
+        int total = 0;
+        if (rs.next()) {
+            total = rs.getInt("total");
+        }
+
+        rs.close();
+        stmt.close();
+        con.close();
+        return total;
+
+    } catch (Exception e) {
+        System.out.println("Erro ao contar produtos" + e);
+        return 0;
+    }
+}
+```
+
+As outras duas consultas mudam só o `WHERE`:
+
+```sql
+-- Estoque baixo: abaixo ou igual ao mínimo, mas diferente de zero
+select count(*) as total from produtos
+where quantidade <= estoqueMinimo
+and quantidade != 0
+
+-- Sem estoque: quantidade zerada
+select count(*) as total
+from produtos
+where quantidade = 0
+```
+
+| Trecho | Função |
+|---|---|
+| `count(*) as total` | Conta as linhas e dá o nome `total` ao resultado |
+| `rs.next()` | Avança para a única linha devolvida pelo `count` |
+| `rs.getInt("total")` | Lê o número pelo nome da coluna (o alias `total`) |
+| `quantidade <= estoqueMinimo` | Compara duas colunas da mesma linha |
+| `and quantidade != 0` | Separa o "estoque baixo" do "sem estoque", que têm cards próprios |
+| `return 0` no `catch` | Se o banco falhar, o card mostra 0 sem travar a tela |
+
+> ⚠️ **Texto do card não bate com a consulta.** O rótulo diz "abaixo do mínimo cadastrado", mas a consulta usa `<=`, ou seja, inclui os produtos que estão exatamente no mínimo. Se a regra for "abaixo", troque para `quantidade < estoqueMinimo`. Se a regra for "chegou ao mínimo", mantenha o `<=` e ajuste o texto do card.
+
+> ⚠️ **Erro silencioso.** Quando a conexão falha, cada método devolve `0`. O card mostra 0 como se não houvesse problema. Vale mostrar o estado da conexão junto (o `MySQL Desconectado` do rodapé já faz isso, mas só no início).
+
+---
+
+### Main — atualizarDashboard()
+
+O controller é criado no topo da classe, para estar disponível em todos os métodos:
+
+```java
+public class Main extends JFrame {
+    // ...
+    Database db = new Database();
+    ProdutoController controllerProduto = new ProdutoController();
+
+    private JLabel lblDashQuantidade;
+    private JLabel lblDashRepor;
+    private JLabel lblDashZerado;
+    // ...
+}
+```
+
+O método busca os três números e escreve nos labels:
+
+```java
+private void atualizarDashboard() {
+    // Card quantidade de produtos
+    int totalProduto = controllerProduto.contarProdutos();
+    lblDashQuantidade.setText(String.valueOf(totalProduto));
+
+    // Card produtos estoque baixo
+    int estoqueBaixo = controllerProduto.contarEstoqueBaixo();
+    lblDashRepor.setText(String.valueOf(estoqueBaixo));
+
+    // Card produtos estoque zerado
+    int estoqueZerado = controllerProduto.contarEstoqueZerado();
+    lblDashZerado.setText(String.valueOf(estoqueZerado));
+}
+```
+
+E é chamado no fim do construtor, depois de criar todos os componentes:
+
+```java
+if (db.testarConexao() == true) {
+    lblMysql.setText("MySQL Conectado");
+    lblStatus.setForeground(Color.GREEN);
+} else {
+    lblMysql.setText("MySQL Desconectado");
+    lblStatus.setForeground(Color.RED);
+}
+atualizarData();
+atualizarDashboard();
+```
+
+> ⚠️ **A ordem importa.** `atualizarDashboard()` só pode ser chamado depois que os labels `lblDashQuantidade`, `lblDashRepor` e `lblDashZerado` foram criados. Se a chamada ficar antes, o `setText` cai em `null` e a janela não abre.
+
+> ⚠️ **O dashboard não atualiza sozinho.** Ele é calculado uma vez, quando a `Main` abre. Se você cadastrar, excluir ou editar um produto na tela de produtos, os cards continuam com os números antigos até fechar e abrir o sistema de novo. Para atualizar, a `Main` precisa ser avisada quando a janela de produtos fecha. Uma forma simples é chamar `atualizarDashboard()` quando a janela `frmProduto` é fechada:
+> ```java
+> btnProdutos.addActionListener(new ActionListener() {
+>     public void actionPerformed(ActionEvent e) {
+>         frmProduto produto = new frmProduto();
+>         produto.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+>         produto.addWindowListener(new java.awt.event.WindowAdapter() {
+>             @Override
+>             public void windowClosed(java.awt.event.WindowEvent e) {
+>                 atualizarDashboard();     // recalcula os cards ao fechar
+>             }
+>         });
+>         produto.setVisible(true);
+>     }
+> });
+> ```
+> Para isso, o método `atualizarDashboard()` deve sair do `private` ou ser chamado de dentro da própria classe `Main`, como no exemplo.
+
+> ⚠️ **Nome da classe da tela de fornecedores.** O `btnFornecedores` cria `new frmFonecedor()`. Nas anotações anteriores a classe se chama `FrmFornecedor`, e o nome está escrito com "Fonecedor" (sem o "r"). Use exatamente o nome do arquivo `.java` que está no pacote `view`.
+
+---
+
+### Botão Sair — confirmação antes de fechar
+
+```java
+btnSair = new JButton("Sair");
+btnSair.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        int resposta = JOptionPane.showConfirmDialog(null,
+                "Deseja realmente sair do sistema",
+                "Confirmar saída", JOptionPane.YES_NO_OPTION);
+
+        System.out.print(resposta);
+        if (resposta == 0) {
+            System.exit(0);
+        }
+    }
+});
+```
+
+| Trecho | Função |
+|---|---|
+| `showConfirmDialog(..., YES_NO_OPTION)` | Mostra a pergunta com botões Sim e Não |
+| `resposta == 0` | Verifica se foi escolhido "Sim" (`0` é o valor de `YES_OPTION`) |
+| `System.exit(0)` | Encerra a aplicação inteira com código de saída normal |
+
+> ⚠️ **Número mágico.** `resposta == 0` funciona porque `JOptionPane.YES_OPTION` vale `0`, mas o número não diz o que significa. Use a constante, como nas seções de exclusão:
+> ```java
+> if (resposta == JOptionPane.YES_OPTION) {
+>     System.exit(0);
+> }
+> ```
+
+> ⚠️ **`System.out.print(resposta)` é depuração.** A linha imprime um número no console sem texto, e não tem função no programa. Pode ser removida.
+
+> 💡 `System.exit(0)` encerra a JVM inteira, inclusive as janelas abertas (`frmProduto`, `Sobre`). Se o sistema tiver algo a salvar antes de sair, faça isso antes do `exit`.
+
+---
+
+### Passo a passo de teste
+
+```
+1. Executar Main (Ctrl + F11) e observar os três cards
+2. Conferir os números no MySQL Workbench:
+```
+
+```sql
+USE gbpdv;
+select count(*) from produtos;
+select count(*) from produtos where quantidade <= estoqueMinimo and quantidade != 0;
+select count(*) from produtos where quantidade = 0;
+```
+
+```
+3. Cadastrar um produto com quantidade 0 → card "Sem Estoque" deve subir
+   (depende da correção de atualização ao fechar a tela de produtos)
+4. Clicar em Sair → aparecer a pergunta
+5. Clicar em Não → o sistema continua aberto
+6. Clicar em Sair e depois em Sim → o sistema fecha
+```
+
+---
+
+### Erros comuns
+
+| Erro | Causa / correção |
+|---|---|
+| Card mostra 0 mesmo com produtos cadastrados | Conexão falhou (o `catch` devolve 0). Ver o console |
+| Card desatualizado depois de cadastrar | `atualizarDashboard()` só roda na abertura. Chamar ao fechar `frmProduto` |
+| Janela não abre | `atualizarDashboard()` chamado antes de criar os labels |
+| Sair não pergunta nada | Evento não está ligado ao botão (faltou `addActionListener`) |
+
+---
+
+### Referência rápida
+
+```java
+// Contar registros que atendem a uma condição
+select count(*) as total from produtos where quantidade = 0
+
+// Ler o número
+int total = rs.getInt("total");
+
+// Mostrar no card
+lblDashZerado.setText(String.valueOf(total));
+
+// Confirmação antes de sair
+if (resposta == JOptionPane.YES_OPTION) {
+    System.exit(0);
+}
+```
+
+| Conceito | Função |
+|---|---|
+| `count(*)` | Conta linhas que atendem a uma condição |
+| Alias `as total` | Dá um nome à coluna para ler com `getInt("total")` |
+| `atualizarDashboard()` | Recalcula e mostra os três cards |
+| `System.exit(0)` | Encerra o programa |
 
 ---
 
