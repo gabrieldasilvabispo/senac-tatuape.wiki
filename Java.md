@@ -38,6 +38,7 @@
 - [CRUD de Produtos: Exclusão (Delete) e Atualização (Update) sem Supervisão (Projeto GB-PDV)](#crud-de-produtos-exclusão-delete-e-atualização-update-sem-supervisão-projeto-gb-pdv)
 - [Botões Editar, Deletar, Limpar e Relatório de Produtos (Projeto GB-PDV)](#botões-editar-deletar-limpar-e-relatório-de-produtos-projeto-gb-pdv)
 - [Dashboard e Botão Sair na Tela Principal (Projeto GB-PDV)](#dashboard-e-botão-sair-na-tela-principal-projeto-gb-pdv)
+- [CRUD de Clientes: Model Cliente, ClienteController e frmCliente (Atividade Prática do Projeto GB-PDV)](#crud-de-clientes-model-cliente-clientecontroller-e-frmcliente-atividade-prática-do-projeto-gb-pdv)
 
 ---
 
@@ -6755,6 +6756,361 @@ if (resposta == JOptionPane.YES_OPTION) {
 | Alias `as total` | Dá um nome à coluna para ler com `getInt("total")` |
 | `atualizarDashboard()` | Recalcula e mostra os três cards |
 | `System.exit(0)` | Encerra o programa |
+
+## CRUD de Clientes: Model Cliente, ClienteController e frmCliente (Atividade Prática do Projeto GB-PDV)
+
+### Ideia principal
+
+Atividade feita no mesmo projeto GB-PDV, aplicando o que foi visto com produtos e fornecedores. A estrutura segue o padrão MVC:
+
+| Camada | Classe | Responsabilidade |
+|---|---|---|
+| **Model** | `Cliente` | Guarda os dados do cliente (id, nome, fone, email) |
+| **Controller** | `ClienteController` | Executa o CRUD no MySQL com `PreparedStatement` |
+| **View** | `frmCliente` | Tela modal com campos, validação e botões de ação |
+
+> 💡 A tabela `clientes` precisa existir no banco `gbpdv`. Um modelo compatível com o código é:
+> ```sql
+> create table clientes (
+>     idCliente int not null auto_increment,
+>     nome varchar(50) not null,
+>     fone varchar(20),
+>     email varchar(50),
+>     primary key (idCliente)
+> ) default charset = utf8;
+> ```
+
+---
+
+### Model — Cliente
+
+```java
+package model;
+
+public class Cliente {
+
+    // Atributos privados, com os mesmos nomes das colunas da tabela
+    private int idCliente;
+    private String nome;
+    private String fone;
+    private String email;
+
+    // --- GETTERS E SETTERS ---
+    public int getIdCliente() { return idCliente; }
+    public void setIdCliente(int idCliente) { this.idCliente = idCliente; }
+
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+
+    public String getFone() { return fone; }
+    public void setFone(String fone) { this.fone = fone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+}
+```
+
+> 💡 O model segue o mesmo padrão de `Produto` e `Fornecedor`: atributos privados e getters e setters gerados pelo Eclipse. Os nomes dos atributos batem com as colunas, o que facilita ler e gravar os dados.
+
+---
+
+### Controller — ClienteController
+
+#### Create — adicionar
+
+```java
+public boolean adicionar(Cliente cliente) {
+    try {
+        String sql = """
+                insert into clientes(nome, fone, email)
+                values(?, ?, ?)
+                """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        stmt.setString(1, cliente.getNome().trim());
+
+        if (cliente.getFone() == null || cliente.getFone().isBlank()) {
+            stmt.setNull(2, Types.VARCHAR);       // campo opcional: grava NULL
+        } else {
+            stmt.setString(2, cliente.getFone().trim());
+        }
+
+        if (cliente.getEmail() == null || cliente.getEmail().isBlank()) {
+            stmt.setNull(3, Types.VARCHAR);
+        } else {
+            stmt.setString(3, cliente.getEmail().trim());
+        }
+
+        stmt.executeUpdate();
+        stmt.close();
+        con.close();
+        return true;
+
+    } catch (Exception e) {
+        System.out.println("Erro ao adicionar o cliente: " + e);
+        return false;
+    }
+}
+```
+
+| Trecho | Função |
+|---|---|
+| `values(?, ?, ?)` | Três curingas, um para cada coluna gravada. O `idCliente` é gerado pelo `auto_increment` |
+| `trim()` | Remove espaços no início e no fim antes de gravar |
+| `setNull(2, Types.VARCHAR)` | Fone e e-mail são opcionais. Se ficarem vazios, o banco recebe `NULL` |
+| `return true / false` | Informa a tela se a inclusão deu certo |
+
+> ⚠️ **O `catch` esconde o motivo da falha.** Hoje o erro aparece só no console. Quando o banco recusar a gravação, a tela mostra apenas "Não foi possível adicionar o cliente", sem dizer o motivo. Para o operador entender, a tela pode mostrar a mensagem da exceção.
+
+#### Read — buscarCliente
+
+```java
+public Cliente buscarCliente(String nome) {
+    try {
+        String sql = """
+                select idCliente, nome, fone, email
+                from clientes
+                where nome like ?
+                """;
+
+        Cliente cliente = null;
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        stmt.setString(1, "%" + nome.trim() + "%");
+        ResultSet rs = stmt.executeQuery();
+
+        if (rs.next()) {
+            cliente = new Cliente();
+            cliente.setIdCliente(rs.getInt("idCliente"));
+            cliente.setNome(rs.getString("nome"));
+            cliente.setFone(rs.getString("fone"));
+            cliente.setEmail(rs.getString("email"));
+        }
+
+        rs.close();
+        stmt.close();
+        con.close();
+        return cliente;
+
+    } catch (Exception e) {
+        System.out.println("Erro ao buscar o cliente: " + e);
+        return null;
+    }
+}
+```
+
+> ⚠️ **Só o primeiro cliente é devolvido.** Com `if (rs.next())`, se houver dois clientes com "Maria" no nome, a busca traz apenas um, sem aviso. Use o `codigo` ou um campo único (como o e-mail) para identificar o cliente, ou mostre uma lista quando houver mais de um resultado.
+
+#### Update — editarCliente
+
+```java
+public void editarCliente(Cliente cliente) {
+    try {
+        String sql = """
+                update clientes
+                set nome = ?, fone = ?, email = ?
+                where idCliente = ?
+                """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        stmt.setString(1, cliente.getNome().trim());
+        // fone e email com a mesma verificação do adicionar (setNull se vazio)
+        // ...
+        stmt.setInt(4, cliente.getIdCliente());   // 4º "?" -> chave do WHERE
+
+        stmt.executeUpdate();
+        stmt.close();
+        con.close();
+    } catch (Exception e) {
+        System.out.println("Erro ao editar o cliente: " + e);
+    }
+}
+```
+
+> ⚠️ **Sucesso mesmo com falha.** Assim como nos produtos, `editarCliente` devolve `void`. A tela mostra "Dados do cliente alterados" mesmo quando o `UPDATE` falha. A correção é a mesma: devolver `boolean` e a tela decidir a mensagem.
+
+#### Delete — delete
+
+```java
+public void delete(int idCliente) {
+    try {
+        String sql = """
+                delete from clientes
+                where idCliente = ?
+                """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setInt(1, idCliente);
+        stmt.executeUpdate();
+        stmt.close();
+        con.close();
+    } catch (Exception e) {
+        System.out.println("Erro ao excluir cliente: " + e);
+    }
+}
+```
+
+> ⚠️ **Mesma falha silenciosa do Delete de produtos.** O método devolve `void` e engole a exceção. Ao excluir um cliente que tenha vendas registradas (quando a tabela de vendas existir), o banco pode recusar e a tela mostra "Cliente excluído com sucesso" mesmo assim. Devolver `boolean` resolve.
+
+---
+
+### View — frmCliente
+
+#### Estrutura
+
+A tela é um `JDialog` modal com:
+
+| Componente | Variável | Função |
+|---|---|---|
+| Campo ID | `textId` | Desabilitado. Preenchido pela busca |
+| Campo nome | `textCliente` | Obrigatório, com `Validador(50)` |
+| Campo e-mail | `textEmail` | Opcional, com `Validador(50)` |
+| Campo fone | `textFone` | Opcional, com `Validador(20)` |
+| Botões | `btnAdicionar`, `btnBuscarCliente`, `btnDeletarCliente`, `btnEditarCliente`, `btnLimparCliente` | Ações do CRUD |
+
+#### Adicionar
+
+```java
+btnAdicionar.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        if (textCliente.getText().isBlank()) {
+            JOptionPane.showMessageDialog(null, "Preencha o nome do cliente");
+            textCliente.requestFocus();
+        } else {
+            cliente.setNome(textCliente.getText());
+            cliente.setFone(textFone.getText());
+            cliente.setEmail(textEmail.getText());
+
+            boolean sucesso = controllerCliente.adicionar(cliente);
+            if (sucesso) {
+                JOptionPane.showMessageDialog(null, "Cliente adicionado com sucesso");
+                limparClientes();
+            } else {
+                JOptionPane.showMessageDialog(null, "Não foi possível adicionar o cliente");
+            }
+        }
+    }
+});
+```
+
+#### Buscar
+
+```java
+Cliente clienteEncontrado = controllerCliente.buscarCliente(textCliente.getText());
+
+if (clienteEncontrado != null) {
+    cliente = clienteEncontrado;
+    textId.setText(String.valueOf(clienteEncontrado.getIdCliente()));
+    textCliente.setText(clienteEncontrado.getNome());
+    textFone.setText(clienteEncontrado.getFone() != null ? clienteEncontrado.getFone() : "");
+    textEmail.setText(clienteEncontrado.getEmail() != null ? clienteEncontrado.getEmail() : "");
+    btnAdicionar.setEnabled(false);      // modo Edição: não pode duplicar
+} else {
+    JOptionPane.showMessageDialog(null, "Cliente não cadastrado");
+    limparClientes();
+}
+```
+
+| Trecho | Função |
+|---|---|
+| `cliente = clienteEncontrado` | Passa o objeto encontrado para o campo usado pelas outras ações |
+| `getFone() != null ? ... : ""` | Evita mostrar "null" na tela quando o campo estava vazio no banco |
+| `btnAdicionar.setEnabled(false)` | Impede cadastrar o mesmo cliente de novo |
+
+#### Editar e Deletar
+
+```java
+// Editar
+if (textId.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Busque o cliente antes de editar");
+    textCliente.requestFocus();
+} else if (textCliente.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Preencha o nome do cliente");
+    textCliente.requestFocus();
+} else {
+    cliente.setIdCliente(Integer.parseInt(textId.getText()));
+    // ... demais campos ...
+    controllerCliente.editarCliente(cliente);
+    JOptionPane.showMessageDialog(null, "Dados do cliente alterados");
+    limparClientes();
+}
+```
+
+```java
+// Deletar
+if (textId.getText().isBlank()) {
+    JOptionPane.showMessageDialog(null, "Busque o cliente antes de excluir");
+    textCliente.requestFocus();
+} else {
+    int idCliente = Integer.parseInt(textId.getText());
+    int conf = JOptionPane.showConfirmDialog(null,
+            "Deseja realmente excluir este cliente?", "Atenção!", JOptionPane.YES_NO_OPTION);
+
+    if (conf == JOptionPane.YES_OPTION) {
+        controllerCliente.delete(idCliente);
+        limparClientes();
+        JOptionPane.showMessageDialog(null, "Cliente excluído com sucesso");
+    }
+}
+```
+
+> ⚠️ **Editar usa o objeto `cliente` do campo.** O `cliente` é reaproveitado entre operações. Depois de uma busca, ele recebe o id do cliente encontrado. Como o editar sempre define `setIdCliente(...)` a partir de `textId`, o id fica certo. Mas depois de limpar, o objeto guarda os dados antigos até o próximo preenchimento. Isso não causa erro hoje, porque todos os campos são sobrescritos antes do uso. Crie um `Cliente` novo em cada ação para deixar o fluxo mais claro.
+
+#### Limpar
+
+```java
+void limparClientes() {
+    textId.setText(null);
+    textCliente.setText(null);
+    textEmail.setText(null);
+    textFone.setText(null);
+    textCliente.requestFocus();
+    btnAdicionar.setEnabled(true);
+}
+```
+
+> ✅ Este método já limpa o `textId`, diferente do `limparProd()` de produtos, que ainda não faz isso.
+
+---
+
+### Pontos de atenção
+
+| Item | O que observar |
+|---|---|
+| `editarCliente` e `delete` com `void` | Mensagem de sucesso mesmo com falha. Devolver `boolean` |
+| Busca por nome | Traz só o primeiro resultado. Clientes com nome igual se confundem |
+| E-mail sem validação | O campo aceita qualquer texto. Um e-mail como `abc` é gravado sem reclamação |
+| Botões Editar e Deletar | Ficam sempre ativos. Podem ser desabilitados quando não há cliente carregado, como na lógica de produtos |
+| Erro sem motivo na tela | Quando o banco recusa, a tela não diz o porquê |
+
+---
+
+### Referência rápida
+
+```java
+// Campo opcional: NULL quando vazio
+if (campo == null || campo.isBlank()) {
+    stmt.setNull(2, Types.VARCHAR);
+} else {
+    stmt.setString(2, campo.trim());
+}
+
+// Busca parcial pelo nome
+stmt.setString(1, "%" + nome.trim() + "%");
+```
+
+| Conceito | Função |
+|---|---|
+| `Types.VARCHAR` | Tipo SQL usado no `setNull` |
+| `trim()` | Remove espaços das extremidades |
+| `setNull(índice, tipo)` | Grava NULL em um campo opcional |
+| `cliente = clienteEncontrado` | Reaproveita o objeto na edição e exclusão |
 
 ---
 
