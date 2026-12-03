@@ -39,6 +39,7 @@
 - [Botões Editar, Deletar, Limpar e Relatório de Produtos (Projeto GB-PDV)](#botões-editar-deletar-limpar-e-relatório-de-produtos-projeto-gb-pdv)
 - [Dashboard e Botão Sair na Tela Principal (Projeto GB-PDV)](#dashboard-e-botão-sair-na-tela-principal-projeto-gb-pdv)
 - [CRUD de Clientes: Model Cliente, ClienteController e frmCliente (Atividade Prática do Projeto GB-PDV)](#crud-de-clientes-model-cliente-clientecontroller-e-frmcliente-atividade-prática-do-projeto-gb-pdv)
+- [Resumo do Projeto GB-PDV](#resumo-do-projeto-gb-pdv)
 
 ---
 
@@ -7111,6 +7112,73 @@ stmt.setString(1, "%" + nome.trim() + "%");
 | `trim()` | Remove espaços das extremidades |
 | `setNull(índice, tipo)` | Grava NULL em um campo opcional |
 | `cliente = clienteEncontrado` | Reaproveita o objeto na edição e exclusão |
+
+## Resumo do Projeto GB-PDV
+
+### Visão geral
+
+O GB-PDV é um sistema de ponto de venda e controle de estoque feito em **Java Swing**, com banco **MySQL** conectado por **JDBC**. Cada aula acrescentou uma parte do sistema.
+
+| Pacote | Conteúdo |
+|---|---|
+| `database` | Classe `Database`, que abre a conexão com o MySQL |
+| `model` | `Fornecedor`, `Produto` e `Cliente` (JavaBeans com getters e setters) |
+| `controller` | `FornecedorController`, `ProdutoController` e `ClienteController`, com o SQL e o acesso ao banco |
+| `view` | `Main`, `Sobre`, `frmFornecedor`, `frmProduto` e `frmCliente` |
+| `utils` | `Validador`, que limita tamanho e tipo de dado nos campos |
+
+> 💡 A separação em `model`, `controller` e `view` é o padrão **MVC**. A tela nunca escreve SQL: ela chama o controller, que fala com o banco.
+
+---
+
+### Banco de dados
+
+O banco se chama `gbpdv`, com as tabelas `fornecedores`, `produtos` e `clientes`.
+
+| Tabela | Destaques |
+|---|---|
+| `fornecedores` | Chave primária `idFornecedor` com `AUTO_INCREMENT` |
+| `produtos` | Chave estrangeira `idFornecedor` ligando cada produto a um fornecedor. `codigoBarras` é `UNIQUE` |
+| `clientes` | Telefone e e-mail opcionais, gravados como `NULL` quando vazios |
+
+---
+
+### Funcionalidades por módulo
+
+| Módulo | O que o usuário faz |
+|---|---|
+| **Tela principal** | Navega pelo painel lateral, vê o status da conexão (verde ou vermelho), a data atual e três cards de estoque. O botão Sair pede confirmação |
+| **Fornecedores** | Cadastra, busca pelo nome, edita, exclui e limpa |
+| **Produtos** | CRUD completo. Busca pelo código de barras (tecla Enter) ou pela descrição. Escolhe o fornecedor em um `JComboBox`. Gera relatório em PDF |
+| **Clientes** | CRUD completo com busca por nome e campos opcionais |
+| **Sobre** | Janela modal com os dados do sistema e um link para o GitHub |
+
+---
+
+### Dashboard da tela principal
+
+| Card | Regra | Método |
+|---|---|---|
+| Total de produtos | Todos os produtos cadastrados | `contarProdutos()` |
+| Estoque baixo | `quantidade <= estoqueMinimo` e `quantidade != 0` | `contarEstoqueBaixo()` |
+| Sem estoque | `quantidade = 0` | `contarEstoqueZerado()` |
+
+---
+
+### Principais aprendizados
+
+| Tema | Onde foi usado |
+|---|---|
+| JDBC e `DriverManager` | `Database` e todos os controllers |
+| `PreparedStatement` com `?` | Todas as operações, para evitar SQL Injection |
+| `ResultSet` e `rs.next()` | Buscas e relatórios |
+| `executeUpdate()` e `executeQuery()` | Create, Update, Delete e Read |
+| Retorno `boolean` | `adicionar` e a comunicação entre controller e tela |
+| `JOptionPane` | Avisos, confirmações e mensagens |
+| `JComboBox<String>` | Lista de fornecedores |
+| `Validador` (`PlainDocument`) | Limite de caracteres e tipo nos campos |
+| OpenPDF | Relatório de produtos em PDF |
+| `Desktop` | Abrir o PDF e o link do GitHub |
 
 ---
 
