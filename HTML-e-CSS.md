@@ -27,6 +27,8 @@
 - [CSS da StyleStore — Continuação: Carrossel, Vitrine, Formulários, Relatórios e Impressão](#css-da-stylestore--continuação-carrossel-vitrine-formulários-relatórios-e-impressão)
 - [JavaScript da StyleStore: Geradores de Banners e Fotos em SVG (main.js)](#javascript-da-stylestore-geradores-de-banners-e-fotos-em-svg-mainjs)
 - [JavaScript da StyleStore — Continuação: Carrossel, Catálogo, Carrinho e LocalStorage (main.js)](#javascript-da-stylestore--continuação-carrossel-catálogo-carrinho-e-localstorage-mainjs)
+- [JavaScript da StyleStore — Carrinho, Checkout e Área do Cliente (main.js)](#javascript-da-stylestore--carrinho-checkout-e-área-do-cliente-mainjs)
+ 
 ---
  
 ## O que é HTML
@@ -3738,6 +3740,214 @@ function salvarDadosLocal(){
 | Links `Masculina.html` e `Infantil.html` | Com letra maiúscula, mas os arquivos são `masculina.html` e `infantil.html`. Em servidores Linux, o link quebra |
 | Título "Lança,emtos de verão" | Vírgula no lugar do "ç" e erro de digitação. Use "Lançamentos de verão" |
 | Botão "Comprar" da vitrine antiga | Texto com "carrrinho" e alerta com o id do produto. A versão atual usa "Adicionar ao Carrinho" |
+ 
+## JavaScript da StyleStore — Carrinho, Checkout e Área do Cliente (main.js)
+ 
+### Novidades desta versão
+ 
+Esta versão completa o que estava pendente na seção anterior:
+ 
+| Item | Situação |
+|---|---|
+| `renderizarItensModal()` | Implementada: lista os itens e calcula o total |
+| `removerDoCarrinho(id)` | Nova: remove um item e salva |
+| `finalizarCompra()` | Nova: cria o pedido e grava em `pedidosRegistrados` |
+| Login e sessão do cliente | Novas: `realizarLoginCliente`, `verificarSessaoCliente`, `carregarTabelaPedidosClientes`, `realizarLogout` |
+| Chave do `localStorage` dos pedidos | Corrigida: agora `pedidos_store` nos dois lugares |
+ 
+---
+ 
+### Renderizar o carrinho no modal
+ 
+```javascript
+function renderizarItensModal(){
+    const container = document.getElementById("carrinho-itens");
+    const totalEl = document.getElementById("carrinho-total");
+ 
+    if (carrinho.length === 0){
+        container.innerHTML = "<p>Seu carrinho está vazio.</p>";
+        totalEl.innerHTML = "0.00";
+        return;
+    }
+ 
+    container.innerHTML = carrinho.map(item => `
+        <div class="carrinho-item">
+            <div>
+                <strong>${item.nome}</strong><br>
+                <small>Qtd: ${item.qtd} x R$ ${item.preco.toFixed(2)}</small>
+            </div>
+            <div>
+                <strong>R$ ${(item.preco * item.qtd).toFixed(2)}</strong>
+                <button onclick="removerDoCarrinho(${item.id})"
+                        style="background:none; border:none; color:red; cursor:pointer; margin-left:10px;">x</button>
+            </div>
+        </div>
+    `).join('');
+ 
+    const total = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
+    totalEl.innerHTML = total.toFixed(2);
+}
+```
+ 
+#### Desmontando
+ 
+| Trecho | Função |
+|---|---|
+| `carrinho.length === 0` | Mostra a mensagem de carrinho vazio e zera o total |
+| `.map(...).join('')` | Gera uma linha por item e insere tudo de uma vez |
+| `item.preco * item.qtd` | Subtotal do item |
+| `reduce(..., 0)` | Soma os subtotais. O `0` é o valor inicial |
+ 
+> ⚠️ **Erro de HTML na linha do item.** A abertura da `div` está escrita como `<div> class="carrinho-item">`, sem o `<` antes de `div` e com o `class` solto no texto. O navegador mostra o texto "class=..." na tela, e o estilo do item não é aplicado. Correção: `<div class="carrinho-item">`.
+ 
+> ⚠️ **Estilo do botão sem aspas.** `style=backgroud:none; ...` não tem aspas e tem `backgroud` no lugar de `background`. O estilo é ignorado. Correção: `style="background:none; border:none; color:red; cursor:pointer; margin-left:10px;"`.
+ 
+> ⚠️ **Total nunca aparece.** A última linha escreve `total.innerHTML = total.toFixed(2)`, mas `total` é um número, não um elemento. O valor é calculado e descartado. O texto correto é `totalEl.innerHTML = total.toFixed(2);`.
+ 
+> ⚠️ **Parágrafo mal fechado.** `"<p>Seu carrinho está vazio.<p>"` abre `<p>` de novo no lugar de fechar. Use `</p>`.
+ 
+---
+ 
+### Remover item e finalizar a compra
+ 
+```javascript
+function removerDoCarrinho(idProduto){
+    carrinho = carrinho.filter(item => item.id !== idProduto);
+    salvarDadosLocal();
+    renderizarItensModal();
+}
+ 
+function finalizarCompra() {
+    if (carrinho.length === 0) return alert("Seu carrinho está vazio");
+ 
+    const usuarioLogado = JSON.parse(localStorage.getItem("usuario_logado"));
+ 
+    if (!usuarioLogado) {
+        alert("Por favor, faça login na Área do Cliente para concluir a compra.");
+        fecharModalCarrinho();
+        window.location.href = "cliente.html";
+        return;
+    }
+ 
+    const totalCalculado = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
+    const novoPedido = {
+        id: 1000 + pedidosRegistrados.length + 1,
+        cliente: usuarioLogado.nome,
+        email: usuarioLogado.email,
+        data: new Date().toISOString().split('T')(0),
+        total: totalCalculado,
+        status: "Aprovado",
+        itens: carrinho.map(i => `${i.nome} (${i.qtd}x)`).join(',')
+    };
+ 
+    pedidosRegistrados.push(novoPedido);
+    carrinho = [];
+    salvarDadosLocal();
+    fecharModalCarrinho();
+ 
+    alert(`Compra realizada com sucesso. Nº do pedido: #${novoPedido.id}`);
+    window.location.href = "cliente.html";
+}
+```
+ 
+#### Desmontando
+ 
+| Trecho | Função |
+|---|---|
+| `filter(item => item.id !== idProduto)` | Mantém todos os itens, exceto o que foi removido |
+| `usuario_logado` | Lê o cliente que fez login. Se não existir, manda para a área do cliente |
+| `toISOString().split('T')` | Separa a data e a hora pelo `T` |
+| `carrinho = []` | Esvazia o carrinho depois do pedido |
+| `window.location.href` | Muda de página para a área do cliente |
+ 
+> ⚠️ **Chamada de função com parênteses errados.** `split('T')(0)` tenta chamar o resultado de `split` como função. O resultado é um Array, então isso gera `TypeError: ... is not a function` e a compra não é finalizada. Correção: `split('T')[0]`, que pega a primeira parte (a data).
+ 
+> ⚠️ **`id` do pedido pode repetir.** O cálculo `1000 + pedidosRegistrados.length + 1` depende da quantidade de pedidos. Se um pedido for apagado no futuro, o próximo id pode ser igual a um já existente. Para um id único, use `Date.now()` ou um contador salvo no `localStorage`.
+ 
+---
+ 
+### Login, sessão e pedidos do cliente
+ 
+```javascript
+function realizarLoginCliente(event){
+    event.preventDefault();
+    const email = document.getElementById("cliente-email").value;
+ 
+    const usuario = {
+        nome: email.split('@')[0],
+        email: email
+    };
+ 
+    localStorage.setItem("usuario_logado", JSON.stringify(usuario));
+    verificarSessaoCliente();
+}
+ 
+function verificarSessaoCliente(){
+    const usuario = JSON.parse(localStorage.getItem("ususario_logado"));
+    const boxLogin = document.getElementById("box-login");
+    const painel = document.getElementById("painel-cliente");
+ 
+    if (!boxLogin || !painel) return;
+ 
+    if (usuario){
+        boxLogin.style.display = "none";
+        painel.style.display = "block";
+        document.getElementById("nome-usuario-logado").innerText = usuario.nome;
+        carregarTabelaPedidosClientes(usuario.email);
+    } else {
+        boxLogin.style.display = "block";
+        painel.style.display = "none";
+    }
+}
+ 
+function carregarTabelaPedidosClientes(emailCliente){
+    const tbody = document.getElementById("tabela-pedidos-cliente");
+    if (!tbody) return;
+ 
+    const meusPedidos = pedidosRegistrados.filter(p => p.email === emailCliente);
+ 
+    if (meusPedidos.length === 0){
+        tbody.innerHTML = "<tr><td colspan='S'>Nenhum pedido encontrado.</td></tr>";
+        return;
+    }
+ 
+    tbody.innerHTML = meusPedidos.map(p => `
+        <tr>
+            <td>#${p.id}</td>
+            <td>#${p.data}</td>
+            <td>#${p.itens}</td>
+            <td>#${p.total.toFixed(2)}</td>
+            <td><strong style="color:var(--sucess-color);">${p.status}</strong></td>
+        </tr>
+    `).join('');
+}
+ 
+function realizarLogout(){
+    localStorage.removeItem("usuario_logado");
+    verificarSessaoClienteQ();
+}
+```
+ 
+#### Desmontando
+ 
+| Trecho | Função |
+|---|---|
+| `event.preventDefault()` | Impede o formulário de recarregar a página |
+| `email.split('@')[0]` | Usa a parte antes do `@` como nome do cliente |
+| `filter(p => p.email === emailCliente)` | Mostra só os pedidos do cliente logado |
+| `localStorage.removeItem(...)` | Remove a sessão ao sair |
+ 
+> ⚠️ **A sessão nunca é encontrada.** `realizarLoginCliente` grava em `"usuario_logado"`, mas `verificarSessaoCliente` lê de `"ususario_logado"` (com `us` duplicado). A leitura devolve `null`, então o painel do cliente nunca aparece depois do login. Correção: `localStorage.getItem("usuario_logado")`.
+ 
+> ⚠️ **Logout chama função inexistente.** `realizarLogout` termina com `verificarSessaoClienteQ()`, que não existe. O clique em Sair gera erro e a tela não volta para o login. Correção: `verificarSessaoCliente();`.
+ 
+> ⚠️ **Coluna `colspan` com letra.** `colspan='S'` precisa ser um número. Com `S`, o navegador ignora o atributo e a mensagem de "nenhum pedido" fica em uma célula só. Use `colspan='5'`, que é o número de colunas da tabela.
+ 
+> ⚠️ **`#` antes de data, itens e total.** Os campos da tabela recebem `#` como se fossem códigos, mostrando "#2026-11-01" e "#189.90". Só o número do pedido deve ter `#`.
+ 
+> ⚠️ **Variável de CSS com nome errado.** `var(--sucess-color)` não existe. A variável definida no `:root` é `--success-color`. Sem ela, a cor do status não é aplicada.
+ 
+> 💡 **Área do vendedor:** o comentário `/* Area do Vendedor e Relatorio */` está no fim do arquivo, sem código ainda. Essa parte entra nas próximas aulas.
  
 ---
  
