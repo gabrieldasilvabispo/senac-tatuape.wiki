@@ -1,3 +1,5 @@
+# ☕ Java — Curso Técnico de Informática | Senac Tatuapé
+
 > Introdução ao Java: história, JVM, JDK, configuração do ambiente, variáveis, tipos de dados e operadores.
 
 ---
@@ -38,6 +40,7 @@
 - [Dashboard e Botão Sair na Tela Principal (Projeto GB-PDV)](#dashboard-e-botão-sair-na-tela-principal-projeto-gb-pdv)
 - [CRUD de Clientes: Model Cliente, ClienteController e frmCliente (Atividade Prática do Projeto GB-PDV)](#crud-de-clientes-model-cliente-clientecontroller-e-frmcliente-atividade-prática-do-projeto-gb-pdv)
 - [Resumo do Projeto GB-PDV](#resumo-do-projeto-gb-pdv)
+- [Glossário: O que cada comando do projeto faz](#glossário-o-que-cada-comando-do-projeto-faz)
 
 ---
 
@@ -7177,6 +7180,163 @@ O banco se chama `gbpdv`, com as tabelas `fornecedores`, `produtos` e `clientes`
 | `Validador` (`PlainDocument`) | Limite de caracteres e tipo nos campos |
 | OpenPDF | Relatório de produtos em PDF |
 | `Desktop` | Abrir o PDF e o link do GitHub |
+
+## Glossário: O que cada comando do projeto faz
+
+Esta seção reúne, em ordem de aparição no projeto, o que cada comando faz. Os exemplos vêm dos arquivos do GB-PDV.
+
+### Campos de texto (JTextField)
+
+| Comando | O que faz | Exemplo no projeto |
+|---|---|---|
+| `getText()` | Lê o texto digitado no campo | `textCliente.getText()` |
+| `isBlank()` | Verdadeiro se o texto estiver vazio ou só com espaços | `textCliente.getText().isBlank()` (checa campo obrigatório) |
+| `trim()` | Remove espaços no início e no fim | `cliente.getNome().trim()` antes de gravar |
+| `setText(texto)` | Escreve um texto no campo | `textDescricao.setText(produto.getDescricao())` |
+| `setText(null)` | Apaga o conteúdo do campo | `textBarcode.setText(null)` dentro do `limparProd()` |
+| `setEnabled(true/false)` | Liga ou desliga um campo ou botão | `btnAdicionarProduto.setEnabled(false)` depois de achar um produto |
+| `requestFocus()` | Coloca o cursor no componente | `textDescricao.requestFocus()` depois de um aviso |
+| `setDocument(new Validador(n))` | Aplica a regra de validação ao campo (tamanho e tipo) | `textPrecoCusto.setDocument(new Validador(10, "decimal"))` |
+| `setColumns(n)` | Define a largura do campo em colunas | `textCliente.setColumns(10)` |
+| `setToolTipText(texto)` | Texto que aparece ao passar o mouse | `btnAdicionarProduto.setToolTipText("Adicionar Produto")` |
+
+---
+
+### Conversão de tipos
+
+| Comando | O que faz | Exemplo no projeto |
+|---|---|---|
+| `Integer.parseInt(texto)` | Transforma texto em `int` | `Integer.parseInt(textQuantidade.getText())` |
+| `Double.parseDouble(texto)` | Transforma texto em `double` | `Double.parseDouble(textPrecoVenda.getText().replace(",", "."))` |
+| `replace(",", ".")` | Troca vírgula por ponto, para o Java entender o decimal | Dentro do `parseDouble` do preço |
+| `String.valueOf(valor)` | Transforma número ou objeto em `String` | `textId.setText(String.valueOf(cliente.getIdCliente()))` |
+| `toFixed(2)` | Mostra o número com duas casas decimais (JavaScript) | Ver a wiki de JavaScript |
+
+> ⚠️ `Integer.parseInt("")` lança exceção. Por isso o código checa `isBlank()` antes de converter.
+
+---
+
+### Textos e comparações
+
+| Comando | O que faz | Exemplo no projeto |
+|---|---|---|
+| `equals(texto)` | Compara dois textos pelo conteúdo | `selecionado.equals("Selecione")` |
+| `split(" - ")` | Divide um texto em partes, usando o separador | `"3 - Distribuidora".split(" - ")[0]` devolve `"3"` |
+| `[0]` | Pega a primeira parte do resultado do `split` | `split(" - ")[0]` pega o ID |
+| `startsWith(texto)` | Verdadeiro se o texto começar com o trecho | `item.startsWith(id + " - ")` |
+| `+` | Junta textos e números | `"Total: " + quantidadeProd` |
+| `? :` (ternário) | Escolhe um valor entre dois, numa linha só | `getFone() != null ? getFone() : ""` |
+
+---
+
+### Caixas de diálogo (JOptionPane)
+
+| Comando | O que faz | Exemplo no projeto |
+|---|---|---|
+| `showMessageDialog(null, texto)` | Mostra um aviso com botão OK | `JOptionPane.showMessageDialog(null, "Preencha o nome do cliente")` |
+| `showConfirmDialog(..., YES_NO_OPTION)` | Pergunta Sim ou Não e devolve a escolha | Confirmação antes de excluir |
+| `YES_OPTION` | Valor que representa o "Sim" | `if (conf == JOptionPane.YES_OPTION)` |
+| `NO_OPTION` | Valor que representa o "Não" | `if (resposta == JOptionPane.NO_OPTION)` |
+
+---
+
+### Combo box (JComboBox)
+
+| Comando | O que faz | Exemplo no projeto |
+|---|---|---|
+| `addItem(item)` | Adiciona uma opção | `cboFornecedor.addItem("Selecione")` |
+| `removeAllItems()` | Apaga todas as opções | Início do `carregarFornecedor()` |
+| `getItemCount()` | Quantas opções existem | Limite do `for` |
+| `getItemAt(i)` | Pega a opção da posição `i` | `cboFornecedor.getItemAt(i)` |
+| `getSelectedItem()` | Pega a opção escolhida | `(String) cboFornecedor.getSelectedItem()` |
+| `setSelectedIndex(i)` | Seleciona a opção da posição `i` | Depois de achar o fornecedor do produto |
+| `setSelectedItem(item)` | Seleciona uma opção pelo texto | `cboFornecedor.setSelectedItem("Selecione")` |
+
+---
+
+### Janelas e eventos
+
+| Comando | O que faz | Exemplo no projeto |
+|---|---|---|
+| `addActionListener(...)` | Executa código quando o botão é clicado | Eventos de todos os botões |
+| `addKeyListener(new KeyAdapter(){...})` | Executa código quando uma tecla é pressionada | Campo de código de barras |
+| `KeyEvent.VK_ENTER` | Código da tecla Enter | `if (e.getKeyCode() == KeyEvent.VK_ENTER)` |
+| `setLocationRelativeTo(null)` | Centraliza a janela na tela | Construtor de `frmProduto` |
+| `setModal(true)` | Bloqueia as outras janelas até fechar esta | Construtor das telas de cadastro |
+| `setVisible(true)` | Mostra a janela | `frmProduto dialog = ...; dialog.setVisible(true)` |
+| `setDefaultCloseOperation(...)` | Define o que acontece ao fechar a janela | `DISPOSE_ON_CLOSE` e `EXIT_ON_CLOSE` |
+| `setEnabled(false)` em JDialog | Trava a janela | Usado com `setModal` |
+| `FlatLightLaf.setup()` | Aplica o tema claro do FlatLaf | No `main` |
+| `System.exit(0)` | Encerra o programa | Botão Sair |
+
+---
+
+### Banco de dados (JDBC)
+
+| Comando | O que faz | Exemplo no projeto |
+|---|---|---|
+| `database.conectar()` | Abre a conexão com o MySQL | Início de cada método do controller |
+| `prepareStatement(sql)` | Prepara o SQL com `?` para os valores | Todos os métodos |
+| `setString(i, valor)` | Preenche o `?` de número `i` com texto | `stmt.setString(1, produto.getDescricao())` |
+| `setInt(i, valor)` | Preenche o `?` com número inteiro | `stmt.setInt(9, produto.getIdProduto())` |
+| `setDouble(i, valor)` | Preenche o `?` com decimal | `stmt.setDouble(4, produto.getPrecoCusto())` |
+| `setNull(i, Types.VARCHAR)` | Grava `NULL` no `?` | Campo opcional vazio |
+| `executeUpdate()` | Executa INSERT, UPDATE ou DELETE | Create, Update e Delete |
+| `executeQuery()` | Executa SELECT e devolve o resultado | Read e relatórios |
+| `rs.next()` | Avança para a próxima linha; `false` quando acabam | `if (rs.next())` ou `while (rs.next())` |
+| `rs.getString("coluna")` | Lê o texto de uma coluna da linha atual | `rs.getString("descricao")` |
+| `rs.getInt("coluna")` | Lê um inteiro de uma coluna | `rs.getInt("idProduto")` |
+| `rs.getDouble("coluna")` | Lê um decimal de uma coluna | `rs.getDouble("precoVenda")` |
+| `close()` | Fecha `rs`, `stmt` e `con` para liberar o banco | Fim de cada método |
+
+---
+
+### SQL usado no projeto
+
+| Comando SQL | O que faz | Exemplo |
+|---|---|---|
+| `insert into tabela(...) values(...)` | Insere uma linha | Create de produtos e clientes |
+| `select ... from tabela` | Lê linhas | Read e listagens |
+| `where coluna = ?` | Filtra por valor exato | Busca pelo código de barras |
+| `where coluna like ?` | Filtra por trecho (com `%`) | `"%" + nome + "%"` na busca por nome |
+| `order by coluna` | Ordena o resultado | Listagens em ordem alfabética |
+| `update tabela set ... where ...` | Altera linhas | Editar produto |
+| `delete from tabela where ...` | Remove linhas | Excluir produto |
+| `count(*) as total` | Conta as linhas | Cards do dashboard |
+| `and` / `!=` / `<=` | Combinam ou comparam condições | `quantidade <= estoqueMinimo and quantidade != 0` |
+
+---
+
+### Relatório PDF (OpenPDF)
+
+| Comando | O que faz | Exemplo no projeto |
+|---|---|---|
+| `new Document(PageSize.A4)` | Cria o documento em folha A4 | Relatório de produtos |
+| `PdfWriter.getInstance(doc, new FileOutputStream(arq))` | Liga o documento a um arquivo | Grava o `produtos.pdf` |
+| `document.open()` | Abre o documento para escrever | Antes de adicionar conteúdo |
+| `document.add(elemento)` | Adiciona título, parágrafo ou tabela | `document.add(titulo)` |
+| `new PdfPTable(n)` | Cria uma tabela com `n` colunas | `new PdfPTable(9)` |
+| `tabela.addCell(texto)` | Adiciona uma célula na tabela | Cabeçalho e linhas |
+| `setWidthPercentage(100)` | Faz a tabela ocupar a largura da página | Logo depois de criar a tabela |
+| `document.close()` | Finaliza e grava o PDF | Fim do relatório |
+| `Desktop.getDesktop().open(arq)` | Abre o arquivo no programa padrão | Depois de gerar o PDF |
+| `LocalDateTime.now()` | Pega a data e a hora atuais | Data de emissão do relatório |
+
+---
+
+### Listas e controle de fluxo
+
+| Comando | O que faz | Exemplo no projeto |
+|---|---|---|
+| `ArrayList<Tipo>` | Lista que cresce conforme se adicionam itens | `ArrayList<Fornecedor> lista` |
+| `lista.add(item)` | Adiciona um item à lista | `lista.add(fornecedor)` |
+| `for (Tipo x : lista)` | Percorre todos os itens de uma lista | `for (Fornecedor f : lista)` |
+| `for (int i = 0; i < n; i++)` | Repete `n` vezes, com contador | Percorrer o ComboBox |
+| `break` | Sai do laço na hora | Depois de achar o fornecedor |
+| `if / else if / else` | Escolhe um caminho entre vários | Validação dos campos |
+| `return` | Devolve um valor e encerra o método | `return true;` ou `return null;` |
+| `try / catch` | Trata erros sem travar o programa | Todos os métodos do controller |
+| `null` | Ausência de objeto | `Produto produto = null;` |
 
 ---
 
