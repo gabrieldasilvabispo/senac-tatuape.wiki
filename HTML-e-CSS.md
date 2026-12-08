@@ -3106,26 +3106,26 @@ footer{
 #### Regra de impressão
  
 ```css
-@media print{
-    body *{
+@media print{                                      /* regra que vale só na impressão */
+    body *{                                        /* seleciona todos os elementos do body */
         visibility: hidden;                        /* esconde tudo */
     }
  
-    #area-relatorio-impressao, #area-relatorio-impressao *{
+    #area-relatorio-impressao, #area-relatorio-impressao *{   /* seleciona o relatório e o que está dentro dele */
         visibility: visible;                       /* mostra só o relatório e o que está dentro dele */
     }
  
-    #area-relatorio-impressao{
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
+    #area-relatorio-impressao{                     /* bloco do relatório */
+        position: absolute;                        /* tira do fluxo normal da página */
+        left: 0;                                   /* encosta na borda esquerda */
+        top: 0;                                    /* encosta no topo */
+        width: 100%;                               /* ocupa a largura toda */
     }
  
-    .cabecalho-relatorio-pdf{
-        display: block;                            /* o cabeçalho do relatório aparece na impressão */
-        margin-bottom: 20px;
-        text-align: center;
+    .cabecalho-relatorio-pdf{                      /* cabeçalho do relatório */
+        display: block;                            /* o cabeçalho aparece na impressão */
+        margin-bottom: 20px;                       /* espaço abaixo do cabeçalho */
+        text-align: center;                        /* centraliza o texto */
     }
 }
 ```
@@ -3226,37 +3226,37 @@ O `js/main.js` da StyleStore começou com dois **geradores de imagem em código*
 ### Código — gerarBannerSVG
  
 ```javascript
-function gerarBannerSVG(titulo, subtitulo, index){
-    const paletasBanner = [
-        ['#0f2027', '#203a43', '#2c5364'],   // 1. Dark Cyan e Navy
-        ['#833ab4', '#fd1d1d', '#fcb045'],   // 2. Sunset Orange e Violet
-        ['#11998e', '#38ef7d', '#0575e6'],   // 3. Tropical Blue
-        ['#d31027', '#ea384d', '#7b4397'],   // 4. Red & Purple
-        ['#000428', '#004e92', '#00c6ff'],   // 5. Deep Royal Blue
-        ['#4568dc', '#b06ab3', '#e84393'],   // 6. Magenta & Soft Indigo
+function gerarBannerSVG(titulo, subtitulo, index){   // cria o fundo de um banner como SVG (texto de imagem)
+    const paletasBanner = [                          // lista de paletas de cores
+        ['#0f2027', '#203a43', '#2c5364'],           // paleta 1
+        ['#833ab4', '#fd1d1d', '#fcb045'],           // paleta 2
+        ['#11998e', '#38ef7d', '#0575e6'],           // paleta 3
+        ['#d31027', '#ea384d', '#7b4397'],           // paleta 4
+        ['#000428', '#004e92', '#00c6ff'],           // paleta 5
+        ['#4568dc', '#b06ab3', '#e84393'],           // paleta 6
     ];
  
-    const cores = paletasBanner[index % paletasBanner.length];
+    const cores = paletasBanner[index % paletasBanner.length];   // escolhe a paleta (cicla com %)
  
     const svg = `
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
-<defs>
-  <linearGradient id="bannerGrad-${index}" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%"   stop-color="${cores[0]}"/>
-    <stop offset="50%"  stop-color="${cores[1]}"/>
-    <stop offset="100%" stop-color="${cores[2]}"/>
+<defs>                                               <!-- área de definições reutilizáveis -->
+  <linearGradient id="bannerGrad-${index}" x1="0%" y1="0%" x2="100%" y2="100%">   <!-- degradê da diagonal -->
+    <stop offset="0%"   stop-color="${cores[0]}"/>   <!-- cor inicial -->
+    <stop offset="50%"  stop-color="${cores[1]}"/>   <!-- cor do meio -->
+    <stop offset="100%" stop-color="${cores[2]}"/>   <!-- cor final -->
   </linearGradient>
-  <pattern id="pat-${index}" width="40" height="40" patternUnits="userSpaceOnUse">
-    <circle cx="20" cy="20" r="2" fill="white" opacity="0.15"/>
+  <pattern id="pat-${index}" width="40" height="40" patternUnits="userSpaceOnUse">   <!-- padrão que se repete -->
+    <circle cx="20" cy="20" r="2" fill="white" opacity="0.15"/>   <!-- bolinha branca quase transparente -->
   </pattern>
 </defs>
-<rect width="100%" height="100%" fill="url(#bannerGrad-${index})"/>
-<rect width="100%" height="100%" fill="url(#pat-${index})"/>
-<circle cx="1100" cy="80"  r="180" fill="white" opacity="0.85"/>
-<circle cx="1100" cy="320" r="140" fill="white" opacity="0.85"/>
+<rect width="100%" height="100%" fill="url(#bannerGrad-${index})"/>   <!-- camada 1: degradê -->
+<rect width="100%" height="100%" fill="url(#pat-${index})"/>         <!-- camada 2: bolinhas -->
+<circle cx="1100" cy="80"  r="180" fill="white" opacity="0.05"/>     <!-- camada 3: círculo à direita -->
+<circle cx="1100" cy="320" r="140" fill="white" opacity="0.05"/>     <!-- camada 4: círculo embaixo à direita -->
 </svg>`;
  
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;   // transforma o SVG em URL usável em <img>
 }
 ```
  
@@ -3282,40 +3282,40 @@ function gerarBannerSVG(titulo, subtitulo, index){
 ### Código — gerarImagensSVG
  
 ```javascript
-function gerarImagensSVG(nomeProduto, categoria, id){
-    const paletas = {
+function gerarImagemSVG(nomeProduto, categoria, id){  // cria a foto de um produto como SVG
+    const paletas = {                                // paleta de cada categoria
         feminina:  ['#e84383', '#fd79a8', '#6c5ce7', '#d63031'],
         masculina: ['#0984e3', '#74b9ff', '#2d3436', '#00cec9'],
         infantil:  ['#00b894', '#55efc4', '#fdcb6e', '#e17055']
     };
  
-    const cores = paletas[categoria] || ['#6c5ce7', '#a29bfe'];
-    const cor1 = cores[id % cores.length];         // ⚠️ estava id & cores.length
-    const cor2 = cores[(id + 1) % cores.length];
+    const cores = paletas[categoria] || ['#6c5ce7', '#a29bfe'];   // pega a paleta; se não existir, usa a padrão
+    const cor1 = cores[id % cores.length];           // cor inicial do degradê (cicla pelo id)
+    const cor2 = cores[(id + 1) % cores.length];     // cor final: a vizinha da inicial
  
-    let icone = '';
-    if (categoria === 'feminina') {
-        icone = `<path d="M65,40 L95,40 L105,70 L115,150 L45,150 L70,70 Z" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
-    } else if (categoria === 'masculina') {
+    let icone = '';                                  // guarda o desenho da roupa
+    if (categoria === 'feminina') {                  // desenho feminino
+        icone = `<path d="M65,40 L95,40 L105,70 L90,70 L115,150 L45,150 L70,70 L55,70 Z" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else if (categoria === 'masculina') {          // desenho masculino
         icone = `<path d="M50,40 L70,55 L80,40 L100,40 L110,55 L130,40 L140,80 L125,85 L125,150 L55,150 L55,85 L40,80 Z" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
-    } else {
+    } else {                                         // desenho infantil (padrão)
         icone = `<path d="M55,45 L75,55 L105,55 L125,45 L135,75 L120,80 L120,150 L60,150 L60,80 L45,75 Z" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                 <circle cx="90" cy="100" r="10" fill="white" opacity="0.8"/>`;
+                <circle cx="90" cy="100" r="10" fill="white" opacity="0.8"/>`;
     }
  
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="320" viewBox="0 0 180 190">
         <defs>
-            <linearGradient id="grad-${id}" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%"   stop-color="${cor1}"/>
+            <linearGradient id="grad-${id}" x1="0%" y1="0%" x2="100%" y2="100%">   <!-- degradê do fundo -->
+                <stop offset="0%" stop-color="${cor1}"/>
                 <stop offset="100%" stop-color="${cor2}"/>
             </linearGradient>
         </defs>
-        <rect width="100%" height="100%" fill="url(#grad-${id})"/>
-        <g>${icone}</g>
-        <text x="90" y="175" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="bold" fill="white" text-anchor="middle" opacity="0.95">${nomeProduto}</text>
+        <rect width="100%" height="100%" fill="url(#grad-${id})"/>   <!-- fundo com o degradê -->
+        <g>${icone}</g>                              <!-- desenho da roupa -->
+        <text x="90" y="175" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="bold" fill="white" text-anchor="middle" opacity="0.95">${nomeProduto}</text>   <!-- nome do produto -->
     </svg>`;
  
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;   // devolve a imagem como URL
 }
 ```
  
@@ -3345,18 +3345,18 @@ function gerarImagensSVG(nomeProduto, categoria, id){
 ### Código — BANNERS_DATA (carrossel)
  
 ```javascript
-const BANNERS_DATA = [
+const BANNERS_DATA = [                               // lista com os dados dos 6 banners do carrossel
     {
-        titulo: "Coleção Exclusiva 2026",
-        subtitulo: "Descubra as principais tendências da moda com frete grátis para todo o Brasil",
-        link: "feminina.html",
-        textoBtn: "Ver moda Feminina",
-        imagem: "img/banner1.png"
+        titulo: "Coleção Exclusiva 2026",            // título que aparece no banner
+        subtitulo: "Descubra as principais tendências da moda com frete grátis para todo Brasil.",   // texto do banner
+        link: "feminina.html",                       // para onde o botão leva
+        textoBtn: "Ver moda Feminina",               // texto do botão
+        imagem: "img/banner1.png"                    // imagem do banner
     },
     // ... banners 2 a 5 seguem o mesmo formato ...
     {
-        titulo: "Elegância & Alfaiataria",
-        subtitulo: "Blazers, saias e ternos sob medida para ocasiões especiais e trabalho",
+        titulo: "Elegância & Alfaiataria",           // título do sexto banner
+        subtitulo: "Blazers, saias e ternos sob medida para ocasiões especiais e trabalho.",
         link: "feminina.html",
         textoBtn: "Ver Coleção Festas",
         imagem: "img/banner6.png"
@@ -3375,28 +3375,29 @@ const BANNERS_DATA = [
 ### Código — iniciarCarrosselBanners (em andamento)
  
 ```javascript
-let slideAtual = 0;
-let intervaloCarrossel = null;
+let slideAtual = 0;                                  // índice do slide que está aparecendo
+let intervaloCarrossel = null;                       // guarda o timer da troca automática
  
-function iniciarCarrosselBanners(){
-    const wrapper = document.getElementById("carrossel-slides");
-    const indicadores = document.getElementById("carrossel-indicadores");
+function iniciarCarrosselBanners(){                  // monta os slides e os indicadores
+    const wrapper = document.getElementById("carrossel-slides");          // área dos slides
+    const indicadores = document.getElementById("carrossel-indicadores"); // área das bolinhas
  
-    if (!wrapper || indicadores) return;               // ⚠️ ver aviso abaixo
+    if (!wrapper || !indicadores) return;            // ⚠️ esta condição está correta; sai se faltar algum elemento
  
-    wrapper.innerHTML = BANNERS_DATA.map((b, i) => `
-        <div class="carrossel-slide">
-            <img src="${b.imagem}" alt="${b.titulo}"
-                 onerror="this.onerror=null; this.src=gerarBannersSVG(encodeURIComponent('${b.titulo}'), encodeURIComponent('${b.subtitulo}'), ${i});">
-            <div class="carrossel-overlay">
-                <h2>${b.titulo}</h2>
-                <p>${b.subtitulo}</p>
-                <a href="${b.link}" class="btn-banner">${b.textoBtn}</a>
-            </div>
+    wrapper.innerHTML = BANNERS_DATA.map((b, i) => `<div class="carrossel-slide">   // cria um slide por banner
+        <img src="${b.imagem}" alt="${b.titulo}" onerror="this.onerror=null; this.src=gerarBannerSVG(encodeURIComponent('${b.titulo}'), encodeURIComponent('${b.subtitulo}'), ${i});">   <!-- se a imagem falhar, usa o SVG -->
+        <div class="carrossel-overlay">              <!-- caixa de texto sobre a imagem -->
+            <h2>${b.titulo}</h2>                     <!-- título -->
+            <p>${b.subtitulo}</p>                    <!-- subtítulo -->
+            <a href="${b.link}" class="btn-banner">${b.textoBtn}</a>   <!-- botão do banner -->
         </div>
+    </div>`).join('');                               // junta os slides em um texto só
+ 
+    indicadores.innerHTML = BANNERS_DATA.map((_, i) => `   // cria uma bolinha por banner
+        <span class="dot ${i===0 ? 'active' : ''}" onclick="irParaSlide(${i})"></span>   <!-- a primeira começa ativa -->
     `).join('');
  
-    // Renderizar os 6 indicadores: ainda não escrito
+    iniciarCarrosselAuto();                          // liga a troca automática
 }
 ```
  
@@ -3473,48 +3474,48 @@ Esta seção continua o `main.js` a partir do `iniciarCarrosselBanners()`. Os ge
 ### Controle do carrossel
  
 ```javascript
-function atualizarPosicaoCarrossel(){
-    const wrapper = document.getElementById("carrossel-slides");
-    const dots = document.querySelectorAll(".carrossel-indicadores .dot");
-    if (!wrapper) return;
+function atualizarPosicaoCarrossel(){               // move a faixa e marca a bolinha atual
+    const wrapper = document.getElementById("carrossel-slides");   // faixa dos slides
+    const dots = document.querySelectorAll(".carrossel-indicadores .dot");   // todas as bolinhas
+    if (!wrapper) return;                            // sai se a faixa não existe
  
-    wrapper.style.transform = `translateX(-${slideAtual * 100}%)`;
+    wrapper.style.transform = `translateX(-${slideAtual * 100}%)`;   // desloca a faixa para o slide atual
  
-    dots.forEach((dot, index) => {
-        if (index === slideAtual) {
-            dot.classList.add("active");
+    dots.forEach((dot, index) => {                   // percorre as bolinhas
+        if (index === slideAtual) {                  // é a bolinha do slide atual?
+            dot.classList.add("active");             // marca como ativa
         } else {
-            dot.classList.remove("active");
+            dot.classList.remove("active");          // remove a marcação
         }
     });
 }
  
-function mudarSlide(direcao) {
-    slideAtual += direcao;
-    if (slideAtual >= BANNERS_DATA.length) {
-        slideAtual = 0;
-    } else if (slideAtual < 0) {
-        slideAtual = BANNERS_DATA.length - 1;
+function mudarSlide(direcao) {                       // avança (1) ou volta (-1)
+    slideAtual += direcao;                           // soma a direção ao índice
+    if (slideAtual >= BANNERS_DATA.length) {         // passou do último?
+        slideAtual = 0;                              // volta para o primeiro
+    } else if (slideAtual < 0) {                     // passou do primeiro?
+        slideAtual = BANNERS_DATA.length - 1;        // vai para o último
     }
-    atualizarPosicaoCarrossel();
+    atualizarPosicaoCarrossel();                     // atualiza a tela
 }
  
-function irParaSlide(index) {
-    slideAtual = index;
-    atualizarPosicaoCarrossel();
+function irParaSlide(index) {                        // vai direto para um slide (clique na bolinha)
+    slideAtual = index;                              // define o índice
+    atualizarPosicaoCarrossel();                     // atualiza a tela
 }
  
-function iniciarCarrosselAuto() {
-    pausarCarrossel();
-    intervaloCarrossel = setInterval(() => {
-        mudarSlide(1);
-    }, 4500);                                   // troca a cada 4,5 segundos
+function iniciarCarrosselAuto() {                    // liga a troca automática
+    pausarCarrossel();                               // garante que não há dois timers
+    intervaloCarrossel = setInterval(() => {         // cria o timer
+        mudarSlide(1);                               // avança um slide
+    }, 4500);                                        // a cada 4,5 segundos
 }
  
-function pausarCarrossel() {
-    if (intervaloCarrossel) {
-        clearInterval(intervaloCarrossel);      // ⚠️ ver aviso abaixo
-        intervaloCarrossel = null;
+function pausarCarrossel() {                         // para a troca automática
+    if (intervaloCarrossel) {                        // se há timer ativo
+        clearInterval(intervaloCarrossel);           // ⚠️ o nome certo é intervaloCarrossel (na versão original estava com erro)
+        intervaloCarrossel = null;                   // limpa a variável
     }
 }
 ```
@@ -3545,30 +3546,30 @@ function pausarCarrossel() {
 A função cria 60 produtos em um único Array, com 20 de cada categoria. Cada produto recebe uma imagem SVG gerada por `gerarImagemSVG`:
  
 ```javascript
-function gerarProdutos(){
-    const lista = [];
+function gerarProdutos(){                            // cria os 60 produtos (20 por categoria)
+    const lista = [];                                // Array que receberá os produtos
  
-    const nomesFem = [
+    const nomesFem = [                               // nomes dos produtos femininos
         "Vestido Midi Floral", "Blazer Alfaiataria", /* ... 20 nomes ... */
     ];
-    nomesFem.forEach((nome, i) => {
-        const id = 100 + i;
-        lista.push({
-            id: id,
-            nome: nome,
-            categoria: "feminina",
-            preco: parseFloat((89.90 + i * 12.50).toFixed(2)),
-            imagem: gerarImagemSVG(nome, "feminina", id)
+    nomesFem.forEach((nome, i) => {                  // percorre cada nome
+        const id = 100 + i;                          // id da faixa feminina (100 a 119)
+        lista.push({                                 // adiciona o produto na lista
+            id: id,                                  // código do produto
+            nome: nome,                              // nome
+            categoria: "feminina",                   // categoria
+            preco: parseFloat((89.90 + i * 12.50).toFixed(2)),   // preço cresce a cada item
+            imagem: gerarImagemSVG(nome, "feminina", id)         // foto gerada em SVG
         });
     });
  
     // masculina: ids 200 + i, preço 79.90 + i * 14.00
     // infantil:  ids 300 + i, preço 49.90 + i * 10.00
  
-    return lista;
+    return lista;                                    // devolve os 60 produtos
 }
  
-const PRODUTOS = gerarProdutos();
+const PRODUTOS = gerarProdutos();                    // cria a lista uma vez, ao carregar o arquivo
 ```
  
 > 💡 **Faixas de id.** Feminina usa 100 a 119, masculina 200 a 219 e infantil 300 a 319. Essa separação evita que um id de categoria seja confundido com outro. A função `renderizarDestaques` usa posições fixas do array (`PRODUTOS[20]`, `PRODUTOS[40]`), então ela depende da ordem em que as categorias são geradas.
@@ -3578,43 +3579,43 @@ const PRODUTOS = gerarProdutos();
 ### Vitrine — renderizarDestaques, renderizarCategoria e montarHTMLProdutos
  
 ```javascript
-function renderizarDestaques(){
-    const container = document.getElementById("grid-destaques");
-    if (!container) return;                      // ⚠️ ver aviso abaixo
+function renderizarDestaques(){                      // mostra os produtos em destaque na Home
+    const container = document.getElementById("grid-destaques");   // área da vitrine
+    if (!container) return;                          // ⚠️ o id no HTML é grid-destaque (sem s)
  
-    const destaques = [
+    const destaques = [                              // escolhe 8 produtos pelas posições
         PRODUTOS[0], PRODUTOS[1],
         PRODUTOS[20], PRODUTOS[21],
         PRODUTOS[40], PRODUTOS[41],
         PRODUTOS[5], PRODUTOS[25],
     ];
  
-    container.innerHTML = montarHTMLProdutos(destaques);
-    atualizarContadorCarrinho();
+    container.innerHTML = montarHTMLProdutos(destaques);   // monta o HTML e coloca na tela
+    atualizarContadorCarrinho();                     // atualiza o número do carrinho
 }
  
-function renderizarCategoria(categoria, idContainer){
-    const container = document.getElementById(idContainer);
-    if (!container) return;
+function renderizarCategoria(categoria, idContainer){   // mostra os produtos de uma categoria
+    const container = document.getElementById(idContainer);   // área onde os produtos aparecem
+    if (!container) return;                          // sai se a área não existe
  
-    const filtrados = PRODUTOS.filter(p => p.categoria === categoria);
-    container.innerHTML = montarHTMLProdutos(filtrados);
-    atualizarContadorCarrinho();
+    const filtrados = PRODUTOS.filter(p => p.categoria === categoria);   // só os produtos da categoria
+    container.innerHTML = montarHTMLProdutos(filtrados);   // monta e mostra
+    atualizarContadorCarrinho();                     // atualiza o carrinho
 }
  
-function montarHTMLProdutos(lista){
-    return lista.map(p => `
-        <div class="card-produto">
-            <img src="${p.imagem}" alt="${p.nome}">
-            <div class="card-info">
-                <h3>${p.nome}</h3>
-                <div class="preco">R$ ${p.preco.toFixed(2)}</div>
-                <button class="btn-primary btn-block" onclick="adicionarAoCarrinho(${p.id})">
+function montarHTMLProdutos(lista){                  // transforma uma lista de produtos em HTML
+    return lista.map(p => `                          // um bloco para cada produto
+        <div class="card-produto">                   <!-- cartão do produto -->
+            <img src="${p.imagem}" alt="${p.nome}">  <!-- foto -->
+            <div class="card-info">                  <!-- área de texto -->
+                <h3>${p.nome}</h3>                   <!-- nome -->
+                <div class="preco">R$ ${p.preco.toFixed(2)}</div>   <!-- preço com 2 casas -->
+                <button class="btn-primary btn-block" onclick="adicionarAoCarrinho(${p.id})">   <!-- botão que chama o carrinho -->
                     Adicionar ao Carrinho
                 </button>
             </div>
         </div>
-    `).join('');
+    `).join('');                                     // junta todos os blocos
 }
 ```
  
@@ -3643,39 +3644,39 @@ function montarHTMLProdutos(lista){
 ### Carrinho — adicionar, contador e modal
  
 ```javascript
-function adicionarAoCarrinho(idProduto){
-    const produto = PRODUTOS.find(p => p.id === idProduto);
-    const itemNoCarrinho = carrinho.find(i => i.id === idProduto);
+function adicionarAoCarrinho(idProduto){             // adiciona um produto ao carrinho pelo id
+    const produto = PRODUTOS.find(p => p.id === idProduto);          // acha o produto na lista
+    const itemNoCarrinho = carrinho.find(i => i.id === idProduto);   // verifica se já está no carrinho
  
-    if (itemNoCarrinho) {
-        itemNoCarrinho.qtd += 1;                 // já existe: só soma 1 na quantidade
+    if (itemNoCarrinho) {                            // já está no carrinho?
+        itemNoCarrinho.qtd += 1;                     // soma 1 na quantidade
     } else {
-        carrinho.push({ id: produto.id, nome: produto.nome, preco: produto.preco, qtd: 1 });
+        carrinho.push({ id: produto.id, nome: produto.nome, preco: produto.preco, qtd: 1 });   // novo item com quantidade 1
     }
  
-    salvarDadosLocal();
-    alert(`"${produto.nome}" foi adicionado ao carrinho`);
+    salvarDadosLocal();                              // grava o carrinho
+    alert(`"${produto.nome}" foi adicionado ao carrinho`);   // avisa o usuário
 }
  
-function atualizarContadorCarrinho(){
-    const countEl = document.getElementById("carrinho-qtd");
-    if (countEl) {
-        const totalItens = carrinho.reduce((acc, item) => acc + item.qtd, 0);
-        countEl.innerText = totalItens;
+function atualizarContadorCarrinho(){               // mostra o total de itens no botão do carrinho
+    const countEl = document.getElementById("carrinho-qtd");   // número do carrinho
+    if (countEl) {                                   // se o elemento existe
+        const totalItens = carrinho.reduce((acc, item) => acc + item.qtd, 0);   // soma as quantidades
+        countEl.innerText = totalItens;              // escreve o total
     }
 }
  
-function abrirModalCarrinho(){
-    renderizarItensModal();
-    document.getElementById("modal-carrinho").style.display = "flex";
+function abrirModalCarrinho(){                       // abre o modal do carrinho
+    renderizarItensModal();                          // atualiza a lista antes de abrir
+    document.getElementById("modal-carrinho").style.display = "flex";   // mostra o modal
 }
  
-function fecharModalCarrinho(){
-    document.getElementById("modal-carrinho").style.display = "none";
+function fecharModalCarrinho(){                      // fecha o modal do carrinho
+    document.getElementById("modal-carrinho").style.display = "none";   // esconde o modal
 }
  
 function renderizarItensModal(){
-    // ⚠️ função ainda vazia (ver aviso abaixo)
+    // ⚠️ função ainda vazia nesta versão (ver a seção de Carrinho, Checkout e Área do Cliente)
 }
 ```
  
@@ -3700,18 +3701,18 @@ function renderizarItensModal(){
 ### Persistência com localStorage
  
 ```javascript
-let carrinho = JSON.parse(localStorage.getItem("carrinho_store")) || [];
-let pedidosRegistrados = JSON.parse(localStorage.getItem("pedidos_store")) || [
+let carrinho = JSON.parse(localStorage.getItem("carrinho_store")) || [];   // lê o carrinho salvo; se não houver, começa vazio
+let pedidosRegistrados = JSON.parse(localStorage.getItem("pedidos_store")) || [   // lê os pedidos; se não houver, usa a lista padrão
     { id: 1001, cliente: "Maria Silva", email: "maria@email.com", data: "2026-11-01",
       total: 189.90, status: "Em transporte", itens: "Vestido Midi Floral (1x)" },
     { id: 1002, cliente: "João Souza", email: "joao@email.com", data: "2026-11-02",
       total: 249.90, status: "Aprovado", itens: "Camisa Polo Cotton (2x)" }
 ];
  
-function salvarDadosLocal(){
-    localStorage.setItem("carrinho_store", JSON.stringify(carrinho));
-    localStorage.setItem("pedido_store", JSON.stringify(pedidosRegistrados));  // ⚠️ chave diferente
-    atualizarContadorCarrinho();
+function salvarDadosLocal(){                         // grava carrinho e pedidos no navegador
+    localStorage.setItem("carrinho_store", JSON.stringify(carrinho));          // carrinho em texto
+    localStorage.setItem("pedidos_store", JSON.stringify(pedidosRegistrados)); // pedidos em texto
+    atualizarContadorCarrinho();                     // atualiza o número na tela
 }
 ```
  
@@ -3760,32 +3761,32 @@ Esta versão completa o que estava pendente na seção anterior:
 ### Renderizar o carrinho no modal
  
 ```javascript
-function renderizarItensModal(){
-    const container = document.getElementById("carrinho-itens");
-    const totalEl = document.getElementById("carrinho-total");
+function renderizarItensModal(){                     // monta a lista de itens do carrinho dentro do modal
+    const container = document.getElementById("carrinho-itens");   // área onde os itens aparecem
+    const totalEl = document.getElementById("carrinho-total");     // elemento onde o total aparece
  
-    if (carrinho.length === 0){
-        container.innerHTML = "<p>Seu carrinho está vazio.</p>";
-        totalEl.innerHTML = "0.00";
-        return;
+    if (carrinho.length === 0){                      // se o carrinho está vazio
+        container.innerHTML = "<p>Seu carrinho está vazio.</p>";   // mostra a mensagem de vazio
+        totalEl.innerHTML = "0.00";                  // deixa o total zerado
+        return;                                      // sai da função
     }
  
-    container.innerHTML = carrinho.map(item => `
-        <div class="carrinho-item">
+    container.innerHTML = carrinho.map(item => `     // cria um bloco HTML para cada item
+        <div class="carrinho-item">                  // linha do item
             <div>
-                <strong>${item.nome}</strong><br>
-                <small>Qtd: ${item.qtd} x R$ ${item.preco.toFixed(2)}</small>
+                <strong>${item.nome}</strong><br>    // nome do produto
+                <small>Qtd: ${item.qtd} x R$ ${item.preco.toFixed(2)}</small>   // quantidade e preço unitário
             </div>
             <div>
-                <strong>R$ ${(item.preco * item.qtd).toFixed(2)}</strong>
-                <button onclick="removerDoCarrinho(${item.id})"
+                <strong>R$ ${(item.preco * item.qtd).toFixed(2)}</strong>       // subtotal do item
+                <button onclick="removerDoCarrinho(${item.id})"                 // botão que remove o item
                         style="background:none; border:none; color:red; cursor:pointer; margin-left:10px;">x</button>
             </div>
         </div>
-    `).join('');
+    `).join('');                                     // junta todos os blocos em um texto só
  
-    const total = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
-    totalEl.innerHTML = total.toFixed(2);
+    const total = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);   // soma todos os subtotais
+    total.innerHTML = total.toFixed(2);              // ⚠️ escreve em um número; o certo seria totalEl.innerHTML
 }
 ```
  
@@ -3811,42 +3812,42 @@ function renderizarItensModal(){
 ### Remover item e finalizar a compra
  
 ```javascript
-function removerDoCarrinho(idProduto){
-    carrinho = carrinho.filter(item => item.id !== idProduto);
-    salvarDadosLocal();
-    renderizarItensModal();
+function removerDoCarrinho(idProduto){               // remove um produto do carrinho pelo id
+    carrinho = carrinho.filter(item => item.id !== idProduto);   // mantém todos, menos o que tem esse id
+    salvarDadosLocal();                              // grava a alteração no localStorage
+    renderizarItensModal();                          // atualiza a lista na tela
 }
  
-function finalizarCompra() {
-    if (carrinho.length === 0) return alert("Seu carrinho está vazio");
+function finalizarCompra() {                         // ação do botão "Finalizar Compra"
+    if (carrinho.length === 0) return alert("Seu carrinho está vazio");   // não deixa finalizar vazio
  
-    const usuarioLogado = JSON.parse(localStorage.getItem("usuario_logado"));
+    const usuarioLogado = JSON.parse(localStorage.getItem("usuario_logado"));   // lê o cliente logado
  
-    if (!usuarioLogado) {
+    if (!usuarioLogado) {                            // se ninguém está logado
         alert("Por favor, faça login na Área do Cliente para concluir a compra.");
-        fecharModalCarrinho();
-        window.location.href = "cliente.html";
-        return;
+        fecharModalCarrinho();                       // fecha o modal
+        window.location.href = "cliente.html";       // leva para a área do cliente
+        return;                                      // encerra a função
     }
  
-    const totalCalculado = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
-    const novoPedido = {
-        id: 1000 + pedidosRegistrados.length + 1,
-        cliente: usuarioLogado.nome,
-        email: usuarioLogado.email,
-        data: new Date().toISOString().split('T')(0),
-        total: totalCalculado,
-        status: "Aprovado",
-        itens: carrinho.map(i => `${i.nome} (${i.qtd}x)`).join(',')
+    const totalCalculado = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);   // total da compra
+    const novoPedido = {                             // cria o objeto do pedido
+        id: 1000 + pedidosRegistrados.length + 1,    // número do pedido
+        cliente: usuarioLogado.nome,                 // nome do cliente
+        email: usuarioLogado.email,                  // e-mail do cliente
+        data: new Date().toISOString().split('T')(0),   // ⚠️ deveria ser split('T')[0]
+        total: totalCalculado,                       // valor total
+        status: "Aprovado",                          // status inicial
+        itens: carrinho.map(i => `${i.nome} (${i.qtd}x)`).join(',')   // lista de itens em texto
     };
  
-    pedidosRegistrados.push(novoPedido);
-    carrinho = [];
-    salvarDadosLocal();
-    fecharModalCarrinho();
+    pedidosRegistrados.push(novoPedido);             // adiciona o pedido na lista
+    carrinho = [];                                   // esvazia o carrinho
+    salvarDadosLocal();                              // grava pedidos e carrinho
+    fecharModalCarrinho();                           // fecha o modal
  
-    alert(`Compra realizada com sucesso. Nº do pedido: #${novoPedido.id}`);
-    window.location.href = "cliente.html";
+    alert(`Compra realizada com sucesso. Nº do pedido: #${novoPedido.id}`);   // avisa o cliente
+    window.location.href = "cliente.html";           // vai para a área do cliente
 }
 ```
  
@@ -3869,62 +3870,62 @@ function finalizarCompra() {
 ### Login, sessão e pedidos do cliente
  
 ```javascript
-function realizarLoginCliente(event){
-    event.preventDefault();
-    const email = document.getElementById("cliente-email").value;
+function realizarLoginCliente(event){                // função do formulário de login
+    event.preventDefault();                          // impede a página de recarregar
+    const email = document.getElementById("cliente-email").value;   // pega o e-mail digitado
  
-    const usuario = {
-        nome: email.split('@')[0],
-        email: email
+    const usuario = {                                // cria o objeto do usuário
+        nome: email.split('@')[0],                   // nome = parte antes do @
+        email: email                                 // e-mail completo
     };
  
-    localStorage.setItem("usuario_logado", JSON.stringify(usuario));
-    verificarSessaoCliente();
+    localStorage.setItem("usuario_logado", JSON.stringify(usuario));   // salva o login
+    verificarSessaoCliente();                        // atualiza a tela
 }
  
-function verificarSessaoCliente(){
-    const usuario = JSON.parse(localStorage.getItem("ususario_logado"));
-    const boxLogin = document.getElementById("box-login");
-    const painel = document.getElementById("painel-cliente");
+function verificarSessaoCliente(){                   // decide se mostra o login ou o painel
+    const usuario = JSON.parse(localStorage.getItem("ususario_logado"));   // ⚠️ chave com erro de digitação
+    const boxLogin = document.getElementById("box-login");          // bloco do formulário
+    const painel = document.getElementById("painel-cliente");       // bloco do painel
  
-    if (!boxLogin || !painel) return;
+    if (!boxLogin || !painel) return;                // se algum bloco não existe, sai
  
-    if (usuario){
-        boxLogin.style.display = "none";
-        painel.style.display = "block";
-        document.getElementById("nome-usuario-logado").innerText = usuario.nome;
-        carregarTabelaPedidosClientes(usuario.email);
-    } else {
-        boxLogin.style.display = "block";
-        painel.style.display = "none";
+    if (usuario){                                    // se há usuário logado
+        boxLogin.style.display = "none";             // esconde o login
+        painel.style.display = "block";              // mostra o painel
+        document.getElementById("nome-usuario-logado").innerText = usuario.nome;   // mostra o nome
+        carregarTabelaPedidosClientes(usuario.email);   // carrega os pedidos do cliente
+    } else {                                         // se não há usuário
+        boxLogin.style.display = "block";            // mostra o login
+        painel.style.display = "none";               // esconde o painel
     }
 }
  
-function carregarTabelaPedidosClientes(emailCliente){
-    const tbody = document.getElementById("tabela-pedidos-cliente");
-    if (!tbody) return;
+function carregarTabelaPedidosClientes(emailCliente){   // preenche a tabela de pedidos
+    const tbody = document.getElementById("tabela-pedidos-cliente");   // corpo da tabela
+    if (!tbody) return;                              // se a tabela não existe, sai
  
-    const meusPedidos = pedidosRegistrados.filter(p => p.email === emailCliente);
+    const meusPedidos = pedidosRegistrados.filter(p => p.email === emailCliente);   // só os pedidos deste cliente
  
-    if (meusPedidos.length === 0){
-        tbody.innerHTML = "<tr><td colspan='S'>Nenhum pedido encontrado.</td></tr>";
+    if (meusPedidos.length === 0){                   // se não há pedidos
+        tbody.innerHTML = "<tr><td colspan='S'>Nenhum pedido encontrado.</td></tr>";   // ⚠️ colspan deveria ser número
         return;
     }
  
-    tbody.innerHTML = meusPedidos.map(p => `
+    tbody.innerHTML = meusPedidos.map(p => `         // cria uma linha para cada pedido
         <tr>
-            <td>#${p.id}</td>
-            <td>#${p.data}</td>
-            <td>#${p.itens}</td>
-            <td>#${p.total.toFixed(2)}</td>
-            <td><strong style="color:var(--sucess-color);">${p.status}</strong></td>
+            <td>#${p.id}</td>                        // número do pedido
+            <td>#${p.data}</td>                      // ⚠️ o # aqui não deveria existir
+            <td>#${p.itens}</td>                     // ⚠️ o # aqui não deveria existir
+            <td>#${p.total.toFixed(2)}</td>          // ⚠️ o # aqui não deveria existir
+            <td><strong style="color:var(--sucess-color);">${p.status}</strong></td>   // ⚠️ nome da variável de cor com erro
         </tr>
-    `).join('');
+    `).join('');                                     // junta todas as linhas
 }
  
-function realizarLogout(){
-    localStorage.removeItem("usuario_logado");
-    verificarSessaoClienteQ();
+function realizarLogout(){                           // função do botão Sair da área do cliente
+    localStorage.removeItem("usuario_logado");       // apaga o login salvo
+    verificarSessaoClienteQ();                       // ⚠️ função não existe; o certo é verificarSessaoCliente()
 }
 ```
  
