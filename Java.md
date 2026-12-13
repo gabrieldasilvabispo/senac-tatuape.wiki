@@ -39,6 +39,7 @@
 - [CRUD de Clientes: Model Cliente, ClienteController e frmCliente (Atividade Prática do Projeto GB-PDV)](#crud-de-clientes-model-cliente-clientecontroller-e-frmcliente-atividade-prática-do-projeto-gb-pdv)
 - [Resumo do Projeto GB-PDV](#resumo-do-projeto-gb-pdv)
 - [Glossário: O que cada comando do projeto faz](#glossário-o-que-cada-comando-do-projeto-faz)
+- [Conceitos de Orientação a Objetos: Objeto, Parâmetros, Construtores e Métodos](#conceitos-de-orientação-a-objetos-objeto-parâmetros-construtores-e-métodos)
 
 ---
 
@@ -7335,6 +7336,236 @@ Esta seção reúne, em ordem de aparição no projeto, o que cada comando faz. 
 | `return` | Devolve um valor e encerra o método | `return true;` ou `return null;` |
 | `try / catch` | Trata erros sem travar o programa | Todos os métodos do controller |
 | `null` | Ausência de objeto | `Produto produto = null;` |
+
+## Conceitos de Orientação a Objetos: Objeto, Parâmetros, Construtores e Métodos
+
+Esta seção explica os termos básicos de POO usando as classes do GB-PDV como exemplo.
+
+### Classe e objeto
+
+| Conceito | O que é | Exemplo no projeto |
+|---|---|---|
+| **Classe** | Molde que descreve um tipo de coisa: quais dados ela tem e o que ela faz | `class Produto` (o modelo de um produto) |
+| **Objeto** | Uma coisa real criada a partir da classe, com seus próprios dados | `Produto produto = new Produto();` |
+| **`new`** | Cria um objeto na memória a partir da classe | `new Produto()`, `new ProdutoController()` |
+
+> 💡 A classe é a **forma** de fazer biscoitos; o objeto é **cada biscoito** feito com ela. Você pode criar vários objetos da mesma classe, e cada um guarda seus próprios valores.
+
+```java
+Produto arroz = new Produto();    // objeto 1
+Produto cafe = new Produto();     // objeto 2, separado do primeiro
+arroz.setDescricao("Arroz 5kg");  // muda só o arroz
+cafe.setDescricao("Café 500g");   // muda só o café
+```
+
+---
+
+### Atributos
+
+São as variáveis que ficam **dentro** da classe e guardam os dados de cada objeto.
+
+```java
+public class Produto {
+    private int idProduto;        // atributo: número do produto
+    private String descricao;     // atributo: nome do produto
+    private double precoVenda;    // atributo: preço de venda
+}
+```
+
+| Termo | Significado |
+|---|---|
+| Atributo | Variável declarada dentro da classe, fora dos métodos |
+| `private` | Só a própria classe enxerga o atributo |
+| Encapsulamento | Esconder os atributos e dar acesso só por métodos (getters e setters) |
+
+---
+
+### Métodos
+
+São as **ações** que a classe sabe fazer. Um método tem: tipo de retorno, nome, parênteses (com ou sem parâmetros) e um bloco de código.
+
+```java
+public String getDescricao() {       // retorno String, sem parâmetros: devolve o nome
+    return descricao;
+}
+
+public void setDescricao(String descricao) {   // void (não devolve nada), um parâmetro
+    this.descricao = descricao;
+}
+```
+
+| Parte | Função |
+|---|---|
+| `public` | Qualquer classe pode chamar o método |
+| `String` / `void` | Tipo do que o método devolve. `void` = não devolve nada |
+| `getDescricao` | Nome do método (sempre com verbo ou ação) |
+| `()` | Lista de parâmetros (vazia neste caso) |
+| `return` | Devolve o valor e encerra o método |
+
+#### Como chamar um método
+
+```java
+produto.setDescricao("Arroz 5kg");        // chama o setter e passa um valor
+String nome = produto.getDescricao();     // chama o getter e recebe um valor
+```
+
+---
+
+### Parâmetros
+
+São os valores que um método **recebe** para trabalhar. Ficam entre os parênteses da declaração.
+
+```java
+public boolean adicionar(Produto produto) {   // "produto" é o parâmetro
+    // usa o produto recebido para gravar no banco
+    return true;
+}
+
+// chamada: o argumento é o objeto que vai no lugar do parâmetro
+controllerProduto.adicionar(produto);
+```
+
+| Termo | Significado |
+|---|---|
+| Parâmetro | Nome que aparece na **declaração** do método (`Produto produto`) |
+| Argumento | Valor real que é passado na **chamada** (`produto`) |
+| Vários parâmetros | Separados por vírgula: `delete(int idProduto)`, `buscarProd(String descricao)` |
+
+> 💡 Parâmetros de tipo primitivo (`int`, `double`) recebem uma **cópia** do valor. Objetos recebem uma **referência**: quem recebe mexe no mesmo objeto que quem chamou.
+
+---
+
+### Construtores
+
+É um método **especial**, com o mesmo nome da classe e sem tipo de retorno. Ele roda automaticamente quando o objeto é criado com `new`, e serve para dar valores iniciais.
+
+```java
+public class Produto {
+    private String descricao;
+
+    public Produto() {                      // construtor sem parâmetros
+        this.descricao = "Sem descrição";   // valor inicial
+    }
+
+    public Produto(String descricao) {      // construtor com parâmetro
+        this.descricao = descricao;
+    }
+}
+
+Produto p1 = new Produto();                  // usa o primeiro construtor
+Produto p2 = new Produto("Arroz 5kg");       // usa o segundo
+```
+
+| Pontos importantes | Detalhe |
+|---|---|
+| Nome | Igual ao da classe (`Produto`) |
+| Retorno | Não tem tipo (nem `void`) |
+| Quando roda | Ao usar `new` |
+| Sobrecarga | Pode haver mais de um construtor, com parâmetros diferentes |
+| Padrão | Se a classe não tiver nenhum construtor, o Java cria um sem parâmetros |
+
+> ⚠️ No GB-PDV, as classes `Produto`, `Fornecedor` e `Cliente` usam o construtor padrão, e os valores são definidos depois pelos setters. Esse é o motivo de o código chamar `new Produto()` e depois `setDescricao(...)`.
+
+---
+
+### this
+
+Dentro da classe, `this` é a palavra que se refere **ao próprio objeto**. Serve para diferenciar o atributo do parâmetro quando têm o mesmo nome.
+
+```java
+public void setDescricao(String descricao) {
+    this.descricao = descricao;   // this.descricao = atributo; descricao = parâmetro
+}
+```
+
+---
+
+### Retorno
+
+É o valor que um método devolve para quem o chamou. Usa a palavra `return`.
+
+```java
+public Produto buscarCodigoBarras(String codigo) {
+    Produto produto = null;
+    // ... se achar, preenche o produto ...
+    return produto;          // devolve o produto encontrado, ou null
+}
+```
+
+| Retorno | Quando usar |
+|---|---|
+| `void` | Quando o método só executa uma ação (ex.: `setDescricao`) |
+| `boolean` | Quando a tela precisa saber se deu certo (ex.: `adicionar`) |
+| Objeto (`Produto`) | Quando o método busca um dado (ex.: `buscarProd`) |
+| `int` | Quando o método conta algo (ex.: `contarProdutos`) |
+
+---
+
+### null
+
+Significa **ausência de objeto**: a variável existe, mas não aponta para nada.
+
+```java
+Produto produto = null;               // ainda não há produto
+if (produto != null) {                // só usa se existir
+    produto.getDescricao();
+}
+```
+
+> ⚠️ Chamar um método em um objeto `null` gera `NullPointerException`. Por isso o código verifica `!= null` antes de usar o retorno das buscas.
+
+---
+
+### Modificadores de acesso
+
+Controlam quem pode enxergar uma classe, atributo ou método.
+
+| Modificador | Quem pode acessar |
+|---|---|
+| `public` | Qualquer classe |
+| `private` | Só a própria classe |
+| (sem nada) | Classes do mesmo pacote |
+| `protected` | Mesmo pacote e subclasses |
+
+---
+
+### static
+
+Pertence à **classe**, e não a um objeto. Pode ser usado sem `new`.
+
+```java
+public static void main(String[] args) {    // o Java chama o main sem criar objeto
+    // ...
+}
+```
+
+---
+
+### Herança e polimorfismo (resumo)
+
+| Conceito | O que é | Exemplo visto nas aulas |
+|---|---|---|
+| **Herança** (`extends`) | Uma classe herda atributos e métodos de outra | `class Aviao extends Carro` |
+| **Polimorfismo** | Um mesmo método se comporta de forma diferente, dependendo do objeto | `@Override` para reescrever um método herdado |
+| **Interface** (`implements`) | Contrato com métodos que a classe precisa ter | Vista nas aulas de POO |
+
+---
+
+### Resumo rápido
+
+| Termo | Em uma frase |
+|---|---|
+| Classe | O molde que define os dados e as ações |
+| Objeto | Uma instância criada com `new` |
+| Atributo | Dado guardado dentro do objeto |
+| Método | Ação que a classe sabe executar |
+| Parâmetro | Valor que o método recebe |
+| Argumento | Valor real passado na chamada |
+| Construtor | Método especial que inicia o objeto ao ser criado |
+| Retorno | Valor que o método devolve |
+| `this` | Refere-se ao próprio objeto |
+| `null` | Objeto que não existe |
+| Getter / Setter | Métodos para ler e alterar atributos privados |
 
 ---
 
